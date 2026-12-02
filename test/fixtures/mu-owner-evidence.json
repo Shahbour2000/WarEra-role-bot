@@ -1,0 +1,27 @@
+{
+  "source": "WarEra live read-only GET fixtures captured 2026-12-01; summarized from saved mu.getById and mu.getManyPaginated responses",
+  "takeover": {
+    "_id": "6a2e8f3ca43c96d419ce63ae",
+    "user": "69d025fc943402fe42a192f5",
+    "roles": {
+      "managers": ["6976249f7e891b8ec53d15d8"],
+      "commanders": ["69d025fc943402fe42a192f5", "69b0472f6dcb0df73be37f66"]
+    },
+    "takeover": {
+      "formerOwner": "6976249f7e891b8ec53d15d8",
+      "takenOverBy": "69d025fc943402fe42a192f5",
+      "takenOverAt": "2026-11-22T20:30:44.807Z",
+      "reclaimUntil": "2026-12-22T20:30:44.807Z"
+    }
+  },
+  "ordinaryWithDifferentCommander": {
+    "_id": "6b0ecceac5966320f2cf4523",
+    "user": "6813b772efecdf9bab196dd7",
+    "roles": { "managers": ["6813b772efecdf9bab196dd7"], "commanders": ["698a5a5c5ad3797dcb962f41"] }
+  },
+  "ordinaryWithNoCommanders": {
+    "_id": "6b0ed88cc8a78d3cded0b186",
+    "user": "6a31959b8187cd9327f65b77",
+    "roles": { "managers": ["6a31959b8187cd9327f65b77"], "commanders": [] }
+  }
+}
