@@ -2,33 +2,33 @@
 
 ## Scope / isolation
 - Work only in `D:\Abdallah\Games\Age Of Nations\WarEra Role Bot`.
-- AoN reference: `D:\Abdallah\Downloads\AoN-role-bot-main (8).zip`, read-only. No files extracted into or written back to AoN.
-- WarEra credentials, DB, migrations and deployment stay independent.
+- AoN ZIP `D:\Abdallah\Downloads\AoN-role-bot-main (8).zip` is read-only reference; untouched.
+- Separate WarEra package, credentials, DB, migrations and deployment. No remote configured or publishing.
 
 ## Current status
-- M1–M3 API client, player/org data, database snapshots, tri-state qualification/role planning and dashboard OAuth foundation exist.
-- Full parity is not achieved: no Discord bot runtime, role mapping UI, verification workflow, or production synchronization.
-- Current direction: port actual AoN functionality using evidence-based WarEra adapters; production role writes remain gated.
+- M1–M3 API, normalized player/org data, DB snapshots, tri-state qualification and pure role plan remain intact.
+- Discord single-shard Gateway, command REST registration and usable read commands implemented under `src/bot`.
+- Per-guild language, community/entity selection, and audited role mapping configuration implemented. Selected entity and mapped role safety are checked.
+- No qualification preview, dashboard settings UI, verification workflow, scheduler or role mutation path yet. No Discord roles have been written.
 
-## Key references
-- `ARCHITECTURE.md`, `FEATURE_PARITY_MATRIX.md`, `WARERA_IMPLEMENTATION_ROADMAP.md`, `DECISIONS.md`.
-- API: `WARERA_API_REFERENCE.md`, existing `WARERA_API_*`, and retained `api-smoke-results/`.
-- Code: `src/api`, `src/domain`, `src/db`, `src/web`, `src/core/role-plan.ts`.
+## Rules retained
+- Party member source is configured `party.getById.members[]`; inactive IDs never subtract it.
+- MU owner is only `mu.getById.user`; commanders/managers/former owner remain separate.
+- Government machine titles shown verbatim; no inference from customTitle/rights.
+- Unknown/incomplete evidence cannot remove roles. Builds/ranks/Prestige/alliance/company verification remain gated.
 
-## Verified rules
-- Party membership uses configured `party.getById.members[]`; inactive IDs do not subtract it.
-- MU owner uses only `mu.getById.user`; commanders/managers/former owner are separate facts.
-- Government machine titles are retained verbatim; do not infer from customTitle/rights.
-- Unknown/incomplete evidence cannot remove roles; no production Discord role writes.
-- Builds/ranks/Prestige/alliance/company verification remain gated pending rules/evidence.
+## Git / recovery
+- Local-only repository initialized in WarEra; recovery commit `0063f35`.
+- `.gitignore` excludes environment/secrets, raw API outputs, DB files, logs and build outputs. `git remote -v` returned no remote.
+- Installing `discord.js` timed out without installing it; Runtime uses Node's built-in WebSocket (Node >=22).
 
 ## This session
-- Inspected AoN ZIP inventory (189 package source/config/test entries) and representative core, API mapper/client, sync, bot, verification, scheduler and web implementation. ZIP remained read-only.
-- Reviewed WarEra code/migrations/package setup; preserved fixtures and API evidence.
-- Created the six concise handoff/reference documents listed above and removed only ignored, reproducible `dist/` build output. No application code or schema changed.
-- `npm run typecheck`: passed.
-- `npm test`: passed, 11 files / 31 tests.
-- `npm run build`: passed.
+- Added `src/bot/{commands,discord-rest,gateway,interaction-handler,messages,guild-config,main}.ts`.
+- Added player search/profile and country/party/MU/government read interactions; player profiles and organization snapshots persist through M2/M3 repositories.
+- Added `/server language`, `/server community`, `/role-map set/list/remove`. Role mapping validates community scope and selected country ownership, then checks Discord role is not @everyone/managed/privileged and is below bot hierarchy. No role assignment/removal path exists.
+- Added test suites `test/bot-runtime.test.ts`, `test/gateway.test.ts`, `test/guild-config.test.ts`.
+- `npm run typecheck`: passed. `npm test`: passed, 14 files / 41 tests. `npm run build`: passed.
+- Live Discord start/API probes not run: no local credentials provided; previous environment reported WarEra DNS unavailable.
 
-## Next exact action
-Implement independent Discord runtime with read-only commands/interactions and tests (roadmap item 1). Do not implement role writes until guild mappings, full scoped qualification and safe reconciliation are connected and covered by tests.
+## Next exact step
+Implement read-only `/sync preview` that loads configured scope and saved global link/profile/org facts, returns tri-state evidence and planned mapped roles, and is tested for guild isolation and unknown safety. Then surface identical configuration in dashboard. Keep role writes disabled.

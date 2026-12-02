@@ -1,30 +1,26 @@
 # Architecture
 
-## الوضع الحالي
+## Runtime and data flow
 
-المشروع تطبيق TypeScript مستقل (ESM/NodeNext)، قاعدة PostgreSQL مستقلة، وFastify dashboard backend. لا توجد حزم أو استيرادات من AoN؛ مرجع AoN هو ملف ZIP للقراءة فقط.
+`Discord Gateway (Node WebSocket) → command/interaction handler → WarEra API client + PostgreSQL repositories → localized response`.
 
-## تدفق البيانات الموجود
+`src/bot/main.ts` registers commands over Discord REST and starts a single-shard Gateway with identify/resume, heartbeat acknowledgements, reconnect and shutdown handling. Interactions are acknowledged/deferred before database/API calls. Reads use the evidence-backed WarEra GET allowlist and normalization services. Player reads upsert global profiles; Party/MU/Government reads append snapshots. `/server community` verifies selected country/party/MU through the API. `/role-map` persists guild-scoped mappings in `warera_guilds.config` and checks actual Discord role safety/hierarchy. Settings changes are audited.
 
-`WarEra tRPC GET → src/api (allowlisted inputs, shared limiter, cursor pagination) → Zod validation → src/domain (field evidence + normalization) → src/db (Postgres snapshots/upserts) → src/domain/qualifications → src/core/role-plan (pure tri-state plan)`.
+No Discord role writes exist. `src/core/role-plan.ts` remains a pure tri-state plan. Community mappings are configuration only; there is no member qualification-to-mapping pipeline, preview, member enumeration, queue, or scheduler yet.
 
-Dashboard حاليًا OAuth/session/CSRF/Guild authorization وlocale فقط: `src/web`. Role plan لا يستدعي Discord ولا ينفذ كتابة. لا توجد حاليا خدمة Bot أو scheduler أو qualification adapter يربط snapshots بكل إعدادات guild.
+## Modules
 
-## المجلدات
+- `src/bot`: command definitions, Discord REST, Gateway, interaction orchestration, guild config/mappings and EN/AR messages.
+- `src/api`: WarEra tRPC GET client, allowlisted inputs, schemas, shared rate limiter, cursor pagination and service fetchers.
+- `src/domain`: normalized evidence-carrying player and organization models/qualifications.
+- `src/db`: migration runner and profile/snapshot repositories.
+- `src/core`: side-effect-free role plan; unknown never removes.
+- `src/web`: OAuth sessions, CSRF, guild access and dashboard foundation.
+- `test`: unit and integration fakes; `scripts`: read-only API smoke runner.
+- `api-smoke-results`: ignored local evidence; retain it.
 
-- `src/api`: WarEra HTTP client، schemas، rate limiter، pagination وقراءة player/organization procedures.
-- `src/domain`: normalized player/org models، مصدر كل حقل وحالة present/null/missing/invalid، qualification tri-state.
-- `src/db`: runner وSQL migrations وrepositories لملفات اللاعب ولقطات المنظمات.
-- `src/core`: تخطيط role changes النقي؛ لا Discord effects.
-- `src/web`: Fastify OAuth، sessions، guild access، CSRF وواجهة تأسيسية.
-- `test`: unit/contract/storage tests وfixtures.
-- `scripts`: smoke test للقراءة فقط.
-- `api-smoke-results`: raw evidence محفوظ؛ لا يحذف ضمن التنظيف.
+## Operations / isolation
 
-## AoN كمرجع
+Run `npm run migrate`, then `npm run start:bot`; dashboard uses `npm run start:web`. Environment variables are in `.env.example`. Runtime requires Node 22+ global WebSocket. Bot currently runs one shard. No production credentials, live Discord connection, remote or deployment are part of local tests.
 
-AoN ZIP مقسم إلى `core`, `aon-client`, `db`, `sync`, `bot`, `web`. ينفذ أوامر Discord وverification وrole mapping/reconciliation وscheduler وdashboard. أنماط pure core، typed API adapter، transactional repositories، conservative sync وports مفيدة؛ `aon-client` ومخططات اللعبة وقواعد builds/ranks/government خاصة بـ AoN ولا تنسخ إلى WarEra.
-
-## حد الأمان الحالي
-
-`unknown` لا يضيف ولا يزيل role في role planner. `not_qualifies` لا يصبح إزالة آمنة إلا حين يقدّم adapter دليلًا سلبيًا موثوقًا ومكتملًا. لا توجد Discord role writes في المشروع الحالي.
+AoN ZIP is read-only reference. Its API mappers, formulas and game-specific semantics are not imported. WarEra package, credentials, DB, migrations and deployment remain independent.

@@ -1,25 +1,20 @@
 # Implementation Roadmap
 
-Order reflects dependencies and actual missing parity; do not treat the old M1–M3 labels as work limits.
+## Implemented foundation
 
-## Can begin immediately
+- Independent WarEra API client/contracts/rate/pagination, normalized player/org data, DB snapshots and tri-state safety.
+- Discord single-shard Gateway, REST command registration, interaction deferral, read commands (player search/profile, country, party, MU, government), guild locale/community selection, role mapping storage and audit.
+- Role mapping validation checks community scope, selected organization country, managed/privileged roles and bot role hierarchy. This only saves configuration; it performs no member-role mutations.
 
-1. **Bot runtime and safe Discord adapter** — add independent Discord.js client, commands/interactions and gateway startup; add REST/gateway fakes. Acceptance: bot starts/config validates, commands register, read-only interactions work, no role writes. Depends on token/config and runtime tests.
-2. **Guild/community configuration** — persistence and dashboard screens for community type (country/party/MU), game entity selection, role mappings, language, trusted bot admins, verification panel, and per-guild sync settings. Acceptance: guild isolation, audit entries, validated mapping types, Arabic/English UI/API tests. No writes until separate sync milestone.
-3. **Read-only member qualification preview** — connect global links + M2/M3 player facts to scoped community evaluators; output explains qualifies/not_qualifies/unknown and mapped-role plan. Party members[] agreed; MU owner/commanders separate; government title unknown. Acceptance: previews never remove on unknown and enforce entity/country scope.
-4. **Verification/linking core** — implement global unique links, one-time code attempts, replay/expiry/rate protection and per-guild membership state. Company proof stays feature-flagged/off until complete `getCompanies` semantics proven. Acceptance: DB concurrency tests and no client-claimed ownership accepted.
-5. **Safe synchronization (dry-run then writes)** — membership reconciliation, Discord permission/hierarchy checks, idempotence, overlap/lease protection, audit and scheduler. Acceptance: fake Discord tests for failed/incomplete API, unrelated/privileged roles untouched, no kicks, repeated/overlapping runs safe. Production writes only after this gate.
+## Next implementation order
 
-## API/policy blocked or separately gated
+1. **Qualification preview** — connect configured global links, selected community and profiles/org snapshots to mapping keys. Add per-member `/sync preview` and explain each qualifies/not_qualifies/unknown. Acceptance: strict guild/entity isolation, no removal on unknown, role union behavior and audit-neutral previews.
+2. **Dashboard configuration and diagnostics** — community/entity picker, Discord role picker, settings, bot health and audit/sync history using existing OAuth/CSRF/access guard. Add bilingual RTL-aware UI.
+3. **Global account linking and ownership verification** — implement one-use codes and duplicate/replay/expiry protections. Do not enable company proof until company enumeration completeness and ownership semantics are proven.
+4. **Discord member adapters and safe reconciliation** — only after preview semantics; fake-guild tests for unrelated/managed/privileged roles, API failure, concurrency, idempotency and permission hierarchy. Keep role writes behind explicit dry-run gate first.
+5. **Durable scheduling, retries, review workflows, verification panels/logs, profile cards, nickname sync and support/admin tools** — port AoN behavior using existing DB patterns and tests, with WarEra-specific evidence.
+6. **Build, rank, Prestige and Alliance** — separate decisions/API validation; no AoN thresholds or inferred semantics.
 
-- Company verification: verify all companies for a player are returned/paginatable and each detail `user` is authoritative; current fixture alone is insufficient.
-- Build roles: define WarEra interpretation of skills and thresholds; AoN economic/work/trade formula cannot be copied.
-- Damage ranks: determine WarEra metric equivalence and approve rank policies.
-- Government roles: map observed machine titles/currentness and elected/appointed distinctions; until then only raw facts/unknown qualification.
-- MU current member removals: establish whether `members[]` excludes former members, or authoritative current/former endpoint semantics.
-- Alliance: separate owner specification and evidence.
-- Then profile cards/search, verification panels/logs, support/admin review, nicknames, diagnostics and deployment/load readiness can be completed alongside relevant milestones.
+## Validation gate
 
-## Acceptance across all milestones
-
-Typecheck, unit/contract/database tests, dashboard tests, and full build pass. Fixtures retain provenance. Live API checks are reported separately. No claim of production readiness without deployed Discord permission checks and load testing.
+Each milestone must pass typecheck, targeted tests and full build. Live Discord/API checks require configured credentials and are reported separately. No production role mutation or deployment without a reviewed safety path. Measure resource/API usage before promising supported guild counts.

@@ -1,19 +1,24 @@
 # WarEra Role Bot
 
-مشروع مستقل لبوت Discord لإدارة العضويات والرولات اعتمادًا على WarEra. الهدف نقل الوظائف الفعلية من AoN مع استخدام بيانات WarEra المثبتة فقط. لا توجد حاليًا خدمة Discord bot عاملة أو مزامنة تكتب الرولات.
+بوت Discord مستقل لمجتمعات WarEra، ينقل وظائف AoN حيث تدعمها بيانات WarEra المثبتة. يحتوي على Discord Gateway حقيقي (single shard) وأوامر قراءة متصلة بـ WarEra API والتخزين المستقل.
 
-## التشغيل المحلي
+## المتطلبات والإعداد
 
-المتطلبات: Node.js متوافق مع TypeScript 5.6 وPostgreSQL (أو PGlite في الاختبارات). ثبّت الاعتماديات بـ `npm ci`، انسخ `.env.example` إلى `.env` واملأ القيم محليًا. لا تضع المفاتيح في المستودع.
+Node.js 22 أو أحدث (WebSocket مدمج)، PostgreSQL، وتطبيق Discord Bot. شغّل `npm ci`، انسخ `.env.example` إلى `.env` واضبطه محليًا. لا ترفع `.env` أو المفاتيح. عيّن `DISCORD_APPLICATION_ID` و`DISCORD_BOT_TOKEN`، وأضف البوت بنطاقي `bot` و`applications.commands`. مفتاح WarEra يبقى server-side.
 
-- `npm run typecheck` — فحص TypeScript.
-- `npm test` — الاختبارات.
-- `npm run build` — بناء TypeScript.
-- `npm run migrate` — تطبيق migrations على `DATABASE_URL`.
-- `npm run start:web` — تشغيل dashboard API.
+شغّل `npm run migrate` على قاعدة WarEra ثم `npm run start:bot`. للوحة: `npm run start:web`.
 
-المتغيرات الأساسية موضحة في `.env.example`: `DATABASE_URL`, `WARERA_API_BASE_URL`, `WARERA_API_KEY`, `APP_BASE_URL`, `SESSION_SECRET`, `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET`, `DISCORD_BOT_TOKEN`, `DISCORD_OAUTH_REDIRECT_URI`, `DATABASE_SSL`, `PORT`. يتطلب تشغيل الويب إعداد OAuth وقاعدة بيانات؛ لا يوجد إعداد Bot gateway بعد.
+التحقق: `npm run typecheck`, `npm test`, `npm run build`.
 
-## أين الحالة الحالية؟
+## أوامر Discord
 
-اقرأ `WARERA_WORK_LOG.md` أولًا، ثم `ARCHITECTURE.md` و`FEATURE_PARITY_MATRIX.md`. مصادر API التفصيلية في `WARERA_API_REFERENCE.md` وملفات `WARERA_API_*`. النتائج الخام المحفوظة في `api-smoke-results/` دليل مهم ولا تحذفها.
+- `/player search query`: يبحث عبر `search.searchAnything` ثم يجلب ويحفظ ملفات حتى خمسة IDs مرجعة.
+- `/player profile player_id`: يعرض ملفًا مختصرًا ويحفظ normalized والحقول الخام المنتقاة.
+- `/country info country_id`, `/party info party_id`, `/unit info mu_id`, `/government info country_id`: تقرأ من WarEra وتحفظ snapshots. بيانات الحكومة تُعرض بالعناوين الأصلية؛ مالك MU منفصل عن القادة والمديرين.
+- `/server language value`: locale لكل Guild.
+- `/server community type entity_id`: يتحقق من الكيان عبر API ويحفظ نوع المجتمع ونطاقه.
+- `/role-map set kind role [entity_id]`, `/role-map list`, `/role-map remove`: يحفظ mappings لكل Guild. فحص Discord يمنع `@everyone` والرولات المُدارة والرولات ذات الصلاحيات الإدارية أو التي تقع فوق/عند أعلى رول للبوت.
+
+تغييرات إعداد السيرفر وrole mappings تتطلب Manage Server أو Administrator وتُسجل في audit. إعداد role mapping لا يعني تشغيل مزامنة؛ لا توجد حاليًا أي Discord role writes. الردود مؤجلة أولًا ثم تُحدّث، والنص عربي/إنجليزي حسب لغة السيرفر.
+
+راجع `ARCHITECTURE.md`, `FEATURE_PARITY_MATRIX.md`, `DECISIONS.md`, `WARERA_API_REFERENCE.md`, و`WARERA_WORK_LOG.md`. ميزات build/rank/alliance/company-verification مؤجلة للدليل أو القرار الناقص.
