@@ -31,5 +31,3 @@ describe('Discord gateway protocol', () => {
     await gateway.stop(); await running;
   });
 });
-
-

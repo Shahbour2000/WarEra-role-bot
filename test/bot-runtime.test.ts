@@ -89,6 +89,3 @@ describe('WarEra Discord runtime interactions', () => {
     expect(capturedBody).toContain('government'); expect(capturedBody).not.toContain('never-log-this-secret');
   });
 });
-
-
-
