@@ -1,0 +1,36 @@
+{
+ "tool": "3.0.0",
+ "proc": "company.getById",
+ "label": "nonexistent",
+ "capturedAt": "2026-12-04T12:08:11.391Z",
+ "request": {
+  "method": "GET",
+  "path": "/company.getById?input=%7B%22companyId%22%3A%22000000000000000000000000%22%7D",
+  "input": {
+   "companyId": "000000000000000000000000"
+  }
+ },
+ "response": {
+  "status": 404,
+  "headers": {
+   "content-type": "application/json",
+   "ratelimit-limit": "100",
+   "ratelimit-policy": "100;w=60",
+   "ratelimit-remaining": "94",
+   "ratelimit-reset": "57"
+  },
+  "envelope": "trpc-error",
+  "ms": 132,
+  "body": {
+   "error": {
+    "message": "Companies not found.",
+    "code": -32004,
+    "data": {
+     "code": "NOT_FOUND",
+     "httpStatus": 404,
+     "path": "company.getById"
+    }
+   }
+  }
+ }
+}

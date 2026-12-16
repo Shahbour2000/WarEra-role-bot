@@ -1,0 +1,127 @@
+{
+ "tool": "3.0.0",
+ "proc": "mu.getById",
+ "label": "testMu",
+ "capturedAt": "2026-12-04T12:12:08.586Z",
+ "request": {
+  "method": "GET",
+  "path": "/mu.getById?input=%7B%22muId%22%3A%2269f562f5747ceee9f38d631d%22%7D",
+  "input": {
+   "muId": "69f562f5747ceee9f38d631d"
+  }
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json",
+   "ratelimit-limit": "100",
+   "ratelimit-policy": "100;w=60",
+   "ratelimit-remaining": "26",
+   "ratelimit-reset": "1"
+  },
+  "envelope": "trpc",
+  "ms": 213,
+  "body": {
+   "result": {
+    "data": {
+     "_id": "69f562f5747ceee9f38d631d",
+     "user": "69ce41a23efc66a8eb214879",
+     "region": "6813b7099403bc4170a5d966",
+     "name": "Kemet-Core",
+     "members": [
+      "69ce41a23efc66a8eb214879",
+      "69deb54a4263dac0b8e316dd",
+      "69d04451267fdf943b109263",
+      "6a0b5d64e6ea6fc5253b0bd4",
+      "69f607f3e6d4b9f7003fcd58",
+      "6a29567e7a666b08a30a14b2",
+      "69cde67b796904a647aee067",
+      "69ce98d3987d2606f0d6f001",
+      "69237393cc751d7f4564f675",
+      "69d14fe0e6910d9f4b809a6c",
+      "69df5543076dbfc20bb8f64c",
+      "6a8c8fe0ce8d67de63e1420c",
+      "6a57b7ef3b3936512becc59a",
+      "69d161d6904e27bdeea39cf7",
+      "69cfc81268d19cc8fa102f30",
+      "69d3f8dd238d99b4897ff3b7",
+      "6813b75aefecdf9bab1952b5",
+      "6a5c1e58e6be3b582b0baf3e",
+      "6a8cb5172202a048e7445410",
+      "69cc7c78a0a4e0b9b969fa86",
+      "69b346516157435c4f2aaa90",
+      "6a900ad6a75d63a1df358b0d"
+     ],
+     "roles": {
+      "managers": [
+       "6813b75aefecdf9bab1952b5"
+      ],
+      "commanders": [
+       "69ce41a23efc66a8eb214879",
+       "6a8c8fe0ce8d67de63e1420c",
+       "69d3f8dd238d99b4897ff3b7",
+       "6813b75aefecdf9bab1952b5",
+       "6a5c1e58e6be3b582b0baf3e",
+       "6a8cb5172202a048e7445410",
+       "69cc7c78a0a4e0b9b969fa86"
+      ]
+     },
+     "leveling": {
+      "level": 1,
+      "monthlyDamages": 0
+     },
+     "mercenaryReputation": 1.8750000000000002,
+     "createdAt": "2026-05-02T02:35:33.991Z",
+     "updatedAt": "2026-12-04T12:01:35.339Z",
+     "__v": 0,
+     "activeUpgradeLevels": {
+      "headquarters": 4,
+      "dormitories": 5
+     },
+     "rankings": {
+      "muWeeklyDamages": {
+       "value": 221600534,
+       "rank": 71,
+       "tier": "platinum"
+      },
+      "muDamages": {
+       "value": 1611549044,
+       "rank": 182,
+       "tier": "platinum"
+      },
+      "muTerrain": {
+       "value": 19724,
+       "rank": 342,
+       "tier": "gold"
+      },
+      "muWealth": {
+       "value": 88061.32149999999,
+       "rank": 1,
+       "tier": "master"
+      },
+      "muBounty": {
+       "value": 19154.078069076502,
+       "rank": 302,
+       "tier": "platinum"
+      },
+      "muMercenaryEarnings": {
+       "value": 5451.3,
+       "rank": 366,
+       "tier": "silver"
+      },
+      "muReputation": {
+       "value": 1.8750000000000002,
+       "rank": 315,
+       "tier": "silver"
+      }
+     },
+     "country": "6813b6d546e731854c7ac845",
+     "avatarUrl": "https://media.warera.io/avatars/mu/mu-69f562f5747ceee9f38d631d-1793273767617-ub3we3vb.jpg",
+     "lastAnnouncementAt": "2026-11-30T18:34:44.900Z",
+     "leagueDivision": 9,
+     "lastReputationBuyAt": "2026-11-29T17:56:58.859Z"
+    }
+   }
+  }
+ }
+}

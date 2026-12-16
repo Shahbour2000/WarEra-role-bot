@@ -1,0 +1,184 @@
+{
+  "tool": "3.0.0",
+  "proc": "user.getUserLite",
+  "label": "preflight",
+  "capturedAt": "2026-12-04T12:08:08.016Z",
+  "request": {
+    "method": "GET",
+    "path": "/user.getUserLite?input=%7B%22userId%22%3A%226a5c1e58e6be3b582b0baf3e%22%7D",
+    "input": {
+      "userId": "6a5c1e58e6be3b582b0baf3e"
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "access-control-allow-origin": "*",
+      "alt-svc": "h3=\":443\"; ma=86400",
+      "cf-cache-status": "DYNAMIC",
+      "cf-ray": "a64ab1d9e948e231-MRS",
+      "connection": "keep-alive",
+      "content-encoding": "gzip",
+      "content-length": "1197",
+      "content-type": "application/json",
+      "date": "Fri, 04 Dec 2026 12:08:08 GMT",
+      "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+      "ratelimit-limit": "100",
+      "ratelimit-policy": "100;w=60",
+      "ratelimit-remaining": "99",
+      "ratelimit-reset": "60",
+      "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=gPa1Tbo19lmO0SwQV8xIX4bZ9u6olgu0fT1shp72QtXY4wGLauWu4nRdM0W9W4efpHJEAAuACOwMpKY5t3ROrM1yuWdAerTzoy70zN2YjtaD5fcCgNgU3BBa10GrMjcwlg%3D%3D\"}]}",
+      "server": "cloudflare",
+      "vary": "Accept-Encoding, trpc-accept, accept",
+      "x-powered-by": "Express"
+    },
+    "envelope": "trpc",
+    "ms": 864,
+    "body": {
+      "result": {
+        "data": {
+          "_id": "6a5c1e58e6be3b582b0baf3e",
+          "username": "GuiltyCarrot",
+          "country": "6813b6d546e731854c7ac845",
+          "dates": {
+            "lastConnectionAt": "2026-12-04T12:03:59.759Z",
+            "lastNotificationsCheckAt": "2026-07-19T00:46:16.307Z",
+            "lastCountryMessageCheckAt": "2026-07-19T00:46:16.307Z",
+            "lastGlobalMessageCheckAt": "2026-07-19T00:46:16.307Z",
+            "lastEventsCheckAt": "2026-07-19T00:46:16.307Z",
+            "lastWorkAt": "2026-12-04T11:02:38.348Z",
+            "lastDailyRewardClaimedAt": "2026-08-17T01:31:42.799Z",
+            "lastHelpAskedAt": "2026-12-04T10:06:11.925Z",
+            "lastSeenGovernmentAnnouncementAt": "2026-08-15T15:32:47.913Z",
+            "lastDailyCalendarClaimedAt": "2026-12-04T00:02:08.978Z",
+            "lastSeenAnnouncementAt": "2026-12-03T16:17:04.596Z",
+            "missionXpCompensatedAt": "2026-08-27T15:13:29.136Z",
+            "lastFreeTravelHomeAt": "2026-11-02T06:11:04.161Z",
+            "lastManagerCareAt": "2026-12-04T00:03:37.290Z",
+            "lastSkillsResetAt": "2026-11-26T03:48:03.783Z"
+          },
+          "leveling": {
+            "level": 44,
+            "totalXp": 69530,
+            "dailyXpLeft": 100,
+            "availableSkillPoints": 2,
+            "spentSkillPoints": 174,
+            "totalSkillPoints": 176,
+            "freeReset": 0,
+            "xp": 69530,
+            "prestigeLevel": 0,
+            "prestige": 0
+          },
+          "isActive": true,
+          "militaryRank": 89,
+          "createdAt": "2026-07-19T00:46:16.308Z",
+          "stats": {
+            "damagesCount": 63688974
+          },
+          "rankings": {
+            "weeklyUserDamages": {
+              "value": 16450036,
+              "rank": 826,
+              "tier": "diamond"
+            },
+            "userDamages": {
+              "value": 63688974,
+              "rank": 4368,
+              "tier": "platinum"
+            },
+            "userWealth": {
+              "value": 32390.639,
+              "rank": 5448,
+              "tier": "platinum"
+            },
+            "userLevel": {
+              "value": 69530,
+              "rank": 6672,
+              "tier": "gold"
+            },
+            "userReferrals": {
+              "value": 6,
+              "rank": 268,
+              "tier": "platinum"
+            },
+            "userSubscribers": {
+              "value": 94,
+              "rank": 112,
+              "tier": "diamond"
+            },
+            "userTerrain": {
+              "value": 477,
+              "rank": 6466,
+              "tier": "silver"
+            },
+            "userPremiumMonths": {
+              "value": 3,
+              "rank": 2036,
+              "tier": "silver"
+            },
+            "userCasesOpened": {
+              "value": 3437,
+              "rank": 2218,
+              "tier": "platinum"
+            },
+            "userBounty": {
+              "value": 731.752478939418,
+              "rank": 5176,
+              "tier": "gold"
+            },
+            "userMercenaryEarnings": {
+              "value": 396.5729004745151,
+              "rank": 5038,
+              "tier": "silver"
+            },
+            "userSkinsOwned": {
+              "value": 6,
+              "rank": 1861,
+              "tier": "platinum"
+            },
+            "userMilestoneTiers": {
+              "value": 220,
+              "rank": 2225,
+              "tier": "platinum"
+            },
+            "userMissionsClaimed": {
+              "value": 1650,
+              "rank": 7049,
+              "tier": "gold"
+            },
+            "userWelcomeGifts": {
+              "value": 11,
+              "rank": 75,
+              "tier": "platinum"
+            }
+          },
+          "infos": {
+            "isPremium": true,
+            "premiumMonthsCount": 3,
+            "colorScheme": "deepPink",
+            "font": "MedievalSharp",
+            "usernameEffect": "stripes",
+            "presidentOf": "6813b6d546e731854c7ac845",
+            "congressMemberOf": "6813b6d546e731854c7ac845"
+          },
+          "avatarUrl": "https://media.warera.io/avatars/6a5c1e58e6be3b582b0baf3e-1793485284334-ois96gyb.png",
+          "equippedSkinKeys": {
+            "helmet": "pumpkinHead",
+            "lightAmmo": "rudolphLightAmmo",
+            "ammo": "rudolphAmmo",
+            "heavyAmmo": "rudolphHeavyAmmo",
+            "sniper": "rudolphSniper",
+            "jet": "rudolphJet"
+          },
+          "mu": "69f562f5747ceee9f38d631d",
+          "buffs": {
+            "debuffCodes": [
+              "cocain"
+            ],
+            "debuffEndAt": "2026-12-04T19:05:01.701Z"
+          }
+        }
+      }
+    }
+  }
+}

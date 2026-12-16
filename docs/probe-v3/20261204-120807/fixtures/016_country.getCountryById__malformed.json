@@ -1,0 +1,48 @@
+{
+  "tool": "3.0.0",
+  "proc": "country.getCountryById",
+  "label": "malformed",
+  "capturedAt": "2026-12-04T12:08:20.327Z",
+  "request": {
+    "method": "GET",
+    "path": "/country.getCountryById?input=%7B%22countryId%22%3A%22not-an-id%22%7D",
+    "input": {
+      "countryId": "not-an-id"
+    }
+  },
+  "response": {
+    "status": 500,
+    "headers": {
+      "access-control-allow-origin": "*",
+      "alt-svc": "h3=\":443\"; ma=86400",
+      "cf-cache-status": "DYNAMIC",
+      "cf-ray": "a64ab2273cc9e231-MRS",
+      "connection": "keep-alive",
+      "content-length": "226",
+      "content-type": "application/json",
+      "date": "Fri, 04 Dec 2026 12:08:20 GMT",
+      "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+      "ratelimit-limit": "100",
+      "ratelimit-policy": "100;w=60",
+      "ratelimit-remaining": "83",
+      "ratelimit-reset": "48",
+      "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=cBKAvoJixMClzTHFRTjzdtuqdnlK5cSqFhp50n%2Bx2XoyU%2BqcU1fv18YHGRE9%2FEEYmVKCgdutfa%2BCpoLpbGQxKTHOYsC40EtEJ%2F8Xn59Yhy7nRYZj%2FLQjMhhKua1WtQNsEQ%3D%3D\"}]}",
+      "server": "cloudflare",
+      "vary": "Accept-Encoding, trpc-accept, accept",
+      "x-powered-by": "Express"
+    },
+    "envelope": "trpc-error",
+    "ms": 169,
+    "body": {
+      "error": {
+        "message": "Cast to ObjectId failed for value \"not-an-id\" (type string) at path \"_id\" for model \"Country\"",
+        "code": -32603,
+        "data": {
+          "code": "INTERNAL_SERVER_ERROR",
+          "httpStatus": 500,
+          "path": "country.getCountryById"
+        }
+      }
+    }
+  }
+}

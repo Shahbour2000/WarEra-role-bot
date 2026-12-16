@@ -1,0 +1,50 @@
+{
+  "tool": "3.0.0",
+  "proc": "ranking.getRankingPage",
+  "label": "invalid_rankingType",
+  "capturedAt": "2026-12-04T12:08:22.119Z",
+  "request": {
+    "method": "GET",
+    "path": "/ranking.getRankingPage?input=%7B%22rankingType%22%3A%22__probe__%22%2C%22limit%22%3A1%7D",
+    "input": {
+      "rankingType": "__probe__",
+      "limit": 1
+    }
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "access-control-allow-origin": "*",
+      "alt-svc": "h3=\":443\"; ma=86400",
+      "cf-cache-status": "DYNAMIC",
+      "cf-ray": "a64ab231bbd2e231-MRS",
+      "connection": "keep-alive",
+      "content-encoding": "gzip",
+      "content-length": "665",
+      "content-type": "application/json",
+      "date": "Fri, 04 Dec 2026 12:08:22 GMT",
+      "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+      "ratelimit-limit": "100",
+      "ratelimit-policy": "100;w=60",
+      "ratelimit-remaining": "81",
+      "ratelimit-reset": "46",
+      "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=U8hdg5VmpipsliIbbq8i1%2FoY%2F%2Fy9yfsC9ri3Vn5Ap%2BHnQ3qk94ZpZZbgyctswKeAT44QD1%2FEqzgyxDLKWfUXzwqXmigMIsErKp66dsjChvpWso9ZpKHb2B9a4XSbtN%2BHAw%3D%3D\"}]}",
+      "server": "cloudflare",
+      "vary": "Accept-Encoding, trpc-accept, accept",
+      "x-powered-by": "Express"
+    },
+    "envelope": "trpc-error",
+    "ms": 343,
+    "body": {
+      "error": {
+        "message": "[\n  {\n    \"received\": \"__probe__\",\n    \"code\": \"invalid_enum_value\",\n    \"options\": [\n      \"weeklyCountryDamages\",\n      \"weeklyCountryDamagesPerCitizen\",\n      \"countryRegionDiff\",\n      \"countryDevelopment\",\n      \"countryActivePopulation\",\n      \"countryDamages\",\n      \"countryWealth\",\n      \"countryBounty\",\n      \"weeklyUserDamages\",\n      \"userDamages\",\n      \"userWealth\",\n      \"userLevel\",\n      \"userReferrals\",\n      \"userSubscribers\",\n      \"userTerrain\",\n      \"userPremiumMonths\",\n      \"userPremiumGifts\",\n      \"userCasesOpened\",\n      \"userGemsPurchased\",\n      \"userBounty\",\n      \"userMercenaryEarnings\",\n      \"userSkinsOwned\",\n      \"userMilestoneTiers\",\n      \"userMissionsClaimed\",\n      \"userWelcomeGifts\",\n      \"muWeeklyDamages\",\n      \"muDamages\",\n      \"muTerrain\",\n      \"muWealth\",\n      \"muBounty\",\n      \"muMercenaryEarnings\",\n      \"muReputation\",\n      \"allianceInitialDevelopment\",\n      \"allianceDevelopment\",\n      \"allianceWeeklyDamages\",\n      \"allianceDamages\",\n      \"alliancePopulation\",\n      \"allianceWeeklyDamagesPerCitizen\"\n    ],\n    \"path\": [\n      \"rankingType\"\n    ],\n    \"message\": \"Invalid enum value. Expected 'weeklyCountryDamages' | 'weeklyCountryDamagesPerCitizen' | 'countryRegionDiff' | 'countryDevelopment' | 'countryActivePopulation' | 'countryDamages' | 'countryWealth' | 'countryBounty' | 'weeklyUserDamages' | 'userDamages' | 'userWealth' | 'userLevel' | 'userReferrals' | 'userSubscribers' | 'userTerrain' | 'userPremiumMonths' | 'userPremiumGifts' | 'userCasesOpened' | 'userGemsPurchased' | 'userBounty' | 'userMercenaryEarnings' | 'userSkinsOwned' | 'userMilestoneTiers' | 'userMissionsClaimed' | 'userWelcomeGifts' | 'muWeeklyDamages' | 'muDamages' | 'muTerrain' | 'muWealth' | 'muBounty' | 'muMercenaryEarnings' | 'muReputation' | 'allianceInitialDevelopment' | 'allianceDevelopment' | 'allianceWeeklyDamages' | 'allianceDamages' | 'alliancePopulation' | 'allianceWeeklyDamagesPerCitizen', received '__probe__'\"\n  }\n]",
+        "code": -32600,
+        "data": {
+          "code": "BAD_REQUEST",
+          "httpStatus": 400,
+          "path": "ranking.getRankingPage"
+        }
+      }
+    }
+  }
+}

@@ -8,12 +8,14 @@
 
 No Discord role writes exist. `src/core/role-plan.ts` remains a pure tri-state plan. Community mappings are configuration only; there is no member qualification-to-mapping pipeline, preview, member enumeration, queue, or scheduler yet.
 
+Global identity and guild membership are separate. `src/db/account-linking.ts` stores globally unique links and expiring proof attempts; `/link` delegates proof to `WarEraCompanyVerifier`. Both `WARERA_COMPANY_VERIFICATION_ENABLED` and `WARERA_COMPANY_OWNERSHIP_CONFIRMED` must be `true` before any company API requests can establish proof. Unknown/incomplete company enumeration never counts as a failed attempt. Verified identities create per-guild membership/approval requests. `src/db/approval-requests.ts` is the shared request engine; its durable outbox is not yet delivered by a worker. Embassy eligibility reads current profile and government data and accepts only direct President/VP IDs or the exact foreign-affairs machine title. Review approval re-fetches eligibility.
+
 ## Modules
 
 - `src/bot`: command definitions, Discord REST, Gateway, interaction orchestration, guild config/mappings and EN/AR messages.
 - `src/api`: WarEra tRPC GET client, allowlisted inputs, schemas, shared rate limiter, cursor pagination and service fetchers.
 - `src/domain`: normalized evidence-carrying player and organization models/qualifications.
-- `src/db`: migration runner and profile/snapshot repositories.
+- `src/db`: migration runner, profile/snapshot repositories, global links and attempts, per-guild approval requests/outbox, embassy mappings.
 - `src/core`: side-effect-free role plan; unknown never removes.
 - `src/web`: OAuth sessions, CSRF, guild access and dashboard foundation.
 - `test`: unit and integration fakes; `scripts`: read-only API smoke runner.

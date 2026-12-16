@@ -1,0 +1,70 @@
+{
+  "tool": "3.0.0",
+  "startedAt": "2026-12-04T13:18:13.480Z",
+  "ids": {
+    "country": "6813b6d546e731854c7ac845",
+    "user": "6a5c1e58e6be3b582b0baf3e",
+    "company": "6a681e1da0e39dcd5116cdeb",
+    "party": "6a79de6975f7e0a849585df8",
+    "mu": "69f562f5747ceee9f38d631d"
+  },
+  "config": {
+    "base": "https://api2.warera.io/trpc",
+    "delayMs": 800,
+    "maxRequests": 600,
+    "phases": "all"
+  },
+  "errors": [],
+  "phasesSkipped": [],
+  "compare": {
+    "previous": {
+      "takenAt": "2026-12-04T12:12:31.265Z",
+      "userId": "6a5c1e58e6be3b582b0baf3e",
+      "liteOk": true,
+      "damagesCount": 63688974,
+      "rankingsUserDamagesValue": 63688974,
+      "weeklyUserDamagesValue": 16450036,
+      "aroundRowValue": 63688974,
+      "aroundRowRank": 4368,
+      "rankingSnapshotUpdatedAt": "2026-12-04T12:01:01.035Z",
+      "rankingCount": 25545
+    },
+    "current": {
+      "takenAt": "2026-12-04T13:18:15.240Z",
+      "userId": "6a5c1e58e6be3b582b0baf3e",
+      "liteOk": true,
+      "damagesCount": 63688974,
+      "rankingsUserDamagesValue": 63688974,
+      "weeklyUserDamagesValue": 16450036,
+      "aroundRowValue": 63688974,
+      "aroundRowRank": 4371,
+      "rankingSnapshotUpdatedAt": "2026-12-04T13:01:02.920Z",
+      "rankingCount": 25731
+    },
+    "elapsedHours": 1.1,
+    "deltas": {
+      "damagesCount": 0,
+      "weeklyUserDamagesValue": 0,
+      "rankingValueVsLiteNow": 0
+    },
+    "rankingSnapshotAdvanced": true,
+    "verdict": "damagesCount did not decrease (consistent with lifetime; a reset/season would show a decrease)"
+  },
+  "finishedAt": "2026-12-04T13:18:15.257Z",
+  "requestsSent": 3,
+  "rateLimited": 0,
+  "halted": false,
+  "requestsByPhase": {},
+  "unexpectedFailures": [],
+  "rateLimitHeaderNames": [
+    "ratelimit-limit",
+    "ratelimit-policy",
+    "ratelimit-remaining",
+    "ratelimit-reset"
+  ],
+  "environment": {
+    "node": "v24.15.0",
+    "platform": "win32",
+    "usedApiKey": false
+  }
+}

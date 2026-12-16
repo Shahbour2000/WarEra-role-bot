@@ -1,0 +1,365 @@
+{
+ "custom_minister": {
+  "countryId": "6813b6d546e731854c7ac871",
+  "name": "Singapore",
+  "code": "sg",
+  "government": {
+   "_id": "6813b6f43e57e0601e792df5",
+   "country": "6813b6d546e731854c7ac871",
+   "congressMembers": [
+    "69ae5157c5949dae6b4c9ff2",
+    "698ee00d464c67cf98131936",
+    "698e3a1c2f5508dc2eac6790"
+   ],
+   "__v": 1,
+   "dates": {
+    "announcementCreatedAts": [],
+    "lastAnnouncementAt": "2026-12-02T02:03:19.977Z"
+   },
+   "president": "69ae5157c5949dae6b4c9ff2",
+   "vicePresident": "698ee00d464c67cf98131936",
+   "ministers": [
+    {
+     "user": "698e3a1c2f5508dc2eac6790",
+     "title": "minOfDefense",
+     "rights": [
+      "setOrders",
+      "openBattle",
+      "upgradeRegion",
+      "manageMercenaryContracts",
+      "manageMercenaryContractProposals",
+      "manageResistance",
+      "pinArticle",
+      "pinMessage",
+      "postAnnouncement",
+      "registerTournament",
+      "manageInventory",
+      "manageCitizenshipApplications",
+      "manageStateArmyMembers"
+     ],
+     "appointedAt": "2026-11-07T15:19:11.485Z",
+     "badgeGrantedAt": "2026-11-07T15:19:11.485Z",
+     "customTitle": "Minister of Chao Keng"
+    },
+    {
+     "user": "6ab8d18aab0a1bdff7845cbf",
+     "title": "advisor",
+     "customTitle": "Leader of the Unopposition",
+     "rights": [
+      "manageInventory",
+      "pinArticle",
+      "pinMessage",
+      "postAnnouncement"
+     ],
+     "appointedAt": "2026-11-10T15:01:46.412Z"
+    },
+    {
+     "user": "6ab8ccab03200ed0bd1dbf75",
+     "title": "minOfEconomy",
+     "customTitle": "Minister of Market Gambling",
+     "rights": [
+      "manageInventory",
+      "pinArticle",
+      "pinMessage",
+      "postAnnouncement"
+     ],
+     "appointedAt": "2026-11-11T08:31:25.617Z"
+    }
+   ]
+  }
+ },
+ "custom_titles": {
+  "countryId": "6813b6d546e731854c7ac826",
+  "name": "Taiwan",
+  "code": "tw",
+  "government": {
+   "_id": "6813b6ef3e57e0601e792cb0",
+   "country": "6813b6d546e731854c7ac826",
+   "congressMembers": [
+    "6ab4f5dd2d3b2c69dd3360bc",
+    "692eff76abd27e07823c68fa",
+    "6981ae18cf7661b164bd495b",
+    "69624102fe8b202a722efded",
+    "696103084ff196ddbb8b917a"
+   ],
+   "__v": 1,
+   "dates": {
+    "announcementCreatedAts": []
+   },
+   "president": "6ab4f5dd2d3b2c69dd3360bc",
+   "vicePresident": "692eff76abd27e07823c68fa",
+   "ministers": [
+    {
+     "user": "69cea9216f2b4bc14f82fdff",
+     "title": "minOfDefense",
+     "rights": [
+      "setOrders",
+      "openBattle",
+      "upgradeRegion",
+      "manageMercenaryContracts",
+      "manageMercenaryContractProposals",
+      "manageResistance",
+      "pinArticle",
+      "pinMessage",
+      "postAnnouncement",
+      "registerTournament",
+      "manageStateArmyMembers"
+     ],
+     "appointedAt": "2026-11-07T15:19:11.485Z",
+     "badgeGrantedAt": "2026-11-07T15:19:11.485Z",
+     "customTitle": "Minister of Military"
+    },
+    {
+     "user": "69624102fe8b202a722efded",
+     "title": "minOfEconomy",
+     "rights": [
+      "manageInventory",
+      "manageMercenaryContracts",
+      "manageMercenaryContractProposals",
+      "pinArticle",
+      "pinMessage",
+      "postAnnouncement"
+     ],
+     "appointedAt": "2026-11-07T15:19:11.485Z",
+     "badgeGrantedAt": "2026-11-07T15:19:11.485Z"
+    },
+    {
+     "user": "6919fb3792948e91cb7e71c8",
+     "title": "minOfForeignAffairs",
+     "rights": [
+      "setOrders",
+      "openBattle",
+      "pinArticle",
+      "pinMessage",
+      "postAnnouncement"
+     ],
+     "appointedAt": "2026-11-07T15:19:11.485Z",
+     "badgeGrantedAt": "2026-11-07T15:19:11.485Z"
+    },
+    {
+     "user": "696103084ff196ddbb8b917a",
+     "title": "advisor",
+     "customTitle": "Minister of Sex",
+     "rights": [],
+     "appointedAt": "2026-11-08T05:20:59.716Z"
+    }
+   ],
+   "customTitles": {
+    "vicePresident": "Chancellor"
+   }
+  }
+ },
+ "empty_ministers": {
+  "countryId": "683ddd2c24b5a2e114af15c7",
+  "name": "Jordan",
+  "code": "jo",
+  "government": {
+   "_id": "683ddd3713ad55072ce4b62b",
+   "country": "683ddd2c24b5a2e114af15c7",
+   "congressMembers": [],
+   "__v": 1,
+   "dates": {
+    "announcementCreatedAts": [
+     "2026-08-05T09:35:18.715Z"
+    ],
+    "lastAnnouncementAt": "2026-12-02T13:18:36.618Z"
+   },
+   "ministers": [],
+   "president": "6a3f6d1a7741948d1d287e12",
+   "vicePresident": "69cc1448efc3f3f42918a573"
+  }
+ },
+ "egypt": {
+  "countryId": "6813b6d546e731854c7ac845",
+  "name": "Egypt",
+  "code": "eg",
+  "government": {
+   "_id": "6813b6f13e57e0601e792d3f",
+   "country": "6813b6d546e731854c7ac845",
+   "congressMembers": [
+    "6a84cd2c9302028de81901ec",
+    "69ece94e9da189394a1a79ff",
+    "69d0fef178e94f288e3f9deb",
+    "69dccec3b088fc9a0e14ffdc",
+    "69d1191e73c1e7e064c92272",
+    "69ced0927a0f47793a5bbd34",
+    "69efa42436b3eff7107aae18",
+    "69ddfc5f368b0c88e57c1496",
+    "6a5c1e58e6be3b582b0baf3e",
+    "6a7a055eb2ef4accf66c836c",
+    "6a32eb4d0a58e328e7ad342d",
+    "6a50aebb7cd56888e6949739",
+    "69d059be042b66cc1c731a7e",
+    "69ea6d49341f451fb9ab5e47",
+    "69d0178107310333ecf02b5f",
+    "6a8c5f72fd3e9aaf64874262",
+    "69ced8bde01e31e983303cad",
+    "6a7f488f0821752082eefe98",
+    "69d035f4034379bd49172d28"
+   ],
+   "__v": 0,
+   "dates": {
+    "announcementCreatedAts": [
+     "2026-08-15T12:04:15.007Z",
+     "2026-08-15T12:05:05.100Z"
+    ],
+    "lastAnnouncementAt": "2026-12-03T15:59:03.824Z"
+   },
+   "president": "6a5c1e58e6be3b582b0baf3e",
+   "ministers": [
+    {
+     "user": "69cbfb2870c44f98fc1cbdc5",
+     "title": "minOfDefense",
+     "rights": [
+      "setOrders",
+      "openBattle",
+      "upgradeRegion",
+      "manageMercenaryContracts",
+      "manageMercenaryContractProposals",
+      "manageResistance",
+      "pinArticle",
+      "pinMessage",
+      "postAnnouncement",
+      "registerTournament",
+      "manageStateArmyMembers"
+     ],
+     "appointedAt": "2026-11-07T15:19:11.485Z",
+     "badgeGrantedAt": "2026-11-07T15:19:11.485Z"
+    },
+    {
+     "user": "6acd6456c6dc3525cf44f880",
+     "title": "minOfCommunication",
+     "rights": [
+      "pinArticle",
+      "pinMessage",
+      "postAnnouncement"
+     ],
+     "appointedAt": "2026-11-14T02:35:27.383Z"
+    },
+    {
+     "user": "6a8cb5172202a048e7445410",
+     "title": "advisor",
+     "customTitle": "وزير المتحرشين",
+     "rights": [],
+     "appointedAt": "2026-11-17T20:35:51.913Z"
+    },
+    {
+     "user": "69cee64cdccad3449d1ee9ac",
+     "title": "advisor",
+     "customTitle": "Vice Minister of Defense",
+     "rights": [
+      "setOrders",
+      "openBattle",
+      "manageResistance",
+      "manageStateArmyMembers",
+      "manageMercenaryContracts",
+      "manageMercenaryContractProposals",
+      "registerTournament"
+     ],
+     "appointedAt": "2026-11-23T20:58:15.714Z"
+    },
+    {
+     "user": "6a7a2905b04953350a17a7a4",
+     "title": "advisor",
+     "customTitle": "Vice Minister of Communication",
+     "rights": [
+      "pinArticle",
+      "pinMessage",
+      "postAnnouncement"
+     ],
+     "appointedAt": "2026-11-23T22:09:45.966Z"
+    },
+    {
+     "user": "69e699f351ec4b9a06aba04f",
+     "title": "advisor",
+     "customTitle": "Major General",
+     "rights": [
+      "postAnnouncement"
+     ],
+     "appointedAt": "2026-11-25T00:23:38.474Z"
+    }
+   ],
+   "customTitles": {
+    "president": "The Golden Carrot"
+   },
+   "vicePresident": "695f9a6ce459ce3953b394bb"
+  }
+ },
+ "no_president": {
+  "countryId": "6813b6d446e731854c7ac80b",
+  "name": "Finland",
+  "code": "fi",
+  "government": {
+   "_id": "6813b6ed3e57e0601e792c48",
+   "country": "6813b6d446e731854c7ac80b",
+   "congressMembers": [
+    "69bd637584bbfcaa683a2aae",
+    "69f029ef0040e68da13b882b",
+    "6961bf65713ec85ac61ad951",
+    "69bc811bd079dc7ca5783562"
+   ],
+   "__v": 0,
+   "dates": {
+    "announcementCreatedAts": [
+     "2026-07-29T09:44:11.616Z"
+    ],
+    "lastAnnouncementAt": "2026-12-03T15:11:41.022Z"
+   },
+   "ministers": [
+    {
+     "user": "69bc811bd079dc7ca5783562",
+     "title": "minOfEconomy",
+     "rights": [
+      "manageInventory",
+      "manageMercenaryContracts",
+      "manageMercenaryContractProposals",
+      "pinArticle",
+      "pinMessage",
+      "postAnnouncement",
+      "setOrders"
+     ],
+     "appointedAt": "2026-12-03T04:14:46.394Z"
+    },
+    {
+     "user": "69c5841acbdcd4950c77193e",
+     "title": "minOfInterior",
+     "rights": [
+      "manageCitizenshipApplications",
+      "pinArticle",
+      "pinMessage",
+      "postAnnouncement",
+      "setOrders",
+      "manageMercenaryContracts",
+      "manageMercenaryContractProposals",
+      "manageInventory",
+      "manageResistance",
+      "openBattle",
+      "registerTournament",
+      "manageStateArmyMembers"
+     ],
+     "appointedAt": "2026-12-03T05:44:45.446Z"
+    },
+    {
+     "user": "69bd637584bbfcaa683a2aae",
+     "title": "minOfCommunication",
+     "rights": [
+      "pinArticle",
+      "pinMessage",
+      "postAnnouncement",
+      "setOrders",
+      "registerTournament",
+      "manageStateArmyMembers",
+      "manageMercenaryContracts",
+      "manageMercenaryContractProposals",
+      "manageInventory"
+     ],
+     "appointedAt": "2026-12-03T12:56:41.858Z"
+    }
+   ],
+   "vicePresident": "69bc410a2b3745eea5e80d67",
+   "customTitles": {
+    "vicePresident": "(The real President)"
+   }
+  }
+ }
+}

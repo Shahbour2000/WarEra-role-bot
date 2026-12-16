@@ -1,0 +1,36 @@
+{
+ "tool": "3.0.0",
+ "proc": "mu.getById",
+ "label": "nonexistent",
+ "capturedAt": "2026-12-04T12:08:13.847Z",
+ "request": {
+  "method": "GET",
+  "path": "/mu.getById?input=%7B%22muId%22%3A%22000000000000000000000000%22%7D",
+  "input": {
+   "muId": "000000000000000000000000"
+  }
+ },
+ "response": {
+  "status": 404,
+  "headers": {
+   "content-type": "application/json",
+   "ratelimit-limit": "100",
+   "ratelimit-policy": "100;w=60",
+   "ratelimit-remaining": "91",
+   "ratelimit-reset": "55"
+  },
+  "envelope": "trpc-error",
+  "ms": 168,
+  "body": {
+   "error": {
+    "message": "Mus not found.",
+    "code": -32004,
+    "data": {
+     "code": "NOT_FOUND",
+     "httpStatus": 404,
+     "path": "mu.getById"
+    }
+   }
+  }
+ }
+}

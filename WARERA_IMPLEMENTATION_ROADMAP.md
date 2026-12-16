@@ -10,9 +10,9 @@
 
 1. **Qualification preview** — connect configured global links, selected community and profiles/org snapshots to mapping keys. Add per-member `/sync preview` and explain each qualifies/not_qualifies/unknown. Acceptance: strict guild/entity isolation, no removal on unknown, role union behavior and audit-neutral previews.
 2. **Dashboard configuration and diagnostics** — community/entity picker, Discord role picker, settings, bot health and audit/sync history using existing OAuth/CSRF/access guard. Add bilingual RTL-aware UI.
-3. **Global account linking and ownership verification** — implement one-use codes and duplicate/replay/expiry protections. Do not enable company proof until company enumeration completeness and ownership semantics are proven.
+3. **Account linking, approval and Embassy (current work)** — attempt/link protections and slash flows exist; finish the verification gate when company evidence is proven, then implement outbox delivery, privacy checks, Embassy mapping and safe role-sync integration.
 4. **Discord member adapters and safe reconciliation** — only after preview semantics; fake-guild tests for unrelated/managed/privileged roles, API failure, concurrency, idempotency and permission hierarchy. Keep role writes behind explicit dry-run gate first.
-5. **Durable scheduling, retries, review workflows, verification panels/logs, profile cards, nickname sync and support/admin tools** — port AoN behavior using existing DB patterns and tests, with WarEra-specific evidence.
+5. **Dashboard parity and remaining AoN workflows** — server linking/configuration, approvals and Embassy management, verification panels/logs, profile cards and diagnostics; then scheduling/retries/support/admin tools.
 6. **Build, rank, Prestige and Alliance** — separate decisions/API validation; no AoN thresholds or inferred semantics.
 
 ## Validation gate

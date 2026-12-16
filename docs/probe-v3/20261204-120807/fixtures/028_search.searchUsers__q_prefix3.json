@@ -1,0 +1,49 @@
+{
+  "tool": "3.0.0",
+  "proc": "search.searchUsers",
+  "label": "q_prefix3",
+  "capturedAt": "2026-12-04T12:12:41.949Z",
+  "request": {
+    "method": "GET",
+    "path": "/search.searchUsers?input=%7B%22searchText%22%3A%22Gui%22%7D",
+    "input": {
+      "searchText": "Gui"
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "access-control-allow-origin": "*",
+      "alt-svc": "h3=\":443\"; ma=86400",
+      "cf-cache-status": "DYNAMIC",
+      "cf-ray": "a64ab888f866e231-MRS",
+      "connection": "keep-alive",
+      "content-encoding": "br",
+      "content-type": "application/json",
+      "date": "Fri, 04 Dec 2026 12:12:41 GMT",
+      "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+      "ratelimit-limit": "100",
+      "ratelimit-policy": "100;w=60",
+      "ratelimit-remaining": "59",
+      "ratelimit-reset": "28",
+      "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=UJ9B7Lv9GiAn9Iq7Yez2PpyjyVhJHbPdHg6eIeaDKKvNHEo0h7oGwBQYhibVH2jgwsfQJjms83rvV8csLoJTpF2oa6SPMA9kZTFOzkIFDeFzsA1m759mYO62veQ8cpjlBA%3D%3D\"}]}",
+      "server": "cloudflare",
+      "transfer-encoding": "chunked",
+      "vary": "Accept-Encoding, trpc-accept, accept",
+      "x-powered-by": "Express"
+    },
+    "envelope": "trpc",
+    "ms": 414,
+    "body": {
+      "result": {
+        "data": [
+          "6b0e23264b691b951043567b",
+          "6b0ce36be288a96fca846ee9",
+          "6ad222909b4d26f3c73fee00",
+          "6a35638887956cf45fa8fc46",
+          "682003c2d6fa1e7f167816db"
+        ]
+      }
+    }
+  }
+}

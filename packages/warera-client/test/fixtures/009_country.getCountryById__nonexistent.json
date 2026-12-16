@@ -1,0 +1,36 @@
+{
+ "tool": "3.0.0",
+ "proc": "country.getCountryById",
+ "label": "nonexistent",
+ "capturedAt": "2026-12-04T12:08:14.716Z",
+ "request": {
+  "method": "GET",
+  "path": "/country.getCountryById?input=%7B%22countryId%22%3A%22000000000000000000000000%22%7D",
+  "input": {
+   "countryId": "000000000000000000000000"
+  }
+ },
+ "response": {
+  "status": 404,
+  "headers": {
+   "content-type": "application/json",
+   "ratelimit-limit": "100",
+   "ratelimit-policy": "100;w=60",
+   "ratelimit-remaining": "90",
+   "ratelimit-reset": "54"
+  },
+  "envelope": "trpc-error",
+  "ms": 236,
+  "body": {
+   "error": {
+    "message": "Countries not found.",
+    "code": -32004,
+    "data": {
+     "code": "NOT_FOUND",
+     "httpStatus": 404,
+     "path": "country.getCountryById"
+    }
+   }
+  }
+ }
+}

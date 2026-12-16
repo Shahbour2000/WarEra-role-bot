@@ -1,0 +1,49 @@
+{
+  "tool": "3.0.0",
+  "proc": "user.getUserLite",
+  "label": "nonexistent",
+  "capturedAt": "2026-12-04T12:08:08.989Z",
+  "request": {
+    "method": "GET",
+    "path": "/user.getUserLite?input=%7B%22userId%22%3A%22000000000000000000000000%22%7D",
+    "input": {
+      "userId": "000000000000000000000000"
+    }
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "access-control-allow-origin": "*",
+      "alt-svc": "h3=\":443\"; ma=86400",
+      "cf-cache-status": "DYNAMIC",
+      "cf-ray": "a64ab1e0bd5fe231-MRS",
+      "connection": "keep-alive",
+      "content-encoding": "br",
+      "content-type": "application/json",
+      "date": "Fri, 04 Dec 2026 12:08:09 GMT",
+      "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+      "ratelimit-limit": "100",
+      "ratelimit-policy": "100;w=60",
+      "ratelimit-remaining": "97",
+      "ratelimit-reset": "59",
+      "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=MvzUysvkG0rhRejAkFUW%2FmJFwWKGUI%2FEWxLiRN5ehIbIdZHWoDmhmsgmqQaeRT1RwizKkkd7Pu%2FPw7AyZE%2BzR8J30AgOK%2BlyMp8aZ7IeOMfE4mB2wC7Zq3IpvSfHZsLvyA%3D%3D\"}]}",
+      "server": "cloudflare",
+      "transfer-encoding": "chunked",
+      "vary": "Accept-Encoding, trpc-accept, accept",
+      "x-powered-by": "Express"
+    },
+    "envelope": "trpc-error",
+    "ms": 159,
+    "body": {
+      "error": {
+        "message": "Users not found.",
+        "code": -32004,
+        "data": {
+          "code": "NOT_FOUND",
+          "httpStatus": 404,
+          "path": "user.getUserLite"
+        }
+      }
+    }
+  }
+}

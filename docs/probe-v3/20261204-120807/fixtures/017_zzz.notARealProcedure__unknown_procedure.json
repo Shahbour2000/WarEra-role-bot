@@ -1,0 +1,49 @@
+{
+  "tool": "3.0.0",
+  "proc": "zzz.notARealProcedure",
+  "label": "unknown_procedure",
+  "capturedAt": "2026-12-04T12:08:21.160Z",
+  "request": {
+    "method": "GET",
+    "path": "/zzz.notARealProcedure?input=%7B%22a%22%3A1%7D",
+    "input": {
+      "a": 1
+    }
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "access-control-allow-origin": "*",
+      "alt-svc": "h3=\":443\"; ma=86400",
+      "cf-cache-status": "DYNAMIC",
+      "cf-ray": "a64ab22c3bb8e231-MRS",
+      "connection": "keep-alive",
+      "content-encoding": "br",
+      "content-type": "application/json",
+      "date": "Fri, 04 Dec 2026 12:08:21 GMT",
+      "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+      "ratelimit-limit": "100",
+      "ratelimit-policy": "100;w=60",
+      "ratelimit-remaining": "82",
+      "ratelimit-reset": "47",
+      "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=3FwpjII7%2FcZOOfXaZYlsvUkzYbnqIkKRSppbQ1B2MADWgkkLNmrjutgrYPMEQtXRO0OXnvseWFYGDVB%2BRXhHGR15j3FW3dX3K%2FZ1uO7DAPt6cI9Cf149YkLec%2FKo6wtysg%3D%3D\"}]}",
+      "server": "cloudflare",
+      "transfer-encoding": "chunked",
+      "vary": "Accept-Encoding, trpc-accept, accept",
+      "x-powered-by": "Express"
+    },
+    "envelope": "trpc-error",
+    "ms": 198,
+    "body": {
+      "error": {
+        "message": "No procedure found on path \"zzz.notARealProcedure\"",
+        "code": -32004,
+        "data": {
+          "code": "NOT_FOUND",
+          "httpStatus": 404,
+          "path": "zzz.notARealProcedure"
+        }
+      }
+    }
+  }
+}

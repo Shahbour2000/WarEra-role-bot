@@ -1,0 +1,5339 @@
+{
+  "tool": "3.0.0",
+  "proc": "mu.getManyPaginated",
+  "label": "units_all_p001",
+  "capturedAt": "2026-12-04T12:12:09.521Z",
+  "request": {
+    "method": "GET",
+    "path": "/mu.getManyPaginated?input=%7B%22limit%22%3A100%7D",
+    "input": {
+      "limit": 100
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "access-control-allow-origin": "*",
+      "alt-svc": "h3=\":443\"; ma=86400",
+      "cf-cache-status": "DYNAMIC",
+      "cf-ray": "a64ab7be9fdfe231-MRS",
+      "connection": "keep-alive",
+      "content-encoding": "gzip",
+      "content-type": "application/json",
+      "date": "Fri, 04 Dec 2026 12:12:09 GMT",
+      "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+      "ratelimit-limit": "100",
+      "ratelimit-policy": "100;w=60",
+      "ratelimit-remaining": "99",
+      "ratelimit-reset": "60",
+      "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=vv3T1bSP8R8inErzgaxU1Il%2FO4yaTPh7UUO23f4vN7agcl59KaPeYfVjDu80A%2Fe9VwyyUfzDlY3cSYtA6CHINoIZ3qHRB96FrK6YGqnwlhSkma6vqCqN90R86pLODS8G0g%3D%3D\"}]}",
+      "server": "cloudflare",
+      "transfer-encoding": "chunked",
+      "vary": "Accept-Encoding, trpc-accept, accept",
+      "x-powered-by": "Express"
+    },
+    "envelope": "trpc",
+    "ms": 343,
+    "body": {
+      "result": {
+        "data": {
+          "items": [
+            {
+              "_id": "6b12ab54b61c9e65bc5e7e83",
+              "user": "6af175aa1115af9fba1e9f53",
+              "region": "683ddd3f36dbc90b78047568",
+              "country": "683ddd2c24b5a2e114af1606",
+              "name": "SYR COMANDER",
+              "members": [
+                "6af175aa1115af9fba1e9f53"
+              ],
+              "roles": {
+                "managers": [
+                  "6af175aa1115af9fba1e9f53"
+                ],
+                "commanders": [
+                  "6af175aa1115af9fba1e9f53"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-12-04T12:00:20.248Z",
+              "updatedAt": "2026-12-04T12:08:39.133Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "headquarters": 1,
+                "dormitories": 1
+              },
+              "rankings": {
+                "muWealth": {
+                  "value": 0,
+                  "rank": 1832,
+                  "tier": "bronze"
+                }
+              },
+              "avatarUrl": "https://media.warera.io/avatars/mu/mu-6b12ab54b61c9e65bc5e7e83-1796386097927-5xbrnxib.jpg",
+              "lastAnnouncementAt": "2026-12-04T12:08:39.133Z"
+            },
+            {
+              "_id": "6b129fc572f3f5ecba799e90",
+              "user": "69cfae1b3e9ff6cf2f13f460",
+              "region": "6813b7059403bc4170a5d762",
+              "country": "6813b6d446e731854c7ac7b8",
+              "name": "Dragunu abatija",
+              "members": [],
+              "roles": {
+                "managers": [
+                  "69cfae1b3e9ff6cf2f13f460"
+                ],
+                "commanders": []
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-12-04T11:11:01.641Z",
+              "updatedAt": "2026-12-04T12:10:43.468Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 1
+              },
+              "avatarUrl": "https://media.warera.io/avatars/mu/mu-6b129fc572f3f5ecba799e90-1796382704323-ni12cf8k.jpg",
+              "rankings": {
+                "muWealth": {
+                  "value": 0,
+                  "rank": 1832,
+                  "tier": "bronze"
+                }
+              },
+              "type": "privateMercenary"
+            },
+            {
+              "_id": "6b125dc24b8642f1ca3f03fe",
+              "user": "6996e2c483b5f2ea3af484b8",
+              "region": "6813b70b9403bc4170a5daa7",
+              "country": "6813b6d546e731854c7ac896",
+              "name": "La Chocolaterie",
+              "members": [],
+              "roles": {
+                "managers": [
+                  "6996e2c483b5f2ea3af484b8"
+                ],
+                "commanders": []
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-12-04T06:29:22.626Z",
+              "updatedAt": "2026-12-04T12:01:35.746Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 1
+              },
+              "lastAnnouncementAt": "2026-12-04T11:53:49.373Z",
+              "avatarUrl": "https://media.warera.io/avatars/mu/mu-6b125dc24b8642f1ca3f03fe-1796365958691-mflilpkb.jpg",
+              "rankings": {
+                "muWealth": {
+                  "value": 0,
+                  "rank": 1832,
+                  "tier": "bronze"
+                }
+              }
+            },
+            {
+              "_id": "6b1248111675d51b452a9fec",
+              "user": "69967c084f89f5df12e5e9fb",
+              "region": "6813b7099403bc4170a5d9c6",
+              "country": "6813b6d546e731854c7ac858",
+              "name": "TGC VENEZUELA II",
+              "members": [
+                "69967c084f89f5df12e5e9fb",
+                "6b122e9c2012090e6b1efa31",
+                "6b12522048a1d66b4810d9f2",
+                "6b1255fee2bf13e9eba87072",
+                "6b12571b9e535fca775aa48e",
+                "6b1258ab2012090e6b4efcf6"
+              ],
+              "roles": {
+                "managers": [
+                  "69967c084f89f5df12e5e9fb"
+                ],
+                "commanders": [
+                  "69967c084f89f5df12e5e9fb"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-12-04T04:56:49.313Z",
+              "updatedAt": "2026-12-04T12:01:35.584Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 3
+              },
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 3672,
+                  "rank": 1167,
+                  "tier": "bronze"
+                },
+                "muDamages": {
+                  "value": 3672,
+                  "rank": 1848,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 278.16200000000003,
+                  "rank": 1086,
+                  "tier": "silver"
+                },
+                "muBounty": {
+                  "value": 0.07577999999999999,
+                  "rank": 1815,
+                  "tier": "bronze"
+                }
+              },
+              "avatarUrl": "https://media.warera.io/avatars/mu/mu-6b1248111675d51b452a9fec-1796360664988-db2l4r1k.webp"
+            },
+            {
+              "_id": "6b1237171f71413995a41243",
+              "user": "6b0da5bdb5710b556867c523",
+              "region": "696a81f5882256e1db118218",
+              "country": "6813b6d546e731854c7ac84b",
+              "name": "evolutionary Guard)",
+              "members": [
+                "6b0da5bdb5710b556867c523"
+              ],
+              "roles": {
+                "managers": [
+                  "6b0da5bdb5710b556867c523"
+                ],
+                "commanders": [
+                  "6b0da5bdb5710b556867c523"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-12-04T03:44:23.947Z",
+              "updatedAt": "2026-12-04T12:01:35.746Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 1
+              },
+              "rankings": {
+                "muWealth": {
+                  "value": 0,
+                  "rank": 1832,
+                  "tier": "bronze"
+                }
+              }
+            },
+            {
+              "_id": "6b121e7b72f3f5ecba4b4f3d",
+              "user": "6a57d4766835d2cf7365cfa4",
+              "region": "6813b7049403bc4170a5d705",
+              "country": "6813b6d446e731854c7ac7aa",
+              "name": "Sons of Viriatus",
+              "members": [
+                "6a57d4766835d2cf7365cfa4"
+              ],
+              "roles": {
+                "managers": [
+                  "6a57d4766835d2cf7365cfa4"
+                ],
+                "commanders": [
+                  "6a57d4766835d2cf7365cfa4"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-12-04T01:59:23.186Z",
+              "updatedAt": "2026-12-04T12:01:35.572Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 1
+              },
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 25329,
+                  "rank": 1106,
+                  "tier": "bronze"
+                },
+                "muDamages": {
+                  "value": 25329,
+                  "rank": 1798,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 100,
+                  "rank": 1383,
+                  "tier": "bronze"
+                },
+                "muBounty": {
+                  "value": 0.55788,
+                  "rank": 1757,
+                  "tier": "bronze"
+                }
+              },
+              "avatarUrl": "https://media.warera.io/avatars/mu/mu-6b121e7b72f3f5ecba4b4f3d-1796375248776-xif1t1es.png"
+            },
+            {
+              "_id": "6b11fdb9e57518645ebe295d",
+              "user": "6a6733c1ea7ec15af89ca612",
+              "region": "683ddd3e36dbc90b780474a6",
+              "country": "683ddd2c24b5a2e114af15c3",
+              "name": "virtu",
+              "members": [
+                "6b10f05d7a8fd746064ac672",
+                "6b11772e276e6af1ef789407",
+                "6b1202b57f4e4ac76b83f0a5",
+                "6b104444604bdaa775d98f5f",
+                "6b123228a8aecbc8f189969b",
+                "6b1021f82ccf1d2b3fe4f7e3",
+                "6b0f108782115990c7afdf76",
+                "6b11404e9e1f79e0e7672d60",
+                "6b12532a95201a5e2b2da2aa",
+                "6b119bf24fd544f6a52e3dbb",
+                "6b123f26412cebe3cbf30933",
+                "6b1278a1030abc679737c2be",
+                "6b12803ca8c6cf8e2ef2c6c7",
+                "6b120f51b5340a2d96ee0e57",
+                "6b115f1a276e6af1ef5f0436",
+                "6a17c2c9968bd409e3733dcb",
+                "6b093fb6c3c5ea7b9d69f765",
+                "6ac8d22e4caa0950507caad2",
+                "6a6733c1ea7ec15af89ca612",
+                "6b102a4104dc2034c0b07d9d",
+                "6b0979558cce6ccab322c8e1",
+                "6b111dc7f1a7b6a0c43cfa27",
+                "6b0bb4e0a4237df373cd5cac"
+              ],
+              "roles": {
+                "managers": [
+                  "692bc33faa306c063bcfe46a"
+                ],
+                "commanders": [
+                  "6a6733c1ea7ec15af89ca612"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-12-03T23:39:37.772Z",
+              "updatedAt": "2026-12-04T12:01:35.569Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 5
+              },
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 34412,
+                  "rank": 1093,
+                  "tier": "bronze"
+                },
+                "muDamages": {
+                  "value": 34412,
+                  "rank": 1781,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 116.22799999999995,
+                  "rank": 1347,
+                  "tier": "bronze"
+                },
+                "muBounty": {
+                  "value": 0.315471,
+                  "rank": 1775,
+                  "tier": "bronze"
+                }
+              }
+            },
+            {
+              "_id": "6b11f72cb61c9e65bc21daa4",
+              "user": "6afb4613bc9e2103fe709049",
+              "region": "6813b7099403bc4170a5d981",
+              "country": "6813b6d546e731854c7ac84b",
+              "name": "N . S . E . W",
+              "members": [
+                "6afb4613bc9e2103fe709049"
+              ],
+              "roles": {
+                "managers": [
+                  "6afb4613bc9e2103fe709049"
+                ],
+                "commanders": [
+                  "6afb4613bc9e2103fe709049"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-12-03T23:11:40.717Z",
+              "updatedAt": "2026-12-04T12:01:35.584Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 1
+              },
+              "animatedAvatarUrl": "https://media.warera.io/avatars/mu/mu-6b11f72cb61c9e65bc21daa4-1796340037467-uvc7amnh.gif",
+              "avatarUrl": "https://media.warera.io/avatars/mu/mu-6b11f72cb61c9e65bc21daa4-1796340037467-uvc7amnh-static.gif",
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 2824,
+                  "rank": 1170,
+                  "tier": "bronze"
+                },
+                "muDamages": {
+                  "value": 2824,
+                  "rank": 1855,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 0,
+                  "rank": 1832,
+                  "tier": "bronze"
+                },
+                "muBounty": {
+                  "value": 0.056479999999999995,
+                  "rank": 1821,
+                  "tier": "bronze"
+                }
+              },
+              "lastAnnouncementAt": "2026-12-04T02:17:26.481Z"
+            },
+            {
+              "_id": "6b11f338a8aecbc8f175d00b",
+              "user": "6a998d9a9313066bd6aa0035",
+              "region": "6813b7099403bc4170a5d987",
+              "country": "6813b6d546e731854c7ac84b",
+              "name": "Omerta",
+              "members": [
+                "6a998d9a9313066bd6aa0035",
+                "6b0046f300df8d2e31a73f8a",
+                "6af4db3efd7287e37e54ca0b",
+                "6ab657f52d3b2c69dd4f4e51",
+                "6afd1af4de351a7cd7fe541a"
+              ],
+              "roles": {
+                "managers": [
+                  "6a998d9a9313066bd6aa0035"
+                ],
+                "commanders": [
+                  "6a998d9a9313066bd6aa0035"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-12-03T22:54:48.822Z",
+              "updatedAt": "2026-12-04T12:01:35.574Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 1
+              },
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 21228,
+                  "rank": 1116,
+                  "tier": "bronze"
+                },
+                "muDamages": {
+                  "value": 21228,
+                  "rank": 1805,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 44.3,
+                  "rank": 1544,
+                  "tier": "bronze"
+                },
+                "muBounty": {
+                  "value": 0.30251500000000003,
+                  "rank": 1778,
+                  "tier": "bronze"
+                }
+              },
+              "avatarUrl": "https://media.warera.io/avatars/mu/mu-6b11f338a8aecbc8f175d00b-1796338930940-53oaz4jk.png",
+              "lastAnnouncementAt": "2026-12-04T11:56:20.992Z"
+            },
+            {
+              "_id": "6b11c781b61c9e65bc04e0ca",
+              "user": "681d408e470bf2a142c259b8",
+              "region": "6813b7089403bc4170a5d90f",
+              "country": "6813b6d546e731854c7ac832",
+              "name": "Santa Cruzada Beta",
+              "members": [
+                "6b12071025992df12f2d06f5",
+                "681d408e470bf2a142c259b8",
+                "6b0f22f52ccf1d2b3fe1841e",
+                "6af9f4f638f752fd7c6b99ee",
+                "6b124fcc1675d51b45348170",
+                "6b124daeb138c00a62879d5c",
+                "6b1255909e1f79e0e78d562d",
+                "6b126d5d7f4e4ac76be6da2a"
+              ],
+              "roles": {
+                "managers": [
+                  "681d408e470bf2a142c259b8"
+                ],
+                "commanders": [
+                  "681d408e470bf2a142c259b8"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-12-03T19:48:17.024Z",
+              "updatedAt": "2026-12-04T12:01:35.557Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 2
+              },
+              "avatarUrl": "https://media.warera.io/avatars/mu/mu-6b11c781b61c9e65bc04e0ca-1796327307496-jt81ak22.png",
+              "lastAnnouncementAt": "2026-12-04T02:10:12.015Z",
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 86075,
+                  "rank": 1044,
+                  "tier": "bronze"
+                },
+                "muDamages": {
+                  "value": 86075,
+                  "rank": 1731,
+                  "tier": "bronze"
+                },
+                "muTerrain": {
+                  "value": 2,
+                  "rank": 1650,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 207.66,
+                  "rank": 1176,
+                  "tier": "silver"
+                },
+                "muBounty": {
+                  "value": 1.859445,
+                  "rank": 1686,
+                  "tier": "bronze"
+                }
+              }
+            },
+            {
+              "_id": "6b11c3b899f9c5983f98440d",
+              "user": "6afa18f02921e300ca0b3c4e",
+              "region": "696a81f5882256e1db118212",
+              "country": "6813b6d546e731854c7ac848",
+              "name": "My new military unit",
+              "members": [
+                "6afa18f02921e300ca0b3c4e"
+              ],
+              "roles": {
+                "managers": [
+                  "6afa18f02921e300ca0b3c4e"
+                ],
+                "commanders": [
+                  "6afa18f02921e300ca0b3c4e"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-12-03T19:32:08.026Z",
+              "updatedAt": "2026-12-04T12:01:35.746Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 1
+              },
+              "lastAnnouncementAt": "2026-12-03T19:33:55.947Z",
+              "avatarUrl": "https://media.warera.io/avatars/mu/mu-6b11c3b899f9c5983f98440d-1796326927732-1fnnv4fz.jpg",
+              "rankings": {
+                "muWealth": {
+                  "value": 0,
+                  "rank": 1832,
+                  "tier": "bronze"
+                }
+              }
+            },
+            {
+              "_id": "6b11b47af1a7b6a0c4e9ce85",
+              "user": "6a679068edbb5b90c6328d36",
+              "region": "683ddd3e36dbc90b780474a6",
+              "country": "683ddd2c24b5a2e114af15c3",
+              "name": "Knights of Saladin",
+              "members": [],
+              "roles": {
+                "managers": [
+                  "6a679068edbb5b90c6328d36"
+                ],
+                "commanders": []
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-12-03T18:27:06.394Z",
+              "updatedAt": "2026-12-04T12:01:35.746Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 1
+              },
+              "avatarUrl": "https://media.warera.io/avatars/mu/mu-6b11b47af1a7b6a0c4e9ce85-1796322596269-tljboif4.webp",
+              "rankings": {
+                "muWealth": {
+                  "value": 0,
+                  "rank": 1832,
+                  "tier": "bronze"
+                }
+              }
+            },
+            {
+              "_id": "6b11b10552cf46783876394d",
+              "user": "6a67dbf0cf7761f554a36a1b",
+              "region": "683ddd3f36dbc90b78047565",
+              "country": "683ddd2c24b5a2e114af1606",
+              "name": "ZULFIQAR BRIGADE",
+              "members": [
+                "6a67dbf0cf7761f554a36a1b",
+                "6b11ebb09e1f79e0e72246a7",
+                "6b026e7bb1721000c511d40e",
+                "6b0fffff3069c2c820449611",
+                "6b11c220a8c6cf8e2e46cf14",
+                "6b109bcc030abc679758b20d",
+                "6b11a91e4fd544f6a53a9bbe",
+                "6aedd881b028394b4ac2cd61",
+                "6b120c2ee1900a30ca54e6ec",
+                "6b12152a25992df12f382592",
+                "6ad5090793a881f7523ab489",
+                "6b123685276e6af1ef436742",
+                "6b10cdaba8c6cf8e2e4b9df3",
+                "6b125fa67a8fd74606b9cea4",
+                "6b0fe11fa5f85d6c71b774a1",
+                "6b1291a72012090e6b851127",
+                "6a7b7938eb50c012aa2b96dc",
+                "6b095f9fe75420ad87549a03",
+                "6b119fe15292656c5fb29ad2",
+                "6b11eaa09e1f79e0e71e463f"
+              ],
+              "roles": {
+                "managers": [
+                  "6a67dbf0cf7761f554a36a1b"
+                ],
+                "commanders": [
+                  "6a67dbf0cf7761f554a36a1b",
+                  "6a7b7938eb50c012aa2b96dc"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-12-03T18:12:21.155Z",
+              "updatedAt": "2026-12-04T12:01:35.541Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 4
+              },
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 323815,
+                  "rank": 964,
+                  "tier": "bronze"
+                },
+                "muDamages": {
+                  "value": 323815,
+                  "rank": 1607,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 136.32799999999997,
+                  "rank": 1298,
+                  "tier": "bronze"
+                },
+                "muBounty": {
+                  "value": 1.0844349999999998,
+                  "rank": 1726,
+                  "tier": "bronze"
+                }
+              },
+              "lastAnnouncementAt": "2026-12-04T07:57:35.656Z",
+              "avatarUrl": "https://media.warera.io/avatars/mu/mu-6b11b10552cf46783876394d-1796344139912-5qtj4jwn.png"
+            },
+            {
+              "_id": "6b11ae8ded3de7334e3f817d",
+              "user": "6afc29cfb90ea43bf5474138",
+              "region": "696a81f5882256e1db118216",
+              "country": "6813b6d546e731854c7ac84b",
+              "name": "My new military unit",
+              "members": [],
+              "roles": {
+                "managers": [
+                  "6afc29cfb90ea43bf5474138"
+                ],
+                "commanders": []
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-12-03T18:01:49.784Z",
+              "updatedAt": "2026-12-04T12:01:35.746Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 1
+              },
+              "rankings": {
+                "muWealth": {
+                  "value": 0,
+                  "rank": 1832,
+                  "tier": "bronze"
+                }
+              }
+            },
+            {
+              "_id": "6b1187b32b509f4736f1d563",
+              "user": "6afd8b3fdf02951a4877f7b1",
+              "region": "6813b7099403bc4170a5d957",
+              "country": "6813b6d546e731854c7ac848",
+              "name": "Hay chmaou pirates",
+              "members": [],
+              "roles": {
+                "managers": [
+                  "6afd8b3fdf02951a4877f7b1"
+                ],
+                "commanders": []
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-12-03T15:16:03.703Z",
+              "updatedAt": "2026-12-04T12:01:35.746Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 1
+              },
+              "rankings": {
+                "muWealth": {
+                  "value": 0,
+                  "rank": 1832,
+                  "tier": "bronze"
+                }
+              }
+            },
+            {
+              "_id": "6b11737a9e535fca777bc661",
+              "user": "6aeaffdb7bf449dc7bb91e70",
+              "region": "696a81f5882256e1db118208",
+              "country": "6813b6d446e731854c7ac7b6",
+              "name": "Vulurii Estului",
+              "members": [
+                "6aeaffdb7bf449dc7bb91e70",
+                "6afde9ea78a3597d4146ef5e"
+              ],
+              "roles": {
+                "managers": [
+                  "6aeaffdb7bf449dc7bb91e70"
+                ],
+                "commanders": [
+                  "6aeaffdb7bf449dc7bb91e70",
+                  "6afde9ea78a3597d4146ef5e"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-12-03T13:49:46.009Z",
+              "updatedAt": "2026-12-04T12:01:35.567Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 1
+              },
+              "avatarUrl": "https://media.warera.io/avatars/mu/mu-6b11737a9e535fca777bc661-1796306279616-380iyfcn.jpg",
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 44878,
+                  "rank": 1081,
+                  "tier": "bronze"
+                },
+                "muDamages": {
+                  "value": 44878,
+                  "rank": 1763,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 118,
+                  "rank": 1342,
+                  "tier": "bronze"
+                },
+                "muBounty": {
+                  "value": 0.09637,
+                  "rank": 1809,
+                  "tier": "bronze"
+                }
+              }
+            },
+            {
+              "_id": "6b116c7c412cebe3cb284b2c",
+              "user": "6b034e99265a0867de63602c",
+              "region": "696a81f5882256e1db118214",
+              "country": "6813b6d546e731854c7ac84b",
+              "name": "The State of Algeria",
+              "members": [
+                "6b034e99265a0867de63602c",
+                "6b005729b332203788151747",
+                "6b0ef277d5dc779f621470fa",
+                "6a9bc17ea67a91d1878fa530"
+              ],
+              "roles": {
+                "managers": [
+                  "6b034e99265a0867de63602c"
+                ],
+                "commanders": [
+                  "6b034e99265a0867de63602c"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-12-03T13:19:56.463Z",
+              "updatedAt": "2026-12-04T12:01:35.551Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 1
+              },
+              "lastAnnouncementAt": "2026-12-03T13:22:24.267Z",
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 156179,
+                  "rank": 1014,
+                  "tier": "bronze"
+                },
+                "muDamages": {
+                  "value": 156179,
+                  "rank": 1691,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 27,
+                  "rank": 1623,
+                  "tier": "bronze"
+                },
+                "muBounty": {
+                  "value": 2.819455000000001,
+                  "rank": 1654,
+                  "tier": "bronze"
+                }
+              }
+            },
+            {
+              "_id": "6b11697bfc3b965ceaf3987b",
+              "user": "6ac8bb74738b0d71fe9f01dc",
+              "region": "683ddd3e36dbc90b780474e2",
+              "country": "683ddd2c24b5a2e114af15cf",
+              "name": "Lebanon Liberation",
+              "members": [
+                "6ac8bb74738b0d71fe9f01dc",
+                "6b0ff76f49258bccdc5f9c0c",
+                "6b01dc54edc346de82274284",
+                "6b118dad2012090e6b732fdd",
+                "6b0672d49854c7ebd66691e2"
+              ],
+              "roles": {
+                "managers": [
+                  "6ac8bb74738b0d71fe9f01dc"
+                ],
+                "commanders": [
+                  "6ac8bb74738b0d71fe9f01dc"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-12-03T13:07:07.161Z",
+              "updatedAt": "2026-12-04T12:01:35.559Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 1
+              },
+              "avatarUrl": "https://media.warera.io/avatars/mu/mu-6b11697bfc3b965ceaf3987b-1796304208861-31la1cqq.jpg",
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 74586,
+                  "rank": 1054,
+                  "tier": "bronze"
+                },
+                "muDamages": {
+                  "value": 74856,
+                  "rank": 1738,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 65,
+                  "rank": 1469,
+                  "tier": "bronze"
+                },
+                "muBounty": {
+                  "value": 0.9490799999999995,
+                  "rank": 1733,
+                  "tier": "bronze"
+                }
+              }
+            },
+            {
+              "_id": "6b11617909e7fb45886dd929",
+              "user": "6b09a43ec1e5122647a461e0",
+              "region": "6813b7099403bc4170a5d984",
+              "country": "6813b6d546e731854c7ac84b",
+              "name": "AlgSecurity-Brigade",
+              "members": [
+                "6b09a43ec1e5122647a461e0",
+                "6b09756112bf5cee195f58bc",
+                "6b03186b6dc7516be07fc82d",
+                "6b0acaa1d7500e3423e8f35d",
+                "6aff1992c25a5c6306710e82"
+              ],
+              "roles": {
+                "managers": [
+                  "6b09a43ec1e5122647a461e0"
+                ],
+                "commanders": [
+                  "6b09a43ec1e5122647a461e0",
+                  "6b0acaa1d7500e3423e8f35d"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-12-03T12:32:57.224Z",
+              "updatedAt": "2026-12-04T12:01:35.563Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 1
+              },
+              "lastAnnouncementAt": "2026-12-04T09:25:47.482Z",
+              "avatarUrl": "https://media.warera.io/avatars/mu/mu-6b11617909e7fb45886dd929-1796301360887-02h6lndj.jpg",
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 57277,
+                  "rank": 1071,
+                  "tier": "bronze"
+                },
+                "muDamages": {
+                  "value": 57277,
+                  "rank": 1750,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 20,
+                  "rank": 1650,
+                  "tier": "bronze"
+                }
+              }
+            },
+            {
+              "_id": "6b115f1113a7d6d11c2d4df8",
+              "user": "6af70527616e0a81343faf09",
+              "region": "6813b7099403bc4170a5d987",
+              "country": "6813b6d546e731854c7ac84b",
+              "name": "Algerian Phoenix Grp",
+              "members": [
+                "6af70527616e0a81343faf09"
+              ],
+              "roles": {
+                "managers": [
+                  "6af70527616e0a81343faf09"
+                ],
+                "commanders": [
+                  "6af70527616e0a81343faf09"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-12-03T12:22:41.226Z",
+              "updatedAt": "2026-12-04T12:01:35.585Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 2
+              },
+              "avatarUrl": "https://media.warera.io/avatars/mu/mu-6b115f1113a7d6d11c2d4df8-1796300618320-8xul9i52.png",
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 2597,
+                  "rank": 1172,
+                  "tier": "bronze"
+                },
+                "muDamages": {
+                  "value": 2597,
+                  "rank": 1857,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 1.25,
+                  "rank": 1780,
+                  "tier": "bronze"
+                },
+                "muBounty": {
+                  "value": 0.01284,
+                  "rank": 1834,
+                  "tier": "bronze"
+                }
+              },
+              "lastAnnouncementAt": "2026-12-03T13:43:26.327Z"
+            },
+            {
+              "_id": "6b114fe806c011b96c4f5b3d",
+              "user": "6b0b05580328291fe38c00f7",
+              "region": "696a81f5882256e1db118212",
+              "country": "6813b6d546e731854c7ac848",
+              "name": "My new military unit",
+              "members": [
+                "6b0b05580328291fe38c00f7"
+              ],
+              "roles": {
+                "managers": [
+                  "6b0b05580328291fe38c00f7"
+                ],
+                "commanders": [
+                  "6b0b05580328291fe38c00f7"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-12-03T11:18:00.870Z",
+              "updatedAt": "2026-12-04T12:01:35.575Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 1
+              },
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 18818,
+                  "rank": 1121,
+                  "tier": "bronze"
+                },
+                "muDamages": {
+                  "value": 18818,
+                  "rank": 1811,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 0,
+                  "rank": 1832,
+                  "tier": "bronze"
+                }
+              }
+            },
+            {
+              "_id": "6b114ab09e53fde3c4eaebdc",
+              "user": "69f9a85dd04c814cdd802d0b",
+              "region": "6813b70a9403bc4170a5d9d5",
+              "country": "6813b6d546e731854c7ac862",
+              "name": "9th PARA",
+              "members": [
+                "6a7893078205c4e3796bd109"
+              ],
+              "roles": {
+                "managers": [
+                  "69f9a85dd04c814cdd802d0b"
+                ],
+                "commanders": [
+                  "6a7893078205c4e3796bd109"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-12-03T10:55:44.041Z",
+              "updatedAt": "2026-12-04T12:01:35.573Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 1
+              },
+              "avatarUrl": "https://media.warera.io/avatars/mu/mu-6b114ab09e53fde3c4eaebdc-1796295359731-4xl92chz.jpg",
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 23099,
+                  "rank": 1111,
+                  "tier": "bronze"
+                },
+                "muDamages": {
+                  "value": 23099,
+                  "rank": 1801,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 6,
+                  "rank": 1727,
+                  "tier": "bronze"
+                },
+                "muBounty": {
+                  "value": 0.07632499999999999,
+                  "rank": 1814,
+                  "tier": "bronze"
+                }
+              }
+            },
+            {
+              "_id": "6b113652ac8f45bbd7d38cf7",
+              "user": "6a37a2bbd852497109c9b3ad",
+              "region": "6813b7099403bc4170a5d969",
+              "country": "6813b6d546e731854c7ac845",
+              "name": "Egyptian 999 Forces",
+              "members": [
+                "6a37a2bbd852497109c9b3ad"
+              ],
+              "roles": {
+                "managers": [
+                  "6a37a2bbd852497109c9b3ad"
+                ],
+                "commanders": [
+                  "6a37a2bbd852497109c9b3ad"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-12-03T09:28:50.925Z",
+              "updatedAt": "2026-12-04T12:01:35.570Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 1
+              },
+              "typeLockedUntil": "2026-12-10T09:29:34.711Z",
+              "lastAnnouncementAt": "2026-12-04T07:20:54.413Z",
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 29532,
+                  "rank": 1098,
+                  "tier": "bronze"
+                },
+                "muDamages": {
+                  "value": 29532,
+                  "rank": 1787,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 20.11400000000002,
+                  "rank": 1649,
+                  "tier": "bronze"
+                },
+                "muBounty": {
+                  "value": 0.3827,
+                  "rank": 1767,
+                  "tier": "bronze"
+                }
+              }
+            },
+            {
+              "_id": "6b112cd5dcfa3e6b75e60ffd",
+              "user": "6a0da906b452a1255d7fc860",
+              "region": "6813b70a9403bc4170a5da53",
+              "country": "6813b6d546e731854c7ac87a",
+              "name": "Potato Comando",
+              "members": [
+                "6a0da906b452a1255d7fc860",
+                "6893a34ac1e56dce251f0674",
+                "68dfbf4dc973f59292888ddd"
+              ],
+              "roles": {
+                "managers": [
+                  "6a0da906b452a1255d7fc860"
+                ],
+                "commanders": [
+                  "6a0da906b452a1255d7fc860"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-12-03T08:48:21.705Z",
+              "updatedAt": "2026-12-04T12:01:35.576Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 1
+              },
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 16058,
+                  "rank": 1128,
+                  "tier": "bronze"
+                },
+                "muDamages": {
+                  "value": 16058,
+                  "rank": 1816,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 10,
+                  "rank": 1710,
+                  "tier": "bronze"
+                }
+              },
+              "avatarUrl": "https://media.warera.io/avatars/mu/mu-6b112cd5dcfa3e6b75e60ffd-1796297574793-cyq7vl4p.png"
+            },
+            {
+              "_id": "6b11031b197c7a90a57dd9ac",
+              "user": "6affdff1416c884d78365fe1",
+              "region": "683ddd3f36dbc90b780475ad",
+              "country": "683ddd2c24b5a2e114af1612",
+              "name": "My new military unit",
+              "members": [
+                "6affdff1416c884d78365fe1"
+              ],
+              "roles": {
+                "managers": [
+                  "6affdff1416c884d78365fe1"
+                ],
+                "commanders": [
+                  "6affdff1416c884d78365fe1"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-12-03T05:50:19.372Z",
+              "updatedAt": "2026-12-04T12:01:35.568Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 1
+              },
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 42469,
+                  "rank": 1084,
+                  "tier": "bronze"
+                },
+                "muDamages": {
+                  "value": 42469,
+                  "rank": 1769,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 0,
+                  "rank": 1832,
+                  "tier": "bronze"
+                }
+              }
+            },
+            {
+              "_id": "6b10e567e1900a30ca1395f2",
+              "user": "6afbafc07ebfa3c5279a33a2",
+              "region": "6813b7099403bc4170a5d987",
+              "country": "6813b6d546e731854c7ac84b",
+              "name": "GHOST_UNIT",
+              "members": [
+                "6afbafc07ebfa3c5279a33a2",
+                "6b0014f7416c884d786699ed",
+                "6afed50880321fc5596012bc",
+                "6af6268dcaad6a1b421355a8"
+              ],
+              "roles": {
+                "managers": [
+                  "6afbafc07ebfa3c5279a33a2"
+                ],
+                "commanders": [
+                  "6afbafc07ebfa3c5279a33a2",
+                  "6b0014f7416c884d786699ed"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-12-03T03:43:35.587Z",
+              "updatedAt": "2026-12-04T12:01:35.552Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 1
+              },
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 142586,
+                  "rank": 1018,
+                  "tier": "bronze"
+                },
+                "muDamages": {
+                  "value": 142586,
+                  "rank": 1696,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 24.03,
+                  "rank": 1637,
+                  "tier": "bronze"
+                },
+                "muBounty": {
+                  "value": 0.46255,
+                  "rank": 1765,
+                  "tier": "bronze"
+                }
+              },
+              "animatedAvatarUrl": "https://media.warera.io/avatars/mu/mu-6b10e567e1900a30ca1395f2-1796270805734-5d4z8mdw.gif",
+              "avatarUrl": "https://media.warera.io/avatars/mu/mu-6b10e567e1900a30ca1395f2-1796270805734-5d4z8mdw-static.gif",
+              "lastAnnouncementAt": "2026-12-03T11:42:37.032Z"
+            },
+            {
+              "_id": "6b10c52648a1d66b486802e2",
+              "user": "698937b12fb0bdcb912b7318",
+              "region": "6873d11894e6b3b7989a4d11",
+              "country": "6873d0ea1758b40e712b5f3a",
+              "name": "Booty Plunderers",
+              "members": [
+                "698937b12fb0bdcb912b7318",
+                "6989a84e987cdc4ed9059d35",
+                "69895869ad2758110fe4ef11"
+              ],
+              "roles": {
+                "managers": [
+                  "698937b12fb0bdcb912b7318"
+                ],
+                "commanders": [
+                  "698937b12fb0bdcb912b7318",
+                  "6989a84e987cdc4ed9059d35",
+                  "69895869ad2758110fe4ef11"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-12-03T01:25:58.614Z",
+              "updatedAt": "2026-12-04T12:01:35.537Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "headquarters": 4,
+                "dormitories": 2
+              },
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 388224,
+                  "rank": 946,
+                  "tier": "bronze"
+                },
+                "muDamages": {
+                  "value": 388224,
+                  "rank": 1585,
+                  "tier": "bronze"
+                },
+                "muTerrain": {
+                  "value": 21,
+                  "rank": 1484,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 2043.435,
+                  "rank": 407,
+                  "tier": "gold"
+                },
+                "muBounty": {
+                  "value": 4.243794999999999,
+                  "rank": 1624,
+                  "tier": "bronze"
+                }
+              },
+              "avatarUrl": "https://media.warera.io/avatars/mu/mu-6b10c52648a1d66b486802e2-1796275407716-9hszol91.png"
+            },
+            {
+              "_id": "6b1095c3750d493b41953db0",
+              "user": "6afefa2c8944855217fb0007",
+              "region": "683ddd3f36dbc90b780475b6",
+              "country": "683ddd2c24b5a2e114af1612",
+              "name": "Black wolves",
+              "members": [
+                "6afefa2c8944855217fb0007"
+              ],
+              "roles": {
+                "managers": [
+                  "6afefa2c8944855217fb0007"
+                ],
+                "commanders": [
+                  "6afefa2c8944855217fb0007"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-12-02T22:03:47.062Z",
+              "updatedAt": "2026-12-04T12:01:35.556Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 1
+              },
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 96811,
+                  "rank": 1039,
+                  "tier": "bronze"
+                },
+                "muDamages": {
+                  "value": 96811,
+                  "rank": 1725,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 0,
+                  "rank": 1832,
+                  "tier": "bronze"
+                },
+                "muBounty": {
+                  "value": 3.017915,
+                  "rank": 1647,
+                  "tier": "bronze"
+                }
+              }
+            },
+            {
+              "_id": "6b109528fc3b965cea2d458c",
+              "user": "6af7582b46a24ac3d3c1ffff",
+              "region": "683ddd3f36dbc90b780475a7",
+              "country": "683ddd2c24b5a2e114af1612",
+              "name": "G.I.S",
+              "members": [
+                "6af7582b46a24ac3d3c1ffff"
+              ],
+              "roles": {
+                "managers": [
+                  "6af7582b46a24ac3d3c1ffff"
+                ],
+                "commanders": [
+                  "6af7582b46a24ac3d3c1ffff"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-12-02T22:01:12.084Z",
+              "updatedAt": "2026-12-04T12:01:35.569Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 1
+              },
+              "typeLockedUntil": "2026-12-09T22:02:10.129Z",
+              "lastAnnouncementAt": "2026-12-02T22:03:53.894Z",
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 35041,
+                  "rank": 1092,
+                  "tier": "bronze"
+                },
+                "muDamages": {
+                  "value": 35041,
+                  "rank": 1779,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 25,
+                  "rank": 1629,
+                  "tier": "bronze"
+                },
+                "muBounty": {
+                  "value": 0.35089499999999996,
+                  "rank": 1772,
+                  "tier": "bronze"
+                }
+              }
+            },
+            {
+              "_id": "6b1062afb5a4d84703724875",
+              "user": "6829380107c3bd8a261d82d9",
+              "region": "6813b7079403bc4170a5d885",
+              "country": "6813b6d546e731854c7ac81d",
+              "name": "Babypon",
+              "members": [],
+              "roles": {
+                "managers": [
+                  "6829380107c3bd8a261d82d9"
+                ],
+                "commanders": []
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-12-02T18:25:51.014Z",
+              "updatedAt": "2026-12-04T12:01:35.745Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 1
+              },
+              "avatarUrl": "https://media.warera.io/avatars/mu/mu-6b1062afb5a4d84703724875-1796236023178-5yg8h1tw.png",
+              "type": "privateMercenary",
+              "rankings": {
+                "muWealth": {
+                  "value": 0,
+                  "rank": 1832,
+                  "tier": "bronze"
+                }
+              }
+            },
+            {
+              "_id": "6b1052954fd544f6a5ee1821",
+              "user": "6a671f7ab13243762952232a",
+              "region": "6813b7079403bc4170a5d86d",
+              "country": "6813b6d446e731854c7ac80e",
+              "name": "Ko_bo, nek_dodzu!",
+              "members": [],
+              "roles": {
+                "managers": [
+                  "6a671f7ab13243762952232a"
+                ],
+                "commanders": []
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-12-02T17:17:09.660Z",
+              "updatedAt": "2026-12-04T12:01:35.584Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 1
+              },
+              "avatarUrl": "https://media.warera.io/avatars/mu/mu-6b1052954fd544f6a5ee1821-1796232115957-ohelkc6i.jpg",
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 3191,
+                  "rank": 1169,
+                  "tier": "bronze"
+                },
+                "muDamages": {
+                  "value": 3191,
+                  "rank": 1851,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 0,
+                  "rank": 1832,
+                  "tier": "bronze"
+                },
+                "muBounty": {
+                  "value": 0.026699999999999998,
+                  "rank": 1829,
+                  "tier": "bronze"
+                }
+              }
+            },
+            {
+              "_id": "6b1043033bdefb1b8968215e",
+              "user": "6afb2ce56df12ec193b96687",
+              "region": "696a81f5882256e1db118214",
+              "country": "6813b6d546e731854c7ac84b",
+              "name": "S.S.I",
+              "members": [
+                "6afb2ce56df12ec193b96687",
+                "6b0fb622381480b8919a3c90",
+                "6afa4d6de2461976462e1e31",
+                "6b01636dde325a72799fbd91",
+                "6aff21a6d2d45f9e01122ce7",
+                "6b0369e9ba190cadecc3db64",
+                "6aff70cccd148eb72785fb1f",
+                "6af8018591d1632032f299cb",
+                "6aff74e4ab92b66734ef06e9",
+                "6aff4a692167ad5e7e83c86d"
+              ],
+              "roles": {
+                "managers": [
+                  "6afb2ce56df12ec193b96687"
+                ],
+                "commanders": [
+                  "6afb2ce56df12ec193b96687"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-12-02T16:10:43.186Z",
+              "updatedAt": "2026-12-04T12:01:35.546Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 2
+              },
+              "avatarUrl": "https://media.warera.io/avatars/mu/mu-6b1043033bdefb1b8968215e-1796228008166-ruratkc6.jpg",
+              "lastAnnouncementAt": "2026-12-04T08:54:21.744Z",
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 211403,
+                  "rank": 992,
+                  "tier": "bronze"
+                },
+                "muDamages": {
+                  "value": 211403,
+                  "rank": 1657,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 692.37,
+                  "rank": 786,
+                  "tier": "gold"
+                },
+                "muBounty": {
+                  "value": 0.26334,
+                  "rank": 1787,
+                  "tier": "bronze"
+                }
+              },
+              "type": "privateMercenary"
+            },
+            {
+              "_id": "6b103abc82115990c73631ec",
+              "user": "6b004585942dc44cc5027a3d",
+              "region": "6813b7099403bc4170a5d987",
+              "country": "6813b6d546e731854c7ac84b",
+              "name": "Viking 19",
+              "members": [
+                "6b004585942dc44cc5027a3d",
+                "6af8a7202921e300ca112604",
+                "6b0ac489c1e5122647c2d742",
+                "6b0b0197c1e5122647145c98",
+                "6b0d39a3c1e51226477ffa3f"
+              ],
+              "roles": {
+                "managers": [
+                  "6b004585942dc44cc5027a3d"
+                ],
+                "commanders": [
+                  "6b004585942dc44cc5027a3d",
+                  "6af8a7202921e300ca112604"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-12-02T15:35:24.676Z",
+              "updatedAt": "2026-12-04T12:01:35.545Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 1
+              },
+              "lastAnnouncementAt": "2026-12-02T15:57:16.143Z",
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 231239,
+                  "rank": 985,
+                  "tier": "bronze"
+                },
+                "muDamages": {
+                  "value": 231239,
+                  "rank": 1645,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 23.483,
+                  "rank": 1639,
+                  "tier": "bronze"
+                },
+                "muBounty": {
+                  "value": 1.0859750000000001,
+                  "rank": 1725,
+                  "tier": "bronze"
+                }
+              }
+            },
+            {
+              "_id": "6b1033dce21389ad95cce367",
+              "user": "6b0290972eea835530cf7ec5",
+              "region": "6813b7099403bc4170a5d984",
+              "country": "6813b6d546e731854c7ac84b",
+              "name": "T.R.N",
+              "members": [
+                "6b0290972eea835530cf7ec5",
+                "6b018bac043e21f5ded3cc97",
+                "6b04187e5a76f926e6e0bc4b",
+                "6b0c1729d20c8279a7dd9381",
+                "6b05cc201a689016bd0d5f50"
+              ],
+              "roles": {
+                "managers": [
+                  "6b0290972eea835530cf7ec5"
+                ],
+                "commanders": [
+                  "6b0290972eea835530cf7ec5",
+                  "6b018bac043e21f5ded3cc97"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-12-02T15:06:04.179Z",
+              "updatedAt": "2026-12-04T12:01:35.548Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 1
+              },
+              "avatarUrl": "https://media.warera.io/avatars/mu/mu-6b1033dce21389ad95cce367-1796225762158-wz32v682.png",
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 191255,
+                  "rank": 1002,
+                  "tier": "bronze"
+                },
+                "muDamages": {
+                  "value": 191255,
+                  "rank": 1666,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 52.051,
+                  "rank": 1509,
+                  "tier": "bronze"
+                },
+                "muBounty": {
+                  "value": 1.8552250000000001,
+                  "rank": 1687,
+                  "tier": "bronze"
+                }
+              },
+              "lastAnnouncementAt": "2026-12-03T11:42:22.795Z",
+              "typeLockedUntil": "2026-12-09T18:19:01.162Z"
+            },
+            {
+              "_id": "6b10302cf387aeacf5210e93",
+              "user": "6a74ffc5ca2791a4ddd8f734",
+              "region": "683ddd3f36dbc90b78047565",
+              "country": "683ddd2c24b5a2e114af1606",
+              "name": "Northern Forces",
+              "members": [
+                "6b0eb8cfa5f85d6c71758010",
+                "6b0e7c30381480b8915c7312",
+                "6ae51cf8826e9066c84e738b",
+                "6b034ee12c03459f27c11053",
+                "6b10037736aac0595b5c4efd",
+                "6b103032c4841f9268c8e772",
+                "6b1006a419b8feef66f8ab7f",
+                "6af8283bb10b5a3cf929b1ab",
+                "6b107f20e1900a30caa22f6c",
+                "6b10735b439b258d0e5a3c17"
+              ],
+              "roles": {
+                "managers": [
+                  "6a74ffc5ca2791a4ddd8f734"
+                ],
+                "commanders": []
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-12-02T14:50:20.089Z",
+              "updatedAt": "2026-12-04T12:01:35.532Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 2
+              },
+              "lastAnnouncementAt": "2026-12-03T01:23:47.383Z",
+              "avatarUrl": "https://media.warera.io/avatars/mu/mu-6b10302cf387aeacf5210e93-1796223479062-jy8sgysk.jpg",
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 517982,
+                  "rank": 919,
+                  "tier": "bronze"
+                },
+                "muDamages": {
+                  "value": 517982,
+                  "rank": 1554,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 90.88599999999997,
+                  "rank": 1413,
+                  "tier": "bronze"
+                },
+                "muBounty": {
+                  "value": 10.68113,
+                  "rank": 1528,
+                  "tier": "bronze"
+                }
+              },
+              "typeLockedUntil": "2026-12-09T15:38:37.497Z"
+            },
+            {
+              "_id": "6b0ff378f31293f72ef3b2ba",
+              "user": "6aaed187ea276de820266efa",
+              "region": "6813b70d9403bc4170a5dba6",
+              "country": "6813b6d546e731854c7ac8da",
+              "name": "PM ARMY",
+              "members": [
+                "6aaed187ea276de820266efa"
+              ],
+              "roles": {
+                "managers": [
+                  "6aaed187ea276de820266efa"
+                ],
+                "commanders": [
+                  "6aaed187ea276de820266efa"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-12-02T10:31:20.939Z",
+              "updatedAt": "2026-12-04T12:01:35.745Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 1
+              },
+              "rankings": {
+                "muWealth": {
+                  "value": 0,
+                  "rank": 1832,
+                  "tier": "bronze"
+                }
+              }
+            },
+            {
+              "_id": "6b0fd3075f1fb64c9f5cd607",
+              "user": "68a8f9e78a3b57cc956ca1b9",
+              "region": "6813b7049403bc4170a5d705",
+              "country": "6813b6d446e731854c7ac7aa",
+              "name": "Ordo Solis Obscuri",
+              "members": [
+                "68a8f9e78a3b57cc956ca1b9"
+              ],
+              "roles": {
+                "managers": [
+                  "68a8f9e78a3b57cc956ca1b9"
+                ],
+                "commanders": [
+                  "68a8f9e78a3b57cc956ca1b9"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-12-02T08:12:55.823Z",
+              "updatedAt": "2026-12-04T12:01:35.571Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 5
+              },
+              "avatarUrl": "https://media.warera.io/avatars/mu/mu-6b0fd3075f1fb64c9f5cd607-1796200415052-47txhadd.webp",
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 28875,
+                  "rank": 1100,
+                  "tier": "bronze"
+                },
+                "muDamages": {
+                  "value": 28875,
+                  "rank": 1790,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 117.22000000000025,
+                  "rank": 1345,
+                  "tier": "bronze"
+                },
+                "muBounty": {
+                  "value": 0.29806499999999997,
+                  "rank": 1780,
+                  "tier": "bronze"
+                }
+              }
+            },
+            {
+              "_id": "6b0fc1741aceceadfd7958e6",
+              "user": "6aff357ee2f19dfe4032db96",
+              "region": "6813b7099403bc4170a5d987",
+              "country": "6813b6d546e731854c7ac84b",
+              "name": "D. R. S",
+              "members": [
+                "6aff357ee2f19dfe4032db96",
+                "6b084890e75420ad87264070",
+                "6ab8d337331c7ae044a56aa0",
+                "6afe2a0f8f4e57fe74271f08",
+                "6af71bcc5659fba890971663",
+                "6b0216467dbe9fd109f30a8e",
+                "6b06ad9605ab06ed5f7b40ce",
+                "6afa527306ae551859c4cb36",
+                "6af8250006ae551859252c8d"
+              ],
+              "roles": {
+                "managers": [
+                  "6aff357ee2f19dfe4032db96"
+                ],
+                "commanders": [
+                  "6aff357ee2f19dfe4032db96"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-12-02T06:57:56.007Z",
+              "updatedAt": "2026-12-04T12:01:35.544Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 2
+              },
+              "avatarUrl": "https://media.warera.io/avatars/mu/mu-6b0fc1741aceceadfd7958e6-1796194728978-meutp9jq.jpg",
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 250831,
+                  "rank": 982,
+                  "tier": "bronze"
+                },
+                "muDamages": {
+                  "value": 250831,
+                  "rank": 1638,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 61.24700000000001,
+                  "rank": 1484,
+                  "tier": "bronze"
+                },
+                "muBounty": {
+                  "value": 1.6419442000000002,
+                  "rank": 1703,
+                  "tier": "bronze"
+                }
+              },
+              "lastAnnouncementAt": "2026-12-02T07:32:01.896Z"
+            },
+            {
+              "_id": "6b0f9b3e877eb6f11e9b5968",
+              "user": "6b0064b9de325a7279aa95f1",
+              "region": "6813b7099403bc4170a5d98a",
+              "country": "6813b6d546e731854c7ac84b",
+              "name": "My new military unit",
+              "members": [],
+              "roles": {
+                "managers": [
+                  "6b0064b9de325a7279aa95f1"
+                ],
+                "commanders": []
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-12-02T04:14:54.456Z",
+              "updatedAt": "2026-12-04T12:01:35.745Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 1
+              },
+              "rankings": {
+                "muWealth": {
+                  "value": 0,
+                  "rank": 1832,
+                  "tier": "bronze"
+                }
+              }
+            },
+            {
+              "_id": "6b0f6c4ca5f85d6c71435651",
+              "user": "69fcdef235bf031c8cfc8606",
+              "region": "6813b7059403bc4170a5d75f",
+              "country": "6813b6d446e731854c7ac7b8",
+              "name": "KOBRA",
+              "members": [
+                "69fcdef235bf031c8cfc8606"
+              ],
+              "roles": {
+                "managers": [
+                  "69fcdef235bf031c8cfc8606"
+                ],
+                "commanders": [
+                  "69fcdef235bf031c8cfc8606"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-12-02T00:54:36.850Z",
+              "updatedAt": "2026-12-04T12:01:35.537Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 1
+              },
+              "avatarUrl": "https://media.warera.io/avatars/mu/mu-6b0f6c4ca5f85d6c71435651-1796173010171-ehzq1em8.jpg",
+              "lastAnnouncementAt": "2026-12-02T00:59:05.553Z",
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 385168,
+                  "rank": 947,
+                  "tier": "bronze"
+                },
+                "muDamages": {
+                  "value": 385168,
+                  "rank": 1586,
+                  "tier": "bronze"
+                },
+                "muTerrain": {
+                  "value": 7,
+                  "rank": 1568,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 1.5,
+                  "rank": 1778,
+                  "tier": "bronze"
+                },
+                "muBounty": {
+                  "value": 2.57028,
+                  "rank": 1664,
+                  "tier": "bronze"
+                }
+              }
+            },
+            {
+              "_id": "6b0f6b91033f25f2169d60ce",
+              "user": "6af79d7453198741881202e7",
+              "region": "696a81f5882256e1db118218",
+              "country": "6813b6d546e731854c7ac84b",
+              "name": "DZ-00 Sovereign",
+              "members": [
+                "6af79d7453198741881202e7",
+                "6b0dd5857c069878fc351902",
+                "6b1066cf9e1f79e0e793b21e",
+                "6b0df771c4841f926897a641",
+                "6b1000652c2a0baba429a8a1"
+              ],
+              "roles": {
+                "managers": [
+                  "6af79d7453198741881202e7"
+                ],
+                "commanders": [
+                  "6af79d7453198741881202e7"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-12-02T00:51:29.990Z",
+              "updatedAt": "2026-12-04T12:01:35.554Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 1
+              },
+              "avatarUrl": "https://media.warera.io/avatars/mu/mu-6b0f6b91033f25f2169d60ce-1796172727155-w82c70di.png",
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 122533,
+                  "rank": 1025,
+                  "tier": "bronze"
+                },
+                "muDamages": {
+                  "value": 122533,
+                  "rank": 1706,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 86.26,
+                  "rank": 1422,
+                  "tier": "bronze"
+                },
+                "muBounty": {
+                  "value": 0.562826,
+                  "rank": 1756,
+                  "tier": "bronze"
+                }
+              },
+              "lastAnnouncementAt": "2026-12-02T19:06:02.286Z"
+            },
+            {
+              "_id": "6b0f6a02a5f85d6c714163ed",
+              "user": "6b008031faea6fc090a5ac89",
+              "region": "6813b7099403bc4170a5d98a",
+              "country": "6813b6d546e731854c7ac84b",
+              "name": "D.C.S.A.dz",
+              "members": [
+                "6b008031faea6fc090a5ac89",
+                "6afeb99f9273783eb2bf1516",
+                "6b0fdf3bacb393431f3c593c",
+                "6b0fc6056cea9a7020c95b52",
+                "6b03399ecaf9b2e4975630bc"
+              ],
+              "roles": {
+                "managers": [
+                  "6b008031faea6fc090a5ac89"
+                ],
+                "commanders": [
+                  "6b008031faea6fc090a5ac89",
+                  "6afeb99f9273783eb2bf1516",
+                  "6b0fc6056cea9a7020c95b52",
+                  "6b03399ecaf9b2e4975630bc"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-12-02T00:44:50.218Z",
+              "updatedAt": "2026-12-04T12:01:35.559Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 1
+              },
+              "lastAnnouncementAt": "2026-12-03T23:32:50.813Z",
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 74662,
+                  "rank": 1053,
+                  "tier": "bronze"
+                },
+                "muDamages": {
+                  "value": 74662,
+                  "rank": 1739,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 146,
+                  "rank": 1284,
+                  "tier": "bronze"
+                },
+                "muBounty": {
+                  "value": 0.09736000000000002,
+                  "rank": 1808,
+                  "tier": "bronze"
+                }
+              },
+              "typeLockedUntil": "2026-12-10T01:22:14.460Z"
+            },
+            {
+              "_id": "6b0f66a7381480b891584555",
+              "user": "6afeef7be7b6a922d9e81f19",
+              "region": "696a81f5882256e1db118216",
+              "country": "6813b6d546e731854c7ac84b",
+              "name": "Seventh Shadow Unit",
+              "members": [
+                "6afeef7be7b6a922d9e81f19",
+                "6b0f1b8f889bc3638d2735c9",
+                "6b0f67ca49258bccdce35565",
+                "6afd296db904d3b7511df195",
+                "6b0db76d04195e3a6e8983e6",
+                "6b05a9debb29c8276fda99ac",
+                "6afdfd2da4ce513f3b95af9b",
+                "6b0e0b3a9f7e765e3a3ec36f",
+                "6b0f6bfbf1786fadd0b07670",
+                "6aff958eb42104f689d8e097",
+                "6b03520df14c142c6382a739",
+                "6af8c10cdb8f6e69bd3dab74",
+                "6ac51ed6d3120522d07e7944",
+                "6b112ba825992df12f460ec7",
+                "6b0f54f04b691b9510946125"
+              ],
+              "roles": {
+                "managers": [
+                  "6afeef7be7b6a922d9e81f19"
+                ],
+                "commanders": [
+                  "6afeef7be7b6a922d9e81f19",
+                  "6afd296db904d3b7511df195",
+                  "6b0f1b8f889bc3638d2735c9",
+                  "6b05a9debb29c8276fda99ac"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-12-02T00:30:31.804Z",
+              "updatedAt": "2026-12-04T12:01:35.535Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 3
+              },
+              "avatarUrl": "https://media.warera.io/avatars/mu/mu-6b0f66a7381480b891584555-1796171573554-7s2c0nef.png",
+              "lastAnnouncementAt": "2026-12-03T10:30:54.646Z",
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 435354,
+                  "rank": 935,
+                  "tier": "bronze"
+                },
+                "muDamages": {
+                  "value": 435354,
+                  "rank": 1574,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 173.53700000000003,
+                  "rank": 1227,
+                  "tier": "bronze"
+                },
+                "muBounty": {
+                  "value": 3.51699,
+                  "rank": 1636,
+                  "tier": "bronze"
+                }
+              }
+            },
+            {
+              "_id": "6b0f65e0efde59bafc126e7b",
+              "user": "6a75a964ca2791a4dd32de2b",
+              "region": "6813b7039403bc4170a5d6a5",
+              "country": "6813b6d446e731854c7ac79e",
+              "name": "Genius Society",
+              "members": [],
+              "roles": {
+                "managers": [
+                  "6a75a964ca2791a4dd32de2b"
+                ],
+                "commanders": []
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-12-02T00:27:12.922Z",
+              "updatedAt": "2026-12-04T12:01:35.745Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 1
+              },
+              "avatarUrl": "https://media.warera.io/avatars/mu/mu-6b0f65e0efde59bafc126e7b-1796223645518-1uxljuz5.png",
+              "rankings": {
+                "muWealth": {
+                  "value": 0,
+                  "rank": 1832,
+                  "tier": "bronze"
+                }
+              }
+            },
+            {
+              "_id": "6b0f53d4c9823c8d086efea0",
+              "user": "6af2e5ad9d8f23100bb24e19",
+              "region": "6813b7099403bc4170a5d963",
+              "country": "6813b6d546e731854c7ac845",
+              "name": "My new military unit",
+              "members": [],
+              "roles": {
+                "managers": [
+                  "6af2e5ad9d8f23100bb24e19"
+                ],
+                "commanders": []
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-12-01T23:10:12.886Z",
+              "updatedAt": "2026-12-04T12:01:35.745Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 1
+              },
+              "rankings": {
+                "muWealth": {
+                  "value": 0,
+                  "rank": 1832,
+                  "tier": "bronze"
+                }
+              }
+            },
+            {
+              "_id": "6b0f304e9f7e765e3a69180e",
+              "user": "696d6938974d33388a086f6c",
+              "region": "6813b7089403bc4170a5d92d",
+              "country": "6813b6d546e731854c7ac838",
+              "name": "RI 3 Corrales",
+              "members": [
+                "696d6938974d33388a086f6c",
+                "6b0f0676681f5b5ea3de9abd",
+                "6b0ed3cf4b691b9510f151a1",
+                "6b0ee5dcfcf8a6052103dce2",
+                "6b0eb1d53c2025b389ef9fc5",
+                "6b0e38943c2025b38988d3ff",
+                "6b0f844898b531545a0da6dd",
+                "6b0e509c49258bccdcaa8517",
+                "6b0e4391681f5b5ea30fd4fb",
+                "6b0ebdf419b8feef66ac5d3d",
+                "6b0ffd4598b531545a81cda5",
+                "6b0f68dd5f1fb64c9fffc887",
+                "6b0f45d741e8c4bd19c6d585",
+                "681a3b904c586e01fbd284a1",
+                "6b0eadea36aac0595be7fa0c",
+                "6b0f6f385507b7ba224f69ca",
+                "6b0f1eedc4841f9268c3b633",
+                "6b0eb82898b531545a177964",
+                "6b0e1dacf2592f0b1c6f7789",
+                "6b0ebe1e381480b891918400",
+                "6b10a3c2a8c6cf8e2e1a0408",
+                "6b100920681f5b5ea3e7c462",
+                "6b104bd41f7141399579b3f7",
+                "6b1018a23069c2c820608e34",
+                "6b0f32755507b7ba220df18c"
+              ],
+              "roles": {
+                "managers": [
+                  "696d6938974d33388a086f6c"
+                ],
+                "commanders": [
+                  "696d6938974d33388a086f6c"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-12-01T20:38:38.691Z",
+              "updatedAt": "2026-12-04T12:01:35.542Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 5
+              },
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 296410,
+                  "rank": 969,
+                  "tier": "bronze"
+                },
+                "muDamages": {
+                  "value": 296468,
+                  "rank": 1619,
+                  "tier": "bronze"
+                },
+                "muTerrain": {
+                  "value": 4,
+                  "rank": 1609,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 284.1999999999999,
+                  "rank": 1079,
+                  "tier": "silver"
+                },
+                "muBounty": {
+                  "value": 3.373291,
+                  "rank": 1639,
+                  "tier": "bronze"
+                }
+              }
+            },
+            {
+              "_id": "6b0f1f8bc8a78d3cdefddf55",
+              "user": "6afad85f6c27fac96964a0c9",
+              "region": "6813b7099403bc4170a5d98a",
+              "country": "6813b6d546e731854c7ac84b",
+              "name": "D.S.S",
+              "members": [
+                "6afad85f6c27fac96964a0c9",
+                "6af7458120a9a4755b3a2b42",
+                "6b00b645edc346de82fa1378",
+                "6afeb5c9cea8d4a0426bbaa8",
+                "6afa6559b865e0bd96f4f88a",
+                "6af7aa17b865e0bd96f796fd",
+                "6aff8553ab92b6673401a045",
+                "6b013df4ff081513933c0433",
+                "6b031702162b8d1d89551c65"
+              ],
+              "roles": {
+                "managers": [
+                  "6afad85f6c27fac96964a0c9"
+                ],
+                "commanders": [
+                  "6afad85f6c27fac96964a0c9",
+                  "6af7458120a9a4755b3a2b42",
+                  "6af7aa17b865e0bd96f796fd"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-12-01T19:27:07.154Z",
+              "updatedAt": "2026-12-04T12:01:35.515Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 3
+              },
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 1018724,
+                  "rank": 839,
+                  "tier": "bronze"
+                },
+                "muDamages": {
+                  "value": 1018724,
+                  "rank": 1477,
+                  "tier": "bronze"
+                },
+                "muTerrain": {
+                  "value": 9,
+                  "rank": 1546,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 36.28499999999998,
+                  "rank": 1578,
+                  "tier": "bronze"
+                },
+                "muBounty": {
+                  "value": 5.967347999999999,
+                  "rank": 1595,
+                  "tier": "bronze"
+                }
+              },
+              "lastAnnouncementAt": "2026-12-04T04:53:17.270Z",
+              "avatarUrl": "https://media.warera.io/avatars/mu/mu-6b0f1f8bc8a78d3cdefddf55-1796164470700-6qd8dlsv.png"
+            },
+            {
+              "_id": "6b0f19e104dc2034c030a03e",
+              "user": "69d6d337a1e4c17ed7711bc5",
+              "region": "6813b7099403bc4170a5d969",
+              "country": "6813b6d546e731854c7ac845",
+              "name": "Golden Eagles",
+              "members": [
+                "69d6d337a1e4c17ed7711bc5"
+              ],
+              "roles": {
+                "managers": [
+                  "69d6d337a1e4c17ed7711bc5"
+                ],
+                "commanders": [
+                  "69d6d337a1e4c17ed7711bc5"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-12-01T19:02:57.602Z",
+              "updatedAt": "2026-12-04T12:01:35.498Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 1
+              },
+              "avatarUrl": "https://media.warera.io/avatars/mu/mu-6b0f19e104dc2034c030a03e-1796151950217-mc9qisjk.png",
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 1852342,
+                  "rank": 760,
+                  "tier": "bronze"
+                },
+                "muDamages": {
+                  "value": 1852342,
+                  "rank": 1386,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 72.74000000000001,
+                  "rank": 1455,
+                  "tier": "bronze"
+                },
+                "muBounty": {
+                  "value": 6.0447750000000005,
+                  "rank": 1593,
+                  "tier": "bronze"
+                }
+              },
+              "type": "privateMercenary"
+            },
+            {
+              "_id": "6b0f17507eac0393c0d5097a",
+              "user": "6b004f8751fa731018ebea7e",
+              "region": "6813b7049403bc4170a5d705",
+              "country": "6813b6d446e731854c7ac7aa",
+              "name": "My new military unit",
+              "members": [
+                "6b004f8751fa731018ebea7e"
+              ],
+              "roles": {
+                "managers": [
+                  "6b004f8751fa731018ebea7e"
+                ],
+                "commanders": [
+                  "6b004f8751fa731018ebea7e"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-12-01T18:52:00.922Z",
+              "updatedAt": "2026-12-04T12:01:35.567Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 1
+              },
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 46462,
+                  "rank": 1079,
+                  "tier": "bronze"
+                },
+                "muDamages": {
+                  "value": 46462,
+                  "rank": 1760,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 123.81400000000002,
+                  "rank": 1329,
+                  "tier": "bronze"
+                },
+                "muBounty": {
+                  "value": 0.09425380000000001,
+                  "rank": 1810,
+                  "tier": "bronze"
+                }
+              },
+              "type": "privateMercenary"
+            },
+            {
+              "_id": "6b0f1388c75cc825625a1719",
+              "user": "6a6b5253afc53116139821b5",
+              "region": "6813b7099403bc4170a5d990",
+              "country": "6813b6d546e731854c7ac84e",
+              "name": "USGN",
+              "members": [
+                "6a6b5253afc53116139821b5"
+              ],
+              "roles": {
+                "managers": [
+                  "6a6b5253afc53116139821b5"
+                ],
+                "commanders": [
+                  "6a6b5253afc53116139821b5"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-12-01T18:35:52.513Z",
+              "updatedAt": "2026-12-04T12:01:35.559Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 3
+              },
+              "avatarUrl": "https://media.warera.io/avatars/mu/mu-6b0f1388c75cc825625a1719-1796150411710-bu9tzyho.jpg",
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 75463,
+                  "rank": 1052,
+                  "tier": "bronze"
+                },
+                "muDamages": {
+                  "value": 75463,
+                  "rank": 1737,
+                  "tier": "bronze"
+                },
+                "muTerrain": {
+                  "value": 3,
+                  "rank": 1629,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 0.4399999999999977,
+                  "rank": 1801,
+                  "tier": "bronze"
+                },
+                "muBounty": {
+                  "value": 1.10968,
+                  "rank": 1724,
+                  "tier": "bronze"
+                }
+              },
+              "typeLockedUntil": "2026-12-09T21:02:34.769Z"
+            },
+            {
+              "_id": "6b0f0d2c7aa345b7e73c9776",
+              "user": "6ae7f76c980edd6b703bd1de",
+              "region": "6813b7099403bc4170a5d981",
+              "country": "6813b6d546e731854c7ac84b",
+              "name": "FBI",
+              "members": [
+                "6ae7f76c980edd6b703bd1de",
+                "6b0d28172d574a921a7e883b",
+                "6b0c73c96b383d39f76e7266",
+                "6aff843b229a6879e30f1765"
+              ],
+              "roles": {
+                "managers": [
+                  "6ae7f76c980edd6b703bd1de"
+                ],
+                "commanders": [
+                  "6ae7f76c980edd6b703bd1de"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-12-01T18:08:44.596Z",
+              "updatedAt": "2026-12-04T12:01:35.548Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 1
+              },
+              "lastAnnouncementAt": "2026-12-01T18:09:13.685Z",
+              "avatarUrl": "https://media.warera.io/avatars/mu/mu-6b0f0d2c7aa345b7e73c9776-1796148758565-9tk7ei5m.png",
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 205598,
+                  "rank": 999,
+                  "tier": "bronze"
+                },
+                "muDamages": {
+                  "value": 205598,
+                  "rank": 1660,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 0.15200000000000102,
+                  "rank": 1810,
+                  "tier": "bronze"
+                },
+                "muBounty": {
+                  "value": 1.79146,
+                  "rank": 1691,
+                  "tier": "bronze"
+                }
+              }
+            },
+            {
+              "_id": "6b0f0b3c1aceceadfd3366bf",
+              "user": "6813b772efecdf9bab196dd7",
+              "region": "6813b7089403bc4170a5d92a",
+              "country": "6813b6d546e731854c7ac838",
+              "name": "RI14 Cerro Cora",
+              "members": [
+                "6b0e30f4c4841f9268d163f4",
+                "6b0ed5296cea9a7020ce893e",
+                "6b0e3748381480b8911e80ed",
+                "6b0e4af5c4841f9268e71eb2",
+                "6b0e361e2ccf1d2b3fea5a07",
+                "6b0ec906505feb49e527ace7",
+                "6b0efcaec4841f926892c6f5",
+                "6b0e56b1efde59bafcf3b087",
+                "6b0ebb9f49258bccdc160488",
+                "6b0ebfa536aac0595bfad528",
+                "6b0ec770f2592f0b1c14527d",
+                "6b0f189119b8feef660dabc1",
+                "6b0ea15e2ccf1d2b3f4fb456",
+                "6b0e208c2ccf1d2b3fda4f20",
+                "6b0e382e3069c2c82063dc7b",
+                "6b0eadbdf5a862659eef47c7",
+                "6b0e2ed9bb0c68dc7e33f6c5",
+                "6b0ec95541e8c4bd19285473",
+                "6b0f27f0381480b89106d375",
+                "6b0e11f836aac0595b421819",
+                "6b0dfd9fc75cc82562dd7aaf",
+                "6b0e40626cea9a70203daa21",
+                "6b0e59f52ccf1d2b3f0aa3ad",
+                "6b105700abb2cddf1ca91a28"
+              ],
+              "roles": {
+                "managers": [
+                  "6813b772efecdf9bab196dd7"
+                ],
+                "commanders": [
+                  "6b0e56b1efde59bafcf3b087"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-12-01T18:00:28.876Z",
+              "updatedAt": "2026-12-04T12:01:35.525Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 5
+              },
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 666985,
+                  "rank": 887,
+                  "tier": "bronze"
+                },
+                "muDamages": {
+                  "value": 666985,
+                  "rank": 1534,
+                  "tier": "bronze"
+                },
+                "muTerrain": {
+                  "value": 7,
+                  "rank": 1568,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 612.957,
+                  "rank": 837,
+                  "tier": "silver"
+                },
+                "muBounty": {
+                  "value": 7.82355,
+                  "rank": 1555,
+                  "tier": "bronze"
+                }
+              }
+            },
+            {
+              "_id": "6b0ef322f387aeacf5897900",
+              "user": "6af7adae90a4ba7c6e1c7bee",
+              "region": "6813b7099403bc4170a5d984",
+              "country": "6813b6d546e731854c7ac84b",
+              "name": "My new military unit",
+              "members": [
+                "6af7adae90a4ba7c6e1c7bee",
+                "6b0ece246cea9a7020c52663",
+                "6b083e84ac7828c9bdce837e",
+                "6b0f0a937c069878fc6625fa",
+                "6afa6f5c51d544958144aecb",
+                "6b082225c1ddddfedc634ac7",
+                "6b0de2a92ccf1d2b3f9ab989",
+                "6b0edb212c2a0baba4dca498",
+                "6b0d7747bc441c41a2297094",
+                "6b0e7c42acb393431fc64ddc",
+                "6b11417204df21e3fc047d69",
+                "6b0dd76d681f5b5ea39a1d89",
+                "6b0c4b69e84aaf348d93ebad",
+                "6b05b3765ece4f7f9d4d6c1b",
+                "6b120117f1a7b6a0c4464134"
+              ],
+              "roles": {
+                "managers": [
+                  "6af7adae90a4ba7c6e1c7bee"
+                ],
+                "commanders": [
+                  "6af7adae90a4ba7c6e1c7bee",
+                  "6b0ece246cea9a7020c52663",
+                  "6afa6f5c51d544958144aecb",
+                  "6b083e84ac7828c9bdce837e",
+                  "6b0f0a937c069878fc6625fa"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": -4.052448,
+              "createdAt": "2026-12-01T16:17:38.054Z",
+              "updatedAt": "2026-12-04T12:01:35.537Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 3
+              },
+              "lastAnnouncementAt": "2026-12-01T20:09:05.672Z",
+              "typeLockedUntil": "2026-12-08T16:37:21.121Z",
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 388430,
+                  "rank": 945,
+                  "tier": "bronze"
+                },
+                "muDamages": {
+                  "value": 388430,
+                  "rank": 1584,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 218.1539999999999,
+                  "rank": 1168,
+                  "tier": "silver"
+                },
+                "muBounty": {
+                  "value": 2.444705,
+                  "rank": 1668,
+                  "tier": "bronze"
+                },
+                "muReputation": {
+                  "value": -4.052448,
+                  "rank": 779,
+                  "tier": "bronze"
+                }
+              },
+              "lastReputationBuyAt": "2026-12-02T15:04:36.133Z",
+              "avatarUrl": "https://media.warera.io/avatars/mu/mu-6b0ef322f387aeacf5897900-1796382902539-itihzodr.jpg"
+            },
+            {
+              "_id": "6b0ed88cc8a78d3cded0b186",
+              "user": "6a31959b8187cd9327f65b77",
+              "region": "6813b7099403bc4170a5d957",
+              "country": "6813b6d546e731854c7ac848",
+              "name": "SAW-WARRIORS REST",
+              "members": [
+                "69f788e9cc5ac223ccfef23f",
+                "69f74341f7aee86554d47c88",
+                "6a422f299f9ad293a4d813d4",
+                "6a2c664aa7e87d95a9d5b9b4",
+                "6a946ae8e1a09b1a38a4d518"
+              ],
+              "roles": {
+                "managers": [
+                  "6a31959b8187cd9327f65b77"
+                ],
+                "commanders": []
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-12-01T14:24:12.349Z",
+              "updatedAt": "2026-12-04T12:01:35.546Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 1
+              },
+              "avatarUrl": "https://media.warera.io/avatars/mu/mu-6b0ed88cc8a78d3cded0b186-1796135117000-8ycrfncq.jpg",
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 213623,
+                  "rank": 991,
+                  "tier": "bronze"
+                },
+                "muDamages": {
+                  "value": 213623,
+                  "rank": 1655,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 11.52000000000001,
+                  "rank": 1699,
+                  "tier": "bronze"
+                },
+                "muBounty": {
+                  "value": 1.427409,
+                  "rank": 1711,
+                  "tier": "bronze"
+                }
+              }
+            },
+            {
+              "_id": "6b0ecceac5966320f2cf4523",
+              "user": "6813b772efecdf9bab196dd7",
+              "region": "6813b7089403bc4170a5d92a",
+              "country": "6813b6d546e731854c7ac838",
+              "name": "RE Presidencial",
+              "members": [
+                "698a5a5c5ad3797dcb962f41",
+                "6b0ec07e381480b89194f865",
+                "6b0eaa1dacb393431fef9b30",
+                "6b0ec209889bc3638dc977b0",
+                "6b0ee01c47d0760baeddf08d",
+                "6b0edab56ff54c564bdb4184",
+                "6b0e36de681f5b5ea30211f6",
+                "6b0ed74e381480b891ac53a2",
+                "6b0eb0695f1fb64c9f337133",
+                "6b0eb3115f1fb64c9f36441a",
+                "6b0ea5eeedeca478ba5e10c2",
+                "6b0ebe33acb393431f066824",
+                "6b0ec9d8badc352e7499adb4",
+                "6b0eea1dacb393431f3b3322",
+                "6b0ee7f441e8c4bd194c2f63",
+                "6b0eeff76cea9a7020f3bd22",
+                "6b0e29646ff54c564b2fd00c",
+                "6b0ece31604bdaa7753b71a9",
+                "6b0e295749258bccdc909252",
+                "6b0edbcab51a15256c5699f3",
+                "6b0e9ada604bdaa775fd3cc0",
+                "6b0e50559f7e765e3a800bd2",
+                "6b1043357eac0393c05b43e6",
+                "6b0f238aad2d92cb7f858a1f",
+                "6b10e03bb138c00a622cc3c9"
+              ],
+              "roles": {
+                "managers": [
+                  "6813b772efecdf9bab196dd7"
+                ],
+                "commanders": [
+                  "698a5a5c5ad3797dcb962f41"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-12-01T13:34:34.098Z",
+              "updatedAt": "2026-12-04T12:01:35.534Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 5
+              },
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 474201,
+                  "rank": 930,
+                  "tier": "bronze"
+                },
+                "muDamages": {
+                  "value": 477638,
+                  "rank": 1565,
+                  "tier": "bronze"
+                },
+                "muTerrain": {
+                  "value": 1,
+                  "rank": 1668,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 494.00100000000003,
+                  "rank": 908,
+                  "tier": "silver"
+                },
+                "muBounty": {
+                  "value": 4.851185,
+                  "rank": 1611,
+                  "tier": "bronze"
+                }
+              }
+            },
+            {
+              "_id": "6b0ecbd1badc352e749d1209",
+              "user": "69397dadd7890d796029fe69",
+              "region": "6873d11894e6b3b7989a4d0d",
+              "country": "6873d0ea1758b40e712b5f22",
+              "name": "Attitude",
+              "members": [],
+              "roles": {
+                "managers": [
+                  "69397dadd7890d796029fe69"
+                ],
+                "commanders": []
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-12-01T13:29:53.943Z",
+              "updatedAt": "2026-12-04T12:01:35.729Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 1
+              },
+              "avatarUrl": "https://media.warera.io/avatars/mu/mu-6b0ecbd1badc352e749d1209-1796131985907-6pu2vews.jpg",
+              "rankings": {
+                "muWealth": {
+                  "value": 100,
+                  "rank": 1383,
+                  "tier": "bronze"
+                }
+              },
+              "type": "privateMercenary"
+            },
+            {
+              "_id": "6b0eafe4de6e64b17603f7f9",
+              "user": "6af8359fa1e9cd7b5e7ec514",
+              "region": "6813b7099403bc4170a5d975",
+              "country": "6813b6d546e731854c7ac852",
+              "name": "King Tripoli",
+              "members": [],
+              "roles": {
+                "managers": [
+                  "6af8359fa1e9cd7b5e7ec514"
+                ],
+                "commanders": []
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-12-01T11:30:44.951Z",
+              "updatedAt": "2026-12-04T12:01:35.745Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 1
+              },
+              "rankings": {
+                "muWealth": {
+                  "value": 0,
+                  "rank": 1832,
+                  "tier": "bronze"
+                }
+              }
+            },
+            {
+              "_id": "6b0eacf89b8098fda531dd8e",
+              "user": "69343acdbfa5ac7b804dec40",
+              "region": "6813b70a9403bc4170a5d9db",
+              "country": "6813b6d546e731854c7ac862",
+              "name": "new age",
+              "members": [],
+              "roles": {
+                "managers": [
+                  "69343acdbfa5ac7b804dec40"
+                ],
+                "commanders": []
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-12-01T11:18:16.856Z",
+              "updatedAt": "2026-12-04T12:01:35.560Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 5
+              },
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 69661,
+                  "rank": 1058,
+                  "tier": "bronze"
+                },
+                "muDamages": {
+                  "value": 69661,
+                  "rank": 1740,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 6.775000000000503,
+                  "rank": 1725,
+                  "tier": "bronze"
+                },
+                "muBounty": {
+                  "value": 0.6966100000000001,
+                  "rank": 1747,
+                  "tier": "bronze"
+                }
+              },
+              "avatarUrl": "https://media.warera.io/avatars/mu/mu-6b0eacf89b8098fda531dd8e-1796284893250-03a0vnl7.jpg"
+            },
+            {
+              "_id": "6b0eaa57de6e64b17601209f",
+              "user": "6b001d7251fa731018acc5de",
+              "region": "6813b7099403bc4170a5d957",
+              "country": "6813b6d546e731854c7ac848",
+              "name": "YEAGERISTS",
+              "members": [
+                "6b001d7251fa731018acc5de",
+                "6b0da10cbc441c41a2458306",
+                "6b03228a88598f03ee43996a",
+                "6aff4401d7ea8feea28cff9f",
+                "6b033f290df33cfa64eade97"
+              ],
+              "roles": {
+                "managers": [
+                  "6b001d7251fa731018acc5de"
+                ],
+                "commanders": [
+                  "6b001d7251fa731018acc5de"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-12-01T11:07:03.435Z",
+              "updatedAt": "2026-12-04T12:01:35.562Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 1
+              },
+              "avatarUrl": "https://media.warera.io/avatars/mu/mu-6b0eaa57de6e64b17601209f-1796123332604-28bjf7d7.jpg",
+              "typeLockedUntil": "2026-12-08T11:12:22.082Z",
+              "lastAnnouncementAt": "2026-12-01T11:13:11.206Z",
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 61653,
+                  "rank": 1064,
+                  "tier": "bronze"
+                },
+                "muDamages": {
+                  "value": 61653,
+                  "rank": 1745,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 21,
+                  "rank": 1648,
+                  "tier": "bronze"
+                },
+                "muBounty": {
+                  "value": 0.13763,
+                  "rank": 1801,
+                  "tier": "bronze"
+                }
+              }
+            },
+            {
+              "_id": "6b0e9ac7033f25f216230aeb",
+              "user": "6af7056967ecbc0c9287f8ff",
+              "region": "6813b7099403bc4170a5d987",
+              "country": "6813b6d546e731854c7ac84b",
+              "name": "AKA UNITE",
+              "members": [
+                "6b017d1f0830428c4fe4db81",
+                "6aff5949dd70e20148dd545f",
+                "6b0e980bad2d92cb7fdbea6c",
+                "6b032f02bc38b27b410a0b8a",
+                "6af7443b06ae55185987c6f1"
+              ],
+              "roles": {
+                "managers": [
+                  "6af7056967ecbc0c9287f8ff"
+                ],
+                "commanders": [
+                  "6b017d1f0830428c4fe4db81"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-12-01T10:00:39.808Z",
+              "updatedAt": "2026-12-04T12:01:35.544Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 1
+              },
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 243041,
+                  "rank": 984,
+                  "tier": "bronze"
+                },
+                "muDamages": {
+                  "value": 243041,
+                  "rank": 1641,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 84.274,
+                  "rank": 1431,
+                  "tier": "bronze"
+                },
+                "muBounty": {
+                  "value": 1.7084730000000001,
+                  "rank": 1696,
+                  "tier": "bronze"
+                }
+              },
+              "lastAnnouncementAt": "2026-12-03T09:05:57.550Z",
+              "typeLockedUntil": "2026-12-08T13:07:37.916Z"
+            },
+            {
+              "_id": "6b0e87f282a90ff37e098298",
+              "user": "6a6374baea7ec15af864a034",
+              "region": "6873d11594e6b3b7989a4c53",
+              "country": "6873d0ea1758b40e712b5f59",
+              "name": "Puffy Crisps",
+              "members": [],
+              "roles": {
+                "managers": [
+                  "6a6374baea7ec15af864a034"
+                ],
+                "commanders": []
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-12-01T08:40:18.377Z",
+              "updatedAt": "2026-12-04T12:01:35.745Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 1
+              },
+              "type": "privateMercenary",
+              "rankings": {
+                "muWealth": {
+                  "value": 0,
+                  "rank": 1832,
+                  "tier": "bronze"
+                }
+              }
+            },
+            {
+              "_id": "6b0dfe23190b65a7a616f8c5",
+              "user": "6b0245f97dbe9fd10925ccc5",
+              "region": "6813b70c9403bc4170a5daef",
+              "country": "6813b6d546e731854c7ac8b5",
+              "name": "My new military unit",
+              "members": [],
+              "roles": {
+                "managers": [
+                  "6b0245f97dbe9fd10925ccc5"
+                ],
+                "commanders": []
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-11-30T22:52:19.310Z",
+              "updatedAt": "2026-12-04T12:01:35.744Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 1
+              },
+              "rankings": {
+                "muWealth": {
+                  "value": 0,
+                  "rank": 1832,
+                  "tier": "bronze"
+                }
+              },
+              "typeLockedUntil": "2026-12-07T23:22:06.432Z"
+            },
+            {
+              "_id": "6b0dceb698b531545a2cbced",
+              "user": "6af6e87afe0ae541384cc62a",
+              "region": "6813b70a9403bc4170a5d9e7",
+              "country": "6813b6d546e731854c7ac862",
+              "name": "My new military unit",
+              "members": [],
+              "roles": {
+                "managers": [
+                  "6af6e87afe0ae541384cc62a"
+                ],
+                "commanders": []
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-11-30T19:29:58.599Z",
+              "updatedAt": "2026-12-04T12:01:35.744Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 1
+              },
+              "rankings": {
+                "muWealth": {
+                  "value": 0,
+                  "rank": 1832,
+                  "tier": "bronze"
+                }
+              },
+              "lastAnnouncementAt": "2026-12-03T06:03:34.041Z"
+            },
+            {
+              "_id": "6b0dcaae877eb6f11ebf3ae0",
+              "user": "6afcaef26c1336e4fc9bee83",
+              "region": "6813b7099403bc4170a5d984",
+              "country": "6813b6d546e731854c7ac84b",
+              "name": "Islamic Union",
+              "members": [
+                "6afcaef26c1336e4fc9bee83"
+              ],
+              "roles": {
+                "managers": [
+                  "6afcaef26c1336e4fc9bee83"
+                ],
+                "commanders": [
+                  "6afcaef26c1336e4fc9bee83"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-11-30T19:12:46.199Z",
+              "updatedAt": "2026-12-04T12:01:35.580Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 1
+              },
+              "lastAnnouncementAt": "2026-11-30T19:15:19.333Z",
+              "typeLockedUntil": "2026-12-07T19:15:52.105Z",
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 7100,
+                  "rank": 1149,
+                  "tier": "bronze"
+                },
+                "muDamages": {
+                  "value": 7100,
+                  "rank": 1836,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 50,
+                  "rank": 1522,
+                  "tier": "bronze"
+                }
+              }
+            },
+            {
+              "_id": "6b0dc291f5a862659e862a7d",
+              "user": "6af7254f4529875e7ef65470",
+              "region": "6813b7099403bc4170a5d984",
+              "country": "6813b6d546e731854c7ac84b",
+              "name": "Habib-_-24",
+              "members": [
+                "6af76fed2921e300ca25684d",
+                "6af7254f4529875e7ef65470",
+                "6afc3c2057337c0ac32538eb",
+                "6b0c6b88bdeb2c3c54b46af2",
+                "6b081c12625c8448961217bc",
+                "6aff4a940b0b91c6014cab8e",
+                "6b02d4d8c9eb5f9053c9b8a1",
+                "6afeb19939829a2a08c7c500",
+                "6b02ca159a7e0c30ad077ac2",
+                "6ac51fcaaa4bb3b93ec48893",
+                "6af6f472def4e79e6fbf8c15",
+                "6afafde1d53570a416c869a7",
+                "6b019a6c9a7e0c30adeae311"
+              ],
+              "roles": {
+                "managers": [
+                  "6af76fed2921e300ca25684d"
+                ],
+                "commanders": [
+                  "6af76fed2921e300ca25684d",
+                  "6af7254f4529875e7ef65470"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-11-30T18:38:09.325Z",
+              "updatedAt": "2026-12-04T12:01:35.503Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 3
+              },
+              "lastAnnouncementAt": "2026-12-04T11:10:01.595Z",
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 1456047,
+                  "rank": 785,
+                  "tier": "bronze"
+                },
+                "muDamages": {
+                  "value": 1456047,
+                  "rank": 1417,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 53.38000000000004,
+                  "rank": 1506,
+                  "tier": "bronze"
+                },
+                "muBounty": {
+                  "value": 6.193194999999999,
+                  "rank": 1592,
+                  "tier": "bronze"
+                }
+              },
+              "avatarUrl": "https://media.warera.io/avatars/mu/mu-6b0dc291f5a862659e862a7d-1796383138102-w8q8e700.png"
+            },
+            {
+              "_id": "6b0dbbe66bd868b5328db70d",
+              "user": "6b071d56bef8149cd2774f67",
+              "region": "6813b7099403bc4170a5d984",
+              "country": "6813b6d546e731854c7ac84b",
+              "name": "Yassare Yassare",
+              "members": [
+                "6b071d56bef8149cd2774f67",
+                "6afe0eb25afaed5e9ed13282",
+                "6b0d74b121a2f207081b04e4",
+                "6b0c8047eb45b179860d6e67",
+                "6b0bea4e062bd50e6a44661c",
+                "6b0b9b548f89f1fed906910e",
+                "6b0ca0980f8fa12532fd354f",
+                "6b09143e5a314c028bf1fb24",
+                "6b0ea1622c2a0baba49d055e",
+                "6b0ac070d7500e3423df58ab",
+                "6b10a2ee412cebe3cb5d800b",
+                "6b102debacb393431f8ed5b8",
+                "6b106bf595201a5e2b46c075",
+                "6b0c3e340328291fe3d9bc16",
+                "6b1077c7e2bf13e9ebd1f570"
+              ],
+              "roles": {
+                "managers": [
+                  "6b071d56bef8149cd2774f67"
+                ],
+                "commanders": [
+                  "6b071d56bef8149cd2774f67"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-11-30T18:09:42.157Z",
+              "updatedAt": "2026-12-04T12:01:35.539Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 3
+              },
+              "lastAnnouncementAt": "2026-12-03T18:52:48.135Z",
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 362439,
+                  "rank": 957,
+                  "tier": "bronze"
+                },
+                "muDamages": {
+                  "value": 362439,
+                  "rank": 1594,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 649.2289999999999,
+                  "rank": 810,
+                  "tier": "silver"
+                },
+                "muBounty": {
+                  "value": 2.7627049999999995,
+                  "rank": 1657,
+                  "tier": "bronze"
+                }
+              },
+              "avatarUrl": "https://media.warera.io/avatars/mu/mu-6b0dbbe66bd868b5328db70d-1796325353491-rf1m58ql.png"
+            },
+            {
+              "_id": "6b0db5278cc2c95848ee1f58",
+              "user": "6a08c4cd00808544f7993111",
+              "region": "6813b7049403bc4170a5d705",
+              "country": "6813b6d446e731854c7ac7aa",
+              "name": "ETAR",
+              "members": [
+                "6a08c4cd00808544f7993111",
+                "6b0c549a821ea4c010e18699",
+                "6b0c5dfee84aaf348da5fc94",
+                "6b11be8a95201a5e2b9951ed"
+              ],
+              "roles": {
+                "managers": [
+                  "6a08c4cd00808544f7993111"
+                ],
+                "commanders": [
+                  "6a08c4cd00808544f7993111"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-11-30T17:40:55.774Z",
+              "updatedAt": "2026-12-04T12:01:35.550Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 3
+              },
+              "avatarUrl": "https://media.warera.io/avatars/mu/mu-6b0db5278cc2c95848ee1f58-1796071626170-6ldat5pe.jpg",
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 170871,
+                  "rank": 1009,
+                  "tier": "bronze"
+                },
+                "muDamages": {
+                  "value": 170871,
+                  "rank": 1685,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 109.37300000000023,
+                  "rank": 1361,
+                  "tier": "bronze"
+                },
+                "muBounty": {
+                  "value": 0.7611999999999999,
+                  "rank": 1742,
+                  "tier": "bronze"
+                }
+              }
+            },
+            {
+              "_id": "6b0da5d46b26029a33c1dfc2",
+              "user": "6a13f0490804c9936324204f",
+              "region": "6813b7089403bc4170a5d8fd",
+              "country": "6813b6d546e731854c7ac82f",
+              "name": "ABCD",
+              "members": [
+                "6b0d7fca7867298cb46c9c8b",
+                "6b0d53b0c1e512264794f5e8",
+                "6b0ce3daffdedc8a5ec7dd6f",
+                "6b0ea39b7aa345b7e7c24071",
+                "6b0e985abb0c68dc7e8c53dd",
+                "6b0e3c10efde59bafcda4e04",
+                "6b0f44c27aa345b7e78280dd",
+                "69cc6fe1890e9f0efc12c0a2",
+                "6a13f0490804c9936324204f"
+              ],
+              "roles": {
+                "managers": [
+                  "6a13f0490804c9936324204f"
+                ],
+                "commanders": [
+                  "6b0d7fca7867298cb46c9c8b",
+                  "69cc6fe1890e9f0efc12c0a2",
+                  "6a13f0490804c9936324204f"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-11-30T16:35:32.188Z",
+              "updatedAt": "2026-12-04T12:01:35.506Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 3
+              },
+              "avatarUrl": "https://media.warera.io/avatars/mu/mu-6b0da5d46b26029a33c1dfc2-1796056718512-ratst593.jpg",
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 1352362,
+                  "rank": 797,
+                  "tier": "bronze"
+                },
+                "muDamages": {
+                  "value": 1352362,
+                  "rank": 1433,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 257.63,
+                  "rank": 1118,
+                  "tier": "silver"
+                },
+                "muBounty": {
+                  "value": 17.65896,
+                  "rank": 1468,
+                  "tier": "bronze"
+                }
+              },
+              "lastAnnouncementAt": "2026-12-03T15:09:16.487Z"
+            },
+            {
+              "_id": "6b0d84837d661689cd6536b7",
+              "user": "6afeaf81933cc58e0fe29f82",
+              "region": "6813b7099403bc4170a5d981",
+              "country": "6813b6d546e731854c7ac84b",
+              "name": "My new military unit",
+              "members": [
+                "6afeaf81933cc58e0fe29f82"
+              ],
+              "roles": {
+                "managers": [
+                  "6afeaf81933cc58e0fe29f82"
+                ],
+                "commanders": [
+                  "6afeaf81933cc58e0fe29f82"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-11-30T14:13:23.604Z",
+              "updatedAt": "2026-12-04T12:01:35.579Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 1
+              },
+              "lastAnnouncementAt": "2026-11-30T14:13:42.607Z",
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 8911,
+                  "rank": 1143,
+                  "tier": "bronze"
+                },
+                "muDamages": {
+                  "value": 8911,
+                  "rank": 1829,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 0,
+                  "rank": 1832,
+                  "tier": "bronze"
+                }
+              }
+            },
+            {
+              "_id": "6b0d6264c4d33b1194e986ee",
+              "user": "6afd7a039702b6a82eb1367a",
+              "region": "6813b7099403bc4170a5d984",
+              "country": "6813b6d546e731854c7ac84b",
+              "name": "DESERT WOLVES",
+              "members": [
+                "6b02cd1bff08151393ca50ad",
+                "6b02e7683fe8c7c8b0dee785",
+                "6afe2e11cea8d4a042eaffd0",
+                "6b091950d6ddb1e005a40a18",
+                "6afd7a039702b6a82eb1367a",
+                "6afa37085319874188f3744c",
+                "6afe21cee7b6a922d9479a3b",
+                "6af83f9b38f752fd7c2cf62a",
+                "6b0a29508e9df5c50d4c8d2d",
+                "6afeeb22789ed51228e43419"
+              ],
+              "roles": {
+                "managers": [
+                  "6afd7a039702b6a82eb1367a"
+                ],
+                "commanders": [
+                  "6afd7a039702b6a82eb1367a"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-11-30T11:47:48.979Z",
+              "updatedAt": "2026-12-04T12:01:35.522Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 2
+              },
+              "avatarUrl": "https://media.warera.io/avatars/mu/mu-6b0d6264c4d33b1194e986ee-1796040505986-53ogduaa.png",
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 750890,
+                  "rank": 875,
+                  "tier": "bronze"
+                },
+                "muDamages": {
+                  "value": 750890,
+                  "rank": 1515,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 33.84300000000002,
+                  "rank": 1593,
+                  "tier": "bronze"
+                },
+                "muBounty": {
+                  "value": 4.6237379999999995,
+                  "rank": 1620,
+                  "tier": "bronze"
+                }
+              },
+              "lastAnnouncementAt": "2026-12-01T12:48:02.688Z",
+              "typeLockedUntil": "2026-12-07T12:07:42.504Z"
+            },
+            {
+              "_id": "6b0d2a768df5cdb17dadc7ab",
+              "user": "6afdc34e4cadc52f8dd4a990",
+              "region": "6813b7099403bc4170a5d984",
+              "country": "6813b6d546e731854c7ac84b",
+              "name": "G.G.F",
+              "members": [
+                "6afdc34e4cadc52f8dd4a990",
+                "6b00b967ff08151393bd4441",
+                "6af8697990a4ba7c6e4f926c",
+                "6afe119f3c9a48f5e2951774",
+                "6aff6246d7ea8feea2a2f78e"
+              ],
+              "roles": {
+                "managers": [
+                  "6afdc34e4cadc52f8dd4a990"
+                ],
+                "commanders": [
+                  "6afdc34e4cadc52f8dd4a990",
+                  "6af8697990a4ba7c6e4f926c"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-11-30T07:49:10.876Z",
+              "updatedAt": "2026-12-04T12:01:35.523Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 1
+              },
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 733565,
+                  "rank": 876,
+                  "tier": "bronze"
+                },
+                "muDamages": {
+                  "value": 733565,
+                  "rank": 1522,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 33.60299999999998,
+                  "rank": 1595,
+                  "tier": "bronze"
+                },
+                "muBounty": {
+                  "value": 1.1569,
+                  "rank": 1719,
+                  "tier": "bronze"
+                }
+              },
+              "avatarUrl": "https://media.warera.io/avatars/mu/mu-6b0d2a768df5cdb17dadc7ab-1796027583165-cl5cafl2.png",
+              "type": "privateMercenary"
+            },
+            {
+              "_id": "6b0d1c82ffdedc8a5efd7511",
+              "user": "6b0036a1bc38b27b41e51f5c",
+              "region": "6873d11494e6b3b7989a4c0b",
+              "country": "6873d0ea1758b40e712b5ef1",
+              "name": "wolf_unit dz",
+              "members": [
+                "6b0036a1bc38b27b41e51f5c"
+              ],
+              "roles": {
+                "managers": [
+                  "6b0036a1bc38b27b41e51f5c"
+                ],
+                "commanders": [
+                  "6b0036a1bc38b27b41e51f5c"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-11-30T06:49:38.252Z",
+              "updatedAt": "2026-12-04T12:01:35.549Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 1
+              },
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 186705,
+                  "rank": 1003,
+                  "tier": "bronze"
+                },
+                "muDamages": {
+                  "value": 186705,
+                  "rank": 1673,
+                  "tier": "bronze"
+                },
+                "muTerrain": {
+                  "value": 1,
+                  "rank": 1668,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 87.40400000000004,
+                  "rank": 1420,
+                  "tier": "bronze"
+                },
+                "muBounty": {
+                  "value": 1.26074,
+                  "rank": 1716,
+                  "tier": "bronze"
+                }
+              },
+              "type": "privateMercenary"
+            },
+            {
+              "_id": "6b0cf4342a41726d63a834ba",
+              "user": "6ad95c7dddfd69e28833ac7b",
+              "region": "6813b7089403bc4170a5d8e8",
+              "country": "6813b6d546e731854c7ac82c",
+              "name": "My new military unit",
+              "members": [
+                "6ad95c7dddfd69e28833ac7b"
+              ],
+              "roles": {
+                "managers": [
+                  "6ad95c7dddfd69e28833ac7b"
+                ],
+                "commanders": [
+                  "6ad95c7dddfd69e28833ac7b"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-11-30T03:57:40.825Z",
+              "updatedAt": "2026-12-04T12:01:35.554Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 1
+              },
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 119619,
+                  "rank": 1029,
+                  "tier": "bronze"
+                },
+                "muDamages": {
+                  "value": 119619,
+                  "rank": 1709,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 1.08,
+                  "rank": 1783,
+                  "tier": "bronze"
+                },
+                "muBounty": {
+                  "value": 4.713498,
+                  "rank": 1618,
+                  "tier": "bronze"
+                }
+              }
+            },
+            {
+              "_id": "6b0cde8fd7500e3423543954",
+              "user": "6afa6ba3a1e9cd7b5e1ddba0",
+              "region": "6813b7039403bc4170a5d69f",
+              "country": "6813b6d446e731854c7ac7a2",
+              "name": "MB213",
+              "members": [],
+              "roles": {
+                "managers": [
+                  "6afa6ba3a1e9cd7b5e1ddba0"
+                ],
+                "commanders": []
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-11-30T02:25:19.969Z",
+              "updatedAt": "2026-12-04T12:01:35.744Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 1
+              },
+              "avatarUrl": "https://media.warera.io/avatars/mu/mu-6b0cde8fd7500e3423543954-1796006901103-vnbkmxia.jpg",
+              "lastAnnouncementAt": "2026-11-30T02:27:27.886Z",
+              "typeLockedUntil": "2026-12-07T02:37:21.833Z",
+              "rankings": {
+                "muWealth": {
+                  "value": 0,
+                  "rank": 1832,
+                  "tier": "bronze"
+                }
+              }
+            },
+            {
+              "_id": "6b0cdb4d37eb8537f516913e",
+              "user": "6afca184cbd3e5d8945d87c3",
+              "region": "696a81f5882256e1db118216",
+              "country": "6813b6d546e731854c7ac84b",
+              "name": "Howling_Commandos",
+              "members": [
+                "6afca184cbd3e5d8945d87c3"
+              ],
+              "roles": {
+                "managers": [
+                  "6afca184cbd3e5d8945d87c3"
+                ],
+                "commanders": [
+                  "6afca184cbd3e5d8945d87c3"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-11-30T02:11:25.250Z",
+              "updatedAt": "2026-12-04T12:01:35.577Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 1
+              },
+              "avatarUrl": "https://media.warera.io/avatars/mu/mu-6b0cdb4d37eb8537f516913e-1796004900393-77t1ihvi.png",
+              "lastAnnouncementAt": "2026-11-30T02:20:43.287Z",
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 15039,
+                  "rank": 1132,
+                  "tier": "bronze"
+                },
+                "muDamages": {
+                  "value": 15039,
+                  "rank": 1818,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 15,
+                  "rank": 1682,
+                  "tier": "bronze"
+                },
+                "muBounty": {
+                  "value": 0.12906,
+                  "rank": 1802,
+                  "tier": "bronze"
+                }
+              }
+            },
+            {
+              "_id": "6b0cc87abdeb2c3c5416749f",
+              "user": "6af4efaf087cae12bad5f56c",
+              "region": "6813b7099403bc4170a5d954",
+              "country": "6813b6d546e731854c7ac848",
+              "name": "Death Dealers",
+              "members": [
+                "6af4efaf087cae12bad5f56c",
+                "6af4ed3cac098072849f6c54",
+                "6b04d73866d7e3b3714f27cd",
+                "6af4baf922cd595a2b34b270",
+                "6afb8b83c342f0b18fc6ab6e",
+                "6b0780480ee439cf7450fa0b",
+                "6afb71fc57337c0ac37d54f9",
+                "6af4f51746c9147dc38591bf",
+                "6acaab9988e70ee5e78e6067",
+                "6b058d54544e7d69bdf085c4",
+                "6af9e9794529875e7ee600e0",
+                "6af870316c27fac969813371",
+                "6af6b7740fa86b23533241b5",
+                "6b10a12a25992df12fc3e58a",
+                "6afa8c68b10b5a3cf9fc641f"
+              ],
+              "roles": {
+                "managers": [
+                  "6af4efaf087cae12bad5f56c"
+                ],
+                "commanders": [
+                  "6af4efaf087cae12bad5f56c"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-11-30T00:51:06.427Z",
+              "updatedAt": "2026-12-04T12:01:35.533Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 3
+              },
+              "avatarUrl": "https://media.warera.io/avatars/mu/mu-6b0cc87abdeb2c3c5416749f-1796000008379-jfrevr5x.jpg",
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 484427,
+                  "rank": 926,
+                  "tier": "bronze"
+                },
+                "muDamages": {
+                  "value": 484427,
+                  "rank": 1562,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 70.89000000000007,
+                  "rank": 1460,
+                  "tier": "bronze"
+                },
+                "muBounty": {
+                  "value": 3.23231,
+                  "rank": 1643,
+                  "tier": "bronze"
+                }
+              },
+              "type": "privateMercenary",
+              "lastAnnouncementAt": "2026-12-04T01:06:58.770Z"
+            },
+            {
+              "_id": "6b0cb4d66b383d39f7bd2d02",
+              "user": "6afa3d26db8f6e69bd4d373a",
+              "region": "6813b7099403bc4170a5d957",
+              "country": "6813b6d546e731854c7ac848",
+              "name": "The Great Ones",
+              "members": [
+                "6afa3d26db8f6e69bd4d373a",
+                "6b081d875a314c028bc85ffc",
+                "6b0f5eb3a5f85d6c71329be0",
+                "6b043638ca8e554880b22001",
+                "6af73b180fa86b2353a39d29"
+              ],
+              "roles": {
+                "managers": [
+                  "6afa3d26db8f6e69bd4d373a"
+                ],
+                "commanders": [
+                  "6afa3d26db8f6e69bd4d373a"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-11-29T23:27:18.781Z",
+              "updatedAt": "2026-12-04T12:01:35.549Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 1
+              },
+              "lastAnnouncementAt": "2026-12-01T19:23:47.158Z",
+              "typeLockedUntil": "2026-12-06T23:30:54.572Z",
+              "avatarUrl": "https://media.warera.io/avatars/mu/mu-6b0cb4d66b383d39f7bd2d02-1795995588144-mzxc2mc3.png",
+              "leagueDivision": 0,
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 185527,
+                  "rank": 1004,
+                  "tier": "bronze"
+                },
+                "muDamages": {
+                  "value": 188912,
+                  "rank": 1670,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 11,
+                  "rank": 1702,
+                  "tier": "bronze"
+                },
+                "muBounty": {
+                  "value": 0.417785,
+                  "rank": 1766,
+                  "tier": "bronze"
+                }
+              }
+            },
+            {
+              "_id": "6b0c99769edc43178411bdfc",
+              "user": "6af9eddcaeabc5cba76a7d91",
+              "region": "6813b7099403bc4170a5d987",
+              "country": "6813b6d546e731854c7ac84b",
+              "name": "A. N. B",
+              "members": [
+                "6af9eddcaeabc5cba76a7d91",
+                "6b0b5b0d080e1a84f23cbd45",
+                "6b0e85fbc9823c8d08f11999",
+                "6b0f0e593069c2c82038e184",
+                "6b0f3b5d681f5b5ea31f8712"
+              ],
+              "roles": {
+                "managers": [
+                  "6af9eddcaeabc5cba76a7d91"
+                ],
+                "commanders": [
+                  "6af9eddcaeabc5cba76a7d91"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-11-29T21:30:30.956Z",
+              "updatedAt": "2026-12-04T12:01:35.550Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 1
+              },
+              "lastAnnouncementAt": "2026-12-01T00:26:37.977Z",
+              "avatarUrl": "https://media.warera.io/avatars/mu/mu-6b0c99769edc43178411bdfc-1795988458849-6pst8ilz.webp",
+              "typeLockedUntil": "2026-12-06T21:41:42.799Z",
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 176084,
+                  "rank": 1008,
+                  "tier": "bronze"
+                },
+                "muDamages": {
+                  "value": 176084,
+                  "rank": 1682,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 11.500000000000004,
+                  "rank": 1700,
+                  "tier": "bronze"
+                },
+                "muBounty": {
+                  "value": 0.059515,
+                  "rank": 1820,
+                  "tier": "bronze"
+                }
+              },
+              "leagueDivision": 0
+            },
+            {
+              "_id": "6b0c8a7c35b202819defbe96",
+              "user": "6a8d846622f9d860e1e2c7a8",
+              "region": "6813b70a9403bc4170a5d9db",
+              "country": "6813b6d546e731854c7ac862",
+              "name": "CAT",
+              "members": [
+                "6a8d846622f9d860e1e2c7a8",
+                "6a9dc3136b119d47df73c348"
+              ],
+              "roles": {
+                "managers": [
+                  "6a8d846622f9d860e1e2c7a8"
+                ],
+                "commanders": [
+                  "6a8d846622f9d860e1e2c7a8"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-11-29T20:26:36.429Z",
+              "updatedAt": "2026-12-04T12:01:35.434Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "headquarters": 3,
+                "dormitories": 1
+              },
+              "avatarUrl": "https://media.warera.io/avatars/mu/mu-6b0c8a7c35b202819defbe96-1795984836171-2axxnh5i.jpg",
+              "lastAnnouncementAt": "2026-11-29T20:50:34.605Z",
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 11654800,
+                  "rank": 475,
+                  "tier": "silver"
+                },
+                "muDamages": {
+                  "value": 11654800,
+                  "rank": 1095,
+                  "tier": "silver"
+                },
+                "muTerrain": {
+                  "value": 13,
+                  "rank": 1525,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 17.24399999999993,
+                  "rank": 1670,
+                  "tier": "bronze"
+                },
+                "muBounty": {
+                  "value": 140.52866099999997,
+                  "rank": 1168,
+                  "tier": "bronze"
+                }
+              },
+              "leagueDivision": 0
+            },
+            {
+              "_id": "6b0c821e25147f9849d6dbf0",
+              "user": "6b093423e75420ad87299260",
+              "region": "696a81f5882256e1db118216",
+              "country": "6813b6d546e731854c7ac84b",
+              "name": "My new military unit",
+              "members": [
+                "6af6355886bf4e03e3429b96",
+                "6af704f9dfcd767be8a0f4de",
+                "6b093423e75420ad87299260",
+                "6b08b71e771c593d1f6d4cd5",
+                "6ac690232c4073a39322bde5"
+              ],
+              "roles": {
+                "managers": [
+                  "6af6355886bf4e03e3429b96"
+                ],
+                "commanders": [
+                  "6af6355886bf4e03e3429b96",
+                  "6af704f9dfcd767be8a0f4de",
+                  "6b093423e75420ad87299260"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-11-29T19:50:54.190Z",
+              "updatedAt": "2026-12-04T12:01:35.526Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 1
+              },
+              "lastAnnouncementAt": "2026-12-03T08:31:56.326Z",
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 660804,
+                  "rank": 889,
+                  "tier": "bronze"
+                },
+                "muDamages": {
+                  "value": 679873,
+                  "rank": 1529,
+                  "tier": "bronze"
+                },
+                "muTerrain": {
+                  "value": 4,
+                  "rank": 1609,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 74.05,
+                  "rank": 1453,
+                  "tier": "bronze"
+                },
+                "muBounty": {
+                  "value": 1.8307200000000001,
+                  "rank": 1688,
+                  "tier": "bronze"
+                }
+              },
+              "leagueDivision": 0,
+              "type": "privateMercenary"
+            },
+            {
+              "_id": "6b0c7112d20c8279a71c4c9a",
+              "user": "6af64e25b10b5a3cf9c643aa",
+              "region": "6813b7099403bc4170a5d957",
+              "country": "6813b6d546e731854c7ac848",
+              "name": "DEATH EAGLES",
+              "members": [
+                "6af64e25b10b5a3cf9c643aa",
+                "6af8628d2f0c8398bb51ee4f",
+                "6af3a86c5a30abd09985f530",
+                "6b04c658de91913a3a04a92f",
+                "6affb71008f36d3c0391e557",
+                "6b0786a7e916eef7ac7bb051",
+                "6af804d1b10b5a3cf90ea437",
+                "6b060988199a530c134bc77a",
+                "6aab017387e03cfe8c50a8d7",
+                "6b09ba1d0f8fa12532ed5a4f"
+              ],
+              "roles": {
+                "managers": [
+                  "6af64e25b10b5a3cf9c643aa"
+                ],
+                "commanders": [
+                  "6af64e25b10b5a3cf9c643aa"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-11-29T18:38:10.788Z",
+              "updatedAt": "2026-12-04T12:01:35.524Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 2
+              },
+              "avatarUrl": "https://media.warera.io/avatars/mu/mu-6b0c7112d20c8279a71c4c9a-1795977665575-36pc3t30.jpg",
+              "lastAnnouncementAt": "2026-12-02T11:37:14.453Z",
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 729533,
+                  "rank": 878,
+                  "tier": "bronze"
+                },
+                "muDamages": {
+                  "value": 736572,
+                  "rank": 1520,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 336.88300000000004,
+                  "rank": 1041,
+                  "tier": "silver"
+                },
+                "muBounty": {
+                  "value": 2.5432650000000003,
+                  "rank": 1666,
+                  "tier": "bronze"
+                }
+              },
+              "leagueDivision": 0
+            },
+            {
+              "_id": "6b0c67ac693e41b750acbb82",
+              "user": "6afb5382efa909ff4f23bbb5",
+              "region": "6813b70b9403bc4170a5da9b",
+              "country": "6813b6d546e731854c7ac890",
+              "name": "Numidian",
+              "members": [
+                "6afb5382efa909ff4f23bbb5"
+              ],
+              "roles": {
+                "managers": [
+                  "6afb5382efa909ff4f23bbb5"
+                ],
+                "commanders": [
+                  "6afb5382efa909ff4f23bbb5"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-11-29T17:58:04.080Z",
+              "updatedAt": "2026-12-04T12:01:35.744Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 1
+              },
+              "lastAnnouncementAt": "2026-11-29T17:59:49.210Z",
+              "rankings": {
+                "muWealth": {
+                  "value": 0,
+                  "rank": 1832,
+                  "tier": "bronze"
+                }
+              },
+              "leagueDivision": 0
+            },
+            {
+              "_id": "6b0c5a5b9edc431784edb1fc",
+              "user": "6b05d92f4ccb55badb2741b4",
+              "region": "696a81f5882256e1db118216",
+              "country": "6813b6d546e731854c7ac84b",
+              "name": "Tabon_dz",
+              "members": [],
+              "roles": {
+                "managers": [
+                  "6b05d92f4ccb55badb2741b4"
+                ],
+                "commanders": []
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-11-29T17:01:15.267Z",
+              "updatedAt": "2026-12-04T12:01:35.744Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 1
+              },
+              "avatarUrl": "https://media.warera.io/avatars/mu/mu-6b0c5a5b9edc431784edb1fc-1795971835016-7ptqmhrx.jpg",
+              "lastAnnouncementAt": "2026-11-29T17:46:35.314Z",
+              "rankings": {
+                "muWealth": {
+                  "value": 0,
+                  "rank": 1832,
+                  "tier": "bronze"
+                }
+              }
+            },
+            {
+              "_id": "6b0c57bcd7500e3423ba7c49",
+              "user": "6a838dc495022a931128f18f",
+              "region": "6813b7049403bc4170a5d711",
+              "country": "6813b6d446e731854c7ac7ac",
+              "name": "Arbeiteraufstand",
+              "members": [],
+              "roles": {
+                "managers": [
+                  "6a838dc495022a931128f18f"
+                ],
+                "commanders": []
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-11-29T16:50:04.397Z",
+              "updatedAt": "2026-12-04T12:01:35.744Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 1
+              },
+              "rankings": {
+                "muWealth": {
+                  "value": 0,
+                  "rank": 1832,
+                  "tier": "bronze"
+                }
+              },
+              "leagueDivision": 0
+            },
+            {
+              "_id": "6b0c4f070f8fa12532a459de",
+              "user": "68b00c01110e81284b3ca0d5",
+              "region": "6813b7049403bc4170a5d717",
+              "country": "6813b6d446e731854c7ac7ae",
+              "name": "80 Pulk Piechoty",
+              "members": [
+                "688fb7db65f89cbca9fa6cd3"
+              ],
+              "roles": {
+                "managers": [
+                  "68b00c01110e81284b3ca0d5"
+                ],
+                "commanders": [
+                  "688fb7db65f89cbca9fa6cd3"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-11-29T16:12:55.547Z",
+              "updatedAt": "2026-12-04T12:01:35.551Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 2
+              },
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 157056,
+                  "rank": 1013,
+                  "tier": "bronze"
+                },
+                "muDamages": {
+                  "value": 262913,
+                  "rank": 1633,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 95.40000000000003,
+                  "rank": 1398,
+                  "tier": "bronze"
+                },
+                "muBounty": {
+                  "value": 2.74495,
+                  "rank": 1658,
+                  "tier": "bronze"
+                }
+              },
+              "leagueDivision": 0
+            },
+            {
+              "_id": "6b0c29dc5467cc352e6b5bb4",
+              "user": "6a7c3ebd8205c4e379b523f0",
+              "region": "6813b7089403bc4170a5d8e5",
+              "country": "6813b6d546e731854c7ac829",
+              "name": "GERASTA",
+              "members": [
+                "6a7c3ebd8205c4e379b523f0"
+              ],
+              "roles": {
+                "managers": [
+                  "6a7c3ebd8205c4e379b523f0"
+                ],
+                "commanders": [
+                  "6a7c3ebd8205c4e379b523f0"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-11-29T13:34:20.662Z",
+              "updatedAt": "2026-12-04T12:01:35.508Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 1
+              },
+              "avatarUrl": "https://media.warera.io/avatars/mu/mu-6b0c29dc5467cc352e6b5bb4-1795959565148-n10a5227.png",
+              "lastAnnouncementAt": "2026-11-29T13:39:43.452Z",
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 1257761,
+                  "rank": 807,
+                  "tier": "bronze"
+                },
+                "muDamages": {
+                  "value": 1257761,
+                  "rank": 1446,
+                  "tier": "bronze"
+                },
+                "muTerrain": {
+                  "value": 7,
+                  "rank": 1568,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 0.8150000000000066,
+                  "rank": 1791,
+                  "tier": "bronze"
+                },
+                "muBounty": {
+                  "value": 11.013654999999998,
+                  "rank": 1522,
+                  "tier": "bronze"
+                }
+              },
+              "leagueDivision": 0
+            },
+            {
+              "_id": "6b0c1334c130b044c125f438",
+              "user": "6b0217712cbffad58487976c",
+              "region": "6813b7099403bc4170a5d95a",
+              "country": "6813b6d546e731854c7ac848",
+              "name": "Wa7dt tad5ol sari3",
+              "members": [
+                "6b0217712cbffad58487976c"
+              ],
+              "roles": {
+                "managers": [
+                  "6b0217712cbffad58487976c"
+                ],
+                "commanders": [
+                  "6b0217712cbffad58487976c"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-11-29T11:57:40.122Z",
+              "updatedAt": "2026-12-04T12:01:35.583Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 1
+              },
+              "lastAnnouncementAt": "2026-11-29T12:06:07.395Z",
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 4161,
+                  "rank": 1164,
+                  "tier": "bronze"
+                },
+                "muDamages": {
+                  "value": 28703,
+                  "rank": 1791,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 5,
+                  "rank": 1738,
+                  "tier": "bronze"
+                },
+                "muBounty": {
+                  "value": 0.313993,
+                  "rank": 1776,
+                  "tier": "bronze"
+                }
+              },
+              "leagueDivision": 0
+            },
+            {
+              "_id": "6b0c121d2bc1b54687231ecf",
+              "user": "6ad5392db9d3d96428896f18",
+              "region": "6813b7069403bc4170a5d7e0",
+              "country": "6813b6d446e731854c7ac7f2",
+              "name": "OMA",
+              "members": [
+                "6ad5392db9d3d96428896f18"
+              ],
+              "roles": {
+                "managers": [
+                  "6ad5392db9d3d96428896f18"
+                ],
+                "commanders": [
+                  "6ad5392db9d3d96428896f18"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-11-29T11:53:01.758Z",
+              "updatedAt": "2026-12-04T12:01:35.521Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 1
+              },
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 789298,
+                  "rank": 870,
+                  "tier": "bronze"
+                },
+                "muDamages": {
+                  "value": 867057,
+                  "rank": 1495,
+                  "tier": "bronze"
+                },
+                "muTerrain": {
+                  "value": 1,
+                  "rank": 1668,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 0,
+                  "rank": 1832,
+                  "tier": "bronze"
+                },
+                "muBounty": {
+                  "value": 5.32152,
+                  "rank": 1602,
+                  "tier": "bronze"
+                }
+              },
+              "leagueDivision": 0
+            },
+            {
+              "_id": "6b0c07ae0328291fe398f778",
+              "user": "6a74d9443cd32df786ebb5bf",
+              "region": "6813b7099403bc4170a5d987",
+              "country": "6813b6d546e731854c7ac84b",
+              "name": "I.R.C 03",
+              "members": [
+                "6a74d9443cd32df786ebb5bf"
+              ],
+              "roles": {
+                "managers": [
+                  "6a74d9443cd32df786ebb5bf"
+                ],
+                "commanders": [
+                  "6a74d9443cd32df786ebb5bf"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-11-29T11:08:30.723Z",
+              "updatedAt": "2026-12-04T12:01:35.576Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 1
+              },
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 16154,
+                  "rank": 1127,
+                  "tier": "bronze"
+                },
+                "muDamages": {
+                  "value": 20614,
+                  "rank": 1808,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 756.1,
+                  "rank": 762,
+                  "tier": "gold"
+                },
+                "muBounty": {
+                  "value": 0.111705,
+                  "rank": 1805,
+                  "tier": "bronze"
+                }
+              },
+              "leagueDivision": 0
+            },
+            {
+              "_id": "6b0be1e2080e1a84f2c55d00",
+              "user": "6a661e065c4365f50492e364",
+              "region": "6813b7049403bc4170a5d71d",
+              "country": "6813b6d446e731854c7ac7ae",
+              "name": "Dwunasty Oddzial",
+              "members": [
+                "6a661e065c4365f50492e364"
+              ],
+              "roles": {
+                "managers": [
+                  "6a661e065c4365f50492e364"
+                ],
+                "commanders": [
+                  "6a661e065c4365f50492e364"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-11-29T08:27:14.630Z",
+              "updatedAt": "2026-12-04T12:01:35.514Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "headquarters": 1,
+                "dormitories": 1
+              },
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 1070359,
+                  "rank": 834,
+                  "tier": "bronze"
+                },
+                "muDamages": {
+                  "value": 1155467,
+                  "rank": 1458,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 17.485999999999986,
+                  "rank": 1669,
+                  "tier": "bronze"
+                },
+                "muBounty": {
+                  "value": 6.756669999999996,
+                  "rank": 1575,
+                  "tier": "bronze"
+                }
+              },
+              "leagueDivision": 0,
+              "avatarUrl": "https://media.warera.io/avatars/mu/mu-6b0be1e2080e1a84f2c55d00-1796070104772-q7glkf8t.jpg"
+            },
+            {
+              "_id": "6b0bdaa8cba9a02979edc32d",
+              "user": "69e5a8e90a4ca07a2e9f4258",
+              "region": "6813b70c9403bc4170a5db2e",
+              "country": "6813b6d546e731854c7ac8c8",
+              "name": "Lashkari Pomir",
+              "members": [],
+              "roles": {
+                "managers": [
+                  "69e5a8e90a4ca07a2e9f4258"
+                ],
+                "commanders": []
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-11-29T07:56:24.158Z",
+              "updatedAt": "2026-12-04T12:01:35.475Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 1
+              },
+              "avatarUrl": "https://media.warera.io/avatars/mu/mu-6b0bdaa8cba9a02979edc32d-1795942050208-29mfz80d.png",
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 3332915,
+                  "rank": 661,
+                  "tier": "silver"
+                },
+                "muDamages": {
+                  "value": 3332915,
+                  "rank": 1303,
+                  "tier": "bronze"
+                },
+                "muTerrain": {
+                  "value": 42,
+                  "rank": 1406,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 180.3,
+                  "rank": 1218,
+                  "tier": "bronze"
+                },
+                "muBounty": {
+                  "value": 115.63042999999998,
+                  "rank": 1203,
+                  "tier": "bronze"
+                }
+              },
+              "leagueDivision": 0
+            },
+            {
+              "_id": "6b0bb581992e0249d270d45e",
+              "user": "682a49cf8c06514dc2b66d9b",
+              "region": "6813b7089403bc4170a5d90f",
+              "country": "6873d0ea1758b40e712b5f79",
+              "name": "In Honor Of V",
+              "members": [],
+              "roles": {
+                "managers": [
+                  "682a49cf8c06514dc2b66d9b"
+                ],
+                "commanders": []
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-11-29T05:17:53.359Z",
+              "updatedAt": "2026-12-04T12:01:35.729Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 1
+              },
+              "avatarUrl": "https://media.warera.io/avatars/mu/mu-6b0bb581992e0249d270d45e-1795972031206-n65qfhcg.jpg",
+              "lastCountryChangeAt": "2026-11-29T05:31:54.466Z",
+              "rankings": {
+                "muWealth": {
+                  "value": 32.25,
+                  "rank": 1599,
+                  "tier": "bronze"
+                }
+              }
+            },
+            {
+              "_id": "6b0bb562a5926723f639bf3a",
+              "user": "682a49cf8c06514dc2b66d9b",
+              "region": "6873d11694e6b3b7989a4c86",
+              "country": "6873d0ea1758b40e712b5f79",
+              "name": "In Honor Of V",
+              "members": [],
+              "roles": {
+                "managers": [
+                  "682a49cf8c06514dc2b66d9b"
+                ],
+                "commanders": []
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-11-29T05:17:22.908Z",
+              "updatedAt": "2026-12-04T12:01:35.729Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 1
+              },
+              "avatarUrl": "https://media.warera.io/avatars/mu/mu-6b0bb562a5926723f639bf3a-1795972136687-w3zvfstp.jpg",
+              "lastCountryChangeAt": "2026-11-29T05:29:53.123Z",
+              "rankings": {
+                "muWealth": {
+                  "value": 32.25,
+                  "rank": 1599,
+                  "tier": "bronze"
+                }
+              }
+            },
+            {
+              "_id": "6b0bb4a81405e2ba19ee4851",
+              "user": "682a49cf8c06514dc2b66d9b",
+              "region": "6873d11794e6b3b7989a4cd2",
+              "country": "6873d0ea1758b40e712b5f79",
+              "name": "In Honor Of V",
+              "members": [],
+              "roles": {
+                "managers": [
+                  "682a49cf8c06514dc2b66d9b"
+                ],
+                "commanders": []
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-11-29T05:14:16.185Z",
+              "updatedAt": "2026-12-04T12:01:35.744Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 1
+              },
+              "avatarUrl": "https://media.warera.io/avatars/mu/mu-6b0bb4a81405e2ba19ee4851-1795972156285-mwj9qqeh.jpg",
+              "rankings": {
+                "muWealth": {
+                  "value": 0,
+                  "rank": 1832,
+                  "tier": "bronze"
+                }
+              }
+            },
+            {
+              "_id": "6b0b47d0710b7fa5ca7b4e81",
+              "user": "699679c9510e2f4273905d42",
+              "region": "6813b7089403bc4170a5d90f",
+              "country": "6813b6d546e731854c7ac832",
+              "name": "Lucky 38",
+              "members": [
+                "699679c9510e2f4273905d42",
+                "6b077417b3ebddce097f4e5d",
+                "6b08ef2fd8b084225baba6d1",
+                "6b020462b1721000c5a6189b",
+                "6b0b5786a4237df373780c1a",
+                "6b0bcebb4af8baca80404222",
+                "6b0958a06e12f8ba1b0673b7",
+                "6b0430063b60ea6bc2baf8e5",
+                "6b05c65e5ece4f7f9d60b0c2",
+                "6b014e75392635d67a677d68",
+                "6b06524c1a9fd4ee9201a754",
+                "6b0283a7faea6fc090a4ea6b",
+                "6b0ab62d8e9df5c50dbbd7b7",
+                "6b0c4150e84aaf348d88eb09",
+                "6b056e03ba7cb58a6ddfcefc",
+                "6b023972ea7f357b8d7977ed",
+                "6b08263a536abb4f2b35e458",
+                "6b06d93d9a8f0d4b52ef4f06",
+                "6a750b5263cc1fac311ce054",
+                "6b0620218fcf4f737780b029",
+                "6b0176c100df8d2e31d6dd90",
+                "6b02869788598f03eeb66605",
+                "6b0631c9772f81b965511a0f",
+                "6b0599e9788a6ee7a7132d2d",
+                "699609d0e855fe967a7cd831"
+              ],
+              "roles": {
+                "managers": [
+                  "699679c9510e2f4273905d42"
+                ],
+                "commanders": [
+                  "699679c9510e2f4273905d42",
+                  "6b020462b1721000c5a6189b",
+                  "6b0176c100df8d2e31d6dd90"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-11-28T21:29:52.578Z",
+              "updatedAt": "2026-12-04T12:01:35.495Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "headquarters": 4,
+                "dormitories": 5
+              },
+              "avatarUrl": "https://media.warera.io/avatars/mu/mu-6b0b47d0710b7fa5ca7b4e81-1795901459886-aat893ow.png",
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 2145954,
+                  "rank": 746,
+                  "tier": "bronze"
+                },
+                "muDamages": {
+                  "value": 2371938,
+                  "rank": 1354,
+                  "tier": "bronze"
+                },
+                "muTerrain": {
+                  "value": 57,
+                  "rank": 1361,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 716.5929999999998,
+                  "rank": 775,
+                  "tier": "gold"
+                },
+                "muBounty": {
+                  "value": 25.629848999998835,
+                  "rank": 1428,
+                  "tier": "bronze"
+                }
+              },
+              "leagueDivision": 0
+            },
+            {
+              "_id": "6b0b3fde2bc1b54687def975",
+              "user": "6af99c2b0fa86b235357b412",
+              "region": "696a81f5882256e1db118214",
+              "country": "6813b6d546e731854c7ac84b",
+              "name": "FSA",
+              "members": [
+                "6af99c2b0fa86b235357b412",
+                "6b056e7ded10a156a618c6be",
+                "6afd9ead9702b6a82edac1fa",
+                "6b007a7db3df4594f3486ecb",
+                "6ac729a68c85d4d781e68685"
+              ],
+              "roles": {
+                "managers": [
+                  "6af99c2b0fa86b235357b412"
+                ],
+                "commanders": [
+                  "6af99c2b0fa86b235357b412"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": -0.04755599999999993,
+              "createdAt": "2026-11-28T20:55:58.336Z",
+              "updatedAt": "2026-12-04T12:01:35.549Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 1
+              },
+              "avatarUrl": "https://media.warera.io/avatars/mu/mu-6b0b3fde2bc1b54687def975-1796311495607-dcfnnur6.jpg",
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 181700,
+                  "rank": 1006,
+                  "tier": "bronze"
+                },
+                "muDamages": {
+                  "value": 360160,
+                  "rank": 1595,
+                  "tier": "bronze"
+                },
+                "muTerrain": {
+                  "value": 1,
+                  "rank": 1668,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 35.048,
+                  "rank": 1587,
+                  "tier": "bronze"
+                },
+                "muBounty": {
+                  "value": 1.337691,
+                  "rank": 1713,
+                  "tier": "bronze"
+                },
+                "muReputation": {
+                  "value": -0.04755599999999993,
+                  "rank": 737,
+                  "tier": "bronze"
+                }
+              },
+              "lastAnnouncementAt": "2026-12-04T11:58:11.015Z",
+              "leagueDivision": 0,
+              "lastReputationBuyAt": "2026-12-03T16:08:04.715Z"
+            },
+            {
+              "_id": "6b0af824062bd50e6a4c5f69",
+              "user": "6af6cf5ccaad6a1b428d55a4",
+              "region": "6813b7099403bc4170a5d981",
+              "country": "6813b6d546e731854c7ac84b",
+              "name": "U F S _ 02",
+              "members": [
+                "6af6cf5ccaad6a1b428d55a4",
+                "6afd81e7694e5eef2c36c53a",
+                "6b00a6f7942dc44cc57c6bc9",
+                "6b007f07942dc44cc551de1f",
+                "6b0077a10450a37156da8d35",
+                "6aff1ea3b42104f68956e58b",
+                "6af8cf5e0fa86b2353d767bd",
+                "6b00abfcb1721000c54a3808",
+                "6afff9140b0b91c601e1a701",
+                "6af8a83e20a9a4755b45fd53",
+                "6b05f39982999686fccd1e27",
+                "6afd46819d4d73707fd5f30d",
+                "6b040ad8d4cdc43fc72a68bf",
+                "6aff0ea48d4a5f88f3e2eeee",
+                "6afdbf2577fd74560cbf4cdc"
+              ],
+              "roles": {
+                "managers": [
+                  "6af6cf5ccaad6a1b428d55a4"
+                ],
+                "commanders": [
+                  "6af6cf5ccaad6a1b428d55a4",
+                  "6afd81e7694e5eef2c36c53a",
+                  "6af8cf5e0fa86b2353d767bd"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-11-28T15:49:56.017Z",
+              "updatedAt": "2026-12-04T12:01:35.509Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 4
+              },
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 1205343,
+                  "rank": 813,
+                  "tier": "bronze"
+                },
+                "muDamages": {
+                  "value": 1225795,
+                  "rank": 1449,
+                  "tier": "bronze"
+                },
+                "muTerrain": {
+                  "value": 1,
+                  "rank": 1668,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 55.71799999999999,
+                  "rank": 1502,
+                  "tier": "bronze"
+                },
+                "muBounty": {
+                  "value": 6.535719,
+                  "rank": 1582,
+                  "tier": "bronze"
+                }
+              },
+              "avatarUrl": "https://media.warera.io/avatars/mu/mu-6b0af824062bd50e6a4c5f69-1795907415477-ed8bpa20.jpg",
+              "leagueDivision": 0,
+              "typeLockedUntil": "2026-12-07T22:06:27.105Z",
+              "lastAnnouncementAt": "2026-12-02T21:33:11.504Z"
+            },
+            {
+              "_id": "6b0ae5829edc4317843e746d",
+              "user": "6aabd4e52083be6a763abe1d",
+              "region": "683ddd3f36dbc90b78047565",
+              "country": "683ddd2c24b5a2e114af1606",
+              "name": "THE SHADOWS",
+              "members": [
+                "6aabd4e52083be6a763abe1d"
+              ],
+              "roles": {
+                "managers": [
+                  "6aabd4e52083be6a763abe1d"
+                ],
+                "commanders": [
+                  "6aabd4e52083be6a763abe1d"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-11-28T14:30:26.305Z",
+              "updatedAt": "2026-12-04T12:01:35.547Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 1
+              },
+              "lastAnnouncementAt": "2026-11-28T14:31:31.662Z",
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 207021,
+                  "rank": 996,
+                  "tier": "bronze"
+                },
+                "muDamages": {
+                  "value": 277113,
+                  "rank": 1626,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 1,
+                  "rank": 1785,
+                  "tier": "bronze"
+                },
+                "muBounty": {
+                  "value": 1.0311000000000001,
+                  "rank": 1729,
+                  "tier": "bronze"
+                }
+              },
+              "leagueDivision": 0
+            },
+            {
+              "_id": "6b0abb74c2af5836482cf7f0",
+              "user": "6afbe0c2c5da48c0fa06062d",
+              "region": "696a81f5882256e1db118214",
+              "country": "6813b6d546e731854c7ac84b",
+              "name": "Special Ops104",
+              "members": [
+                "6afbe0c2c5da48c0fa06062d",
+                "6b04963d26d2b25d64781fad",
+                "6a9f72f0480ac4c45ebd63ff",
+                "6b080e0512bf5cee19c2dd9c",
+                "6afddce7b9c650d3af875470"
+              ],
+              "roles": {
+                "managers": [
+                  "6afbe0c2c5da48c0fa06062d"
+                ],
+                "commanders": [
+                  "6afbe0c2c5da48c0fa06062d"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-11-28T11:31:00.320Z",
+              "updatedAt": "2026-12-04T12:01:35.538Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "dormitories": 1
+              },
+              "avatarUrl": "https://media.warera.io/avatars/mu/mu-6b0abb74c2af5836482cf7f0-1795865628734-xddbkl97.png",
+              "type": "privateMercenary",
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 373182,
+                  "rank": 950,
+                  "tier": "bronze"
+                },
+                "muDamages": {
+                  "value": 540121,
+                  "rank": 1551,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 206.46300000000002,
+                  "rank": 1180,
+                  "tier": "silver"
+                },
+                "muBounty": {
+                  "value": 2.877566,
+                  "rank": 1652,
+                  "tier": "bronze"
+                }
+              },
+              "lastAnnouncementAt": "2026-11-30T19:58:36.642Z",
+              "leagueDivision": 0
+            },
+            {
+              "_id": "6b0ab0f1cba9a029796d5fef",
+              "user": "6a111a92ac477bc85ae86a5e",
+              "region": "6813b7059403bc4170a5d750",
+              "country": "6813b6d446e731854c7ac7b6",
+              "name": "Gambling Issues",
+              "members": [
+                "6a111a92ac477bc85ae86a5e",
+                "6ac9cdf9764132f636dd7f0f",
+                "6b0aaa998f89f1fed901819f",
+                "6b0b9662d2387b8a350b4547",
+                "6b0b2cbe1405e2ba19b92709",
+                "6b0c073d693e41b750407ace",
+                "68bc98e26d9d6c40401efacd",
+                "6b0c7e1d6b383d39f778eb46",
+                "6b072ded35dea4542cf17ca9",
+                "6b0d0818bdeb2c3c544ed477",
+                "6afdb65ec36fc766b5f0ccd5",
+                "6b0b4237080e1a84f2276488",
+                "6b0d72d9318dfcf442e9ae1d",
+                "6b0e6a8d47d0760bae4e761b",
+                "6b0078967dbe9fd10925a3f4"
+              ],
+              "roles": {
+                "managers": [
+                  "6a111a92ac477bc85ae86a5e"
+                ],
+                "commanders": [
+                  "6a111a92ac477bc85ae86a5e",
+                  "6ac9cdf9764132f636dd7f0f",
+                  "68bc98e26d9d6c40401efacd"
+                ]
+              },
+              "leveling": {
+                "level": 1,
+                "monthlyDamages": 0
+              },
+              "mercenaryReputation": 0,
+              "createdAt": "2026-11-28T10:46:09.697Z",
+              "updatedAt": "2026-12-04T12:01:35.524Z",
+              "__v": 0,
+              "activeUpgradeLevels": {
+                "headquarters": 4,
+                "dormitories": 5
+              },
+              "animatedAvatarUrl": "https://media.warera.io/avatars/mu/mu-6b0ab0f1cba9a029796d5fef-1795862821452-vdfcgtye.gif",
+              "avatarUrl": "https://media.warera.io/avatars/mu/mu-6b0ab0f1cba9a029796d5fef-1795862821452-vdfcgtye-static.gif",
+              "rankings": {
+                "muWeeklyDamages": {
+                  "value": 685545,
+                  "rank": 882,
+                  "tier": "bronze"
+                },
+                "muDamages": {
+                  "value": 789049,
+                  "rank": 1508,
+                  "tier": "bronze"
+                },
+                "muTerrain": {
+                  "value": 8,
+                  "rank": 1560,
+                  "tier": "bronze"
+                },
+                "muWealth": {
+                  "value": 41.84100000000058,
+                  "rank": 1555,
+                  "tier": "bronze"
+                },
+                "muBounty": {
+                  "value": 10.68454,
+                  "rank": 1527,
+                  "tier": "bronze"
+                }
+              },
+              "leagueDivision": 0
+            }
+          ],
+          "nextCursor": "v2.W3sidCI6ImRhdGUiLCJ2IjoiMjAyNi0xMS0yOFQxMDo0NjowOS42OTdaIn0seyJ0Ijoic3RyIiwidiI6IjZiMGFiMGYxY2JhOWEwMjk3OTZkNWZlZiJ9XQ"
+        }
+      }
+    }
+  }
+}

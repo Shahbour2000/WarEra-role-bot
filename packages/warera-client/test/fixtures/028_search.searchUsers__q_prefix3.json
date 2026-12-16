@@ -1,0 +1,36 @@
+{
+ "tool": "3.0.0",
+ "proc": "search.searchUsers",
+ "label": "q_prefix3",
+ "capturedAt": "2026-12-04T12:12:41.949Z",
+ "request": {
+  "method": "GET",
+  "path": "/search.searchUsers?input=%7B%22searchText%22%3A%22Gui%22%7D",
+  "input": {
+   "searchText": "Gui"
+  }
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json",
+   "ratelimit-limit": "100",
+   "ratelimit-policy": "100;w=60",
+   "ratelimit-remaining": "59",
+   "ratelimit-reset": "28"
+  },
+  "envelope": "trpc",
+  "ms": 414,
+  "body": {
+   "result": {
+    "data": [
+     "6b0e23264b691b951043567b",
+     "6b0ce36be288a96fca846ee9",
+     "6ad222909b4d26f3c73fee00",
+     "6a35638887956cf45fa8fc46",
+     "682003c2d6fa1e7f167816db"
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,12 @@
+# Stage 5b WIP (uncommitted) at handoff — path and sha256
+# modified (tracked):
+M  3e631af91bb2bc5a6c8cc20bf64dad5933033dab566bf1c548202686be3049d5  packages/core/src/community.ts
+M  2ce4ee406e2488204f9dccf20b0df13e7ca5ecc4ae23899255c6728f713016a4  packages/core/src/index.ts
+M  b6b0da79428b93f959cbca76218f3bea6f75c63729b8d2a1e2f572806bc8f0fd  packages/db/src/guild-repo.ts
+M  acdd44a98fd9bb93b66964e5b166e2abd5e303c18db5e19388da69f4ff1d452e  packages/db/src/index.ts
+M  8b10d6803501fef94b417d1315a528f5645043b899662036826b217a2630a3e4  packages/sync/src/member-sync.ts
+# new (untracked, inside packages/):
+A  033d843395c67ded7e58b4bd2314a330ae93208f1995c84b1e8e8cf0122d0214  packages/core/src/custom-positions.ts
+A  c95e368b56b6a13eadba68d626effa839ef0e16ba6a368f25252417d5eb1b43b  packages/core/test/custom-positions.test.ts
+A  dc48d8fe7edd5317d9e90f7267c6b71916a5e51b98bd90443122800f064964f6  packages/db/migrations/0020_custom_government_positions.sql
+A  3bb69630e4213c2510e1e54cfff2f939538e1c45d5ba6cb8470da51e18db799a  packages/db/src/custom-positions-repo.ts

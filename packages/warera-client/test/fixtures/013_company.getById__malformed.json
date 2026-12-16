@@ -1,0 +1,36 @@
+{
+ "tool": "3.0.0",
+ "proc": "company.getById",
+ "label": "malformed",
+ "capturedAt": "2026-12-04T12:08:17.952Z",
+ "request": {
+  "method": "GET",
+  "path": "/company.getById?input=%7B%22companyId%22%3A%22not-an-id%22%7D",
+  "input": {
+   "companyId": "not-an-id"
+  }
+ },
+ "response": {
+  "status": 500,
+  "headers": {
+   "content-type": "application/json",
+   "ratelimit-limit": "100",
+   "ratelimit-policy": "100;w=60",
+   "ratelimit-remaining": "86",
+   "ratelimit-reset": "51"
+  },
+  "envelope": "trpc-error",
+  "ms": 224,
+  "body": {
+   "error": {
+    "message": "Cast to ObjectId failed for value \"not-an-id\" (type string) at path \"_id\" for model \"Company\"",
+    "code": -32603,
+    "data": {
+     "code": "INTERNAL_SERVER_ERROR",
+     "httpStatus": 500,
+     "path": "company.getById"
+    }
+   }
+  }
+ }
+}

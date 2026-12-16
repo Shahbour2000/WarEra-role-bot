@@ -1,0 +1,38 @@
+{
+ "tool": "3.0.0",
+ "proc": "company.getCompanies",
+ "label": "perPage3",
+ "capturedAt": "2026-12-04T12:08:26.800Z",
+ "request": {
+  "method": "GET",
+  "path": "/company.getCompanies?input=%7B%22userId%22%3A%226a5c1e58e6be3b582b0baf3e%22%2C%22perPage%22%3A3%7D",
+  "input": {
+   "userId": "6a5c1e58e6be3b582b0baf3e",
+   "perPage": 3
+  }
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json",
+   "ratelimit-limit": "100",
+   "ratelimit-policy": "100;w=60",
+   "ratelimit-remaining": "75",
+   "ratelimit-reset": "42"
+  },
+  "envelope": "trpc",
+  "ms": 166,
+  "body": {
+   "result": {
+    "data": {
+     "items": [
+      "6a681e1da0e39dcd5116cdeb",
+      "6a5c1e58e6be3b582b0baf4f",
+      "6ae3afd065af48b5d523dacc"
+     ],
+     "nextCursor": "v2.W3sidCI6ImRhdGUiLCJ2IjoiMjAyNi0xMS0yNlQxMjoxODo1My42NzlaIn0seyJ0IjoiZGF0ZSIsInYiOiIyMDI2LTEwLTI5VDIwOjQyOjU2LjcxM1oifSx7InQiOiJzdHIiLCJ2IjoiNmFlM2FmZDA2NWFmNDhiNWQ1MjNkYWNjIn1d"
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,259 @@
+{
+  "startedAt": "2026-12-01T22:00:21.585Z",
+  "base": "https://api2.warera.io/trpc",
+  "authHeaderConfigured": false,
+  "method": "GET only",
+  "procedureCount": 22,
+  "results": [
+    {
+      "procedure": "country.getAllCountries",
+      "method": "GET",
+      "status": null,
+      "elapsedMs": 133,
+      "headers": {},
+      "error": "curl: (6) Could not resolve host: api2.warera.io",
+      "response": null,
+      "rawFile": "country.getAllCountries.json"
+    },
+    {
+      "procedure": "country.getCountryById",
+      "method": "GET",
+      "status": null,
+      "elapsedMs": 88,
+      "headers": {},
+      "error": "curl: (6) Could not resolve host: api2.warera.io",
+      "response": null,
+      "rawFile": "country.getCountryById.json"
+    },
+    {
+      "procedure": "user.getUserById",
+      "method": "GET",
+      "status": null,
+      "elapsedMs": 110,
+      "headers": {},
+      "error": "curl: (6) Could not resolve host: api2.warera.io",
+      "response": null,
+      "rawFile": "user.getUserById.json"
+    },
+    {
+      "procedure": "user.getUserById",
+      "method": "GET",
+      "status": null,
+      "elapsedMs": 78,
+      "headers": {},
+      "error": "curl: (6) Could not resolve host: api2.warera.io",
+      "response": null,
+      "rawFile": "user.getUserById.inactivePartyUser.json"
+    },
+    {
+      "procedure": "user.getUserLite",
+      "method": "GET",
+      "status": null,
+      "elapsedMs": 125,
+      "headers": {},
+      "error": "curl: (6) Could not resolve host: api2.warera.io",
+      "response": null,
+      "rawFile": "user.getUserLite.json"
+    },
+    {
+      "procedure": "user.getUsersByCountry",
+      "method": "GET",
+      "status": null,
+      "elapsedMs": 109,
+      "headers": {},
+      "error": "curl: (6) Could not resolve host: api2.warera.io",
+      "response": null,
+      "rawFile": "user.getUsersByCountry.json"
+    },
+    {
+      "procedure": "government.getByCountryId",
+      "method": "GET",
+      "status": null,
+      "elapsedMs": 106,
+      "headers": {},
+      "error": "curl: (6) Could not resolve host: api2.warera.io",
+      "response": null,
+      "rawFile": "government.getByCountryId.json"
+    },
+    {
+      "procedure": "party.getById",
+      "method": "GET",
+      "status": null,
+      "elapsedMs": 140,
+      "headers": {},
+      "error": "curl: (6) Could not resolve host: api2.warera.io",
+      "response": null,
+      "rawFile": "party.getById.json"
+    },
+    {
+      "procedure": "party.getManyPaginated",
+      "method": "GET",
+      "status": null,
+      "elapsedMs": 121,
+      "headers": {},
+      "error": "curl: (6) Could not resolve host: api2.warera.io",
+      "response": null,
+      "rawFile": "party.getManyPaginated.json"
+    },
+    {
+      "procedure": "party.getInactiveMemberIds",
+      "method": "GET",
+      "status": null,
+      "elapsedMs": 79,
+      "headers": {},
+      "error": "curl: (6) Could not resolve host: api2.warera.io",
+      "response": null,
+      "rawFile": "party.getInactiveMemberIds.json"
+    },
+    {
+      "procedure": "mu.getById",
+      "method": "GET",
+      "status": null,
+      "elapsedMs": 90,
+      "headers": {},
+      "error": "curl: (6) Could not resolve host: api2.warera.io",
+      "response": null,
+      "rawFile": "mu.getById.json"
+    },
+    {
+      "procedure": "mu.getById",
+      "method": "GET",
+      "status": null,
+      "elapsedMs": 89,
+      "headers": {},
+      "error": "curl: (6) Could not resolve host: api2.warera.io",
+      "response": null,
+      "rawFile": "mu.getById.noCommander.json"
+    },
+    {
+      "procedure": "mu.getById",
+      "method": "GET",
+      "status": null,
+      "elapsedMs": 109,
+      "headers": {},
+      "error": "curl: (6) Could not resolve host: api2.warera.io",
+      "response": null,
+      "rawFile": "mu.getById.leaderManagerSplit.json"
+    },
+    {
+      "procedure": "mu.getById",
+      "method": "GET",
+      "status": null,
+      "elapsedMs": 107,
+      "headers": {},
+      "error": "curl: (6) Could not resolve host: api2.warera.io",
+      "response": null,
+      "rawFile": "mu.getById.ordinary.json"
+    },
+    {
+      "procedure": "mu.getManyPaginated",
+      "method": "GET",
+      "status": null,
+      "elapsedMs": 108,
+      "headers": {},
+      "error": "curl: (6) Could not resolve host: api2.warera.io",
+      "response": null,
+      "rawFile": "mu.getManyPaginated.json"
+    },
+    {
+      "procedure": "mu.getManyPaginated",
+      "method": "GET",
+      "status": null,
+      "elapsedMs": 106,
+      "headers": {},
+      "error": "curl: (6) Could not resolve host: api2.warera.io",
+      "response": null,
+      "rawFile": "mu.getManyPaginated.takeoverNewOwner.json"
+    },
+    {
+      "procedure": "mu.getManyPaginated",
+      "method": "GET",
+      "status": null,
+      "elapsedMs": 111,
+      "headers": {},
+      "error": "curl: (6) Could not resolve host: api2.warera.io",
+      "response": null,
+      "rawFile": "mu.getManyPaginated.takeoverFormerOwner.json"
+    },
+    {
+      "procedure": "muMember.getByMu",
+      "method": "GET",
+      "status": null,
+      "elapsedMs": 105,
+      "headers": {},
+      "error": "curl: (6) Could not resolve host: api2.warera.io",
+      "response": null,
+      "rawFile": "muMember.getByMu.json"
+    },
+    {
+      "procedure": "company.getById",
+      "method": "GET",
+      "status": null,
+      "elapsedMs": 101,
+      "headers": {},
+      "error": "curl: (6) Could not resolve host: api2.warera.io",
+      "response": null,
+      "rawFile": "company.getById.json"
+    },
+    {
+      "procedure": "company.getCompanies",
+      "method": "GET",
+      "status": null,
+      "elapsedMs": 108,
+      "headers": {},
+      "error": "curl: (6) Could not resolve host: api2.warera.io",
+      "response": null,
+      "rawFile": "company.getCompanies.json"
+    },
+    {
+      "procedure": "region.getById",
+      "method": "GET",
+      "status": null,
+      "elapsedMs": 86,
+      "headers": {},
+      "error": "curl: (6) Could not resolve host: api2.warera.io",
+      "response": null,
+      "rawFile": "region.getById.json"
+    },
+    {
+      "procedure": "search.searchAnything",
+      "method": "GET",
+      "status": null,
+      "elapsedMs": 92,
+      "headers": {},
+      "error": "curl: (6) Could not resolve host: api2.warera.io",
+      "response": null,
+      "rawFile": "search.searchAnything.json"
+    }
+  ],
+  "pagination": [
+    {
+      "procedure": "user.getUsersByCountry",
+      "firstPageStatus": null,
+      "firstPageItems": null,
+      "firstPageNextCursor": false,
+      "secondPageRequested": false
+    },
+    {
+      "procedure": "party.getManyPaginated",
+      "firstPageStatus": null,
+      "firstPageItems": null,
+      "firstPageNextCursor": false,
+      "secondPageRequested": false
+    },
+    {
+      "procedure": "mu.getManyPaginated",
+      "firstPageStatus": null,
+      "firstPageItems": null,
+      "firstPageNextCursor": false,
+      "secondPageRequested": false
+    },
+    {
+      "procedure": "company.getCompanies",
+      "firstPageStatus": null,
+      "firstPageItems": null,
+      "firstPageNextCursor": false,
+      "secondPageRequested": false
+    }
+  ]
+}

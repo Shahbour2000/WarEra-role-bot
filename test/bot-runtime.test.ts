@@ -31,7 +31,7 @@ function harness(route: (procedure: string) => unknown) {
   const discord: ReplyPort = {
     defer: async () => { order.push('deferred'); },
     reply: async (_interaction, content) => { replies.push(content); },
-    editReply: async (_interaction, content) => { replies.push(content); },
+    editReply: async (_interaction, content) => { replies.push(typeof content==='string'?content:content.content); },
     validateAssignableRole: async () => 'ok',
   };
   return { handler: createInteractionHandler({ api, db, discord }), order, replies, dbWrites };

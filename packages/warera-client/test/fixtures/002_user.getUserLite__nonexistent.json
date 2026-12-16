@@ -1,0 +1,36 @@
+{
+ "tool": "3.0.0",
+ "proc": "user.getUserLite",
+ "label": "nonexistent",
+ "capturedAt": "2026-12-04T12:08:08.989Z",
+ "request": {
+  "method": "GET",
+  "path": "/user.getUserLite?input=%7B%22userId%22%3A%22000000000000000000000000%22%7D",
+  "input": {
+   "userId": "000000000000000000000000"
+  }
+ },
+ "response": {
+  "status": 404,
+  "headers": {
+   "content-type": "application/json",
+   "ratelimit-limit": "100",
+   "ratelimit-policy": "100;w=60",
+   "ratelimit-remaining": "97",
+   "ratelimit-reset": "59"
+  },
+  "envelope": "trpc-error",
+  "ms": 159,
+  "body": {
+   "error": {
+    "message": "Users not found.",
+    "code": -32004,
+    "data": {
+     "code": "NOT_FOUND",
+     "httpStatus": 404,
+     "path": "user.getUserLite"
+    }
+   }
+  }
+ }
+}

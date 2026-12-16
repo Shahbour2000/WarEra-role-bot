@@ -20,9 +20,9 @@ export class DiscordRest {
   async defer(interaction: { id: string; token: string }): Promise<void> {
     await this.request(`/interactions/${encodeURIComponent(interaction.id)}/${encodeURIComponent(interaction.token)}/callback`, { method: 'POST', body: JSON.stringify({ type: 5, data: { flags: 64 } }) });
   }
-  async editReply(interaction: { application_id: string; token: string }, content: string): Promise<void> {
+  async editReply(interaction: { application_id: string; token: string }, content: string | {content:string;components:unknown[]}): Promise<void> {
     const response = await this.fetcher(`${this.base}/webhooks/${encodeURIComponent(interaction.application_id)}/${encodeURIComponent(interaction.token)}/messages/@original`, {
-      method: 'PATCH', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ content }),
+      method: 'PATCH', headers: { 'content-type': 'application/json' }, body: JSON.stringify(typeof content==='string'?{content}:content),
     });
     if (!response.ok) throw new Error(`discord_http_${response.status}`);
   }

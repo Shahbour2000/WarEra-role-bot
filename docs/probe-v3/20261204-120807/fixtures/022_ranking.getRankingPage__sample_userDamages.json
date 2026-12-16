@@ -1,0 +1,49 @@
+{
+  "tool": "3.0.0",
+  "proc": "ranking.getRankingPage",
+  "label": "sample_userDamages",
+  "capturedAt": "2026-12-04T12:08:47.960Z",
+  "request": {
+    "method": "GET",
+    "path": "/ranking.getRankingPage?input=%7B%22rankingType%22%3A%22userDamages%22%2C%22limit%22%3A100%7D",
+    "input": {
+      "rankingType": "userDamages",
+      "limit": 100
+    }
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "access-control-allow-origin": "*",
+      "alt-svc": "h3=\":443\"; ma=86400",
+      "cf-cache-status": "DYNAMIC",
+      "cf-ray": "a64ab2d42a34e231-MRS",
+      "connection": "keep-alive",
+      "content-length": "361",
+      "content-type": "application/json",
+      "date": "Fri, 04 Dec 2026 12:08:48 GMT",
+      "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+      "ratelimit-limit": "100",
+      "ratelimit-policy": "100;w=60",
+      "ratelimit-remaining": "49",
+      "ratelimit-reset": "20",
+      "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=mRbVaQ5ZtTxxj%2BLI%2BRXF8OFnbofx8Fy%2BtKDsf44J8jPMmGn8MqACiLK0hVfgUVsiVgxfqjrovvMMn6jM%2BNCQ5ql3P5blinejvp2GXywh2cAY8FVJguouyg8WQP%2FjSNBP1Q%3D%3D\"}]}",
+      "server": "cloudflare",
+      "vary": "Accept-Encoding, trpc-accept, accept",
+      "x-powered-by": "Express"
+    },
+    "envelope": "trpc-error",
+    "ms": 295,
+    "body": {
+      "error": {
+        "message": "[\n  {\n    \"code\": \"too_big\",\n    \"maximum\": 50,\n    \"type\": \"number\",\n    \"inclusive\": true,\n    \"exact\": false,\n    \"message\": \"Number must be less than or equal to 50\",\n    \"path\": [\n      \"limit\"\n    ]\n  }\n]",
+        "code": -32600,
+        "data": {
+          "code": "BAD_REQUEST",
+          "httpStatus": 400,
+          "path": "ranking.getRankingPage"
+        }
+      }
+    }
+  }
+}

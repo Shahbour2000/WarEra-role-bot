@@ -1,0 +1,49 @@
+{
+  "tool": "3.0.0",
+  "proc": "company.getById",
+  "label": "nonexistent",
+  "capturedAt": "2026-12-04T12:08:11.391Z",
+  "request": {
+    "method": "GET",
+    "path": "/company.getById?input=%7B%22companyId%22%3A%22000000000000000000000000%22%7D",
+    "input": {
+      "companyId": "000000000000000000000000"
+    }
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "access-control-allow-origin": "*",
+      "alt-svc": "h3=\":443\"; ma=86400",
+      "cf-cache-status": "DYNAMIC",
+      "cf-ray": "a64ab1ef79c4e231-MRS",
+      "connection": "keep-alive",
+      "content-encoding": "br",
+      "content-type": "application/json",
+      "date": "Fri, 04 Dec 2026 12:08:11 GMT",
+      "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+      "ratelimit-limit": "100",
+      "ratelimit-policy": "100;w=60",
+      "ratelimit-remaining": "94",
+      "ratelimit-reset": "57",
+      "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=6%2BwoXQtMRohsNpuOfrdnaYTjGfGTVqKn05erDWwPTZdHVL60k2RaTTm1n1PKsJiRtboGmKVZbxs%2B8w6PlBVJHZysKqIJMrYytvJDtys%2Fy1KsvjATG%2Bk8nyNacvQUgu52UA%3D%3D\"}]}",
+      "server": "cloudflare",
+      "transfer-encoding": "chunked",
+      "vary": "Accept-Encoding, trpc-accept, accept",
+      "x-powered-by": "Express"
+    },
+    "envelope": "trpc-error",
+    "ms": 132,
+    "body": {
+      "error": {
+        "message": "Companies not found.",
+        "code": -32004,
+        "data": {
+          "code": "NOT_FOUND",
+          "httpStatus": 404,
+          "path": "company.getById"
+        }
+      }
+    }
+  }
+}

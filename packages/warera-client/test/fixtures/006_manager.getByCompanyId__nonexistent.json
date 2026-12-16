@@ -1,0 +1,30 @@
+{
+ "tool": "3.0.0",
+ "proc": "manager.getByCompanyId",
+ "label": "nonexistent",
+ "capturedAt": "2026-12-04T12:08:12.210Z",
+ "request": {
+  "method": "GET",
+  "path": "/manager.getByCompanyId?input=%7B%22companyId%22%3A%22000000000000000000000000%22%7D",
+  "input": {
+   "companyId": "000000000000000000000000"
+  }
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json",
+   "ratelimit-limit": "100",
+   "ratelimit-policy": "100;w=60",
+   "ratelimit-remaining": "93",
+   "ratelimit-reset": "56"
+  },
+  "envelope": "trpc",
+  "ms": 148,
+  "body": {
+   "result": {
+    "data": null
+   }
+  }
+ }
+}

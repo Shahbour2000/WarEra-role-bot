@@ -1,0 +1,36 @@
+{
+ "tool": "3.0.0",
+ "proc": "party.getById",
+ "label": "malformed",
+ "capturedAt": "2026-12-04T12:08:18.719Z",
+ "request": {
+  "method": "GET",
+  "path": "/party.getById?input=%7B%22partyId%22%3A%22not-an-id%22%7D",
+  "input": {
+   "partyId": "not-an-id"
+  }
+ },
+ "response": {
+  "status": 500,
+  "headers": {
+   "content-type": "application/json",
+   "ratelimit-limit": "100",
+   "ratelimit-policy": "100;w=60",
+   "ratelimit-remaining": "85",
+   "ratelimit-reset": "50"
+  },
+  "envelope": "trpc-error",
+  "ms": 184,
+  "body": {
+   "error": {
+    "message": "Cast to ObjectId failed for value \"not-an-id\" (type string) at path \"_id\" for model \"Party\"",
+    "code": -32603,
+    "data": {
+     "code": "INTERNAL_SERVER_ERROR",
+     "httpStatus": 500,
+     "path": "party.getById"
+    }
+   }
+  }
+ }
+}

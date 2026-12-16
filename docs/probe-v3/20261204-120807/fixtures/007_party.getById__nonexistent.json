@@ -1,0 +1,49 @@
+{
+  "tool": "3.0.0",
+  "proc": "party.getById",
+  "label": "nonexistent",
+  "capturedAt": "2026-12-04T12:08:13.077Z",
+  "request": {
+    "method": "GET",
+    "path": "/party.getById?input=%7B%22partyId%22%3A%22000000000000000000000000%22%7D",
+    "input": {
+      "partyId": "000000000000000000000000"
+    }
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "access-control-allow-origin": "*",
+      "alt-svc": "h3=\":443\"; ma=86400",
+      "cf-cache-status": "DYNAMIC",
+      "cf-ray": "a64ab1f99e10e231-MRS",
+      "connection": "keep-alive",
+      "content-encoding": "br",
+      "content-type": "application/json",
+      "date": "Fri, 04 Dec 2026 12:08:13 GMT",
+      "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+      "ratelimit-limit": "100",
+      "ratelimit-policy": "100;w=60",
+      "ratelimit-remaining": "92",
+      "ratelimit-reset": "55",
+      "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=50tXlAmRm1AI39Aa9NkL2nQ0U9Z2401EfO8gIUMFxw3HhAbMclINKTIYL9BDffQEL8AEWJpCkDgohQp1OqGueTN8PjNlGAMZOA6yS7edwG5EOpt3jXTMA92mjwt%2Fp1NW%2Fg%3D%3D\"}]}",
+      "server": "cloudflare",
+      "transfer-encoding": "chunked",
+      "vary": "Accept-Encoding, trpc-accept, accept",
+      "x-powered-by": "Express"
+    },
+    "envelope": "trpc-error",
+    "ms": 206,
+    "body": {
+      "error": {
+        "message": "Parties not found.",
+        "code": -32004,
+        "data": {
+          "code": "NOT_FOUND",
+          "httpStatus": 404,
+          "path": "party.getById"
+        }
+      }
+    }
+  }
+}

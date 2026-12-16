@@ -1,0 +1,3 @@
+{"n":1,"phase":"compare","tag":"user.getUserLite:snap_lite","status":200,"ms":381,"bytes":2717,"remaining":"99","reset":"60","limit":"100"}
+{"n":2,"phase":"compare","tag":"ranking.getRankingAround:snap_around","status":200,"ms":143,"bytes":639,"remaining":"98","reset":"60","limit":"100"}
+{"n":3,"phase":"compare","tag":"ranking.getRankingPage:snap_page","status":200,"ms":275,"bytes":537,"remaining":"97","reset":"59","limit":"100"}

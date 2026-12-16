@@ -1,0 +1,36 @@
+{
+ "tool": "3.0.0",
+ "proc": "party.getById",
+ "label": "nonexistent",
+ "capturedAt": "2026-12-04T12:08:13.077Z",
+ "request": {
+  "method": "GET",
+  "path": "/party.getById?input=%7B%22partyId%22%3A%22000000000000000000000000%22%7D",
+  "input": {
+   "partyId": "000000000000000000000000"
+  }
+ },
+ "response": {
+  "status": 404,
+  "headers": {
+   "content-type": "application/json",
+   "ratelimit-limit": "100",
+   "ratelimit-policy": "100;w=60",
+   "ratelimit-remaining": "92",
+   "ratelimit-reset": "55"
+  },
+  "envelope": "trpc-error",
+  "ms": 206,
+  "body": {
+   "error": {
+    "message": "Parties not found.",
+    "code": -32004,
+    "data": {
+     "code": "NOT_FOUND",
+     "httpStatus": 404,
+     "path": "party.getById"
+    }
+   }
+  }
+ }
+}

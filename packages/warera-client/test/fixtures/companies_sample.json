@@ -1,0 +1,85 @@
+{
+ "_note": "DERIVED summary from probe companies phase (company.getById); only listed keys are verified",
+ "items": [
+  {
+   "companyId": "6a681e1da0e39dcd5116cdeb",
+   "queried": "6a5c1e58e6be3b582b0baf3e",
+   "ownerField": "6a5c1e58e6be3b582b0baf3e",
+   "ownerEqualsQueried": true,
+   "name": "Steel 01",
+   "region": "6813b7099403bc4170a5d969",
+   "isFull": false,
+   "updatedAt": "2026-12-04T12:04:05.365Z",
+   "keys": [
+    "_id",
+    "user",
+    "region",
+    "itemCode",
+    "isFull",
+    "name",
+    "concreteInvested",
+    "production",
+    "activeUpgradeLevels",
+    "createdAt",
+    "updatedAt",
+    "__v",
+    "estimatedValue",
+    "movedUpAt",
+    "freeMoves"
+   ]
+  },
+  {
+   "companyId": "6a5c1e58e6be3b582b0baf4f",
+   "queried": "6a5c1e58e6be3b582b0baf3e",
+   "ownerField": "6a5c1e58e6be3b582b0baf3e",
+   "ownerEqualsQueried": true,
+   "name": "Steel 00",
+   "region": "6813b7099403bc4170a5d969",
+   "isFull": false,
+   "updatedAt": "2026-12-04T12:04:05.365Z",
+   "keys": [
+    "_id",
+    "user",
+    "region",
+    "itemCode",
+    "isFull",
+    "name",
+    "concreteInvested",
+    "production",
+    "activeUpgradeLevels",
+    "createdAt",
+    "updatedAt",
+    "__v",
+    "estimatedValue",
+    "movedUpAt",
+    "freeMoves"
+   ]
+  },
+  {
+   "companyId": "6ae3afd065af48b5d523dacc",
+   "queried": "6a5c1e58e6be3b582b0baf3e",
+   "ownerField": "6a5c1e58e6be3b582b0baf3e",
+   "ownerEqualsQueried": true,
+   "name": "Lead",
+   "region": "6adf5d232e32f1b904a1bc6f",
+   "isFull": false,
+   "updatedAt": "2026-12-04T12:04:05.365Z",
+   "keys": [
+    "_id",
+    "user",
+    "region",
+    "itemCode",
+    "isFull",
+    "name",
+    "concreteInvested",
+    "production",
+    "activeUpgradeLevels",
+    "createdAt",
+    "updatedAt",
+    "__v",
+    "estimatedValue",
+    "movedUpAt"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,132 @@
+import { createServer } from 'node:http';
+import { fileURLToPath } from 'node:url';
+import { Client, Events, GatewayIntentBits, REST, Routes } from 'discord.js';
+import { createPgDb, ensureProductIdentity, migrate, recoverStaleJobs, type ProductId } from '@aon/db';
+import { afterScheduledSync, previewOneUser, retryPendingGrants, runEmbassyLifecycle, runTemplateWorkerPass, syncGuild, syncOneUser } from '@aon/sync';
+import { shippedTemplates } from '@aon/core';
+import { buildApp, createDiscordBotRest, createDiscordOAuth, loadWebConfig, type WebGame } from '@aon/web';
+import { brandifyJson, setBrand, type Brand, type HttpStats } from '@aon/core';
+import { purgeExpiredSessions } from '@aon/db';
+import { buildCommands } from './commands.js';
+import type { BotConfig } from './config.js';
+import { DiscordJsGateway } from './discord-gateway.js';
+import { handleButton, handleCommand, handleModal, onGuildInstalled, type BotDeps } from './handlers.js';
+import { createDiscordPanelPublisher } from './panel-publisher.js';
+import { citizenshipCompleter, embassyApplicationCompleter, startApplicationWorker } from './applications.js';
+import { DiscordEmbassyGateway } from './embassy-gateway.js';
+import { DiscordTemplateGateway } from './template-gateway.js';
+import { startPeriodic } from './periodic.js';
+import { DiscordReviewGateway } from './review-gateway.js';
+import { toButtonInvocation, toInvocation, toModalInvocation } from './interactions.js';
+import { startScheduler } from './scheduler.js';
+import { createDiscordVerificationLogSink } from './verification-log-sink.js';
+import { startVerificationLogWorker } from './verification-log-worker.js';
+
+const log = (m: string) => console.log(`${new Date().toISOString()} ${m}`);
+
+/** Everything a product's game adapter must provide to the shared runtime (AoN: AonClient, WarEra: WareraGame). */
+export type RuntimeGame = BotDeps['game'] & WebGame & { readonly http: { readonly stats: HttpStats } };
+
+export interface RunBotOptions {
+  /** Which product this process is; checked against the database BEFORE any migration. */
+  product: ProductId;
+  /** Only the original AoN product adopts an existing (marker-less) database. WarEra never does. */
+  adoptExistingDb: boolean;
+  /** Product label used in audit reasons. */
+  label: string;
+  /** User-visible product branding (omitted = AoN wording unchanged). */
+  brand?: Brand;
+  cfg: BotConfig;
+  game: RuntimeGame;
+}
+
+export async function runBot(o: RunBotOptions): Promise<void> {
+  const { cfg, game } = o;
+  if (o.brand) setBrand(o.brand);
+  const db = createPgDb(cfg.databaseUrl, { ssl: cfg.dbSsl });
+  log(`product identity: ${await ensureProductIdentity(db, o.product, { adoptExisting: o.adoptExistingDb })} (${o.product})`);
+  // Forward-only, checksummed migrations. There is deliberately no reset / db-push path at startup.
+  const m = await migrate(db, fileURLToPath(new URL('../../db/migrations', import.meta.url)));
+  log(`migrations applied: ${m.applied.length ? m.applied.join(', ') : 'none (up to date)'}`);
+  log(`recovered ${await recoverStaleJobs(db)} interrupted sync job(s) (their guilds are rescheduled immediately)`);
+
+  const client = new Client({ intents: [GatewayIntentBits.Guilds] });   // no privileged intents required
+  const discord = new DiscordJsGateway(client);
+  const panelPublisher = createDiscordPanelPublisher(client);        // one publisher for the /admin verify-panel command AND the dashboard
+  const reviewGateway = new DiscordReviewGateway(client, db);          // review channels + applicant DMs (application engine)
+  const embassyGateway = new DiscordEmbassyGateway(client, db);        // embassy role / channel checks, creation, channel access, revocation DMs
+  const templateGateway = new DiscordTemplateGateway(client);          // server templates: read + create only (no delete / edit anywhere)
+  const deps: BotDeps = { db, game, discord,
+    panelPublisher, reviewGateway, embassyGateway,
+    httpStats: () => ({ ...game.http.stats }), log, ...(cfg.mediaBaseUrl ? { mediaBaseUrl: cfg.mediaBaseUrl } : {}) };
+
+  client.on(Events.GuildCreate, (g) => { onGuildInstalled(db, g.id, g.name).catch((e) => log(`guildCreate failed: ${e instanceof Error ? e.message : e}`)); });
+  client.on(Events.InteractionCreate, async (i) => {
+    try {
+      if (i.isChatInputCommand()) await handleCommand(deps, toInvocation(i));
+      else if (i.isButton()) await handleButton(deps, toButtonInvocation(i));
+      else if (i.isModalSubmit()) await handleModal(deps, toModalInvocation(i));
+    } catch (e) {
+      log(`interaction error: ${e instanceof Error ? e.message : 'unknown'}`);                 // details stay in logs, not in chat
+      if (i.isRepliable()) await (i.deferred || i.replied ? i.editReply({ content: 'Something went wrong. Nothing was changed.' }) : i.reply({ content: 'Something went wrong. Nothing was changed.', ephemeral: true })).catch(() => undefined);
+    }
+  });
+
+  const rest = new REST().setToken(cfg.discordToken);
+  const body = brandifyJson(buildCommands());
+  await rest.put(cfg.devGuildId ? Routes.applicationGuildCommands(cfg.clientId, cfg.devGuildId) : Routes.applicationCommands(cfg.clientId), { body });
+  log(`registered ${body.length} commands ${cfg.devGuildId ? '(dev guild)' : '(global)'}`);
+
+  await client.login(cfg.discordToken);
+  const logSink = createDiscordVerificationLogSink(client);
+  const vlog = startVerificationLogWorker({ db, sink: logSink, log });   // durable outbox: events are in the database first, delivered (and retried) from here
+  deps.onVerificationEvent = vlog.kick;
+  const applications = startApplicationWorker({ db, gateway: reviewGateway, completers: { citizenship: citizenshipCompleter(deps), ...(embassyApplicationCompleter(deps) ? { embassy: embassyApplicationCompleter(deps)! } : {}) },
+    extra: () => retryPendingGrants({ db, discord, embassyGateway }), log });   // reconciles review channels, DMs and approvals (crash safe)
+  deps.onApplicationChange = applications.kick;
+  // Embassy lifecycle: periodic eligibility checks, revocation clean-up, resource health, notices (each part only does what is due; see sync/embassy-lifecycle.ts).
+  const lifecycle = startPeriodic({ name: 'embassy lifecycle', intervalMs: 60_000, log, fn: () => runEmbassyLifecycle(lifecycleDeps) });
+  // Server templates: executes confirmed runs (and resumes paused / interrupted ones). With no template definitions shipped there is never anything to run.
+  const templateDeps = { db, gateway: templateGateway, templates: shippedTemplates, log, workerId: `bot-${process.pid}` };          // runs interrupted by a crash are taken over by whichever worker finds their lease expired
+  const templates = startPeriodic({ name: 'template', intervalMs: 20_000, log, fn: () => runTemplateWorkerPass(templateDeps) });
+  // Each SCHEDULED synchronization run of a server is also one eligibility check of its ambassadors (the interval is the schedule the administrators configured).
+  const lifecycleDeps = { db, game, discord, embassyGateway, log };
+  const scheduler = startScheduler(db, async (guildId) => { const r = await syncGuild({ db, game, discord, log }, { guildId, kind: 'scheduled', requestedBy: null }); await afterScheduledSync(lifecycleDeps, r.ok ? { ok: true, jobId: r.jobId, status: r.status } : { ok: false }, guildId); return r; }, log);
+
+  const health = async () => ({ database: await db.ping(), discord: client.isReady(), gameApi: { ...game.http.stats } as Record<string, number | null> });
+  const webConfigured = ['APP_BASE_URL', 'DISCORD_CLIENT_SECRET', 'SESSION_SECRET'].every((k) => !!process.env[k]);
+  let closeHttp: () => Promise<void>;
+  let purge: NodeJS.Timeout | undefined;
+  if (webConfigured) {
+    const web = loadWebConfig(process.env);                       // throws a precise, secret-free message if misconfigured
+    const app = await buildApp({
+      db, cfg: web, oauth: createDiscordOAuth({ clientId: web.clientId, clientSecret: web.clientSecret, redirectUri: web.redirectUri }),
+      botRest: createDiscordBotRest({ botToken: web.botToken, clientId: web.clientId, log }), game,
+      runSync: (guildId, actorId) => syncGuild({ db, game, discord, log }, { guildId, kind: 'all', requestedBy: actorId }),
+      syncUser: (guildId, userId) => syncOneUser({ db, game, discord, log }, guildId, userId),
+      explainUser: (guildId, userId) => previewOneUser({ db, game, discord, log }, guildId, userId),
+      onUnlinked: async (guildId, userId, roleIds) => { const ok = await discord.assignableRoles(guildId); for (const r of roleIds) if (ok.has(r)) await discord.removeRole(guildId, userId, r, `${o.label} role bot: account unlinked`).catch(() => undefined); },
+      panelPublisher, verificationLog: { sink: logSink, kick: vlog.kick }, onApplicationChange: applications.kick, reviewGateway, embassy: { game, gateway: embassyGateway }, templates: { deps: templateDeps, kick: templates.kick }, health, log, imageOrigins: imageOriginsOf([cfg.apiBaseUrl, cfg.mediaBaseUrl]), publicDir: fileURLToPath(new URL('../../web/public', import.meta.url)),
+    });
+    await app.listen({ port: cfg.port, host: '0.0.0.0' });
+    log(`dashboard + health on :${cfg.port} (${web.appBaseUrl})`);
+    purge = setInterval(() => { purgeExpiredSessions(db, new Date()).catch(() => undefined); }, 3_600_000); purge.unref();
+    closeHttp = () => app.close();
+  } else {
+    log('dashboard disabled (APP_BASE_URL / DISCORD_CLIENT_SECRET / SESSION_SECRET not set); health endpoint only');
+    const http = createServer(async (req, res) => {
+      if (req.url === '/healthz') { const h = await health(); res.writeHead(h.database && h.discord ? 200 : 503, { 'content-type': 'application/json' }); res.end(JSON.stringify({ discord: h.discord, database: h.database })); }
+      else { res.writeHead(404).end(); }
+    }).listen(cfg.port, '0.0.0.0', () => log(`health endpoint on :${cfg.port}`));
+    closeHttp = () => new Promise<void>((r) => { http.close(() => r()); });
+  }
+
+  const shutdown = async () => { log('shutting down'); scheduler.stop(); vlog.stop(); applications.stop(); lifecycle.stop(); templates.stop(); if (purge) clearInterval(purge); await closeHttp(); await client.destroy(); await db.close(); process.exit(0); };
+  process.on('SIGTERM', shutdown); process.on('SIGINT', shutdown);
+}
+
+function imageOriginsOf(urls: (string | undefined)[]): string[] {
+  const out = new Set<string>();
+  for (const u of urls) { if (!u) continue; try { const o = new URL(u); if (o.protocol === 'https:') out.add(o.origin); } catch { /* ignored */ } }
+  return [...out];
+}

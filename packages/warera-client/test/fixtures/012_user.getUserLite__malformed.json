@@ -1,0 +1,36 @@
+{
+ "tool": "3.0.0",
+ "proc": "user.getUserLite",
+ "label": "malformed",
+ "capturedAt": "2026-12-04T12:08:17.094Z",
+ "request": {
+  "method": "GET",
+  "path": "/user.getUserLite?input=%7B%22userId%22%3A%22not-an-id%22%7D",
+  "input": {
+   "userId": "not-an-id"
+  }
+ },
+ "response": {
+  "status": 400,
+  "headers": {
+   "content-type": "application/json",
+   "ratelimit-limit": "100",
+   "ratelimit-policy": "100;w=60",
+   "ratelimit-remaining": "87",
+   "ratelimit-reset": "51"
+  },
+  "envelope": "trpc-error",
+  "ms": 180,
+  "body": {
+   "error": {
+    "message": "[\n  {\n    \"validation\": \"regex\",\n    \"code\": \"invalid_string\",\n    \"message\": \"Invalid user id\",\n    \"path\": [\n      \"userId\"\n    ]\n  }\n]",
+    "code": -32600,
+    "data": {
+     "code": "BAD_REQUEST",
+     "httpStatus": 400,
+     "path": "user.getUserLite"
+    }
+   }
+  }
+ }
+}

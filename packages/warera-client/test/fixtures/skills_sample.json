@@ -1,0 +1,758 @@
+{
+ "_note": "DERIVED summary from probe skills phase (user.getUserSkills), not a raw envelope",
+ "items": [
+  {
+   "id": "6b12ac4395201a5e2b837ab7",
+   "country": "6813b6d546e731854c7ac845",
+   "region": "6813b70c9403bc4170a5db37",
+   "location": "6813b70c9403bc4170a5db37",
+   "isActive": true,
+   "createdAt": "2026-12-04T12:04:19.399Z",
+   "leveling": {
+    "level": 1,
+    "xp": 0,
+    "totalXp": 0,
+    "dailyXpLeft": 100,
+    "availableSkillPoints": 4,
+    "spentSkillPoints": 0,
+    "totalSkillPoints": 4,
+    "freeReset": 2,
+    "prestige": 0,
+    "prestigeLevel": 0
+   },
+   "skills": {
+    "energy": {
+     "level": 0,
+     "value": 100,
+     "total": 120,
+     "keys": [
+      "level",
+      "currentBarValue",
+      "value",
+      "strategic",
+      "total",
+      "hourlyBarRegen"
+     ]
+    },
+    "stamina": {
+     "level": 0,
+     "value": 100,
+     "total": 100,
+     "keys": [
+      "level",
+      "currentBarValue",
+      "value",
+      "total",
+      "hourlyBarRegen"
+     ]
+    },
+    "health": {
+     "level": 0,
+     "value": 100,
+     "total": 130,
+     "keys": [
+      "level",
+      "currentBarValue",
+      "value",
+      "strategic",
+      "total",
+      "hourlyBarRegen"
+     ]
+    },
+    "hunger": {
+     "level": 0,
+     "value": 4,
+     "total": 4,
+     "keys": [
+      "level",
+      "currentBarValue",
+      "value",
+      "total",
+      "hourlyBarRegen"
+     ]
+    },
+    "attack": {
+     "level": 0,
+     "value": 100,
+     "total": 100,
+     "keys": [
+      "level",
+      "value",
+      "ammoPercent",
+      "buffsPercent",
+      "debuffsPercent",
+      "militaryRankPercent",
+      "total"
+     ]
+    },
+    "companies": {
+     "level": 0,
+     "value": 2,
+     "total": 2,
+     "keys": [
+      "level",
+      "value",
+      "total"
+     ]
+    },
+    "production": {
+     "level": 0,
+     "value": 30,
+     "total": 36,
+     "keys": [
+      "level",
+      "currentBarValue",
+      "value",
+      "strategic",
+      "total",
+      "hourlyBarRegen"
+     ]
+    },
+    "criticalChance": {
+     "level": 0,
+     "value": 10,
+     "total": 10,
+     "keys": [
+      "level",
+      "value",
+      "total"
+     ]
+    },
+    "criticalDamages": {
+     "level": 0,
+     "value": 100,
+     "total": 100,
+     "keys": [
+      "level",
+      "value",
+      "total"
+     ]
+    },
+    "armor": {
+     "level": 0,
+     "total": 0,
+     "keys": [
+      "level",
+      "total"
+     ]
+    },
+    "precision": {
+     "level": 0,
+     "value": 50,
+     "total": 60,
+     "keys": [
+      "level",
+      "value",
+      "strategic",
+      "total"
+     ]
+    },
+    "dodge": {
+     "level": 0,
+     "total": 0,
+     "keys": [
+      "level",
+      "total"
+     ]
+    },
+    "lootChance": {
+     "level": 0,
+     "value": 5,
+     "total": 9,
+     "keys": [
+      "level",
+      "value",
+      "strategic",
+      "total"
+     ]
+    },
+    "management": {
+     "level": 0,
+     "value": 1,
+     "total": 2,
+     "keys": [
+      "level",
+      "value",
+      "strategic",
+      "total"
+     ]
+    }
+   },
+   "militaryRank": 1
+  },
+  {
+   "id": "6b113bd44fd544f6a5c75aa3",
+   "country": "6813b6d546e731854c7ac845",
+   "region": "6813b70c9403bc4170a5db3d",
+   "location": "6813b70c9403bc4170a5db3d",
+   "isActive": true,
+   "createdAt": "2026-12-03T09:52:20.962Z",
+   "leveling": {
+    "level": 1,
+    "xp": 10,
+    "totalXp": 10,
+    "dailyXpLeft": 100,
+    "availableSkillPoints": 4,
+    "spentSkillPoints": 0,
+    "totalSkillPoints": 4,
+    "freeReset": 2,
+    "prestige": 0,
+    "prestigeLevel": 0
+   },
+   "skills": {
+    "energy": {
+     "level": 0,
+     "value": 100,
+     "total": 120,
+     "keys": [
+      "level",
+      "currentBarValue",
+      "value",
+      "strategic",
+      "total",
+      "hourlyBarRegen"
+     ]
+    },
+    "stamina": {
+     "level": 0,
+     "value": 100,
+     "total": 100,
+     "keys": [
+      "level",
+      "currentBarValue",
+      "value",
+      "total",
+      "hourlyBarRegen"
+     ]
+    },
+    "health": {
+     "level": 0,
+     "value": 100,
+     "total": 130,
+     "keys": [
+      "level",
+      "currentBarValue",
+      "value",
+      "strategic",
+      "total",
+      "hourlyBarRegen"
+     ]
+    },
+    "hunger": {
+     "level": 0,
+     "value": 4,
+     "total": 4,
+     "keys": [
+      "level",
+      "currentBarValue",
+      "value",
+      "total",
+      "hourlyBarRegen"
+     ]
+    },
+    "attack": {
+     "level": 0,
+     "value": 100,
+     "total": 100,
+     "keys": [
+      "level",
+      "value",
+      "ammoPercent",
+      "buffsPercent",
+      "debuffsPercent",
+      "militaryRankPercent",
+      "total"
+     ]
+    },
+    "companies": {
+     "level": 0,
+     "value": 2,
+     "total": 2,
+     "keys": [
+      "level",
+      "value",
+      "total"
+     ]
+    },
+    "production": {
+     "level": 0,
+     "value": 30,
+     "total": 36,
+     "keys": [
+      "level",
+      "currentBarValue",
+      "value",
+      "strategic",
+      "total",
+      "hourlyBarRegen"
+     ]
+    },
+    "criticalChance": {
+     "level": 0,
+     "value": 10,
+     "total": 10,
+     "keys": [
+      "level",
+      "value",
+      "total"
+     ]
+    },
+    "criticalDamages": {
+     "level": 0,
+     "value": 100,
+     "total": 100,
+     "keys": [
+      "level",
+      "value",
+      "total"
+     ]
+    },
+    "armor": {
+     "level": 0,
+     "total": 0,
+     "keys": [
+      "level",
+      "total"
+     ]
+    },
+    "precision": {
+     "level": 0,
+     "value": 50,
+     "total": 60,
+     "keys": [
+      "level",
+      "value",
+      "strategic",
+      "total"
+     ]
+    },
+    "dodge": {
+     "level": 0,
+     "total": 0,
+     "keys": [
+      "level",
+      "total"
+     ]
+    },
+    "lootChance": {
+     "level": 0,
+     "value": 5,
+     "total": 9,
+     "keys": [
+      "level",
+      "value",
+      "strategic",
+      "total"
+     ]
+    },
+    "management": {
+     "level": 0,
+     "value": 1,
+     "total": 2,
+     "keys": [
+      "level",
+      "value",
+      "strategic",
+      "total"
+     ]
+    }
+   },
+   "damagesCount": 583,
+   "militaryRank": 2
+  },
+  {
+   "id": "6b1057e8fc3b965ceae55862",
+   "country": "6813b6d546e731854c7ac845",
+   "region": "6813b70c9403bc4170a5db3d",
+   "location": "6813b70c9403bc4170a5db3d",
+   "isActive": true,
+   "createdAt": "2026-12-02T17:39:52.095Z",
+   "leveling": {
+    "level": 1,
+    "xp": 0,
+    "totalXp": 0,
+    "dailyXpLeft": 100,
+    "availableSkillPoints": 4,
+    "spentSkillPoints": 0,
+    "totalSkillPoints": 4,
+    "freeReset": 2,
+    "prestige": 0,
+    "prestigeLevel": 0
+   },
+   "skills": {
+    "energy": {
+     "level": 0,
+     "value": 100,
+     "total": 120,
+     "keys": [
+      "level",
+      "currentBarValue",
+      "value",
+      "strategic",
+      "total",
+      "hourlyBarRegen"
+     ]
+    },
+    "stamina": {
+     "level": 0,
+     "value": 100,
+     "total": 100,
+     "keys": [
+      "level",
+      "currentBarValue",
+      "value",
+      "total",
+      "hourlyBarRegen"
+     ]
+    },
+    "health": {
+     "level": 0,
+     "value": 100,
+     "total": 130,
+     "keys": [
+      "level",
+      "currentBarValue",
+      "value",
+      "strategic",
+      "total",
+      "hourlyBarRegen"
+     ]
+    },
+    "hunger": {
+     "level": 0,
+     "value": 4,
+     "total": 4,
+     "keys": [
+      "level",
+      "currentBarValue",
+      "value",
+      "total",
+      "hourlyBarRegen"
+     ]
+    },
+    "attack": {
+     "level": 0,
+     "value": 100,
+     "total": 100,
+     "keys": [
+      "level",
+      "value",
+      "ammoPercent",
+      "buffsPercent",
+      "debuffsPercent",
+      "militaryRankPercent",
+      "total"
+     ]
+    },
+    "companies": {
+     "level": 0,
+     "value": 2,
+     "total": 2,
+     "keys": [
+      "level",
+      "value",
+      "total"
+     ]
+    },
+    "production": {
+     "level": 0,
+     "value": 30,
+     "total": 36,
+     "keys": [
+      "level",
+      "currentBarValue",
+      "value",
+      "strategic",
+      "total",
+      "hourlyBarRegen"
+     ]
+    },
+    "criticalChance": {
+     "level": 0,
+     "value": 10,
+     "total": 10,
+     "keys": [
+      "level",
+      "value",
+      "total"
+     ]
+    },
+    "criticalDamages": {
+     "level": 0,
+     "value": 100,
+     "total": 100,
+     "keys": [
+      "level",
+      "value",
+      "total"
+     ]
+    },
+    "armor": {
+     "level": 0,
+     "total": 0,
+     "keys": [
+      "level",
+      "total"
+     ]
+    },
+    "precision": {
+     "level": 0,
+     "value": 50,
+     "total": 60,
+     "keys": [
+      "level",
+      "value",
+      "strategic",
+      "total"
+     ]
+    },
+    "dodge": {
+     "level": 0,
+     "total": 0,
+     "keys": [
+      "level",
+      "total"
+     ]
+    },
+    "lootChance": {
+     "level": 0,
+     "value": 5,
+     "total": 9,
+     "keys": [
+      "level",
+      "value",
+      "strategic",
+      "total"
+     ]
+    },
+    "management": {
+     "level": 0,
+     "value": 1,
+     "total": 2,
+     "keys": [
+      "level",
+      "value",
+      "strategic",
+      "total"
+     ]
+    }
+   },
+   "militaryRank": 1
+  },
+  {
+   "id": "6b0f63853bdefb1b890cdd5a",
+   "country": "6813b6d546e731854c7ac845",
+   "region": "6813b7099403bc4170a5d966",
+   "location": "6813b7099403bc4170a5d966",
+   "mu": "6a8ee19a1375cafe49af5201",
+   "isActive": true,
+   "createdAt": "2026-12-02T00:17:09.892Z",
+   "leveling": {
+    "level": 11,
+    "xp": 3210,
+    "totalXp": 3210,
+    "dailyXpLeft": 100,
+    "availableSkillPoints": 1,
+    "spentSkillPoints": 43,
+    "totalSkillPoints": 44,
+    "freeReset": 2,
+    "prestige": 0,
+    "prestigeLevel": 0
+   },
+   "skills": {
+    "energy": {
+     "level": 6,
+     "value": 160,
+     "total": 180,
+     "prestige": 0,
+     "keys": [
+      "level",
+      "currentBarValue",
+      "prestige",
+      "value",
+      "strategic",
+      "total",
+      "hourlyBarRegen"
+     ]
+    },
+    "stamina": {
+     "level": 0,
+     "value": 100,
+     "total": 100,
+     "prestige": 0,
+     "keys": [
+      "level",
+      "currentBarValue",
+      "prestige",
+      "value",
+      "total",
+      "hourlyBarRegen"
+     ]
+    },
+    "health": {
+     "level": 0,
+     "value": 100,
+     "total": 130,
+     "prestige": 0,
+     "keys": [
+      "level",
+      "currentBarValue",
+      "prestige",
+      "value",
+      "strategic",
+      "total",
+      "hourlyBarRegen"
+     ]
+    },
+    "hunger": {
+     "level": 0,
+     "value": 4,
+     "total": 4,
+     "prestige": 0,
+     "keys": [
+      "level",
+      "currentBarValue",
+      "prestige",
+      "value",
+      "total",
+      "hourlyBarRegen"
+     ]
+    },
+    "attack": {
+     "level": 0,
+     "value": 100,
+     "total": 228,
+     "prestige": 0,
+     "keys": [
+      "level",
+      "prestige",
+      "value",
+      "weapon",
+      "ammoPercent",
+      "buffsPercent",
+      "debuffsPercent",
+      "militaryRankPercent",
+      "total"
+     ]
+    },
+    "companies": {
+     "level": 4,
+     "value": 6,
+     "total": 6,
+     "prestige": 0,
+     "keys": [
+      "level",
+      "prestige",
+      "value",
+      "total"
+     ]
+    },
+    "production": {
+     "level": 3,
+     "value": 39,
+     "total": 45,
+     "prestige": 0,
+     "keys": [
+      "level",
+      "currentBarValue",
+      "prestige",
+      "value",
+      "strategic",
+      "total",
+      "hourlyBarRegen"
+     ]
+    },
+    "criticalChance": {
+     "level": 0,
+     "value": 10,
+     "total": 24,
+     "prestige": 0,
+     "keys": [
+      "level",
+      "prestige",
+      "value",
+      "weapon",
+      "total"
+     ]
+    },
+    "criticalDamages": {
+     "level": 0,
+     "value": 100,
+     "total": 100,
+     "prestige": 0,
+     "keys": [
+      "level",
+      "prestige",
+      "value",
+      "total"
+     ]
+    },
+    "armor": {
+     "level": 0,
+     "total": 29,
+     "prestige": 0,
+     "keys": [
+      "level",
+      "prestige",
+      "equipment",
+      "total",
+      "totalAfterSoftCap"
+     ]
+    },
+    "precision": {
+     "level": 0,
+     "value": 50,
+     "total": 60,
+     "prestige": 0,
+     "keys": [
+      "level",
+      "prestige",
+      "value",
+      "strategic",
+      "total"
+     ]
+    },
+    "dodge": {
+     "level": 0,
+     "total": 11,
+     "prestige": 0,
+     "keys": [
+      "level",
+      "prestige",
+      "equipment",
+      "total",
+      "totalAfterSoftCap"
+     ]
+    },
+    "lootChance": {
+     "level": 0,
+     "value": 5,
+     "total": 9,
+     "prestige": 0,
+     "keys": [
+      "level",
+      "prestige",
+      "value",
+      "strategic",
+      "total"
+     ]
+    },
+    "management": {
+     "level": 3,
+     "value": 4,
+     "total": 5,
+     "prestige": 0,
+     "keys": [
+      "level",
+      "prestige",
+      "value",
+      "strategic",
+      "total"
+     ]
+    }
+   },
+   "damagesCount": 38567,
+   "militaryRank": 19
+  }
+ ]
+}

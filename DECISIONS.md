@@ -12,6 +12,10 @@
 - No AoN build formula, damage threshold, Prestige behavior, or government title mapping without a WarEra-specific decision/evidence.
 - No alliance roles until scope and eligibility rules are specified.
 - No paid/subscription code in current scope.
+- Global Discord↔WarEra identity is separate from each Guild's membership state. Both identity directions are unique; unlink is audited.
+- Company proof stays gated until enumeration completeness and owner semantics are confirmed. Only exact owner ID plus code match can prove ownership; incomplete evidence is Unknown.
+- Generic approval is per Guild and cannot override game eligibility. Embassy eligibility is President, Vice President, or exact machine title `minOfForeignAffairs`; revalidate on review.
+- Embassy auto-created roles/channels, notification delivery, outbox dispatch and production role writes remain disabled until safely configured and tested.
 
 ## Deferred
 
@@ -19,5 +23,7 @@
 - Builds, ranks and Prestige until evidence and owner-approved policy.
 - Alliance feature until separate scope/eligibility rules.
 - Staff membership approval lifecycle details where not already decided.
+- Approval outbox delivery, reviewer-channel privacy verification, requester notifications, and request/ticket closure.
+- Embassy role/channel mapping UI and role grants after the safe synchronization path is reviewed.
 
 Change these only with evidence and owner review when a product choice is involved.

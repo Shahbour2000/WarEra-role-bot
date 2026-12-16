@@ -1,0 +1,199 @@
+{
+ "tool": "3.0.0",
+ "proc": "mu.getManyPaginated",
+ "label": "units_all_p001",
+ "capturedAt": "2026-12-04T12:12:09.521Z",
+ "request": {
+  "method": "GET",
+  "path": "/mu.getManyPaginated?input=%7B%22limit%22%3A100%7D",
+  "input": {
+   "limit": 100
+  }
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json",
+   "ratelimit-limit": "100",
+   "ratelimit-policy": "100;w=60",
+   "ratelimit-remaining": "99",
+   "ratelimit-reset": "60"
+  },
+  "envelope": "trpc",
+  "ms": 343,
+  "body": {
+   "result": {
+    "data": {
+     "items": [
+      {
+       "_id": "6b12ab54b61c9e65bc5e7e83",
+       "user": "6af175aa1115af9fba1e9f53",
+       "region": "683ddd3f36dbc90b78047568",
+       "country": "683ddd2c24b5a2e114af1606",
+       "name": "SYR COMANDER",
+       "members": [
+        "6af175aa1115af9fba1e9f53"
+       ],
+       "roles": {
+        "managers": [
+         "6af175aa1115af9fba1e9f53"
+        ],
+        "commanders": [
+         "6af175aa1115af9fba1e9f53"
+        ]
+       },
+       "leveling": {
+        "level": 1,
+        "monthlyDamages": 0
+       },
+       "mercenaryReputation": 0,
+       "createdAt": "2026-12-04T12:00:20.248Z",
+       "updatedAt": "2026-12-04T12:08:39.133Z",
+       "__v": 0,
+       "activeUpgradeLevels": {
+        "headquarters": 1,
+        "dormitories": 1
+       },
+       "rankings": {
+        "muWealth": {
+         "value": 0,
+         "rank": 1832,
+         "tier": "bronze"
+        }
+       },
+       "avatarUrl": "https://media.warera.io/avatars/mu/mu-6b12ab54b61c9e65bc5e7e83-1796386097927-5xbrnxib.jpg",
+       "lastAnnouncementAt": "2026-12-04T12:08:39.133Z"
+      },
+      {
+       "_id": "6b129fc572f3f5ecba799e90",
+       "user": "69cfae1b3e9ff6cf2f13f460",
+       "region": "6813b7059403bc4170a5d762",
+       "country": "6813b6d446e731854c7ac7b8",
+       "name": "Dragunu abatija",
+       "members": [],
+       "roles": {
+        "managers": [
+         "69cfae1b3e9ff6cf2f13f460"
+        ],
+        "commanders": []
+       },
+       "leveling": {
+        "level": 1,
+        "monthlyDamages": 0
+       },
+       "mercenaryReputation": 0,
+       "createdAt": "2026-12-04T11:11:01.641Z",
+       "updatedAt": "2026-12-04T12:10:43.468Z",
+       "__v": 0,
+       "activeUpgradeLevels": {
+        "dormitories": 1
+       },
+       "avatarUrl": "https://media.warera.io/avatars/mu/mu-6b129fc572f3f5ecba799e90-1796382704323-ni12cf8k.jpg",
+       "rankings": {
+        "muWealth": {
+         "value": 0,
+         "rank": 1832,
+         "tier": "bronze"
+        }
+       },
+       "type": "privateMercenary"
+      },
+      {
+       "_id": "6b125dc24b8642f1ca3f03fe",
+       "user": "6996e2c483b5f2ea3af484b8",
+       "region": "6813b70b9403bc4170a5daa7",
+       "country": "6813b6d546e731854c7ac896",
+       "name": "La Chocolaterie",
+       "members": [],
+       "roles": {
+        "managers": [
+         "6996e2c483b5f2ea3af484b8"
+        ],
+        "commanders": []
+       },
+       "leveling": {
+        "level": 1,
+        "monthlyDamages": 0
+       },
+       "mercenaryReputation": 0,
+       "createdAt": "2026-12-04T06:29:22.626Z",
+       "updatedAt": "2026-12-04T12:01:35.746Z",
+       "__v": 0,
+       "activeUpgradeLevels": {
+        "dormitories": 1
+       },
+       "lastAnnouncementAt": "2026-12-04T11:53:49.373Z",
+       "avatarUrl": "https://media.warera.io/avatars/mu/mu-6b125dc24b8642f1ca3f03fe-1796365958691-mflilpkb.jpg",
+       "rankings": {
+        "muWealth": {
+         "value": 0,
+         "rank": 1832,
+         "tier": "bronze"
+        }
+       }
+      },
+      {
+       "_id": "6b1248111675d51b452a9fec",
+       "user": "69967c084f89f5df12e5e9fb",
+       "region": "6813b7099403bc4170a5d9c6",
+       "country": "6813b6d546e731854c7ac858",
+       "name": "TGC VENEZUELA II",
+       "members": [
+        "69967c084f89f5df12e5e9fb",
+        "6b122e9c2012090e6b1efa31",
+        "6b12522048a1d66b4810d9f2",
+        "6b1255fee2bf13e9eba87072",
+        "6b12571b9e535fca775aa48e",
+        "6b1258ab2012090e6b4efcf6"
+       ],
+       "roles": {
+        "managers": [
+         "69967c084f89f5df12e5e9fb"
+        ],
+        "commanders": [
+         "69967c084f89f5df12e5e9fb"
+        ]
+       },
+       "leveling": {
+        "level": 1,
+        "monthlyDamages": 0
+       },
+       "mercenaryReputation": 0,
+       "createdAt": "2026-12-04T04:56:49.313Z",
+       "updatedAt": "2026-12-04T12:01:35.584Z",
+       "__v": 0,
+       "activeUpgradeLevels": {
+        "dormitories": 3
+       },
+       "rankings": {
+        "muWeeklyDamages": {
+         "value": 3672,
+         "rank": 1167,
+         "tier": "bronze"
+        },
+        "muDamages": {
+         "value": 3672,
+         "rank": 1848,
+         "tier": "bronze"
+        },
+        "muWealth": {
+         "value": 278.16200000000003,
+         "rank": 1086,
+         "tier": "silver"
+        },
+        "muBounty": {
+         "value": 0.07577999999999999,
+         "rank": 1815,
+         "tier": "bronze"
+        }
+       },
+       "avatarUrl": "https://media.warera.io/avatars/mu/mu-6b1248111675d51b452a9fec-1796360664988-db2l4r1k.webp"
+      }
+     ],
+     "nextCursor": "v2.W3sidCI6ImRhdGUiLCJ2IjoiMjAyNi0xMS0yOFQxMDo0NjowOS42OTdaIn0seyJ0Ijoic3RyIiwidiI6IjZiMGFiMGYxY2JhOWEwMjk3OTZkNWZlZiJ9XQ"
+    }
+   }
+  }
+ },
+ "_trimmed": "items trimmed from 100 to 4 for repo size; shape unchanged"
+}

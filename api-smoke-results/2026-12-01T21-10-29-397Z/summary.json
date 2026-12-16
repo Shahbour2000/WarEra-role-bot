@@ -1,0 +1,393 @@
+{
+  "startedAt": "2026-12-01T21:10:48.336Z",
+  "base": "https://api2.warera.io/trpc",
+  "authHeaderConfigured": false,
+  "method": "GET only",
+  "procedureCount": 12,
+  "results": [
+    {
+      "procedure": "country.getAllCountries",
+      "method": "GET",
+      "status": 200,
+      "elapsedMs": 2323,
+      "headers": {},
+      "error": "HTTP 200",
+      "response": {
+        "type": "array",
+        "length": 181,
+        "itemKeys": [
+          "_id",
+          "name",
+          "code",
+          "money",
+          "orgs",
+          "taxes",
+          "allies",
+          "warsWith",
+          "scheme",
+          "mapAccent",
+          "__v",
+          "strategicResources",
+          "rankings",
+          "updatedAt",
+          "unrest",
+          "enemy",
+          "nonAggressionUntil",
+          "coreDevelopment",
+          "averageDevelopment",
+          "currentDevelopment",
+          "currentPopulation",
+          "defensivePacts",
+          "allianceId",
+          "income",
+          "rulingParty",
+          "dates",
+          "govType"
+        ]
+      },
+      "rawFile": "country.getAllCountries.json"
+    },
+    {
+      "procedure": "country.getCountryById",
+      "method": "GET",
+      "status": 200,
+      "elapsedMs": 887,
+      "headers": {},
+      "error": "HTTP 200",
+      "response": {
+        "type": "object",
+        "keys": [
+          "_id",
+          "name",
+          "code",
+          "money",
+          "orgs",
+          "taxes",
+          "allies",
+          "warsWith",
+          "scheme",
+          "mapAccent",
+          "__v",
+          "strategicResources",
+          "rankings",
+          "currentBattleOrder",
+          "updatedAt",
+          "discordUrl",
+          "unrest",
+          "nonAggressionUntil",
+          "coreDevelopment",
+          "averageDevelopment",
+          "currentDevelopment",
+          "currentPopulation",
+          "defensivePacts",
+          "income",
+          "dates",
+          "govType",
+          "rulingParty",
+          "allianceId",
+          "pinnedArticle"
+        ],
+        "nextCursorPresent": false
+      },
+      "rawFile": "country.getCountryById.json"
+    },
+    {
+      "procedure": "user.getUserById",
+      "method": "GET",
+      "status": 200,
+      "elapsedMs": 780,
+      "headers": {},
+      "error": "HTTP 200",
+      "response": {
+        "type": "object",
+        "keys": [
+          "_id",
+          "username",
+          "usernameLower",
+          "canOnboard",
+          "country",
+          "region",
+          "location",
+          "dates",
+          "availableColorSchemes",
+          "shouldUpdateProfile",
+          "leveling",
+          "isActive",
+          "skills",
+          "preferences",
+          "emailVerified",
+          "militaryRank",
+          "muMaxLevelRewarded",
+          "createdAt",
+          "updatedAt",
+          "__v",
+          "stats",
+          "avatarUrl",
+          "equipment",
+          "missions",
+          "rankings",
+          "mu",
+          "party"
+        ],
+        "nextCursorPresent": false
+      },
+      "rawFile": "user.getUserById.json"
+    },
+    {
+      "procedure": "user.getUserLite",
+      "method": "GET",
+      "status": 200,
+      "elapsedMs": 597,
+      "headers": {},
+      "error": "HTTP 200",
+      "response": {
+        "type": "object",
+        "keys": [
+          "_id",
+          "username",
+          "country",
+          "dates",
+          "leveling",
+          "isActive",
+          "militaryRank",
+          "createdAt",
+          "stats",
+          "avatarUrl",
+          "rankings",
+          "mu"
+        ],
+        "nextCursorPresent": false
+      },
+      "rawFile": "user.getUserLite.json"
+    },
+    {
+      "procedure": "user.getUsersByCountry",
+      "method": "GET",
+      "status": 200,
+      "elapsedMs": 616,
+      "headers": {},
+      "error": "HTTP 200",
+      "response": {
+        "type": "object",
+        "keys": [
+          "items",
+          "nextCursor"
+        ],
+        "nextCursorPresent": true,
+        "itemsLength": 10
+      },
+      "rawFile": "user.getUsersByCountry.json"
+    },
+    {
+      "procedure": "government.getByCountryId",
+      "method": "GET",
+      "status": 200,
+      "elapsedMs": 808,
+      "headers": {},
+      "error": "HTTP 200",
+      "response": {
+        "type": "object",
+        "keys": [
+          "_id",
+          "country",
+          "congressMembers",
+          "__v",
+          "dates",
+          "president",
+          "ministers",
+          "customTitles",
+          "vicePresident"
+        ],
+        "nextCursorPresent": false
+      },
+      "rawFile": "government.getByCountryId.json"
+    },
+    {
+      "procedure": "party.getById",
+      "method": "GET",
+      "status": 200,
+      "elapsedMs": 958,
+      "headers": {},
+      "error": "HTTP 200",
+      "response": {
+        "type": "object",
+        "keys": [
+          "_id",
+          "name",
+          "description",
+          "country",
+          "region",
+          "councilMembers",
+          "members",
+          "createdAt",
+          "updatedAt",
+          "__v",
+          "avatarUrl",
+          "leader",
+          "primaryWinner",
+          "congressList",
+          "congressListUpdatedAt",
+          "congressListUpdatedBy",
+          "treasurer"
+        ],
+        "nextCursorPresent": false
+      },
+      "rawFile": "party.getById.json"
+    },
+    {
+      "procedure": "mu.getById",
+      "method": "GET",
+      "status": 200,
+      "elapsedMs": 449,
+      "headers": {},
+      "error": "HTTP 200",
+      "response": {
+        "type": "object",
+        "keys": [
+          "_id",
+          "user",
+          "region",
+          "country",
+          "name",
+          "members",
+          "roles",
+          "leveling",
+          "mercenaryReputation",
+          "createdAt",
+          "updatedAt",
+          "__v",
+          "activeUpgradeLevels",
+          "avatarUrl",
+          "rankings",
+          "lastAnnouncementAt",
+          "leagueDivision",
+          "takeover"
+        ],
+        "nextCursorPresent": false
+      },
+      "rawFile": "mu.getById.json"
+    },
+    {
+      "procedure": "company.getById",
+      "method": "GET",
+      "status": 200,
+      "elapsedMs": 442,
+      "headers": {},
+      "error": "HTTP 200",
+      "response": {
+        "type": "object",
+        "keys": [
+          "_id",
+          "user",
+          "region",
+          "itemCode",
+          "isFull",
+          "name",
+          "concreteInvested",
+          "production",
+          "activeUpgradeLevels",
+          "createdAt",
+          "updatedAt",
+          "__v",
+          "estimatedValue"
+        ],
+        "nextCursorPresent": false
+      },
+      "rawFile": "company.getById.json"
+    },
+    {
+      "procedure": "company.getCompanies",
+      "method": "GET",
+      "status": 200,
+      "elapsedMs": 631,
+      "headers": {},
+      "error": "HTTP 200",
+      "response": {
+        "type": "object",
+        "keys": [
+          "items"
+        ],
+        "nextCursorPresent": false,
+        "itemsLength": 2
+      },
+      "rawFile": "company.getCompanies.json"
+    },
+    {
+      "procedure": "region.getById",
+      "method": "GET",
+      "status": 200,
+      "elapsedMs": 467,
+      "headers": {},
+      "error": "HTTP 200",
+      "response": {
+        "type": "object",
+        "keys": [
+          "_id",
+          "code",
+          "country",
+          "initialCountry",
+          "neighbors",
+          "isCapital",
+          "isLinkedToCapital",
+          "upgradesV2",
+          "name",
+          "mainCity",
+          "development",
+          "baseDevelopment",
+          "countryCode",
+          "position",
+          "biome",
+          "climate",
+          "__v",
+          "resistance",
+          "stats",
+          "dates",
+          "resistanceMax",
+          "lastRevoltEndedAt",
+          "lastBattleEndedAt",
+          "lastResistanceContributionAt",
+          "currentPopulation",
+          "activeUpgradeLevels",
+          "population",
+          "residents",
+          "companyCount",
+          "income",
+          "employeeCount"
+        ],
+        "nextCursorPresent": false
+      },
+      "rawFile": "region.getById.json"
+    },
+    {
+      "procedure": "search.searchAnything",
+      "method": "GET",
+      "status": 200,
+      "elapsedMs": 470,
+      "headers": {},
+      "error": "HTTP 200",
+      "response": {
+        "type": "object",
+        "keys": [
+          "userIds",
+          "muIds",
+          "countryIds",
+          "regionIds",
+          "partyIds",
+          "allianceIds",
+          "hasData"
+        ],
+        "nextCursorPresent": false
+      },
+      "rawFile": "search.searchAnything.json"
+    }
+  ],
+  "pagination": {
+    "procedure": "user.getUsersByCountry",
+    "firstPageNextCursor": true,
+    "secondPageRequested": true,
+    "secondPageStatus": 200,
+    "secondPageItems": 10,
+    "secondPageNextCursor": true,
+    "rawFile": "user.getUsersByCountry.page2.json"
+  }
+}

@@ -1,0 +1,449 @@
+{
+  "tool": "3.0.0",
+  "proc": "user.getUsersByCountry",
+  "label": "citizens_p002",
+  "capturedAt": "2026-12-04T12:08:51.902Z",
+  "request": {
+    "method": "GET",
+    "path": "/user.getUsersByCountry?input=%7B%22countryId%22%3A%226813b6d546e731854c7ac845%22%2C%22limit%22%3A100%2C%22cursor%22%3A%22v2.W3sidCI6ImRhdGUiLCJ2IjoiMjAyNi0xMi0wMVQxMjo1OToyNS4xNjVaIn0seyJ0Ijoic3RyIiwidiI6IjZiMGVjNGFkYmIwYzY4ZGM3ZWJkMTZiOCJ9XQ%22%7D",
+    "input": {
+      "countryId": "6813b6d546e731854c7ac845",
+      "limit": 100,
+      "cursor": "v2.W3sidCI6ImRhdGUiLCJ2IjoiMjAyNi0xMi0wMVQxMjo1OToyNS4xNjVaIn0seyJ0Ijoic3RyIiwidiI6IjZiMGVjNGFkYmIwYzY4ZGM3ZWJkMTZiOCJ9XQ"
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "access-control-allow-origin": "*",
+      "alt-svc": "h3=\":443\"; ma=86400",
+      "cf-cache-status": "DYNAMIC",
+      "cf-ray": "a64ab2ec4901e231-MRS",
+      "connection": "keep-alive",
+      "content-encoding": "gzip",
+      "content-length": "2375",
+      "content-type": "application/json",
+      "date": "Fri, 04 Dec 2026 12:08:51 GMT",
+      "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+      "ratelimit-limit": "100",
+      "ratelimit-policy": "100;w=60",
+      "ratelimit-remaining": "44",
+      "ratelimit-reset": "17",
+      "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=BKQt3eOTmH6cHm2coFdfOBTkGpN5eZHpENn%2BKUbyLRjRg9%2BVtxw1vO%2Bu90rKSuQY6lnHzFewyHnEzTd0cX7pgwF7ZCCJEdgHeV1X9dg1DGFTYn%2BynSN23juJ0spwhonr0Q%3D%3D\"}]}",
+      "server": "cloudflare",
+      "vary": "Accept-Encoding, trpc-accept, accept",
+      "x-powered-by": "Express"
+    },
+    "envelope": "trpc",
+    "ms": 208,
+    "body": {
+      "result": {
+        "data": {
+          "items": [
+            {
+              "_id": "6b0ec096604bdaa7752940cd",
+              "createdAt": "2026-12-01T12:41:58.782Z"
+            },
+            {
+              "_id": "6b0ebf1c5507b7ba227d9d3d",
+              "createdAt": "2026-12-01T12:35:40.430Z"
+            },
+            {
+              "_id": "6b0eb657604bdaa7751a0425",
+              "createdAt": "2026-12-01T11:58:15.010Z"
+            },
+            {
+              "_id": "6b0ea1ed381480b89179cd97",
+              "createdAt": "2026-12-01T10:31:09.058Z"
+            },
+            {
+              "_id": "6b0e4b74f2592f0b1c95c279",
+              "createdAt": "2026-12-01T04:22:12.042Z"
+            },
+            {
+              "_id": "6b0e2ebdbb0c68dc7e33d2db",
+              "createdAt": "2026-12-01T02:19:41.708Z"
+            },
+            {
+              "_id": "6b0e0a22a5f85d6c71c2ddf4",
+              "createdAt": "2026-11-30T23:43:30.914Z"
+            },
+            {
+              "_id": "6b0df83a681f5b5ea3c5664d",
+              "createdAt": "2026-11-30T22:27:06.113Z"
+            },
+            {
+              "_id": "6b0dcf3fd5dc779f62fed626",
+              "createdAt": "2026-11-30T19:32:15.234Z"
+            },
+            {
+              "_id": "6b0dbb2dec0b649b2f17250f",
+              "createdAt": "2026-11-30T18:06:37.708Z"
+            },
+            {
+              "_id": "6b0dbab83317bf025a2b158c",
+              "createdAt": "2026-11-30T18:04:40.012Z"
+            },
+            {
+              "_id": "6b0d9e6d0720cc86bb5ce1fb",
+              "createdAt": "2026-11-30T16:03:57.911Z"
+            },
+            {
+              "_id": "6b0d613f19fa62c6f6a9b38a",
+              "createdAt": "2026-11-30T11:42:55.159Z"
+            },
+            {
+              "_id": "6b0d579c8f89f1fed9d3082c",
+              "createdAt": "2026-11-30T11:01:48.506Z"
+            },
+            {
+              "_id": "6b0d2da5127c5b3175434dae",
+              "createdAt": "2026-11-30T08:02:45.994Z"
+            },
+            {
+              "_id": "6b0ca040ffdedc8a5e91f233",
+              "createdAt": "2026-11-29T21:59:28.606Z"
+            },
+            {
+              "_id": "6b0c99ca127c5b3175a7114f",
+              "createdAt": "2026-11-29T21:31:54.345Z"
+            },
+            {
+              "_id": "6b0c960affdedc8a5e87e038",
+              "createdAt": "2026-11-29T21:15:54.786Z"
+            },
+            {
+              "_id": "6b0c1cb48f89f1fed9802248",
+              "createdAt": "2026-11-29T12:38:12.749Z"
+            },
+            {
+              "_id": "6b0c0abdbdeb2c3c5443cc74",
+              "createdAt": "2026-11-29T11:21:33.690Z"
+            },
+            {
+              "_id": "6b0b5d51cea6c34e0254d7b6",
+              "createdAt": "2026-11-28T23:01:37.875Z"
+            },
+            {
+              "_id": "6b0aff14313c6701eced9183",
+              "createdAt": "2026-11-28T16:19:32.417Z"
+            },
+            {
+              "_id": "6b0adb190328291fe34fe741",
+              "createdAt": "2026-11-28T13:46:01.311Z"
+            },
+            {
+              "_id": "6b09d199706997a55a3213c5",
+              "createdAt": "2026-11-27T18:53:13.057Z"
+            },
+            {
+              "_id": "6b097bc35f4aa57826dc6be7",
+              "createdAt": "2026-11-27T12:46:59.058Z"
+            },
+            {
+              "_id": "6b09622faf190c278df23700",
+              "createdAt": "2026-11-27T10:57:51.079Z"
+            },
+            {
+              "_id": "6b093632ad872c468fce955d",
+              "createdAt": "2026-11-27T07:50:10.747Z"
+            },
+            {
+              "_id": "6b08ec39cb6636aea00feb9d",
+              "createdAt": "2026-11-27T02:34:33.660Z"
+            },
+            {
+              "_id": "6b08e72312bf5cee19c44440",
+              "createdAt": "2026-11-27T02:12:51.790Z"
+            },
+            {
+              "_id": "6b086a55d6ddb1e005ee45fa",
+              "createdAt": "2026-11-26T17:20:21.528Z"
+            },
+            {
+              "_id": "6b07be1435dea4542c773e60",
+              "createdAt": "2026-11-26T05:05:24.070Z"
+            },
+            {
+              "_id": "6b07692e00f363650197dfff",
+              "createdAt": "2026-11-25T23:03:10.484Z"
+            },
+            {
+              "_id": "6b07662335dea4542c2b636c",
+              "createdAt": "2026-11-25T22:50:11.404Z"
+            },
+            {
+              "_id": "6b0759bb0085adb656f1f154",
+              "createdAt": "2026-11-25T21:57:15.940Z"
+            },
+            {
+              "_id": "6b07334219048a5b7ca53954",
+              "createdAt": "2026-11-25T19:13:06.923Z"
+            },
+            {
+              "_id": "6b0724deb857636b2610b7a4",
+              "createdAt": "2026-11-25T18:11:42.058Z"
+            },
+            {
+              "_id": "6b07191b19048a5b7c89c89f",
+              "createdAt": "2026-11-25T17:21:31.506Z"
+            },
+            {
+              "_id": "6b068465e4ea586cd37be0c4",
+              "createdAt": "2026-11-25T06:47:01.560Z"
+            },
+            {
+              "_id": "6b05f5f90deb2c9de032a5d3",
+              "createdAt": "2026-11-24T20:39:21.523Z"
+            },
+            {
+              "_id": "6b05ea067569fe7eb025fe88",
+              "createdAt": "2026-11-24T19:48:22.698Z"
+            },
+            {
+              "_id": "6b05e3c233d94889bc4f199a",
+              "createdAt": "2026-11-24T19:21:38.717Z"
+            },
+            {
+              "_id": "6b05e2d992a7d2e6c354e754",
+              "createdAt": "2026-11-24T19:17:45.134Z"
+            },
+            {
+              "_id": "6b05de36af370733c244a746",
+              "createdAt": "2026-11-24T18:57:58.058Z"
+            },
+            {
+              "_id": "6b05d98846a40f8b987b6bab",
+              "createdAt": "2026-11-24T18:38:00.428Z"
+            },
+            {
+              "_id": "6b05b517b2747cd0b4aecd21",
+              "createdAt": "2026-11-24T16:02:31.504Z"
+            },
+            {
+              "_id": "6b059de406618850be30820c",
+              "createdAt": "2026-11-24T14:23:32.173Z"
+            },
+            {
+              "_id": "6b055680dff8e5ee44b4080f",
+              "createdAt": "2026-11-24T09:18:56.655Z"
+            },
+            {
+              "_id": "6b055605731dc3c2842f0281",
+              "createdAt": "2026-11-24T09:16:53.815Z"
+            },
+            {
+              "_id": "6b05522ed40531cd17afc7a9",
+              "createdAt": "2026-11-24T09:00:30.700Z"
+            },
+            {
+              "_id": "6b05502f3848e7e007a9573a",
+              "createdAt": "2026-11-24T08:51:59.535Z"
+            },
+            {
+              "_id": "6b0544aad40531cd179fd3f7",
+              "createdAt": "2026-11-24T08:02:50.403Z"
+            },
+            {
+              "_id": "6b052ea366d7e3b37197edbd",
+              "createdAt": "2026-11-24T06:28:51.186Z"
+            },
+            {
+              "_id": "6b052761907b9fa3f61c382a",
+              "createdAt": "2026-11-24T05:57:53.483Z"
+            },
+            {
+              "_id": "6b0520c52d6caf3cf4008df1",
+              "createdAt": "2026-11-24T05:29:41.739Z"
+            },
+            {
+              "_id": "6b0520686b17f1b46bc4d8c7",
+              "createdAt": "2026-11-24T05:28:08.617Z"
+            },
+            {
+              "_id": "6b051174ba7cb58a6d8771ae",
+              "createdAt": "2026-11-24T04:24:20.320Z"
+            },
+            {
+              "_id": "6b04fbda907b9fa3f6ddf849",
+              "createdAt": "2026-11-24T02:52:10.567Z"
+            },
+            {
+              "_id": "6b04f844de91913a3a344984",
+              "createdAt": "2026-11-24T02:36:52.033Z"
+            },
+            {
+              "_id": "6b04f104c9cc9a046df99fed",
+              "createdAt": "2026-11-24T02:05:56.297Z"
+            },
+            {
+              "_id": "6b04e5372d6caf3cf4cb9d6c",
+              "createdAt": "2026-11-24T01:15:35.169Z"
+            },
+            {
+              "_id": "6b04e132cf2867054e9c545a",
+              "createdAt": "2026-11-24T00:58:26.948Z"
+            },
+            {
+              "_id": "6b04e107cf4bd8fb9705f551",
+              "createdAt": "2026-11-24T00:57:43.051Z"
+            },
+            {
+              "_id": "6b04dc4e94651337125b15a5",
+              "createdAt": "2026-11-24T00:37:34.858Z"
+            },
+            {
+              "_id": "6b04d96d4547f5c00d209159",
+              "createdAt": "2026-11-24T00:25:17.651Z"
+            },
+            {
+              "_id": "6b04d373045fdd04479c2ab8",
+              "createdAt": "2026-11-23T23:59:47.032Z"
+            },
+            {
+              "_id": "6b04d1cec643bdebd594b673",
+              "createdAt": "2026-11-23T23:52:46.443Z"
+            },
+            {
+              "_id": "6b04cfaaba7cb58a6d50c9b9",
+              "createdAt": "2026-11-23T23:43:38.244Z"
+            },
+            {
+              "_id": "6b04ce0c58ae760b463b1510",
+              "createdAt": "2026-11-23T23:36:44.470Z"
+            },
+            {
+              "_id": "6b04cc98437177e21586e05a",
+              "createdAt": "2026-11-23T23:30:32.001Z"
+            },
+            {
+              "_id": "6b04cc7542ec3e926a2a5140",
+              "createdAt": "2026-11-23T23:29:57.724Z"
+            },
+            {
+              "_id": "6b04cc5feec6bcf3cdfb5b0a",
+              "createdAt": "2026-11-23T23:29:35.466Z"
+            },
+            {
+              "_id": "6b04c138e3a3f394fd1c2ab7",
+              "createdAt": "2026-11-23T22:42:00.204Z"
+            },
+            {
+              "_id": "6b04c0052d6caf3cf4ab643f",
+              "createdAt": "2026-11-23T22:36:53.633Z"
+            },
+            {
+              "_id": "6b04bf7aed10a156a67915c4",
+              "createdAt": "2026-11-23T22:34:34.614Z"
+            },
+            {
+              "_id": "6b04bf45c9cc9a046dbe958e",
+              "createdAt": "2026-11-23T22:33:41.058Z"
+            },
+            {
+              "_id": "6b04be9bcf2867054e7abf51",
+              "createdAt": "2026-11-23T22:30:51.039Z"
+            },
+            {
+              "_id": "6b04b517fc7292397329ed3e",
+              "createdAt": "2026-11-23T21:50:15.948Z"
+            },
+            {
+              "_id": "6b04b28c290d7c398187184e",
+              "createdAt": "2026-11-23T21:39:24.624Z"
+            },
+            {
+              "_id": "6b04b243582fbb5058a759c4",
+              "createdAt": "2026-11-23T21:38:11.522Z"
+            },
+            {
+              "_id": "6b04b19f10ac6ee368e17dab",
+              "createdAt": "2026-11-23T21:35:27.592Z"
+            },
+            {
+              "_id": "6b04b19fbc1d763601c66706",
+              "createdAt": "2026-11-23T21:35:27.019Z"
+            },
+            {
+              "_id": "6b04ac4bbdde3377d921ecaa",
+              "createdAt": "2026-11-23T21:12:43.451Z"
+            },
+            {
+              "_id": "6b04ab8b290d7c39817ef6cd",
+              "createdAt": "2026-11-23T21:09:31.017Z"
+            },
+            {
+              "_id": "6b04a91a10ac6ee368d746c2",
+              "createdAt": "2026-11-23T20:59:06.380Z"
+            },
+            {
+              "_id": "6b04a53cbc1d763601b893d4",
+              "createdAt": "2026-11-23T20:42:36.571Z"
+            },
+            {
+              "_id": "6b04a1d146ee8b1991636ca1",
+              "createdAt": "2026-11-23T20:28:01.852Z"
+            },
+            {
+              "_id": "6b04974a61fba6c8776be332",
+              "createdAt": "2026-11-23T19:43:06.061Z"
+            },
+            {
+              "_id": "6b049674bd269133fa06db87",
+              "createdAt": "2026-11-23T19:39:32.474Z"
+            },
+            {
+              "_id": "6b0483e1506412666d265a5e",
+              "createdAt": "2026-11-23T18:20:17.917Z"
+            },
+            {
+              "_id": "6b048313c7572fccf91f9572",
+              "createdAt": "2026-11-23T18:16:51.653Z"
+            },
+            {
+              "_id": "6b04769269165719881bbf36",
+              "createdAt": "2026-11-23T17:23:30.877Z"
+            },
+            {
+              "_id": "6b046e6417c840cf2030fd2e",
+              "createdAt": "2026-11-23T16:48:36.179Z"
+            },
+            {
+              "_id": "6b0403de72e44de8e296883a",
+              "createdAt": "2026-11-23T09:14:06.352Z"
+            },
+            {
+              "_id": "6b040188b16724186d4ea4d8",
+              "createdAt": "2026-11-23T09:04:08.583Z"
+            },
+            {
+              "_id": "6b03ee76b5401dd8380fd232",
+              "createdAt": "2026-11-23T07:42:46.927Z"
+            },
+            {
+              "_id": "6b0346b5a50195bd17b62e31",
+              "createdAt": "2026-11-22T19:47:01.013Z"
+            },
+            {
+              "_id": "6b02f1bfd483e278765b00bf",
+              "createdAt": "2026-11-22T13:44:31.183Z"
+            },
+            {
+              "_id": "6b02b928e285d6a025541539",
+              "createdAt": "2026-11-22T09:43:04.915Z"
+            },
+            {
+              "_id": "6b029e742cbffad584fd24f6",
+              "createdAt": "2026-11-22T07:49:08.587Z"
+            },
+            {
+              "_id": "6b02875f352772a9f9dc4548",
+              "createdAt": "2026-11-22T06:10:39.031Z"
+            }
+          ],
+          "nextCursor": "v2.W3sidCI6ImRhdGUiLCJ2IjoiMjAyNi0xMS0yMlQwNjoxMDozOS4wMzFaIn0seyJ0Ijoic3RyIiwidiI6IjZiMDI4NzVmMzUyNzcyYTlmOWRjNDU0OCJ9XQ"
+        }
+      }
+    }
+  }
+}

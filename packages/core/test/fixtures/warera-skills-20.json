@@ -1,0 +1,1309 @@
+{
+ "_note": "DERIVED from probe v3 skills phase (20 real WarEra profiles, user.getUserSkills): leveling + per-skill level/prestige only. Ids dropped.",
+ "profiles": [
+  {
+   "leveling": {
+    "level": 1,
+    "totalSkillPoints": 4,
+    "spentSkillPoints": 0,
+    "availableSkillPoints": 4,
+    "prestigeLevel": 0,
+    "prestige": 0
+   },
+   "skills": {
+    "energy": {
+     "level": 0
+    },
+    "stamina": {
+     "level": 0
+    },
+    "health": {
+     "level": 0
+    },
+    "hunger": {
+     "level": 0
+    },
+    "attack": {
+     "level": 0
+    },
+    "companies": {
+     "level": 0
+    },
+    "production": {
+     "level": 0
+    },
+    "criticalChance": {
+     "level": 0
+    },
+    "criticalDamages": {
+     "level": 0
+    },
+    "armor": {
+     "level": 0
+    },
+    "precision": {
+     "level": 0
+    },
+    "dodge": {
+     "level": 0
+    },
+    "lootChance": {
+     "level": 0
+    },
+    "management": {
+     "level": 0
+    }
+   }
+  },
+  {
+   "leveling": {
+    "level": 1,
+    "totalSkillPoints": 4,
+    "spentSkillPoints": 0,
+    "availableSkillPoints": 4,
+    "prestigeLevel": 0,
+    "prestige": 0
+   },
+   "skills": {
+    "energy": {
+     "level": 0
+    },
+    "stamina": {
+     "level": 0
+    },
+    "health": {
+     "level": 0
+    },
+    "hunger": {
+     "level": 0
+    },
+    "attack": {
+     "level": 0
+    },
+    "companies": {
+     "level": 0
+    },
+    "production": {
+     "level": 0
+    },
+    "criticalChance": {
+     "level": 0
+    },
+    "criticalDamages": {
+     "level": 0
+    },
+    "armor": {
+     "level": 0
+    },
+    "precision": {
+     "level": 0
+    },
+    "dodge": {
+     "level": 0
+    },
+    "lootChance": {
+     "level": 0
+    },
+    "management": {
+     "level": 0
+    }
+   }
+  },
+  {
+   "leveling": {
+    "level": 1,
+    "totalSkillPoints": 4,
+    "spentSkillPoints": 0,
+    "availableSkillPoints": 4,
+    "prestigeLevel": 0,
+    "prestige": 0
+   },
+   "skills": {
+    "energy": {
+     "level": 0
+    },
+    "stamina": {
+     "level": 0
+    },
+    "health": {
+     "level": 0
+    },
+    "hunger": {
+     "level": 0
+    },
+    "attack": {
+     "level": 0
+    },
+    "companies": {
+     "level": 0
+    },
+    "production": {
+     "level": 0
+    },
+    "criticalChance": {
+     "level": 0
+    },
+    "criticalDamages": {
+     "level": 0
+    },
+    "armor": {
+     "level": 0
+    },
+    "precision": {
+     "level": 0
+    },
+    "dodge": {
+     "level": 0
+    },
+    "lootChance": {
+     "level": 0
+    },
+    "management": {
+     "level": 0
+    }
+   }
+  },
+  {
+   "leveling": {
+    "level": 11,
+    "totalSkillPoints": 44,
+    "spentSkillPoints": 43,
+    "availableSkillPoints": 1,
+    "prestigeLevel": 0,
+    "prestige": 0
+   },
+   "skills": {
+    "energy": {
+     "level": 6,
+     "prestige": 0
+    },
+    "stamina": {
+     "level": 0,
+     "prestige": 0
+    },
+    "health": {
+     "level": 0,
+     "prestige": 0
+    },
+    "hunger": {
+     "level": 0,
+     "prestige": 0
+    },
+    "attack": {
+     "level": 0,
+     "prestige": 0
+    },
+    "companies": {
+     "level": 4,
+     "prestige": 0
+    },
+    "production": {
+     "level": 3,
+     "prestige": 0
+    },
+    "criticalChance": {
+     "level": 0,
+     "prestige": 0
+    },
+    "criticalDamages": {
+     "level": 0,
+     "prestige": 0
+    },
+    "armor": {
+     "level": 0,
+     "prestige": 0
+    },
+    "precision": {
+     "level": 0,
+     "prestige": 0
+    },
+    "dodge": {
+     "level": 0,
+     "prestige": 0
+    },
+    "lootChance": {
+     "level": 0,
+     "prestige": 0
+    },
+    "management": {
+     "level": 3,
+     "prestige": 0
+    }
+   }
+  },
+  {
+   "leveling": {
+    "level": 13,
+    "totalSkillPoints": 52,
+    "spentSkillPoints": 48,
+    "availableSkillPoints": 4,
+    "prestigeLevel": 0,
+    "prestige": 0
+   },
+   "skills": {
+    "energy": {
+     "level": 8,
+     "prestige": 0
+    },
+    "stamina": {
+     "level": 0,
+     "prestige": 0
+    },
+    "health": {
+     "level": 0,
+     "prestige": 0
+    },
+    "hunger": {
+     "level": 0,
+     "prestige": 0
+    },
+    "attack": {
+     "level": 0,
+     "prestige": 0
+    },
+    "companies": {
+     "level": 3,
+     "prestige": 0
+    },
+    "production": {
+     "level": 2,
+     "prestige": 0
+    },
+    "criticalChance": {
+     "level": 0,
+     "prestige": 0
+    },
+    "criticalDamages": {
+     "level": 0,
+     "prestige": 0
+    },
+    "armor": {
+     "level": 0,
+     "prestige": 0
+    },
+    "precision": {
+     "level": 0,
+     "prestige": 0
+    },
+    "dodge": {
+     "level": 0,
+     "prestige": 0
+    },
+    "lootChance": {
+     "level": 0,
+     "prestige": 0
+    },
+    "management": {
+     "level": 2,
+     "prestige": 0
+    }
+   }
+  },
+  {
+   "leveling": {
+    "level": 20,
+    "totalSkillPoints": 80,
+    "spentSkillPoints": 80,
+    "availableSkillPoints": 0,
+    "prestigeLevel": 0,
+    "prestige": 0
+   },
+   "skills": {
+    "energy": {
+     "level": 5,
+     "prestige": 0
+    },
+    "stamina": {
+     "level": 0,
+     "prestige": 0
+    },
+    "health": {
+     "level": 1,
+     "prestige": 0
+    },
+    "hunger": {
+     "level": 1,
+     "prestige": 0
+    },
+    "attack": {
+     "level": 1,
+     "prestige": 0
+    },
+    "companies": {
+     "level": 2,
+     "prestige": 0
+    },
+    "production": {
+     "level": 10,
+     "prestige": 0
+    },
+    "criticalChance": {
+     "level": 0,
+     "prestige": 0
+    },
+    "criticalDamages": {
+     "level": 0,
+     "prestige": 0
+    },
+    "armor": {
+     "level": 1,
+     "prestige": 0
+    },
+    "precision": {
+     "level": 0,
+     "prestige": 0
+    },
+    "dodge": {
+     "level": 1,
+     "prestige": 0
+    },
+    "lootChance": {
+     "level": 1,
+     "prestige": 0
+    },
+    "management": {
+     "level": 1,
+     "prestige": 0
+    }
+   }
+  },
+  {
+   "leveling": {
+    "level": 6,
+    "totalSkillPoints": 24,
+    "spentSkillPoints": 23,
+    "availableSkillPoints": 1,
+    "prestigeLevel": 0,
+    "prestige": 0
+   },
+   "skills": {
+    "energy": {
+     "level": 4,
+     "prestige": 0
+    },
+    "stamina": {
+     "level": 0,
+     "prestige": 0
+    },
+    "health": {
+     "level": 0,
+     "prestige": 0
+    },
+    "hunger": {
+     "level": 0,
+     "prestige": 0
+    },
+    "attack": {
+     "level": 0,
+     "prestige": 0
+    },
+    "companies": {
+     "level": 3,
+     "prestige": 0
+    },
+    "production": {
+     "level": 3,
+     "prestige": 0
+    },
+    "criticalChance": {
+     "level": 0,
+     "prestige": 0
+    },
+    "criticalDamages": {
+     "level": 0,
+     "prestige": 0
+    },
+    "armor": {
+     "level": 0,
+     "prestige": 0
+    },
+    "precision": {
+     "level": 0,
+     "prestige": 0
+    },
+    "dodge": {
+     "level": 0,
+     "prestige": 0
+    },
+    "lootChance": {
+     "level": 0,
+     "prestige": 0
+    },
+    "management": {
+     "level": 1,
+     "prestige": 0
+    }
+   }
+  },
+  {
+   "leveling": {
+    "level": 21,
+    "totalSkillPoints": 84,
+    "spentSkillPoints": 84,
+    "availableSkillPoints": 0,
+    "prestigeLevel": 0,
+    "prestige": 0
+   },
+   "skills": {
+    "energy": {
+     "level": 9,
+     "prestige": 0
+    },
+    "stamina": {
+     "level": 0,
+     "prestige": 0
+    },
+    "health": {
+     "level": 0,
+     "prestige": 0
+    },
+    "hunger": {
+     "level": 0,
+     "prestige": 0
+    },
+    "attack": {
+     "level": 0,
+     "prestige": 0
+    },
+    "companies": {
+     "level": 2,
+     "prestige": 0
+    },
+    "production": {
+     "level": 6,
+     "prestige": 0
+    },
+    "criticalChance": {
+     "level": 0,
+     "prestige": 0
+    },
+    "criticalDamages": {
+     "level": 0,
+     "prestige": 0
+    },
+    "armor": {
+     "level": 0,
+     "prestige": 0
+    },
+    "precision": {
+     "level": 0,
+     "prestige": 0
+    },
+    "dodge": {
+     "level": 0,
+     "prestige": 0
+    },
+    "lootChance": {
+     "level": 0,
+     "prestige": 0
+    },
+    "management": {
+     "level": 5,
+     "prestige": 0
+    }
+   }
+  },
+  {
+   "leveling": {
+    "level": 24,
+    "totalSkillPoints": 96,
+    "spentSkillPoints": 89,
+    "availableSkillPoints": 7,
+    "prestigeLevel": 0,
+    "prestige": 0
+   },
+   "skills": {
+    "energy": {
+     "level": 0,
+     "prestige": 0
+    },
+    "stamina": {
+     "level": 0,
+     "prestige": 0
+    },
+    "health": {
+     "level": 4,
+     "prestige": 0
+    },
+    "hunger": {
+     "level": 2,
+     "prestige": 0
+    },
+    "attack": {
+     "level": 6,
+     "prestige": 0
+    },
+    "companies": {
+     "level": 2,
+     "prestige": 0
+    },
+    "production": {
+     "level": 0,
+     "prestige": 0
+    },
+    "criticalChance": {
+     "level": 4,
+     "prestige": 0
+    },
+    "criticalDamages": {
+     "level": 4,
+     "prestige": 0
+    },
+    "armor": {
+     "level": 3,
+     "prestige": 0
+    },
+    "precision": {
+     "level": 4,
+     "prestige": 0
+    },
+    "dodge": {
+     "level": 4,
+     "prestige": 0
+    },
+    "lootChance": {
+     "level": 3,
+     "prestige": 0
+    },
+    "management": {
+     "level": 0,
+     "prestige": 0
+    }
+   }
+  },
+  {
+   "leveling": {
+    "level": 3,
+    "totalSkillPoints": 12,
+    "spentSkillPoints": 0,
+    "availableSkillPoints": 12,
+    "prestigeLevel": 0,
+    "prestige": 0
+   },
+   "skills": {
+    "energy": {
+     "level": 0
+    },
+    "stamina": {
+     "level": 0
+    },
+    "health": {
+     "level": 0
+    },
+    "hunger": {
+     "level": 0
+    },
+    "attack": {
+     "level": 0
+    },
+    "companies": {
+     "level": 0
+    },
+    "production": {
+     "level": 0
+    },
+    "criticalChance": {
+     "level": 0
+    },
+    "criticalDamages": {
+     "level": 0
+    },
+    "armor": {
+     "level": 0
+    },
+    "precision": {
+     "level": 0
+    },
+    "dodge": {
+     "level": 0
+    },
+    "lootChance": {
+     "level": 0
+    },
+    "management": {
+     "level": 0
+    }
+   }
+  },
+  {
+   "leveling": {
+    "level": 29,
+    "totalSkillPoints": 116,
+    "spentSkillPoints": 112,
+    "availableSkillPoints": 4,
+    "prestigeLevel": 0,
+    "prestige": 0
+   },
+   "skills": {
+    "energy": {
+     "level": 0,
+     "prestige": 0
+    },
+    "stamina": {
+     "level": 0,
+     "prestige": 0
+    },
+    "health": {
+     "level": 4,
+     "prestige": 0
+    },
+    "hunger": {
+     "level": 2,
+     "prestige": 0
+    },
+    "attack": {
+     "level": 6,
+     "prestige": 0
+    },
+    "companies": {
+     "level": 4,
+     "prestige": 0
+    },
+    "production": {
+     "level": 0,
+     "prestige": 0
+    },
+    "criticalChance": {
+     "level": 5,
+     "prestige": 0
+    },
+    "criticalDamages": {
+     "level": 4,
+     "prestige": 0
+    },
+    "armor": {
+     "level": 2,
+     "prestige": 0
+    },
+    "precision": {
+     "level": 5,
+     "prestige": 0
+    },
+    "dodge": {
+     "level": 5,
+     "prestige": 0
+    },
+    "lootChance": {
+     "level": 4,
+     "prestige": 0
+    },
+    "management": {
+     "level": 0,
+     "prestige": 0
+    }
+   }
+  },
+  {
+   "leveling": {
+    "level": 42,
+    "totalSkillPoints": 168,
+    "spentSkillPoints": 168,
+    "availableSkillPoints": 0,
+    "prestigeLevel": 0,
+    "prestige": 0
+   },
+   "skills": {
+    "energy": {
+     "level": 8,
+     "prestige": 0
+    },
+    "stamina": {
+     "level": 0,
+     "prestige": 0
+    },
+    "health": {
+     "level": 1,
+     "prestige": 0
+    },
+    "hunger": {
+     "level": 2,
+     "prestige": 0
+    },
+    "attack": {
+     "level": 6,
+     "prestige": 0
+    },
+    "companies": {
+     "level": 4,
+     "prestige": 0
+    },
+    "production": {
+     "level": 10,
+     "prestige": 0
+    },
+    "criticalChance": {
+     "level": 5,
+     "prestige": 0
+    },
+    "criticalDamages": {
+     "level": 0,
+     "prestige": 0
+    },
+    "armor": {
+     "level": 0,
+     "prestige": 0
+    },
+    "precision": {
+     "level": 5,
+     "prestige": 0
+    },
+    "dodge": {
+     "level": 0,
+     "prestige": 0
+    },
+    "lootChance": {
+     "level": 3,
+     "prestige": 0
+    },
+    "management": {
+     "level": 3,
+     "prestige": 0
+    }
+   }
+  },
+  {
+   "leveling": {
+    "level": 43,
+    "totalSkillPoints": 172,
+    "spentSkillPoints": 172,
+    "availableSkillPoints": 0,
+    "prestigeLevel": 0,
+    "prestige": 0
+   },
+   "skills": {
+    "energy": {
+     "level": 0,
+     "prestige": 0
+    },
+    "stamina": {
+     "level": 0,
+     "prestige": 0
+    },
+    "health": {
+     "level": 6,
+     "prestige": 0
+    },
+    "hunger": {
+     "level": 5,
+     "prestige": 0
+    },
+    "attack": {
+     "level": 7,
+     "prestige": 0
+    },
+    "companies": {
+     "level": 4,
+     "prestige": 0
+    },
+    "production": {
+     "level": 0,
+     "prestige": 0
+    },
+    "criticalChance": {
+     "level": 7,
+     "prestige": 0
+    },
+    "criticalDamages": {
+     "level": 6,
+     "prestige": 0
+    },
+    "armor": {
+     "level": 3,
+     "prestige": 0
+    },
+    "precision": {
+     "level": 6,
+     "prestige": 0
+    },
+    "dodge": {
+     "level": 5,
+     "prestige": 0
+    },
+    "lootChance": {
+     "level": 3,
+     "prestige": 0
+    },
+    "management": {
+     "level": 1,
+     "prestige": 0
+    }
+   }
+  },
+  {
+   "leveling": {
+    "level": 39,
+    "totalSkillPoints": 156,
+    "spentSkillPoints": 155,
+    "availableSkillPoints": 1,
+    "prestigeLevel": 0,
+    "prestige": 0
+   },
+   "skills": {
+    "energy": {
+     "level": 0,
+     "prestige": 0
+    },
+    "stamina": {
+     "level": 0,
+     "prestige": 0
+    },
+    "health": {
+     "level": 4,
+     "prestige": 0
+    },
+    "hunger": {
+     "level": 2,
+     "prestige": 0
+    },
+    "attack": {
+     "level": 6,
+     "prestige": 0
+    },
+    "companies": {
+     "level": 6,
+     "prestige": 0
+    },
+    "production": {
+     "level": 0,
+     "prestige": 0
+    },
+    "criticalChance": {
+     "level": 8,
+     "prestige": 0
+    },
+    "criticalDamages": {
+     "level": 7,
+     "prestige": 0
+    },
+    "armor": {
+     "level": 5,
+     "prestige": 0
+    },
+    "precision": {
+     "level": 4,
+     "prestige": 0
+    },
+    "dodge": {
+     "level": 4,
+     "prestige": 0
+    },
+    "lootChance": {
+     "level": 1,
+     "prestige": 0
+    },
+    "management": {
+     "level": 0,
+     "prestige": 0
+    }
+   }
+  },
+  {
+   "leveling": {
+    "level": 29,
+    "totalSkillPoints": 116,
+    "spentSkillPoints": 116,
+    "availableSkillPoints": 0,
+    "prestigeLevel": 1,
+    "prestige": 0
+   },
+   "skills": {
+    "energy": {
+     "level": 0,
+     "prestige": 0
+    },
+    "stamina": {
+     "level": 0,
+     "prestige": 0
+    },
+    "health": {
+     "level": 3,
+     "prestige": 0
+    },
+    "hunger": {
+     "level": 3,
+     "prestige": 0
+    },
+    "attack": {
+     "level": 5,
+     "prestige": 0
+    },
+    "companies": {
+     "level": 4,
+     "prestige": 0
+    },
+    "production": {
+     "level": 0,
+     "prestige": 0
+    },
+    "criticalChance": {
+     "level": 5,
+     "prestige": 1
+    },
+    "criticalDamages": {
+     "level": 5,
+     "prestige": 0
+    },
+    "armor": {
+     "level": 3,
+     "prestige": 0
+    },
+    "precision": {
+     "level": 5,
+     "prestige": 0
+    },
+    "dodge": {
+     "level": 6,
+     "prestige": 0
+    },
+    "lootChance": {
+     "level": 3,
+     "prestige": 0
+    },
+    "management": {
+     "level": 1,
+     "prestige": 0
+    }
+   }
+  },
+  {
+   "leveling": {
+    "level": 50,
+    "totalSkillPoints": 200,
+    "spentSkillPoints": 200,
+    "availableSkillPoints": 0,
+    "prestigeLevel": 0,
+    "prestige": 0
+   },
+   "skills": {
+    "energy": {
+     "level": 10,
+     "prestige": 0
+    },
+    "stamina": {
+     "level": 0,
+     "prestige": 0
+    },
+    "health": {
+     "level": 0,
+     "prestige": 0
+    },
+    "hunger": {
+     "level": 2,
+     "prestige": 0
+    },
+    "attack": {
+     "level": 3,
+     "prestige": 0
+    },
+    "companies": {
+     "level": 5,
+     "prestige": 0
+    },
+    "production": {
+     "level": 10,
+     "prestige": 0
+    },
+    "criticalChance": {
+     "level": 2,
+     "prestige": 0
+    },
+    "criticalDamages": {
+     "level": 1,
+     "prestige": 0
+    },
+    "armor": {
+     "level": 0,
+     "prestige": 0
+    },
+    "precision": {
+     "level": 3,
+     "prestige": 0
+    },
+    "dodge": {
+     "level": 0,
+     "prestige": 0
+    },
+    "lootChance": {
+     "level": 1,
+     "prestige": 0
+    },
+    "management": {
+     "level": 10,
+     "prestige": 0
+    }
+   }
+  },
+  {
+   "leveling": {
+    "level": 50,
+    "totalSkillPoints": 200,
+    "spentSkillPoints": 198,
+    "availableSkillPoints": 2,
+    "prestigeLevel": 0,
+    "prestige": 0
+   },
+   "skills": {
+    "energy": {
+     "level": 2,
+     "prestige": 0
+    },
+    "stamina": {
+     "level": 0,
+     "prestige": 0
+    },
+    "health": {
+     "level": 6,
+     "prestige": 0
+    },
+    "hunger": {
+     "level": 2,
+     "prestige": 0
+    },
+    "attack": {
+     "level": 7,
+     "prestige": 0
+    },
+    "companies": {
+     "level": 5,
+     "prestige": 0
+    },
+    "production": {
+     "level": 2,
+     "prestige": 0
+    },
+    "criticalChance": {
+     "level": 9,
+     "prestige": 0
+    },
+    "criticalDamages": {
+     "level": 5,
+     "prestige": 0
+    },
+    "armor": {
+     "level": 3,
+     "prestige": 0
+    },
+    "precision": {
+     "level": 7,
+     "prestige": 0
+    },
+    "dodge": {
+     "level": 7,
+     "prestige": 0
+    },
+    "lootChance": {
+     "level": 2,
+     "prestige": 0
+    },
+    "management": {
+     "level": 0,
+     "prestige": 0
+    }
+   }
+  },
+  {
+   "leveling": {
+    "level": 50,
+    "totalSkillPoints": 200,
+    "spentSkillPoints": 200,
+    "availableSkillPoints": 0,
+    "prestigeLevel": 0,
+    "prestige": 0
+   },
+   "skills": {
+    "energy": {
+     "level": 2,
+     "prestige": 0
+    },
+    "stamina": {
+     "level": 0,
+     "prestige": 0
+    },
+    "health": {
+     "level": 5,
+     "prestige": 0
+    },
+    "hunger": {
+     "level": 6,
+     "prestige": 0
+    },
+    "attack": {
+     "level": 8,
+     "prestige": 0
+    },
+    "companies": {
+     "level": 4,
+     "prestige": 0
+    },
+    "production": {
+     "level": 1,
+     "prestige": 0
+    },
+    "criticalChance": {
+     "level": 7,
+     "prestige": 0
+    },
+    "criticalDamages": {
+     "level": 6,
+     "prestige": 0
+    },
+    "armor": {
+     "level": 4,
+     "prestige": 0
+    },
+    "precision": {
+     "level": 6,
+     "prestige": 0
+    },
+    "dodge": {
+     "level": 7,
+     "prestige": 0
+    },
+    "lootChance": {
+     "level": 3,
+     "prestige": 0
+    },
+    "management": {
+     "level": 0,
+     "prestige": 0
+    }
+   }
+  },
+  {
+   "leveling": {
+    "level": 42,
+    "totalSkillPoints": 168,
+    "spentSkillPoints": 167,
+    "availableSkillPoints": 1,
+    "prestigeLevel": 0,
+    "prestige": 0
+   },
+   "skills": {
+    "energy": {
+     "level": 0,
+     "prestige": 0
+    },
+    "stamina": {
+     "level": 0,
+     "prestige": 0
+    },
+    "health": {
+     "level": 4,
+     "prestige": 0
+    },
+    "hunger": {
+     "level": 3,
+     "prestige": 0
+    },
+    "attack": {
+     "level": 6,
+     "prestige": 0
+    },
+    "companies": {
+     "level": 4,
+     "prestige": 0
+    },
+    "production": {
+     "level": 0,
+     "prestige": 0
+    },
+    "criticalChance": {
+     "level": 6,
+     "prestige": 0
+    },
+    "criticalDamages": {
+     "level": 5,
+     "prestige": 0
+    },
+    "armor": {
+     "level": 6,
+     "prestige": 0
+    },
+    "precision": {
+     "level": 6,
+     "prestige": 0
+    },
+    "dodge": {
+     "level": 6,
+     "prestige": 0
+    },
+    "lootChance": {
+     "level": 6,
+     "prestige": 0
+    },
+    "management": {
+     "level": 0,
+     "prestige": 0
+    }
+   }
+  },
+  {
+   "leveling": {
+    "level": 34,
+    "totalSkillPoints": 136,
+    "spentSkillPoints": 136,
+    "availableSkillPoints": 0,
+    "prestigeLevel": 1,
+    "prestige": 0
+   },
+   "skills": {
+    "energy": {
+     "level": 6,
+     "prestige": 0
+    },
+    "stamina": {
+     "level": 0,
+     "prestige": 0
+    },
+    "health": {
+     "level": 0,
+     "prestige": 0
+    },
+    "hunger": {
+     "level": 0,
+     "prestige": 0
+    },
+    "attack": {
+     "level": 0,
+     "prestige": 0
+    },
+    "companies": {
+     "level": 9,
+     "prestige": 1
+    },
+    "production": {
+     "level": 5,
+     "prestige": 0
+    },
+    "criticalChance": {
+     "level": 0,
+     "prestige": 0
+    },
+    "criticalDamages": {
+     "level": 0,
+     "prestige": 0
+    },
+    "armor": {
+     "level": 0,
+     "prestige": 0
+    },
+    "precision": {
+     "level": 0,
+     "prestige": 0
+    },
+    "dodge": {
+     "level": 0,
+     "prestige": 0
+    },
+    "lootChance": {
+     "level": 0,
+     "prestige": 0
+    },
+    "management": {
+     "level": 10,
+     "prestige": 0
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+  "tool": "3.0.0",
+  "proc": "country.getCountryById",
+  "label": "nonexistent",
+  "capturedAt": "2026-12-04T12:08:14.716Z",
+  "request": {
+    "method": "GET",
+    "path": "/country.getCountryById?input=%7B%22countryId%22%3A%22000000000000000000000000%22%7D",
+    "input": {
+      "countryId": "000000000000000000000000"
+    }
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "access-control-allow-origin": "*",
+      "alt-svc": "h3=\":443\"; ma=86400",
+      "cf-cache-status": "DYNAMIC",
+      "cf-ray": "a64ab203bb7ae231-MRS",
+      "connection": "keep-alive",
+      "content-encoding": "br",
+      "content-type": "application/json",
+      "date": "Fri, 04 Dec 2026 12:08:14 GMT",
+      "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+      "ratelimit-limit": "100",
+      "ratelimit-policy": "100;w=60",
+      "ratelimit-remaining": "90",
+      "ratelimit-reset": "54",
+      "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=pvpDwN%2FWh9pR6UAwAHKRZE6K1Jk60EusG%2FnTmpQJ8Gy1JLNTzfodETSuf2xzzubYb33xXtnVWTa7ZmvEcqFUzOdOuDbw3iFpNsePKgo9HSli7AQcEWrFtX%2BZzowNUerOTA%3D%3D\"}]}",
+      "server": "cloudflare",
+      "transfer-encoding": "chunked",
+      "vary": "Accept-Encoding, trpc-accept, accept",
+      "x-powered-by": "Express"
+    },
+    "envelope": "trpc-error",
+    "ms": 236,
+    "body": {
+      "error": {
+        "message": "Countries not found.",
+        "code": -32004,
+        "data": {
+          "code": "NOT_FOUND",
+          "httpStatus": 404,
+          "path": "country.getCountryById"
+        }
+      }
+    }
+  }
+}
