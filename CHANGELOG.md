@@ -1,5 +1,11 @@
 # Changelog
 
+## Repository cleanup (documentation and legacy files only — no behaviour change)
+- Removed the first standalone WarEra prototype (`src/`, `test/`, root `tsconfig*.json`, `vitest.config.ts`, `.env.example`); its evidence and decisions are archived under `docs/archive/legacy-prototype/`, and its unique unit-owner / party-membership evidence is now the test `packages/warera-client/test/legacy-evidence.test.ts`.
+- Moved stage reports and chat hand-offs to `docs/archive/warera-stages/`; added `docs/README.md` (documentation map) and `docs/archive/README.md` (path mapping).
+- Corrected comments that still said a WarEra player may be in several parties; corrected the stale links in `docs/research/`.
+- `docs/WARERA_RUNTIME.md`: the four undocumented procedures are formally undocumented (not in the official OpenAPI document); a live `country.getAllCountries` response exists in the archive (not yet used).
+
 ## WarEra Role Bot integration (branch `warera/integration`, on top of Phase 6.1)
 **Added**
 - Independent WarEra product: `packages/warera-bot` (entry point + configuration), `packages/warera-client` (client, adapters, `WareraGame`), shared `runBot()`; per-product `.env.example` templates and `Dockerfile.warera`.

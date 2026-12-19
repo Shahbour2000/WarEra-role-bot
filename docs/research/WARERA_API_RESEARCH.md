@@ -1,6 +1,6 @@
 # WARERA_API_RESEARCH.md — rev 4 (2026-12-04) — evidence from probe v2 (41 req) + probe v3 (356 req + 2 damage snapshots, 0×429, anonymous)
 Labels: **[V]** verified in a real response · **[I]** inferred from limited samples · **[U]** UNKNOWN (design must fail safe).
-Fixtures: `probe-output-v3/20261204-120807/{fixtures,datasets}` (public game ids/usernames; no key/cookie stored).
+Fixtures: `docs/probe-v3/20261204-120807/{fixtures,datasets}` (was `probe-output-v3/` when the probe ran) (public game ids/usernames; no key/cookie stored).
 
 ## 1. Transport, envelope, errors, limits
 | Item | Finding |

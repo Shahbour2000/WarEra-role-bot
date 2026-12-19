@@ -7,7 +7,7 @@
  *                       The raw role of a minister is its `title` code (7 fixed values); custom positions are identified by (title + label) — see Stage 5b.
  *  - countryCitizens  : complete cursor-walk or a non-ok result.
  *  - playerProfile    : getUserLite (+ party index / unit / skills only when the engine asks for them).
- *  - party membership : a player may be in SEVERAL parties (verified): `parties` lists them all, with the player's roles in each.
+ *  - party membership : `parties` lists the party that lists the player, with his roles in it. A player listed by two or more distinct parties is UNKNOWN: whether WarEra allows several parties per player is not established (see partyMemberships).
  *  - unit membership  : getUserLite.mu + mu.getById; commanders unreadable => membership UNKNOWN (never "not a commander").
  *  - damage           : `stats.damagesCount` (D2). `damageNeverDecreases = true` makes the engine refuse a lower value (admin re-accepts the baseline).
  */
@@ -75,7 +75,7 @@ export class WareraGameData {
     return { status: 'ok', data: {
       id: lite.id, username: lite.username, countryId: lite.countryId,
       damageTotal: lite.damagesCount === null ? { status: 'incomplete', missing: ['stats.damagesCount'] } : { status: 'ok', data: lite.damagesCount },
-      party: unknownOf(),                       // WarEra reads `parties` (several parties per player)
+      party: unknownOf(),                       // WarEra reads `parties` (a list; ambiguity across parties => UNKNOWN)
       unit, offices: null, skills: null, level: lite.level, prestige: null,
       // No `multiParty` claim: whether a WarEra player can be in several parties is NOT established (see partyMemberships: ambiguity => UNKNOWN).
       ...(parties ? { parties } : {}),

@@ -38,7 +38,7 @@ export interface PlayerProfile {
 export interface PartyMembershipEntry { id: string; name: string | null; roles: string[] | null }
 
 /**
- * The player's party memberships as a list (a player may be in several parties in WarEra, in exactly one in AoN).
+ * The player's party memberships as a list (AoN: exactly one; WarEra: the list holds one party — a player listed by several parties is UNKNOWN, see docs/WARERA_RUNTIME.md).
  * `unknown` stays unknown; a single-party profile becomes a list of at most one entry (its game role, when readable, is its only role).
  */
 export function partiesOf(profile: PlayerProfile): Membership<PartyMembershipEntry[]> {

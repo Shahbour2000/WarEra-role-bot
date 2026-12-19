@@ -7,19 +7,19 @@ It is general-purpose: country, party, military-unit and alliance communities ea
 (nothing about any country, party, unit or Discord role ID is hard-coded).
 
 > **Status:** feature-complete for the current scope and tested against fakes (Discord, game API) and a real PostgreSQL server.
-> It has **not** been run against real Discord or the live game API, and nothing is deployed. See [`PROJECT_STATUS.md`](PROJECT_STATUS.md).
+> It has **not** been run against real Discord or the live game API, and nothing is deployed. See [`PROJECT_STATUS.md`](../PROJECT_STATUS.md).
 
 ## What it does
 - **Links** a Discord account (by immutable user ID) to a game player (by stable player ID) with `/link username:<name>`.
-  This proves **nothing about ownership** (the game API is read-only) — see [`docs/LINKING.md`](docs/LINKING.md).
+  This proves **nothing about ownership** (the game API is read-only) — see [`docs/LINKING.md`](LINKING.md).
 - **Reconciles roles in both directions**: adds missing managed roles *and* removes obsolete ones; never touches unrelated roles;
-  never removes anything because an API call failed or returned incomplete data — see [`docs/SYNC_AND_SCHEDULING.md`](docs/SYNC_AND_SCHEDULING.md).
+  never removes anything because an API call failed or returned incomplete data — see [`docs/SYNC_AND_SCHEDULING.md`](SYNC_AND_SCHEDULING.md).
 - **Per-server schedule** (every 3 / 6 / 12 / 24 hours, durable in the database) plus a **Sync now** button.
 - **Optional military ranks** from total damage: 17 editable starter ranks, any number of custom ranks, exclusive (one rank role at a time).
 - **`/profile`** player card (Discord embed) built only from data the game API actually returns.
 - **Dashboard** (Discord OAuth2, Arabic RTL + English): setup, role mappings, military ranks, players, synchronization, audit log, diagnostics.
 
-What each server type can do (and what is not possible with the current API) is in [`docs/COMMUNITY_TYPES.md`](docs/COMMUNITY_TYPES.md).
+What each server type can do (and what is not possible with the current API) is in [`docs/COMMUNITY_TYPES.md`](COMMUNITY_TYPES.md).
 
 ## Commands
 | Command | Who | What |

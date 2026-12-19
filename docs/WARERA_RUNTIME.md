@@ -70,13 +70,13 @@ a real proxy-citizenship player · `docker build -f Dockerfile.warera` and its `
 ## 7. Unsupported or unknown (never invented)
 | Item | State |
 |---|---|
-| Country list and country names (`country.getAllCountries`, `getCountryById`) | no successful response was ever captured → not offered; the dashboard keeps manual country-id entry, the bot shows ids |
+| Country list and country names (`country.getAllCountries`, `getCountryById`) | both are in the official OpenAPI document. A **successful live response** of the list (181 countries; `_id`, `name`, `code`, …) exists in the archived prototype's smoke run (`archive/legacy-prototype/api-smoke-results/2026-12-01T21-36-17-668Z/country.getAllCountries.json`), but there is **no mapper, fixture or test yet** → still not offered; the dashboard keeps manual country-id entry, the bot shows ids. Follow-up: add mapper + fixture + picker. |
 | Daily / weekly / monthly damage | no documented source → "unavailable", never 0 |
 | XP vs total XP | meaning not established → not shown |
 | Offices on the player card | not derivable from a user record → not shown |
 | Work and Trade statistics | out of scope (owner decision) → not shown |
 | Can a WarEra player be in several parties? | **conflicting evidence** (research file vs handoff errata) → a player listed by two or more parties is UNKNOWN for every party rule |
-| `search.searchUsers`, `user.getUserSkills`, `party.getById`, `party.getManyPaginated` | behaviour confirmed by probe data; **official documentation not verified** (the OpenAPI document was never captured) |
+| `search.searchUsers`, `user.getUserSkills`, `party.getById`, `party.getManyPaginated` | behaviour confirmed by probe data. **Formally undocumented**: the official OpenAPI document (v0.17.4-beta) describes only 39 of the 144 procedures the API Explorer lists, and none of these four is among the 39 (`archive/legacy-prototype/WARERA_API_CATALOG.md`). They work today but may change without notice. |
 | WarEra player-page URL | none verified → no link is shown (AoN keeps its own) |
 | `http.stats.lastSuccessAt` | the transport does not track it → reported as unknown (`null`), never invented |
 | Server templates (Country / Party / Military Unit) | engine inherited from AoN; **no definitions** until the owner supplies them |
@@ -92,3 +92,7 @@ This is **acceptable for development and staging** (no functionality depends on 
 2. Link a real player by company-name code; run a sync; check government / party / unit / `unit_owner` roles against the game.
 3. Observe a player listed by two parties (decides the multi-party rule); check a proxy-citizen; check Arabic RTL screens.
 4. Build and run `Dockerfile.warera`; check the health check.
+
+## 10. Where things are
+Documentation map: [`README.md`](README.md). Historical material (first standalone prototype, stage reports, chat hand-offs, old smoke runs) is in [`archive/`](archive/README.md); the evidence that is still needed
+(unit-owner / takeover cases, party members, official-API catalogue, country-list response) is either automated in `packages/warera-client/test/legacy-evidence.test.ts` or listed in the archive README with its exact path.

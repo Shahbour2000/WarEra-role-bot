@@ -13,6 +13,8 @@ and differ only in their **game client, configuration, Discord application and d
 | container image | `Dockerfile` | `Dockerfile.warera` |
 | product docs | [`docs/AON_BOT.md`](docs/AON_BOT.md) | [`docs/WARERA_RUNTIME.md`](docs/WARERA_RUNTIME.md) |
 
+> **Documentation:** [`docs/README.md`](docs/README.md) is the map of everything under `docs/`.
+>
 > **Status:** see [`PROJECT_STATUS.md`](PROJECT_STATUS.md) and the status tables in [`docs/WARERA_RUNTIME.md`](docs/WARERA_RUNTIME.md).
 > The WarEra bot is wired to its own client and has been exercised against fakes, recorded WarEra fixtures and real PostgreSQL;
 > it has **not** been run against a real Discord server or the live WarEra API. Nothing is deployed.
@@ -27,7 +29,7 @@ packages/web           dashboard backend (Fastify, Discord OAuth2) + static fron
 packages/aon-client    Age of Nations API client            (AoN only)
 packages/warera-client WarEra API client, game-data adapter, verification source, `WareraGame`   (WarEra only)
 packages/warera-bot    WarEra entry point + WarEra configuration                                  (WarEra only)
-docs/                  architecture, per-feature design, WarEra research and API evidence
+docs/                  documentation map (docs/README.md): design docs, WarEra research and API evidence, docs/archive for history
 scripts/               API probe and brand-asset helpers
 ```
 

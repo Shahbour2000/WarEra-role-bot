@@ -1,5 +1,5 @@
 /**
- * WarEra API facade. Only procedures backed by real probe evidence are exposed (see docs/WARERA_CLIENT_PLAN.md).
+ * WarEra API facade. Only procedures backed by real probe evidence are exposed (see docs/WARERA_RUNTIME.md; the original plan is archived in docs/archive/warera-stages/WARERA_CLIENT_PLAN.md).
  * Not exposed on purpose (no fixture of a successful response): country.getAllCountries, ranking.*, manager.getByCompanyId, user.getUserById (full profile).
  */
 import type { Fetched } from '@aon/core';

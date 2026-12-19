@@ -1,5 +1,7 @@
 # Project status (AoN Role Bot and WarEra Role Bot)
 
+> Repository layout after the cleanup: documentation map in `docs/README.md`; history in `docs/archive/`.
+
 ## WarEra integration (branch `warera/integration`) — P1 stabilised, not yet exercised live
 Full detail, evidence levels and limitations: **`docs/WARERA_RUNTIME.md`**.
 
