@@ -40,9 +40,33 @@ describe('conformance: WareraGame IS what the shared runtime asks of a game', ()
     const a: GameData = game; const b: BotDeps['game'] = game; const c: WebGame = game; void a; void b; void c;
     expect(game.damageNeverDecreases).toBe(true); expect(game.governmentCodesVerified).toBe(true);
   });
-  it('does NOT offer country list / country name (no verified response shape exists for them)', () => {
-    const game = world({}).game as unknown as Record<string, unknown>;
-    expect(game['countryOptions']).toBeUndefined(); expect(game['countryName']).toBeUndefined();
+  it('offers the country list and country names the dashboard and bot ask for', () => {
+    const { game } = world({});
+    expect(typeof game.countryOptions).toBe('function'); expect(typeof game.countryName).toBe('function');
+  });
+});
+
+describe('countries (raw fixture 029)', () => {
+  const recorded = fixture('029').response.body as any;
+  const list = recorded.result.data as Array<{ _id: string; name: string }>;
+  const countries = () => world({}, { 'country.getAllCountries': () => recorded });
+
+  it('countryOptions lists every recorded country as { id, name }', async () => {
+    expect(await countries().game.countryOptions()).toEqual({ status: 'ok', data: list.map((c) => ({ id: c._id, name: c.name })) });
+  });
+  it('countryName returns the recorded name, sharing one request with the list', async () => {
+    const { game, s } = countries(); const c = list[0]!;
+    await game.countryOptions();
+    expect(await game.countryName(c._id)).toBe(c.name);
+    expect(s.log.length).toBe(1);
+  });
+  it('countryName is null for an id that is not in the list', async () => {
+    expect(await countries().game.countryName(ID(999))).toBeNull();
+  });
+  it('an unreadable list is not an empty list: options stay non-ok and the name is null', async () => {
+    const { game } = world({}, { 'country.getAllCountries': () => trpcError(500, 'INTERNAL_SERVER_ERROR', 'x') });
+    expect((await game.countryOptions()).status).toBe('error');
+    expect(await game.countryName(list[0]!._id)).toBeNull();
   });
 });
 
