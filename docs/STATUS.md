@@ -36,15 +36,15 @@ The history is squashed: the platform arrived in one import commit. So the commi
 
 ## Not in the repo, needs doing
 
-- **The country list.** `packages/warera-client/src/warera-game.ts` says `countryOptions` and `countryName` are deliberately absent (lines 9 and 18), so the dashboard asks for a country id by hand and the bot prints ids. `PROJECT_STATUS.md` line 17 records the same gap. Nothing in `main` provides a country source, a fixture of a successful `country.getAllCountries` response, or a picker.
+- **The country list, in the dashboard.** The client side is done and merged (`63e3361`): `country.getAllCountries` with a mapper, and a recorded fixture of a successful response at `packages/warera-client/test/fixtures/029_country.getAllCountries__default.json` (181 countries, captured 2026-12-01). What is still missing is the dashboard half: `packages/warera-client/src/warera-game.ts` still says `countryOptions` and `countryName` are deliberately absent, so the dashboard asks for a country id by hand and the bot prints ids, and there is no picker. `PROJECT_STATUS.md` line 17 records that gap.
 - **Real-Discord verification.** The Discord adapter is exercised against a mock only (`packages/bot/test/bot-harness.ts`); `PROJECT_STATUS.md` line 45 says so plainly. Treat any "verified on Discord" claim in older documents as unproven.
 - **Logged-in dashboard area is unverified.** The dashboard is live at https://warerarolebot.vercel.app, served by FadeHost at warera-role-bot.fadehost.app and proxied by a Vercel project named warerarolebot. On 2026-12-22 these were checked from outside: `/` returns the landing page, `/app` returns the dashboard shell, the static assets return 200 with the right content types, `/healthz` returns `{"database":true,"discord":true}`, `/auth/login` redirects to Discord with `redirect_uri=https://warerarolebot.vercel.app/auth/callback`, and `/auth/callback` reaches the bot. Nobody has signed in through Discord as the owner, so every page behind the login has never been exercised. Treat the authenticated dashboard as unproven, not as working.
 
 ## Next items, in order, each as an acceptance test
 
-1. **Expose the country list in the client.** Add a `country.getAllCountries` method and mapper to `packages/warera-client/src/client.ts` and `mappers.ts`.
+1. **Expose the country list in the client.** *Done in `63e3361`.* Add a `country.getAllCountries` method and mapper to `packages/warera-client/src/client.ts` and `mappers.ts`.
    - Acceptance: `npm test -w @warera/client` passes with a new test that maps a recorded fixture and returns every country's `_id`, `name` and `code`; the test fails today because no such method exists.
-2. **Record the fixture.** Add a successful `country.getAllCountries` response under `packages/warera-client/test/fixtures/`, in the same numbered style as the existing `009_country.getCountryById__nonexistent.json`.
+2. **Record the fixture.** *Done in `63e3361` as `029_country.getAllCountries__default.json`.* Add a successful `country.getAllCountries` response under `packages/warera-client/test/fixtures/`, in the same numbered style as the existing `009_country.getCountryById__nonexistent.json`.
    - Acceptance: the fixture is loaded by the test from item 1, and the file exists with a `__default` suffix in that directory.
 3. **Provide it to the dashboard.** Implement `countryOptions()` and `countryName()` on `WareraGame` (`packages/warera-client/src/warera-game.ts`), which the dashboard already reads at `packages/web/src/app.ts` lines 32 and 738-758.
    - Acceptance: `packages/warera-client/test/warera-game.test.ts` asserts both methods exist and that `countryName(id)` returns the fixture's name; today the file states they are absent.
@@ -61,7 +61,7 @@ The history is squashed: the platform arrived in one import commit. So the commi
 
 ## Constraints that must not be broken
 
-- Claude never pushes. Work is delivered as a branch or a patch and is reviewed before it reaches `main`.
+- Claude never pushes to `main`; it delivers a pushed branch, which is reviewed and merged.
 - No deployment, no migration applied anywhere, no production change without the owner's say-so.
 - The model for delivery work is Sonnet 5.6.
 - `unit_member` stays in D3, with its stated reason.
