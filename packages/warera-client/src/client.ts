@@ -1,13 +1,13 @@
 /**
  * WarEra API facade. Only procedures backed by real probe evidence are exposed (see docs/WARERA_RUNTIME.md; the original plan is archived in docs/archive/warera-stages/WARERA_CLIENT_PLAN.md).
- * Not exposed on purpose (no fixture of a successful response): country.getAllCountries, ranking.*, manager.getByCompanyId, user.getUserById (full profile).
+ * Not exposed on purpose (no fixture of a successful response): ranking.*, manager.getByCompanyId, user.getUserById (full profile).
  */
 import type { Fetched } from '@aon/core';
 import { FetchCache, stableKey } from './cache.js';
 import { isObjectId } from './ids.js';
 import { RateLimiter } from './limiter.js';
-import { mapCitizenPage, mapCompany, mapGovernment, mapIdPage, mapMilitaryUnit, mapMuPage, mapParty, mapPartyPage, mapUserLite, mapUserSearch, mapUserSkills } from './mappers.js';
-import type { CitizenRef, Company, Government, MilitaryUnit, Party, UserLite, UserSkills } from './mappers.js';
+import { mapCitizenPage, mapCompany, mapCountries, mapGovernment, mapIdPage, mapMilitaryUnit, mapMuPage, mapParty, mapPartyPage, mapUserLite, mapUserSearch, mapUserSkills } from './mappers.js';
+import type { CitizenRef, Company, Country, Government, MilitaryUnit, Party, UserLite, UserSkills } from './mappers.js';
 import { paginate } from './pagination.js';
 import type { Page, PagedResult } from './pagination.js';
 import { WareraTransport } from './transport.js';
@@ -129,6 +129,12 @@ export class WareraClient {
   }
   getCompanies(companyIds: readonly string[], opts?: CallOptions): Promise<Map<string, Fetched<Company>>> {
     return this.many('company.getById', companyIds, (companyId) => ({ companyId }), mapCompany, opts);
+  }
+
+  // ------------------------------------------------------------------ countries
+  /** Every country in one response (181 observed, no cursor). */
+  getAllCountries(opts?: CallOptions): Promise<Fetched<Country[]>> {
+    return this.one('country.getAllCountries', {}, mapCountries, opts);
   }
 
   // ------------------------------------------------------------------ government / parties / units

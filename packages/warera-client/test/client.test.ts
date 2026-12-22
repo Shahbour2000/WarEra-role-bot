@@ -159,3 +159,23 @@ describe('WareraClient: shared budget and 429 behaviour', () => {
     expect(st.transport.requests).toBe(1); expect(st.cache.hits).toBe(1); expect(st.limiter.sent).toBe(1);
   });
 });
+
+describe('WareraClient: country list (raw fixture 029)', () => {
+  const recorded = fixture('029').response.body as any;
+
+  it('maps every recorded country to _id, name and code with one request', async () => {
+    const { c, s } = client({ 'country.getAllCountries': () => recorded });
+    const r = await c.getAllCountries();
+    const expected = recorded.result.data.map((x: any) => ({ id: x._id, name: x.name, code: x.code }));
+    expect(expected.length).toBe(181);
+    expect(r).toEqual({ status: 'ok', data: expected });
+    await c.getAllCountries();
+    expect(s.log.length).toBe(1);
+    expect(s.log[0]).toMatchObject({ procs: ['country.getAllCountries'], inputs: [{}] });
+  });
+
+  it('an API failure is an error, never an empty list', async () => {
+    const { c } = client({ 'country.getAllCountries': () => trpcError(500, 'INTERNAL_SERVER_ERROR', 'boom') });
+    expect((await c.getAllCountries()).status).toBe('error');
+  });
+});

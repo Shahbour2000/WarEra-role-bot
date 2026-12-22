@@ -152,6 +152,27 @@ export function mapUserSearch(raw: unknown): Fetched<string[]> {
   return { status: 'ok', data: raw as string[] };
 }
 
+// ------------------------------------------------------------------ country.getAllCountries (raw fixture 029): array of country documents
+export interface Country { id: string; name: string; code: string }
+function mapCountry(raw: unknown): Fetched<Country> {
+  const o = asObj(raw); if (!o) return badRoot('country');
+  const r = new Reader(o);
+  const id = r.id('_id'); const name = r.str('name'); const code = r.str('code');
+  return r.verdict(() => ({ id, name, code }));
+}
+/** All or nothing: a shortened or empty list would make existing countries look nonexistent. */
+export function mapCountries(raw: unknown): Fetched<Country[]> {
+  if (!Array.isArray(raw)) return { status: 'error', message: 'invalid: country list is not an array' };
+  if (raw.length === 0) return { status: 'incomplete', missing: ['countries'] };
+  const countries: Country[] = [];
+  for (const [i, it] of raw.entries()) {
+    const m = mapCountry(it);
+    if (m.status !== 'ok') return { status: 'incomplete', missing: [`items[${i}]: ${m.status === 'incomplete' ? m.missing.join('|') : m.status === 'error' ? m.message : m.status}`] };
+    countries.push(m.data);
+  }
+  return { status: 'ok', data: countries };
+}
+
 // ------------------------------------------------------------------ government (raw: government_census.json, 181 countries)
 export interface Minister { userId: string; /** standard position code, e.g. minOfDefense, advisor, chiefOfStaff */ title: string; /** free-text label; present on custom positions */ customTitle: string | null }
 export interface Government {
