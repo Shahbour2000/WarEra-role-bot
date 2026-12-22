@@ -6,7 +6,7 @@
  *   sync engine (GameData)     governmentRoster · countryCitizens · playerProfile · playerAllTimeDamage · countryParties · countryUnits   <- WareraGameData
  *   verification               playerByName · playerCompanies                                                                              <- WareraVerificationSource
  *   bot (/profile, ticket)     playerCard
- *   dashboard pickers          searchUnits · entityName   (countryOptions / countryName are deliberately ABSENT, see below)
+ *   dashboard pickers          countryOptions · countryName · searchUnits · entityName
  *   diagnostics                http.stats
  *
  * Honesty rules (no invented data):
@@ -14,8 +14,7 @@
  *   - XP has no established meaning (xp vs totalXp)             -> null.
  *   - Work and Trade statistics are out of scope (owner decision) -> null.
  *   - Offices cannot be read from a user record (they come from the government roster) -> null.
- *   - Country names / the country list: no successful `country.getAllCountries` / `getCountryById` response was ever captured, so its shape is unknown.
- *     `countryOptions` / `countryName` are therefore NOT provided: the dashboard keeps its manual country-id entry and the bot shows ids.
+ *   - Country names come only from `country.getAllCountries`. An unknown id or an unreadable list -> null (callers show the id), never a made-up name.
  */
 import type { Affiliation, EntityOption, Fetched, HttpStats, Membership, PlayerIdentity, ProfileCard, StatsCard, UnitSummary } from '@aon/core';
 import { unitOptions } from '@aon/core';
@@ -97,6 +96,18 @@ export class WareraGame {
   }
 
   // ------------------------------------------------------------------ dashboard pickers
+  /** Every country, for pickers and for checking that a country exists. A failed read stays non-ok, never an empty list. */
+  async countryOptions(): Promise<Fetched<EntityOption[]>> {
+    const r = await this.client.getAllCountries();
+    return r.status === 'ok' ? { status: 'ok', data: r.data.map((c) => ({ id: c.id, name: c.name })) } : r;
+  }
+
+  /** null = not in the list, or the list is unreadable. Every caller already falls back to the id. */
+  async countryName(id: string): Promise<string | null> {
+    const r = await this.countryOptions();
+    return r.status === 'ok' ? (r.data.find((c) => c.id === id)?.name ?? null) : null;
+  }
+
   /** Name search over ALL military units (the list is fetched once and cached by the adapter). */
   async searchUnits(search: string, countryId?: string): Promise<Fetched<UnitSummary[]>> {
     const all = await this.data.allUnits();

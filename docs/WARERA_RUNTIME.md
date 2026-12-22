@@ -70,7 +70,7 @@ a real proxy-citizenship player · `docker build -f Dockerfile.warera` and its `
 ## 7. Unsupported or unknown (never invented)
 | Item | State |
 |---|---|
-| Country list and country names (`country.getAllCountries`, `getCountryById`) | both are in the official OpenAPI document. A **successful live response** of the list (181 countries; `_id`, `name`, `code`, …) exists in the archived prototype's smoke run (`archive/legacy-prototype/api-smoke-results/2026-12-01T21-36-17-668Z/country.getAllCountries.json`), but there is **no mapper, fixture or test yet** → still not offered; the dashboard keeps manual country-id entry, the bot shows ids. Follow-up: add mapper + fixture + picker. |
+| Country list and country names (`country.getAllCountries`) | offered by `WareraGame.countryOptions()` / `countryName()`, tested against the recorded response `029_country.getAllCountries__default.json` (181 countries). Unknown id or unreadable list -> the name is null and the id is shown. Not yet tried on the deployed bot |
 | Daily / weekly / monthly damage | no documented source → "unavailable", never 0 |
 | XP vs total XP | meaning not established → not shown |
 | Offices on the player card | not derivable from a user record → not shown |
