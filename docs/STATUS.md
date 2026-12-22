@@ -28,6 +28,7 @@ The history is squashed: the platform arrived in one import commit. So the commi
 
 - **The country list.** `packages/warera-client/src/warera-game.ts` says `countryOptions` and `countryName` are deliberately absent (lines 9 and 18), so the dashboard asks for a country id by hand and the bot prints ids. `PROJECT_STATUS.md` line 17 records the same gap. Nothing in `main` provides a country source, a fixture of a successful `country.getAllCountries` response, or a picker.
 - **Real-Discord verification.** The Discord adapter is exercised against a mock only (`packages/bot/test/bot-harness.ts`); `PROJECT_STATUS.md` line 45 says so plainly. Treat any "verified on Discord" claim in older documents as unproven.
+- **Logged-in dashboard area is unverified.** The dashboard is live at https://warerarolebot.vercel.app, served by FadeHost at warera-role-bot.fadehost.app and proxied by a Vercel project named warerarolebot. On 2026-12-22 these were checked from outside: `/` returns the landing page, `/app` returns the dashboard shell, the static assets return 200 with the right content types, `/healthz` returns `{"database":true,"discord":true}`, `/auth/login` redirects to Discord with `redirect_uri=https://warerarolebot.vercel.app/auth/callback`, and `/auth/callback` reaches the bot. Nobody has signed in through Discord as the owner, so every page behind the login has never been exercised. Treat the authenticated dashboard as unproven, not as working.
 
 ## Next items, in order, each as an acceptance test
 
@@ -39,6 +40,8 @@ The history is squashed: the platform arrived in one import commit. So the commi
    - Acceptance: `packages/warera-client/test/warera-game.test.ts` asserts both methods exist and that `countryName(id)` returns the fixture's name; today the file states they are absent.
 4. **Show names in the picker.** Replace the manual country-id entry with a real country picker in both languages.
    - Acceptance: a jsdom test under `packages/web/test/` asserts the selector renders country names from `countryOptions()` rather than an id field, in Arabic and English.
+5. **Brand the public landing page for WarEra.** The landing page served by `packages/web` still carries Age of Nations branding and copy. Seen live on 2026-12-22 at https://warerarolebot.vercel.app: the hero logo image reads `AON ROLE BOT` and is served from `/static/brand/`, the same assets the AoN product uses; the hero heading is the AoN line `اربط حسابات اللاعبين بديسكورد، ودع الرتب تُدار تلقائياً`; the paragraph under it is AoN's role-management copy. Only two strings on that page are already WarEra's: the tab title `WarEra Role Bot` and the small badge `بيانات WarEra للقراءة فقط`. The WarEra entry point does pass `brand: { game: 'WarEra', bot: 'WarEra Role Bot', playerUrl: null }`, so the gap is in the shared landing page and its brand assets, not in `packages/warera-bot/src/main.ts`.
+ - Acceptance: the page at `/` shows a WarEra brand mark (no `AON ROLE BOT` asset) and WarEra-specific copy in both Arabic and English, with no AoN string or AoN brand asset left in the rendered HTML or the static files it references; a test under `packages/web/test/` asserts the rendered landing page contains no AoN brand string and that the mark it references is a WarEra asset.
 
 ## Open decisions
 
