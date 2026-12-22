@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { mapCitizenPage, mapCompany, mapGovernment, mapMilitaryUnit, mapMuPage, mapParty, mapPartyPage, mapUserLite, mapUserSearch, mapUserSkills } from '../src/mappers.js';
+import { mapCitizenPage, mapCompany, mapCountries, mapGovernment, mapMilitaryUnit, mapMuPage, mapParty, mapPartyPage, mapUserLite, mapUserSearch, mapUserSkills } from '../src/mappers.js';
 import { fixture, json } from './helpers.js';
 
 const data = (prefix: string): any => (fixture(prefix).response.body as any).result.data;
@@ -150,4 +150,15 @@ describe('lists and search', () => {
   });
   it('empty-string cursor is invalid', () => { expect(mapCitizenPage({ items: [], nextCursor: '' }).status).toBe('error'); });
   it('search result: array of ids (fixture 028)', () => { const r = mapUserSearch(data('028')); expect(r.status === 'ok' && r.data.length).toBe(5); expect(mapUserSearch({ a: 1 }).status).toBe('error'); expect(mapUserSearch(['x']).status).toBe('error'); });
+});
+
+describe('mapCountries (raw fixture 029)', () => {
+  it('one bad entry makes the whole list unusable instead of shortening it', () => {
+    const list = clone(data('029')); delete list[1].name;
+    expect(mapCountries(list)).toEqual({ status: 'incomplete', missing: ['items[1]: name'] });
+  });
+  it('an empty list is unknown, and a non-array is an error', () => {
+    expect(mapCountries([])).toEqual({ status: 'incomplete', missing: ['countries'] });
+    expect(mapCountries({ items: [] }).status).toBe('error');
+  });
 });
