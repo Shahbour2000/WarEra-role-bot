@@ -14,11 +14,11 @@ export interface WareraBotConfig extends BotConfig {
 
 export function loadWareraConfig(env: Record<string, string | undefined>): WareraBotConfig {
   const problems = ['DATABASE_URL', 'DISCORD_BOT_TOKEN', 'DISCORD_CLIENT_ID'].filter((k) => !env[k]).map((k) => `${k} is required`);
-  const api = env['WARERA_API_BASE_URL'] ?? DEFAULT_BASE_URL;
+  const api = env['WARERA_API_BASE_URL'] || DEFAULT_BASE_URL;
   try { if (new URL(api).protocol !== 'https:') problems.push('WARERA_API_BASE_URL must be https'); } catch { problems.push('WARERA_API_BASE_URL is not a valid URL'); }
-  const budget = Number(env['WARERA_API_BUDGET_PER_MINUTE'] ?? 80);
+  const budget = Number(env['WARERA_API_BUDGET_PER_MINUTE'] || 80);
   if (!Number.isInteger(budget) || budget < 1 || budget > 100) problems.push('WARERA_API_BUDGET_PER_MINUTE must be an integer 1-100');
-  const port = Number(env['SERVER_PORT'] ?? env['PORT'] ?? 8080);
+  const port = Number(env['SERVER_PORT'] || env['PORT'] || 8080);
   if (!Number.isInteger(port) || port < 1 || port > 65535) problems.push('SERVER_PORT / PORT must be 1-65535');
   if (problems.length) throw new Error(`Invalid configuration:\n - ${problems.join('\n - ')}`);
   return {
