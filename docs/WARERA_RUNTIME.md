@@ -10,7 +10,7 @@ Every statement below is labelled with how it is known. **Nothing in this reposi
 | entry point | `packages/bot/src/main.ts` | `packages/warera-bot/src/main.ts` (`npm run start:warera`) |
 | game client | `@aon/client` | `@warera/client`: `WareraGame` = `WareraClient` + `WareraGameData` + `WareraVerificationSource` |
 | environment template | `packages/bot/.env.example` | `packages/warera-bot/.env.example` |
-| image | `Dockerfile` | `Dockerfile.warera` |
+| image | the AoN repository's own image | `Dockerfile.warera` (the root `Dockerfile` is the same image) |
 
 `runBot()` (`packages/bot/src/run.ts`) is the former AoN `main()`, parameterised by `{product, adoptExistingDb, label, brand, cfg, game}`. There is no `GAME=` switch: a process is one product.
 
@@ -96,3 +96,9 @@ This is **acceptable for development and staging** (no functionality depends on 
 ## 10. Where things are
 Documentation map: [`README.md`](README.md). Historical material (first standalone prototype, stage reports, chat hand-offs, old smoke runs) is in [`archive/`](archive/README.md); the evidence that is still needed
 (unit-owner / takeover cases, party members, official-API catalogue, country-list response) is either automated in `packages/warera-client/test/legacy-evidence.test.ts` or listed in the archive README with its exact path.
+
+## Discord permissions and role order
+
+The invite link built by the dashboard asks for: Manage Roles, Manage Channels, View Channel, Send Messages, Embed Links, Read Message History. Nickname sync additionally needs Manage Nicknames.
+
+**The bot's own role must sit above every role it gives or removes** (Server Settings -> Roles, drag it up). Discord refuses to manage a role that is equal to or higher than the bot's highest role, and integration-managed roles and `@everyone` can never be assigned. It also cannot change the nickname of the server owner or of a member whose highest role is not below the bot's.

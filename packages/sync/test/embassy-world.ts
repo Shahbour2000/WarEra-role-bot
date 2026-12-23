@@ -44,7 +44,7 @@ export async function approveAndComplete(w: W, user = USER, reviewer = 'rev1') {
   const { reviewApplication, completeEmbassyApplication } = await import('../src/index.js');
   const { getApplication, recordCompletion, getLiveAuthorization, getEmbassyByCountry, ADMIN_UNFENCED } = await import('@aon/db');
   const r = await ask(w, user); if (r.status !== 'created') throw new Error(`ticket: ${r.status}`);
-  const d = await reviewApplication(w.db, { applicationId: r.application.id, guildId: G, decision: 'approved', reviewerId: reviewer, canManageGuild: true, hasTrustedRole: false, context: { game: w.game, embassyGateway: w.gw } });
+  const d = await reviewApplication(w.db, { applicationId: r.application.id, guildId: G, decision: 'approved', reviewerId: reviewer, canManageGuild: true, hasTrustedRole: false, now: NOW(), context: { game: w.game, embassyGateway: w.gw } });
   if (!d.ok) throw new Error(`review: ${d.code}`);
   const done = await completeEmbassyApplication(w.deps, (await getApplication(w.db, r.application.id))!);
   if (done.ok) await recordCompletion(w.db, r.application.id, { ok: true, fence: ADMIN_UNFENCED });

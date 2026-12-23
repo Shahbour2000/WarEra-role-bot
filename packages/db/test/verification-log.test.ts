@@ -138,7 +138,7 @@ describe('outbox claiming, leases and state changes', () => {
   it('summary counts this server only; pruning removes old finished rows but never pending ones', async () => {
     await enable('A', CH(1)); await enable('B', CH(2));
     const s = (await ev('A', { now: at(-100 * 86400) }))!.id; await claimVerificationEventById(db, s, { now: at(-100 * 86400), leaseMs: 1000 }); await markEventSent(db, s, { channelId: CH(1), messageId: '1', now: at(-100 * 86400) });
-    const p = (await ev('A', { now: at(-100 * 86400) }))!.id; await ev('A'); await ev('B');
+    const p = (await ev('A', { now: at(-100 * 86400) }))!.id; await ev('A', { now: new Date() }); await ev('B', { now: new Date() });
     expect(await pruneVerificationEvents(db, { olderThan: at(-90 * 86400), limit: 100 })).toBe(1);
     expect(await getVerificationEvent(db, s)).toBeNull(); expect(await getVerificationEvent(db, p)).not.toBeNull();
     const sum = await getOutboxSummary(db, 'A'); expect(sum).toMatchObject({ pending: expect.any(Number) }); expect(sum.pending).toBe(1);   // p is older than 30 days: not counted; B's event is another server's

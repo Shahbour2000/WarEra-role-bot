@@ -33,3 +33,10 @@ describe('WarEra configuration', () => {
     expect(c.apiBaseUrl).toBe('https://api2.warera.io/trpc'); expect(c.mediaBaseUrl).toBeUndefined();
   });
 });
+
+describe('variables left empty', () => {
+  it('fall back to their defaults', () => {
+    const c = loadWareraConfig({ DATABASE_URL: 'postgres://x', DISCORD_BOT_TOKEN: 't', DISCORD_CLIENT_ID: '1', WARERA_API_BASE_URL: '', WARERA_API_BUDGET_PER_MINUTE: '', SERVER_PORT: '', PORT: '' });
+    expect(c).toMatchObject({ apiBaseUrl: 'https://api2.warera.io/trpc', budgetPerMinute: 80, port: 8080 });
+  });
+});

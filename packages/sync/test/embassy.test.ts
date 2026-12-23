@@ -68,7 +68,7 @@ describe('the embassy ticket: MANUAL approval only', () => {
   });
   it('the database itself refuses an automatic ("system") approval or authorization of an embassy', async () => {
     const w = await world(); const r = await ask(w); if (r.status !== 'created') throw new Error(r.status);
-    await expect(decideApplication(w.db, { id: r.application.id, guildId: G, decision: 'approved', reviewerId: 'system', reason: 'automatic' })).rejects.toThrow(/reviewer, never automatically/);
+    await expect(decideApplication(w.db, { id: r.application.id, guildId: G, decision: 'approved', reviewerId: 'system', reason: 'automatic', now: NOW() })).rejects.toThrow(/reviewer, never automatically/);
     expect((await getApplication(w.db, r.application.id))?.status).toBe('pending');
     const e = await ensureEmbassyResources(w.deps, { guildId: G, countryId: 'pl', actor: 'a' }); if (e.status !== 'ready') throw new Error(e.status);
     await expect(authorizeAmbassador(w.db, { guildId: G, embassyId: e.embassy.id, discordUserId: USER, playerId: PLAYER, countryId: 'pl', office: 'president', applicationId: null, decidedBy: 'system' })).rejects.toThrow(/never an automatic/);
@@ -154,7 +154,7 @@ describe('embassy resources after approval', () => {
 describe('manual review', () => {
   const open = async (w: W) => { const r = await ask(w); if (r.status !== 'created') throw new Error(r.status); return r.application; };
   const review = (w: W, app: Application, o: { admin?: boolean; reviewer?: string; decision?: 'approved' | 'rejected'; game?: boolean } = {}) =>
-    reviewApplication(w.db, { applicationId: app.id, guildId: G, decision: o.decision ?? 'approved', reviewerId: o.reviewer ?? 'rev1', canManageGuild: o.admin ?? true, hasTrustedRole: false, ...(o.game === false ? {} : { context: { game: w.game, embassyGateway: w.gw } }) });
+    reviewApplication(w.db, { applicationId: app.id, guildId: G, decision: o.decision ?? 'approved', reviewerId: o.reviewer ?? 'rev1', canManageGuild: o.admin ?? true, hasTrustedRole: false, now: NOW(), ...(o.game === false ? {} : { context: { game: w.game, embassyGateway: w.gw } }) });
   it('approval records the reviewer, completion grants, and the authorization keeps the application link', async () => {
     const w = await world(); const app = await open(w); expect((await review(w, app)).ok).toBe(true); expect(await embassyCompleter(w.deps)((await getApplication(w.db, app.id))!)).toEqual({ ok: true });
     const e = (await getEmbassyByCountry(w.db, G, 'pl'))!; expect(await getLiveAuthorization(w.db, e.id, USER)).toMatchObject({ status: 'active', applicationId: app.id, decidedBy: 'rev1', office: 'president' });

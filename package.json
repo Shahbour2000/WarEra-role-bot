@@ -9,7 +9,7 @@
     "typecheck": "npm run typecheck --workspaces --if-present",
     "test": "npm run test --workspaces --if-present",
     "lint": "npm run lint --workspaces --if-present",
-    "start": "npm start -w @aon/bot",
+    "start": "npm start -w @warera/bot",
     "brand": "python3 scripts/make-brand-assets.py",
     "start:warera": "npm start -w @warera/bot"
   },

@@ -15,5 +15,4 @@ jobs:
           cache: npm
       - run: npm ci --no-audit --no-fund
       - run: npm run typecheck
-      - run: npm test -w @warera/client
-      - run: npm test -w @aon/web
+      - run: npm test
