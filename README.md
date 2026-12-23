@@ -8,9 +8,9 @@ and differ only in their **game client, configuration, Discord application and d
 |---|---|---|
 | entry point | `packages/bot/src/main.ts` | `packages/warera-bot/src/main.ts` |
 | game client | `packages/aon-client` | `packages/warera-client` |
-| start | `npm start` | `npm run start:warera` |
+| start | `npm start -w @aon/bot` | `npm start` (= `npm run start:warera`) |
 | environment template | `packages/bot/.env.example` | `packages/warera-bot/.env.example` |
-| container image | `Dockerfile` | `Dockerfile.warera` |
+| container image | the AoN repository's own image (both images in this repository build WarEra) | `Dockerfile.warera` (the root `Dockerfile` is the same image) |
 | product docs | [`docs/AON_BOT.md`](docs/AON_BOT.md) | [`docs/WARERA_RUNTIME.md`](docs/WARERA_RUNTIME.md) |
 
 > **Documentation:** [`docs/README.md`](docs/README.md) is the map of everything under `docs/`.
@@ -54,13 +54,13 @@ npm run start:warera
 
 # --- Age of Nations ---
 cp packages/bot/.env.example .env             # (a different checkout/host, or a different .env — never the same values)
-npm start
+npm start -w @aon/bot
 ```
 Migrations in `packages/db/migrations` are applied automatically and forward-only at startup (checksummed; there is no reset path). **Back up the database before upgrading.**
 The dashboard is enabled only when `APP_BASE_URL`, `DISCORD_CLIENT_SECRET` and `SESSION_SECRET` are all set; otherwise only the health endpoint runs.
 
-Containers: `docker build -f Dockerfile.warera -t warera-role-bot .` and `docker build -t aon-role-bot .`
-(both Dockerfiles are written without a Docker daemon at hand — see "Verification status" in `docs/WARERA_RUNTIME.md`).
+Containers: `docker build -f Dockerfile.warera -t warera-role-bot .` (the root `Dockerfile` builds the same WarEra image; this repository no longer builds an AoN image, that one is in the AoN repository).
+(both Dockerfiles here are written without a Docker daemon at hand — see "Verification status" in `docs/WARERA_RUNTIME.md`).
 
 ## Development and tests
 ```bash

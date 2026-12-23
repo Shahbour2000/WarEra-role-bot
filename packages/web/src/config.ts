@@ -14,10 +14,12 @@ export function loadWebConfig(env: Record<string, string | undefined>): WebConfi
     secure = u.protocol === 'https:';
   } catch { if (env['APP_BASE_URL']) problems.push('APP_BASE_URL is not a valid URL'); }
   if (env['SESSION_SECRET'] && env['SESSION_SECRET'].length < 32) problems.push('SESSION_SECRET must be at least 32 characters');
+  const ttlHours = Number(env['SESSION_TTL_HOURS'] || 6);
+  if (!(ttlHours > 0)) problems.push('SESSION_TTL_HOURS must be a positive number');
   if (problems.length) throw new Error(`Invalid web configuration:\n - ${problems.join('\n - ')}`);
   return {
     appBaseUrl: base, clientId: env['DISCORD_CLIENT_ID']!, clientSecret: env['DISCORD_CLIENT_SECRET']!, sessionSecret: env['SESSION_SECRET']!, botToken: env['DISCORD_BOT_TOKEN']!,
-    redirectUri: env['DISCORD_OAUTH_REDIRECT_URI'] ?? `${base}/auth/callback`, secureCookies: secure,
-    sessionTtlMs: Number(env['SESSION_TTL_HOURS'] ?? 6) * 3_600_000, trustProxy: env['TRUST_PROXY'] === 'true',
+    redirectUri: env['DISCORD_OAUTH_REDIRECT_URI'] || `${base}/auth/callback`, secureCookies: secure,
+    sessionTtlMs: ttlHours * 3_600_000, trustProxy: env['TRUST_PROXY'] === 'true',
   };
 }
