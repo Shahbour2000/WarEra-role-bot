@@ -15,5 +15,4 @@ Rules:
 
 - The site uses the bot's own logo. It never uses the game's logo.
 - The circular mask cuts the flame tips where they cross the circle; that is expected for a round mark. Where the whole flame must show, use `warera-role-bot.png`.
-- The footer of every page carries one line saying the bot is unofficial and not affiliated with the game.
 - Do not recolour the mark and do not add effects to it beyond the watermark sheen described in `docs/BRAND_IDENTITY.md`.
