@@ -77,10 +77,10 @@ describe('tables on small screens', () => {
 
 describe('self-hosted assets', () => {
   it('ships the fonts and GSAP locally (CSP allows only same-origin), and serves woff2 with the right type', () => {
-    for (const f of ['fonts/plex-latin-400.woff2', 'fonts/plex-arabic-400.woff2', 'fonts/plex-latin-700.woff2', 'fonts/plex-arabic-700.woff2', 'vendor/gsap.min.js', 'vendor/ScrollTrigger.min.js', 'fonts/LICENSE-IBM-Plex-OFL.txt']) {
+    for (const f of ['fonts/saira-latin.woff2', 'fonts/plex-arabic-500.woff2', 'fonts/plex-arabic-600.woff2', 'fonts/cascadia-mono-latin.woff2', 'vendor/gsap.min.js', 'vendor/ScrollTrigger.min.js', 'fonts/LICENSE-IBM-Plex-OFL.txt']) {
       expect(existsSync(join(PUB, f)), f).toBe(true); expect(statSync(join(PUB, f)).size).toBeGreaterThan(1000);
     }
-    const css = read('app.css'); expect(css).toContain('/static/fonts/plex-arabic-400.woff2'); expect(css).toContain('font-display: swap');
+    const css = read('app.css'); expect(css).toContain('/static/fonts/plex-arabic-500.woff2'); expect(css).toContain('font-display: swap');
     expect(readFileSync(join(__dirname, '..', 'src', 'app.ts'), 'utf8')).toContain("'.woff2': 'font/woff2'");
     for (const f of ['app.html', 'landing.html']) { const h = read(f); expect(h).not.toMatch(/https?:\/\/(?!x\.test)[^"' ]*\.(js|css|woff2?)/); expect(h).toMatch(/<script src="\/static\/motion\.js" defer>/); expect(h).toMatch(/<script src="\/static\/vendor\/gsap\.min\.js" defer>/); }
   });
@@ -118,11 +118,8 @@ describe('motion layer (GSAP) is optional and respectful', () => {
 });
 
 describe('internal dashboard redesign (M5c)', () => {
-  it('ships Poppins for Latin with Plex Arabic as the Arabic fallback, and the shell rules (rail, server header, user pill, nav pill)', () => {
-    const css = read('app.css');
-    for (const w of [400, 500, 600, 700]) expect(existsSync(join(PUB, `fonts/poppins-latin-${w}.woff2`))).toBe(true);
-    expect(existsSync(join(PUB, 'fonts/LICENSE-Poppins-OFL.txt'))).toBe(true);
-    expect(css).toMatch(/--font:\s*"Poppins",\s*"Plex"/);
+  it('keeps the shell rules (rail, server header, user pill, nav pill)', () => {
+    const css = read('app.css'); // the font families are covered by warera-fonts.test.ts
     for (const sel of ['.rail {', '.rail-item {', '.srv-head {', '.user-pill {', '.nav-title {', '.shortcut {', '.sec-title']) expect(css, sel).toContain(sel);
     expect(css).toMatch(/\.nav a\[aria-current="page"\]\s*\{[^}]*var\(--brand-strong\)/);
   });
