@@ -76,3 +76,7 @@ npm test -w @aon/core                     # run packages one at a time: core, db
 The WarEra work was developed on branch `warera/integration`, rebased onto the latest AoN code (AoN baseline tag `aon-latest-baseline`). The full Git history
 (AoN import, original WarEra stages, the rebase and every later commit) is preserved in the separate Git bundle delivered with each release; this repository's `main`
 starts from the source snapshot.
+
+## Deploy
+
+Every push to `main` publishes the static site through the Vercel project `warerarolebot` (root directory `packages/web`). The build runs `node tools/export-static.mjs --in-place`, which applies the product brand to the text assets before they are served, because the static host does not run the server that normally does it.
