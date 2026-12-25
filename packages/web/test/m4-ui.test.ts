@@ -16,7 +16,7 @@ describe('M4 scrollbar', () => {
   it('has a dark, thin, themed scrollbar through the standard properties for every element', () => {
     expect(M4.length).toBeGreaterThan(1000);
     expect(css).toMatch(/\*\s*\{\s*scrollbar-width:\s*thin;\s*scrollbar-color:\s*var\(--sb-thumb\)\s+var\(--sb-track\);\s*\}/);
-    expect(css).toMatch(/--sb-thumb:\s*#[0-9a-f]{6}/i); expect(css).toMatch(/--sb-thumb-hover:\s*#[0-9a-f]{6}/i);
+    expect(css).toMatch(/--sb-thumb:\s*var\(--we-[\w-]+\)/); expect(css).toMatch(/--sb-thumb-hover:\s*var\(--we-[\w-]+\)/);
     expect(css).toMatch(/html\s*\{[^}]*scrollbar-gutter:\s*stable/);                       // no layout shift when a page starts to scroll
   });
   it('lights the thumb on hover for the inner scroll containers', () => {

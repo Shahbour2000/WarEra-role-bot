@@ -24,8 +24,9 @@ describe('WarEra fonts', () => {
     expect([...new Set(faces.map((f) => f.family))].sort()).toEqual(['Cascadia Mono', 'IBM Plex Sans Arabic', 'Saira']);
   });
   it('uses the guide stacks, unchanged', () => {
-    expect(prop(css, '--font')).toBe(prop(guide, '--we-font'));
-    expect(prop(css, '--mono')).toBe(prop(guide, '--we-mono'));
+    expect(prop(css, '--we-font')).toBe(prop(guide, '--we-font'));
+    expect(prop(css, '--we-mono')).toBe(prop(guide, '--we-mono'));
+    expect([prop(css, '--font'), prop(css, '--mono')]).toEqual(['var(--we-font)', 'var(--we-mono)']);
   });
   it('keeps to the weights and widths the guide states', () => {
     expect([...new Set(of('IBM Plex Sans Arabic').map((f) => f.weight))].sort()).toEqual(['500', '600']);
