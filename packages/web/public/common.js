@@ -75,7 +75,8 @@
     document.querySelectorAll('[data-i18n]').forEach((n) => { n.textContent = t(n.getAttribute('data-i18n')); });
     document.querySelectorAll('[data-i18n-aria]').forEach((n) => { n.setAttribute('aria-label', t(n.getAttribute('data-i18n-aria'))); });
     document.querySelectorAll('[data-i18n-title]').forEach((n) => { n.setAttribute('title', t(n.getAttribute('data-i18n-title'))); });
-    const lt = document.getElementById('lang-toggle'); if (lt) lt.textContent = t('lang_toggle');
+    // The toggle is written in the other language: say so, for screen readers and so Arabic never gets Latin tracking.
+    const lt = document.getElementById('lang-toggle'); if (lt) { lt.textContent = t('lang_toggle'); lt.lang = lang === 'ar' ? 'en' : 'ar'; }
     document.title = t('app_name');
   };
   const setLang = (l) => { lang = l === 'en' ? 'en' : 'ar'; store.set('aon_lang', lang); applyLang(); };
