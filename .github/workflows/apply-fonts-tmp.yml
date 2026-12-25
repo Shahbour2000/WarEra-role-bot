@@ -1,0 +1,50 @@
+name: apply-fonts-tmp
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: apply text patch, fetch fonts, verify, push
+        env:
+          PATCH_B64: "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"
+        run: |
+          set -euo pipefail
+          printf '%s' "$PATCH_B64" | base64 -d | gunzip > /tmp/w3.patch
+          git apply /tmp/w3.patch
+          cd /tmp
+          curl -sSfL -o saira.tgz https://registry.npmjs.org/@fontsource-variable/saira/-/saira-5.3.1.tgz
+          curl -sSfL -o casc.tgz https://registry.npmjs.org/@fontsource-variable/cascadia-mono/-/cascadia-mono-5.3.1.tgz
+          mkdir -p saira casc && tar xzf saira.tgz -C saira && tar xzf casc.tgz -C casc
+          F="$GITHUB_WORKSPACE/packages/web/public/fonts"
+          cp saira/package/files/saira-latin-wdth-normal.woff2 "$F/saira-latin.woff2"
+          cp saira/package/files/saira-latin-ext-wdth-normal.woff2 "$F/saira-latin-ext.woff2"
+          cp saira/package/files/saira-vietnamese-wdth-normal.woff2 "$F/saira-vietnamese.woff2"
+          cp casc/package/files/cascadia-mono-latin-wght-normal.woff2 "$F/cascadia-mono-latin.woff2"
+          cp casc/package/files/cascadia-mono-latin-ext-wght-normal.woff2 "$F/cascadia-mono-latin-ext.woff2"
+          cp casc/package/files/cascadia-mono-arabic-wght-normal.woff2 "$F/cascadia-mono-arabic.woff2"
+          cp saira/package/LICENSE "$F/LICENSE-Saira-OFL.txt"
+          cp casc/package/LICENSE "$F/LICENSE-Cascadia-Mono-OFL.txt"
+          cd "$F"
+          sha256sum -c <<'SUMS'
+          d5f1ee1ce85a2f6611d76bcd98738132f4706b099dc167f02c2093a1ec5eb975  saira-latin.woff2
+          b2494ed8940883147aeb981ef31dee4b00b366daefc2cc4e2ac5720ce44879a8  saira-latin-ext.woff2
+          11ba665a57d8a63ad9b96033c7751d411863afd492fc95b341715e82116cf9ec  saira-vietnamese.woff2
+          98bf8ac11c69e19f8332f9f02e8f0fcfbd2e6d6811cce6df811ce84ed46a24da  cascadia-mono-latin.woff2
+          3f2822bad9a2cc89ef1201dba7acef149ce19a2a97eb94beb1dd06dfe116299e  cascadia-mono-latin-ext.woff2
+          08e92260eaabf75f311e8c4892fd09645af394cd518a870a58c3f09e8796adb9  cascadia-mono-arabic.woff2
+          15698e92b26e825870a67c019d40fad6ba526931cf02fc1e7d050814203f498c  LICENSE-Saira-OFL.txt
+          18aabf190848725e2576eefb5c29ba06aac1029d02132252a7f312eac2e50cf3  LICENSE-Cascadia-Mono-OFL.txt
+          SUMS
+          rm -f plex-latin-400.woff2 plex-latin-500.woff2 plex-latin-600.woff2 plex-latin-700.woff2 plex-arabic-400.woff2 plex-arabic-700.woff2 poppins-latin-400.woff2 poppins-latin-500.woff2 poppins-latin-600.woff2 poppins-latin-700.woff2 LICENSE-Poppins-OFL.txt
+          cd "$GITHUB_WORKSPACE"
+          git config user.name "Shahbour2000"
+          git config user.email "abdullah.shahbour@gmail.com"
+          git add -A
+          git commit -m "feat(web): self-host the WarEra fonts (Saira, IBM Plex Sans Arabic, Cascadia Mono)"
+          git push origin HEAD:main
