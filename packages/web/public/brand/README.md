@@ -17,3 +17,13 @@ at the top of the script (they control the text-free emblem used at small sizes)
 | `bot-avatar-1024.png` | upload manually in the Discord Developer Portal → Bot → Icon (Discord shows it round) |
 
 Pages reference only `/static/brand/*`, so no HTML needs to change when the logo is replaced.
+
+## WarEra logo (25 Dec 2026)
+
+The assets in this folder are now the owner's approved WarEra logo, copied as-is at the sizes he supplied
+(64, 128, 256, 512, 1024 plus favicon 16/32 and a 180 px touch icon). The artwork is never redrawn, cropped,
+recoloured or background-removed, and `scripts/make-brand-assets.py` must NOT be run on it: that script crops an
+emblem box and rebuilds the ring, which is fine for the AoN placeholder and wrong for his logo.
+The only derived files are containers of the same pixels: the `.webp` copies and `favicon.ico` / `favicon-48.png`,
+produced at the same or a smaller size for the browser.
+`source/aon-role-bot-logo.png` is still the old placeholder and is no longer used by any page.
