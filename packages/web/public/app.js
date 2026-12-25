@@ -636,7 +636,7 @@
           el('div', { class: 'dialog' }, el('h3', { text: t(reject ? 'ap_reject_t' : 'ap_approve_t') }), el('p', { class: 'muted', text: t(reject ? 'ap_reject_msg' : 'ap_approve_msg', { name }) }),
             reason ? field(t('ap_reason_label'), reason) : null,
             el('div', { class: 'actions' }, el('button', { class: 'btn', type: 'button', text: t('cancel'), onclick: () => done(null) }),
-              el('button', { class: `btn ${reject ? 'danger' : 'primary'}`, type: 'button', id: 'ap-confirm', text: t(reject ? 'reject' : 'approve'), onclick: () => done({ reason: reason ? reason.value.trim() : '' }) }))));
+              el('button', { class: `btn ${reject ? 'danger' : 'confirm'}`, type: 'button', id: 'ap-confirm', text: t(reject ? 'reject' : 'approve'), onclick: () => done({ reason: reason ? reason.value.trim() : '' }) }))));
         close = openModal(ov, () => resolve(null), reason || undefined);
       });
     }
@@ -672,7 +672,7 @@
             a.status === 'approved' && !a.completion.done && a.completion.error ? el('div', {}, badge(t('ap_comp_failed'), 'bad')) : null,
             a.notice === 'failed' ? el('div', {}, badge(t('ap_dm_failed'), 'warn'), a.noticeError === 'interrupted_unconfirmed' ? el('span', { class: 'muted', text: ' ' + t('ap_dm_unconfirmed') }) : null, a.noticeError === 'interrupted_unconfirmed' ? el('button', { class: 'btn', type: 'button', 'data-act': 'retry-notice', text: t('ap_dm_retry'), onclick: () => retryNotice(a) }) : null) : null),
           el('td', {}, a.status === 'pending' ? [
-              el('button', { class: 'btn primary', type: 'button', 'data-act': 'approve', text: t('approve'), onclick: () => decide(a, 'approved') }),
+              el('button', { class: 'btn confirm', type: 'button', 'data-act': 'approve', text: t('approve'), onclick: () => decide(a, 'approved') }),
               el('button', { class: 'btn danger', type: 'button', 'data-act': 'reject', text: t('reject'), onclick: () => decide(a, 'rejected') })]
             : [a.channel.state === 'failed' || (a.status === 'approved' && !a.completion.done && a.completion.error) ? el('button', { class: 'btn', type: 'button', 'data-act': 'retry', text: t('ap_retry'), onclick: () => retry(a) }) : null,
                ['rejected', 'expired', 'cancelled'].includes(a.status) ? el('button', { class: 'btn', type: 'button', 'data-act': 'reopen', text: t('ap_reopen'), onclick: () => reopen(a) }) : null]))))))
@@ -857,7 +857,7 @@
       const p = res.plan; const items = p.items;
       const needs = items.filter((i) => i.action === 'conflict');
       const counts = Object.entries(p.counts).filter(([, n]) => n > 0).map(([k, n]) => badge(`${t(`tpl_act_${k}`)}: ${n}`, k === 'conflict' || k === 'blocked' ? 'bad' : k === 'create' ? 'ok' : ''));
-      const confirmBtn = el('button', { class: 'btn primary', type: 'button', id: 'tpl-confirm', text: t('tpl_confirm'), disabled: !(res.runnable && res.runId && canEdit), onclick: async () => {
+      const confirmBtn = el('button', { class: 'btn confirm', type: 'button', id: 'tpl-confirm', text: t('tpl_confirm'), disabled: !(res.runnable && res.runId && canEdit), onclick: async () => {
         if (!(await confirmDialog(t('tpl_confirm_t'), t('tpl_confirm_msg', { n: p.counts.create })))) return;
         const rr = await api('POST', `/api/guilds/${g}/templates/runs/${res.runId}/confirm`, { planHash: p.planHash, confirm: true }); if (rr.ok) { toast(t('tpl_queued')); route(); } else toast(errText(rr), true);
       } });
@@ -924,7 +924,7 @@
         el('tbody', {}, r.data.links.map((l) => el('tr', {}, el('td', {}, el('span', { class: 'cell-ids' }, nameNode(g, 'user', l.discordUserId), idChip(l.discordUserId, { compact: true }))), el('td', {}, el('span', { class: 'cell-ids' }, nameNode(g, 'player', l.playerId, l.username), idChip(l.playerId, { compact: true }))),
           el('td', {}, badge(labelOf('st', l.status), l.status === 'pending' ? 'warn' : l.status === 'rejected' || l.status === 'unlinked' ? 'bad' : 'ok'), ' ', badge(labelOf('pm', l.method), l.method === 'self_direct' ? 'warn' : ''), l.conflict ? badge(t('conflict'), 'bad') : null),
           el('td', {}, l.lastDamage === null || l.lastDamage === undefined ? el('span', { class: 'muted', text: '—' }) : numNode(l.lastDamage)), el('td', {}, timeNode(l.lastSyncedAt)),
-          el('td', {}, l.status === 'pending' ? [el('button', { class: 'btn primary', type: 'button', text: t('approve'), onclick: () => act(`${l.id}/approve`, t('approve')) }), el('button', { class: 'btn danger', type: 'button', text: t('reject'), onclick: () => act(`${l.id}/reject`, t('reject')) })]
+          el('td', {}, l.status === 'pending' ? [el('button', { class: 'btn confirm', type: 'button', text: t('approve'), onclick: () => act(`${l.id}/approve`, t('approve')) }), el('button', { class: 'btn danger', type: 'button', text: t('reject'), onclick: () => act(`${l.id}/reject`, t('reject')) })]
             : ['verified', 'admin_linked'].includes(l.status) ? [el('button', { class: 'btn', type: 'button', text: t('pl_details'), onclick: () => memberDialog(g, l, load) }), el('button', { class: 'btn danger', type: 'button', text: t('unlink'), onclick: async () => { if (await confirmDialog(t('unlink'), `${l.username || l.playerId}`, true)) { const res = await api('POST', `/api/guilds/${g}/links/unlink`, { discordUserId: l.discordUserId }); if (res.ok) load(); else toast(errText(res), true); } } })] : null)))))) : el('div', { class: 'empty', text: t('pl_none') }));
     }
     let timer = null; search.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(load, 300); });
@@ -942,7 +942,7 @@
             el('td', {}, i.kind === 'pending_link' ? [badge(t('rq_pending'), 'warn'), i.conflict ? badge(t('conflict'), 'bad') : null] : [badge(t('rq_locked'), 'bad'), ' ', el('span', { class: 'muted', text: t('rq_checks', { n: fmtNum(i.checks ?? 0) }) })]),
             el('td', {}, timeNode(i.at)),
             el('td', {}, i.kind === 'pending_link'
-              ? [el('button', { class: 'btn primary', type: 'button', text: t('approve'), onclick: async () => done(await api('POST', `/api/guilds/${g}/links/${i.id}/approve`, {}), t('approve')) }), el('button', { class: 'btn danger', type: 'button', text: t('reject'), onclick: async () => done(await api('POST', `/api/guilds/${g}/links/${i.id}/reject`, {}), t('reject')) })]
+              ? [el('button', { class: 'btn confirm', type: 'button', text: t('approve'), onclick: async () => done(await api('POST', `/api/guilds/${g}/links/${i.id}/approve`, {}), t('approve')) }), el('button', { class: 'btn danger', type: 'button', text: t('reject'), onclick: async () => done(await api('POST', `/api/guilds/${g}/links/${i.id}/reject`, {}), t('reject')) })]
               : [el('button', { class: 'btn primary', type: 'button', text: t('rq_link'), onclick: async () => { if (await confirmDialog(t('rq_link'), t('rq_link_confirm', { name: i.username || i.playerId }))) done(await api('POST', `/api/guilds/${g}/review-queue/attempts/${i.id}/approve`, {}), t('saved')); } }),
                 el('button', { class: 'btn', type: 'button', text: t('rq_dismiss'), onclick: async () => done(await api('POST', `/api/guilds/${g}/review-queue/attempts/${i.id}/dismiss`, {}), t('rq_dismiss')) })])))))))); 
     }
