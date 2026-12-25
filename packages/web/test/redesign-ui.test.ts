@@ -121,7 +121,7 @@ describe('internal dashboard redesign (M5c)', () => {
   it('keeps the shell rules (rail, server header, user pill, nav pill)', () => {
     const css = read('app.css'); // the font families are covered by warera-fonts.test.ts
     for (const sel of ['.rail {', '.rail-item {', '.srv-head {', '.user-pill {', '.nav-title {', '.shortcut {', '.sec-title']) expect(css, sel).toContain(sel);
-    expect(css).toMatch(/\.nav a\[aria-current="page"\]\s*\{[^}]*var\(--brand-strong\)/);
+    expect(css).toMatch(/\.nav a\[aria-current\], \.tabs a\[aria-current\]\s*\{[^}]*var\(--we-surface-2\)[^}]*border-block-end-color: var\(--brand\)/);   // section 9 tab, no longer a solid pill
   });
   it('the shell has a server rail, a collapsible nav, and the user pill carries #who and #logout', () => {
     const h = read('app.html');

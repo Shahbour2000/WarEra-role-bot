@@ -68,6 +68,13 @@
   --info: var(--rare-blue-ink); --info-soft: var(--rare-blue-bg); --info-line: var(--rare-blue-line);
   --warn: var(--gold-ink); --warn-soft: var(--gold-bg); --warn-line: var(--gold-line);
   --danger: var(--rare-red-ink); --danger-soft: var(--rare-red-bg); --danger-line: var(--rare-red-line);
+  /* Tabs, bottom bar and count badge, section 9. The guide names 10px for these labels in Arabic too, so there is no Arabic
+     override here: it is the one place below the 12px floor, and --fs-tab is the single value to raise if that changes. */
+  --tab-h: 36px; --botbar-h: 68px; --nav-bg: #0C1818; --nav-on: #ACC4C9; --nav-icon: var(--we-ink-3);
+  --count-bg: #A03A3C; --count-ink: #FFF; --fs-tab: 10px; --fs-count: 10px;
+  /* Panel fill, section 7: the guide gives the geometry and 4-6% but not the two stripe colours, so: the text ink and clear, at the low end of the range so it competes least with the text. */
+  --stripe: color-mix(in srgb, var(--we-ink) 4%, transparent);
+  --fill-115: repeating-linear-gradient(115deg, var(--stripe) 0 16.314px, transparent 16.314px 32.627px);
   /* Type scale, section 5 of the guide. Where the guide is silent the choice is stated here. */
   --fs-h1: 36px; --fs-h2: 30px; --fs-section: 18.4px; --fs-body: 16px; --fs-secondary: 14px;
   --fs-button: 14px; --fs-button-lg: 16px;   /* the guide gives a 14–16px range: 14 by default, 16 for the large button */
@@ -300,7 +307,7 @@ td input[type="number"] { min-inline-size: 7rem; inline-size: 100%; }
 .srv-ava img { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; }
 .srv-ava.lg { inline-size: 42px; block-size: 42px; border-radius: var(--we-radius); }
 
-.sidebar { position: sticky; inset-block-start: 0; block-size: 100dvh; overflow: hidden; display: flex; flex-direction: column; gap: var(--sp-3); padding: var(--sp-3); background: var(--bg-2); border-inline-end: 1px solid var(--line); z-index: 40; }
+.sidebar { position: sticky; inset-block-start: 0; block-size: 100dvh; overflow: hidden; display: flex; flex-direction: column; gap: var(--sp-3); padding: var(--sp-3); background: var(--nav-bg); border-inline-end: 1px solid var(--line); z-index: 40; }
 .switcher { position: relative; flex: none; }
 .srv-head { appearance: none; position: relative; overflow: hidden; isolation: isolate; inline-size: 100%; display: flex; align-items: center; gap: .75rem; padding: .8rem .85rem; min-block-size: 76px; border: 1px solid var(--line-2); border-radius: var(--r-md); background: var(--panel); color: var(--text); font: inherit; text-align: start; cursor: pointer; transition: border-color .12s; }
 .srv-head:hover { border-color: var(--line-3); }
@@ -326,10 +333,10 @@ td input[type="number"] { min-inline-size: 7rem; inline-size: 100%; }
 .nav-group.closed .nav-title .icon { transform: rotate(-90deg); }
 :root[dir="rtl"] .nav-group.closed .nav-title .icon { transform: rotate(90deg); }
 .nav-items { display: grid; gap: 2px; }
-.nav a { display: flex; align-items: center; gap: .75rem; padding: .55rem .8rem; border-radius: var(--r-sm); color: var(--muted); text-decoration: none; font-size: var(--fs-secondary); font-weight: var(--weight-secondary); transition: background-color .12s, color .12s; line-height: var(--lh-secondary); }
+.nav a, .tabs a { display: flex; align-items: center; gap: .75rem; min-block-size: var(--tab-h); padding-inline: .8rem; border-block-end: 2px solid transparent; color: var(--we-ink-2); text-decoration: none; font-size: var(--fs-tab); font-weight: var(--weight-secondary); line-height: var(--lh-secondary); }
 .nav a .icon { inline-size: 1.15rem; block-size: 1.15rem; opacity: .85; }
-.nav a:hover { color: var(--text); background: var(--panel-2); }
-.nav a[aria-current="page"] { color: var(--we-red-pale); background: var(--brand-strong); font-weight: var(--weight-primary); }
+.nav a:hover, .tabs a:hover { color: var(--we-ink-bright); }
+.nav a[aria-current], .tabs a[aria-current] { background: var(--we-surface-2); color: var(--we-ink-bright); border-block-end-color: var(--brand); font-weight: var(--weight-primary); }
 .nav a[aria-current="page"] .icon { opacity: 1; }
 .sidebar-foot { flex: none; display: grid; gap: var(--sp-2); padding-block-start: var(--sp-2); border-block-start: 1px solid var(--line); }
 .user-pill { display: flex; align-items: center; gap: .65rem; padding: .5rem .5rem .5rem .6rem; border-radius: var(--r-md); background: var(--brand-strong); color: var(--we-red-pale); }
@@ -495,9 +502,13 @@ pre, .probe-pre { margin: var(--sp-2) 0; padding: var(--sp-3) var(--sp-4); max-i
 .brand { display: flex; align-items: center; gap: .7rem; font-weight: var(--weight-primary); font-size: var(--fs-body); text-decoration: none; color: var(--text); padding: .2rem .4rem; }
 .brand:hover { color: var(--text); }
 .brand img { inline-size: 36px; block-size: 36px; border-radius: var(--we-radius); box-shadow: 0 0 0 1px var(--line-2), 0 0 0 4px var(--we-hairline); }
-.l-top { position: sticky; inset-block-start: 0; z-index: 30; display: flex; align-items: center; gap: var(--sp-3); padding: .6rem var(--sp-5); background: color-mix(in srgb, var(--we-bg) 86%, transparent); backdrop-filter: blur(10px); border-block-end: 1px solid var(--line); flex-wrap: wrap; }
+.l-top { position: sticky; inset-block-start: 0; z-index: 30; display: flex; align-items: center; gap: var(--sp-3); padding: .6rem var(--sp-5); background: color-mix(in srgb, var(--we-bg) 86%, transparent); backdrop-filter: blur(10px); border-block-end: 1px solid var(--line); flex-wrap: wrap; flex-wrap: wrap; padding-block-end: 0; }
 .l-wrap { inline-size: 100%; max-inline-size: 1120px; margin-inline: auto; padding-inline: var(--sp-5); }
-.l-nav { display: flex; gap: var(--sp-1); flex-wrap: wrap; }
+/* the strip is a second row of the sticky header, so it stays in view; anchored headings stop below both rows */
+.tabs { display: flex; min-block-size: var(--tab-h); background: var(--nav-bg); border-block-end: 1px solid var(--we-bg-deep); }
+.l-tabs { order: 1; flex: 0 0 100%; }
+.l-tabs a { flex: 1 1 0; min-inline-size: 0; justify-content: center; text-align: center; padding-inline: 2px; }
+.section > h2 { scroll-margin-block-start: calc(var(--tab-h) + 5rem); }
 .hero { position: relative; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: var(--sp-7); align-items: center; padding-block: clamp(2.5rem, 7vw, 5.5rem); isolation: isolate; }
 .hero::before { content: ""; position: absolute; inset-block: -2rem; inset-inline: 0; z-index: -1; background: radial-gradient(ellipse 26% 52% at 74% 50%, color-mix(in srgb, var(--we-panel-from) var(--glow-hero), transparent), transparent 100%); }
 .hero-copy { min-inline-size: 0; }
@@ -526,6 +537,25 @@ ul.checks .icon { color: var(--ok); margin-block-start: .3em; }
 .faq { max-inline-size: 760px; }
 .faq details { margin-block: var(--sp-2); background: var(--we-surface-2); border: 0; box-shadow: var(--we-ring); border-radius: var(--we-radius); }
 
+/* panel fill (section 7) */
+.card, .dialog { background-image: var(--fill-115); background-size: 36px 100%; }
+/* The panel pattern layer of section 7. The guide names the image --wa-pattern but does not include it, so nothing uses this yet. */
+.wa-pattern { position: relative; }
+.wa-pattern::after { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: var(--wa-pattern, none); background-position: 50%; -webkit-mask-image: radial-gradient(#000 0%, transparent 90%); mask-image: radial-gradient(#000 0%, transparent 90%); }
+
+/* ------------------------------------------------------------------ bottom bar (section 9) */
+.botbar { display: none; }
+.botbar a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-inline-size: 0; text-align: center; text-decoration: none; color: var(--we-ink-2); font-size: var(--fs-tab); line-height: var(--lh-head); }
+/* A fifth of a phone is narrower than the longest page name, so the labels use the narrow end of Saira's width axis (50-125% in the
+   guide): 85% fits "Synchronization" on one line at 390px. Narrower phones still wrap it. */
+.bb-label { font-stretch: 85%; hyphens: auto; overflow-wrap: anywhere; }
+.bb-icon { position: relative; display: grid; color: var(--nav-icon); }
+.bb-icon .icon { inline-size: 22px; block-size: 22px; }
+.botbar a[aria-current], .botbar a[aria-current] .bb-icon { color: var(--nav-on); }
+/* physical "top right" of the icon in both directions, written with logical properties */
+.bb-count { position: absolute; inset-block-start: -6px; inset-inline-end: -10px; display: grid; place-items: center; min-inline-size: 18px; block-size: 18px; border-radius: var(--r-pill); background: var(--count-bg); color: var(--count-ink); font-size: var(--fs-count); line-height: 1; }
+:root[dir="rtl"] .bb-count { inset-inline-end: auto; inset-inline-start: -10px; }
+
 /* ------------------------------------------------------------------ 7 responsive */
 @media (max-width: 1023px) {
   .app { grid-template-columns: minmax(0, 1fr); }
@@ -539,7 +569,10 @@ ul.checks .icon { color: var(--ok); margin-block-start: .3em; }
   .topbar { padding-inline: var(--sp-3); }
   .content { padding: var(--sp-4) var(--sp-4) var(--sp-6); }
   .page-head .eyebrow { display: inline-flex; }
-  .nav a { min-block-size: 44px; }
+  .nav a { min-block-size: 44px; }   /* a finger needs more than the 36px of the strip */
+  .botbar:not([hidden]) { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); position: fixed; inset-inline: 0; inset-block-end: 0; z-index: 30; block-size: calc(var(--botbar-h) + env(safe-area-inset-bottom, 0px)); padding-block-end: env(safe-area-inset-bottom, 0px); background: var(--nav-bg); }
+  .main-col:has(> .botbar:not([hidden])) { padding-block-end: calc(var(--botbar-h) + env(safe-area-inset-bottom, 0px)); }
+  body:has(.botbar:not([hidden])) .toast { inset-block-end: calc(var(--botbar-h) + env(safe-area-inset-bottom, 0px) + var(--sp-2)); }
   .hero { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); }
   .hero-logo { inline-size: clamp(120px, 28vw, 200px); order: -1; justify-self: start; margin: 16px; }
 }
@@ -567,8 +600,7 @@ ul.checks .icon { color: var(--ok); margin-block-start: .3em; }
   .footer { flex-direction: column; padding-inline: var(--sp-3); }
   .l-top, .footer { padding-inline: var(--sp-3); }
   .l-wrap { padding-inline: var(--sp-4); }
-  .l-nav { display: none; }
-  .l-top { flex-wrap: nowrap; } .l-top .brand span { display: none; } .l-top .btn { padding-inline: .8rem; font-size: var(--fs-button); }
+  .l-top .brand span { display: none; } .l-top .btn { padding-inline: .8rem; font-size: var(--fs-button); }
   .cta .btn { flex: 1 1 100%; }
   .steps li::after { display: none; }
   .panel-edit .pair { grid-template-columns: minmax(0, 1fr); }

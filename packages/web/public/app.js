@@ -119,7 +119,23 @@
     const mt = document.getElementById('menu-toggle'); mt.setAttribute('aria-expanded', 'false'); mt.setAttribute('aria-label', t('menu_open'));
   }
   const navClosed = new Set();                                             // groups the admin collapsed (kept while the page is open)
+  // Five of the sidebar pages, for thumbs. The other pages stay in the drawer, so nothing about the navigation is removed.
+  const BOTTOM = ['overview', 'verify', 'roles', 'players', 'sync'];
+  const waitingLinks = new Map();   // guild -> pending links, as last reported by a page: no request is made just for the badge
+  let bottomAt = [null, null];
+  function renderBottom(g, tab) {
+    const box = document.getElementById('botbar'); if (!box) return;
+    bottomAt = [g, tab];
+    box.hidden = !g;
+    const count = waitingLinks.get(g) || 0;
+    box.replaceChildren(...(g ? BOTTOM.map((k) => el('a', { href: `#/g/${g}/${k}`, 'aria-current': k === tab ? 'page' : false },
+      el('span', { class: 'bb-icon' }, icon(k), k === 'players' && count ? el('span', { class: 'bb-count', text: fmtNum(count) }) : null),
+      el('span', { class: 'bb-label', text: t(`tab_${k}`) }))) : []));
+  }
+  const setWaiting = (g, n) => { waitingLinks.set(g, n); if (bottomAt[0] === g) renderBottom(...bottomAt); };
+
   function renderNav(g, tab) {
+    renderBottom(g, tab);
     const nav = document.getElementById('nav');
     if (!g) { nav.replaceChildren(el('div', { class: 'nav-group' }, el('div', { class: 'nav-items' }, el('a', { href: '#/', 'aria-current': 'page' }, icon('server'), el('span', { text: t('sw_all') }))))); return; }
     nav.replaceChildren(...NAV_GROUPS.map(([gl, keys]) => {
@@ -274,7 +290,7 @@
     return [section('overview', t('ov_glance')),
       el('div', { class: 'stats' },
         stat('link', t('ov_active'), fmtNum(d.links.active), 'ok'),
-        stat('players', t('ov_pending'), fmtNum(d.links.pending), d.links.pending ? 'warn' : 'info'),
+        stat('players', t('ov_pending'), (setWaiting(g, d.links.pending), fmtNum(d.links.pending)), d.links.pending ? 'warn' : 'info'),
         stat('sync', t('ov_lastjob'), job ? el('span', { class: 'small' }, badge(jobStatus(job.status), job.status === 'succeeded' ? 'ok' : job.status === 'failed' ? 'bad' : 'warn'), ' ', timeNode(job.finishedAt || job.createdAt)) : el('span', { class: 'small muted', text: t('ov_none') }), 'brand'),
         stat('clock', t('sy_next'), d.settings && d.settings.autoSyncEnabled ? el('span', { class: 'small' }, timeNode(d.settings.nextSyncAt, { absolute: true }), el('span', { class: 'muted', text: ` · ${t(`sy_every_${d.settings.syncIntervalHours}`)}` })) : el('span', { class: 'small muted', text: t('sy_next_off') }), 'info')),
       el('div', { class: 'grid cols2' },
@@ -933,6 +949,7 @@
     /** Admin review queue: pending approvals and locked verification attempts. Hidden while there is nothing to review. */
     async function loadQueue() {
       const r = await api('GET', `/api/guilds/${g}/review-queue`);
+      if (r.ok) setWaiting(g, r.data.items.filter((i) => i.kind === 'pending_link').length);
       if (!r.ok || !r.data.items.length) { queueHolder.replaceChildren(); return; }
       await loadNames(g, { user: r.data.items.map((i) => i.discordUserId), player: r.data.items.filter((i) => !i.username).map((i) => i.playerId) });
       const done = async (res, label) => { if (res.ok) { toast(label); loadQueue(); load(); } else toast(errText(res), true); };
