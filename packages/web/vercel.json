@@ -5,15 +5,15 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://aon-role-bot.apps.bot-hosting.cloud/api/:path*"
+      "destination": "https://warera-role-bot.fadehost.app/api/:path*"
     },
     {
       "source": "/auth/:path*",
-      "destination": "https://aon-role-bot.apps.bot-hosting.cloud/auth/:path*"
+      "destination": "https://warera-role-bot.fadehost.app/auth/:path*"
     },
     {
       "source": "/healthz",
-      "destination": "https://aon-role-bot.apps.bot-hosting.cloud/healthz"
+      "destination": "https://warera-role-bot.fadehost.app/healthz"
     },
     {
       "source": "/static/:path*",
