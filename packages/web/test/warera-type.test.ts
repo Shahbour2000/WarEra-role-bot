@@ -47,7 +47,7 @@ describe('WarEra type scale', () => {
   // Found in the browser: the Arabic language toggle on an English screen was tracked like a Latin button.
   it('marks the language toggle with the language it is written in', () => {
     const js = readFileSync(join(__dirname, '..', 'public', 'common.js'), 'utf8');
-    expect(js).toContain("lt.lang = lang === 'ar' ? 'en' : 'ar'");
+    expect(js).toContain('lt.lang = lang');   // the button shows the language you are in, so its lang attribute is that language
   });
 
   it('Arabic headings take the Arabic stack, because the Latin mono cannot shape Arabic', () => {

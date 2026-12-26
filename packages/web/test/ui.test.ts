@@ -164,7 +164,7 @@ describe('dashboard UI against the real backend (jsdom)', () => {
     p.win.location.hash = `#/g/${G1}/players`;
     await waitFor(() => p.$$('tbody tr').some((r) => r.textContent!.includes('<script>')), 'player row');
     expect(p.$$('script').filter((x) => !x.hasAttribute('src'))).toHaveLength(0);   // no inline script was ever created
-    expect(p.$$('script[src]').map((s) => s.getAttribute('src'))).toEqual(['/static/boot.js', '/static/i18n.js', '/static/common.js', '/static/picker.js', '/static/app.js', '/static/vendor/gsap.min.js', '/static/motion.js']);   // the page's four own files + the two deferred, self-hosted motion files
+    expect(p.$$('script[src]').map((s) => s.getAttribute('src')).filter((x) => !/^\/static\/i18n-[a-z]{2}(-[A-Z]{2})?\.js$/.test(x!))).toEqual(['/static/boot.js', '/static/i18n.js', '/static/common.js', '/static/picker.js', '/static/app.js', '/static/vendor/gsap.min.js', '/static/motion.js']);   // the page's own files + the deferred motion files; the locale dictionaries are data
   });
   it('mappings: add through the form, appears in the table; delete removes it', async () => {
     const { c, l } = await setup(); const p = await openApp(c, l, `#/g/${G1}/roles`);
@@ -546,15 +546,15 @@ describe('landing page', () => {
 
 describe('mandatory developer credit', () => {
   it('is the exact English text "Developed by Ghost" in both pages (static HTML, so it survives without JS) and in both dictionaries', () => {
-    // The credit links the name to the owner's WarEra profile, so the markup may wrap "Ghost" in an <a>.
-    for (const f of ['app.html', 'landing.html']) expect(read(f), f).toMatch(/Developed by\s*(?:<a[^>]*>)?Ghost/);
+    // The credit links the name to the owner's WarEra profile and its label is its own i18n span, so compare the text.
+    for (const f of ['app.html', 'landing.html']) expect(read(f).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '), f).toMatch(/Developed by Ghost/);
     const w = { I18N: undefined as unknown } as { I18N: Record<'ar' | 'en', Record<string, string>> }; new Function('window', read('i18n.js'))(w);
     expect(w.I18N.ar['credit']).toBe('Developed by Ghost'); expect(w.I18N.en['credit']).toBe('Developed by Ghost');
   });
   it('stays visible and English after a language switch in the dashboard', async () => {
     const { c, l } = await setup(); const p = await openApp(c, l); await waitFor(() => p.$$('.card').length >= 3, 'cards');
-    // The credit links the name to the owner's WarEra profile, so the markup may wrap "Ghost" in an <a>.
-    for (const f of ['app.html', 'landing.html']) expect(read(f), f).toMatch(/Developed by\s*(?:<a[^>]*>)?Ghost/);
+    // The credit links the name to the owner's WarEra profile and its label is its own i18n span, so compare the text.
+    for (const f of ['app.html', 'landing.html']) expect(read(f).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '), f).toMatch(/Developed by Ghost/);
   });
 });
 
@@ -748,7 +748,8 @@ describe('Phase 3: rank names, labels, sidebar', () => {
     await waitFor(() => nameOf(p, 'soldier') === 'Soldier', 'default restored');
     expect((rowOf(p, 'sergeant').querySelector('button[title]') as HTMLButtonElement).disabled).toBe(true);        // already default: nothing to reset
     const inp = rowOf(p, 'sergeant').querySelector('input') as HTMLInputElement; inp.value = 'الرقيب خالد'; inp.dispatchEvent(new p.win.Event('input', { bubbles: true }));
-    click(p, p.$$('button').find((b) => b.textContent === 'Save ranks' || b.className.includes('primary'))!); await waitFor(() => p.$('.dialog'), 'confirm');
+    // the header now carries its own primary buttons, so take the page's save button by its label first
+    click(p, p.$$('button').find((b) => b.textContent === 'Save ranks') ?? p.$$('button').find((b) => b.className.includes('primary'))!); await waitFor(() => p.$('.dialog'), 'confirm');
     click(p, p.$$('.dialog button').at(-1)!); await waitFor(() => p.calls.some((x) => x.method === 'PUT' && x.url.endsWith('/ranks') && x.status === 200), 'saved');
     const row = (await getLadder(c.db, G1)).find((r) => r.key === 'sergeant')!; expect([row.nameAr, row.nameEn]).toEqual(['الرقيب خالد', 'الرقيب خالد']);
     const soldier = (await getLadder(c.db, G1)).find((r) => r.key === 'soldier')!; expect([soldier.nameAr, soldier.nameEn]).toEqual(['عسكري', 'Soldier']);
