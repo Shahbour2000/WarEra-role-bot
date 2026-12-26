@@ -1,5 +1,25 @@
 # Changelog
 
+## Site: each button's marks in its own colour, one page width, the role inside its field, and a calmer dashboard palette
+
+No migration. Static site only (`packages/web/public/`).
+
+**Changed**
+- The corner marks take their colour from the button they sit on (`currentColor`), not from a fixed variable per variant. A red button can no longer carry grey marks or the reverse: red carries its pale red, green its pale green, dark red its red, and the gray and ghost buttons their steel blue. The old per-variant `--mark` values and the `--btn2-mark` token are gone.
+- Both sites share one page width, wider than the AoN site was: the dashboard content is 1440px and the landing pages 1280px, on WarEra and AoN alike.
+- Server tiles are one size: equal-height grid rows, a two-line name box and the install/manage action pinned to the card end, so the button never moves with the length of a server name and nothing is cut.
+- The dashboard group colours are one desaturated family that belongs to the red-on-charcoal identity: general red `#8A2F32`, roles bronze `#8A6A2B`, community steel blue `#2F5566`, operations slate `#4B5058`, each as the card's 2px frame. The first four (green, purple, blue, crimson) read as four brands fighting the site.
+- The chosen Discord role is drawn inside the search field itself; the second box under the input is gone from every page that uses the role picker. The field shows the role until it is focused, and an abandoned search puts the role back.
+- The mapping row keeps its three controls on one line: the role-kind select, the role field and the add button share a baseline, and the button takes its own width instead of filling a column.
+- The landing page gains the same anchor nav as the AoN site (features, how it works, FAQ), hidden on a phone.
+- The legal pages' footer carries only the credit, the privacy policy and the terms; the read-only note and the Discord handle are gone, as the landing footer already was.
+
+**Added**
+- The legal body text is 15px on a 65ch measure (it was 12.76px), and the date line above it is larger.
+
+**Tests**
+- `warera-surfaces` pins `currentColor` in the eight mark layers, the absence of any `--mark`, and the four new group colours.
+
 ## Site: the game's own buttons, sections and card colours, a contact card, and the owner's design review
 
 No migration. Static site only (`packages/web/public/`) plus one server route (`/auth/login`); no bot or data change.
