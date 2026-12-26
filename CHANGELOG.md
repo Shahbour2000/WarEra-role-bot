@@ -1,5 +1,20 @@
 # Changelog
 
+## Site: one accent per page, a quiet active item, a real empty state, and a globe on a phone
+
+No migration. Static site only (`packages/web/public/`).
+
+**Changed**
+- Card and panel title bars are neutral charcoal (`linear-gradient(90deg,#141B1D,#172225 60%,#141B1D)`) instead of the game's blue gradient. The group colour now lives only in the card frame and its wash: one accent per page.
+- The active sidebar and tab item is a faint fill (`rgb(255 255 255 / .045)`) with one thin accent line on its leading edge, in place of the solid red block that read as a warning rather than a selection.
+- The empty state is a status message: a quiet panel with a circular mark, the line of explanation and room around it, instead of a dashed placeholder box.
+- Notices and warning callouts speak with the interface's own colours (`--line-2`, a 3% white wash, the text colour). The bronze block on the roles page was a third accent on a two-accent page.
+- On a phone the language button is the globe alone; its label moves into its own span and the globe carries the accessible name. The bar gains the room the three buttons were taking.
+
+**Tests**
+- `warera-game` pins the neutral title bar and its contrast; `warera-surfaces` allows the inset accent line and nothing else new among the shadows.
+
+
 ## Site: each button's marks in its own colour, one page width, the role inside its field, and a calmer dashboard palette
 
 No migration. Static site only (`packages/web/public/`).

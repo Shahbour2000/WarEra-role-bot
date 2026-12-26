@@ -225,7 +225,7 @@ time { white-space: nowrap; }
 .badge.warn { color: var(--warn); border-color: var(--warn-line); background: var(--warn-soft); }
 .badge.bad { color: var(--danger); border-color: var(--danger-line); background: var(--danger-soft); }
 
-.notice, .callout { border: 1px solid var(--warn-line); background: var(--warn-soft); color: var(--warn); border-radius: var(--r-md); padding: var(--sp-3) var(--sp-4); margin-block: var(--sp-4); }
+.notice, .callout { border: 1px solid var(--line-2); background: rgb(255 255 255 / .03); color: var(--text); border-radius: var(--r-md); padding: var(--sp-3) var(--sp-4); margin-block: var(--sp-4); }   /* one accent per page: a notice speaks with the interface, not a third colour (owner, 2026-12-26) */
 .callout > :last-child { margin-block-end: 0; }
 .callout.info { border-color: var(--info-line); background: var(--info-soft); color: var(--info); }
 .callout.warn { border-color: var(--line-2); background: rgb(255 255 255 / .03); color: var(--text); }   /* one accent per page: the notice speaks with the interface, not a third colour (owner, 2026-12-26) */
