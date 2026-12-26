@@ -365,7 +365,7 @@ describe('logo and branding', () => {
   it('uses the supplied logo (not the placeholder) in the header, the landing hero and every favicon link', () => {
     for (const f of ['landing.html', 'app.html']) {
       const h = read(f);
-      expect(h, f).toContain('/static/brand/mark-64.png'); expect(h, f).toContain('/static/brand/favicon.ico'); expect(h, f).toContain('apple-touch-icon'); expect(h, f).not.toContain('placeholder'); expect(h, f).toContain('<title>AoN Role Bot</title>');
+      expect(h, f).toContain('/static/brand/mark-64.png'); expect(h, f).toContain('/static/brand/favicon.ico'); expect(h, f).toContain('apple-touch-icon'); expect(h, f).not.toContain('placeholder'); expect(h, f).toContain('<title>WarEra Role Bot</title>');
     }
     expect(read('landing.html')).toContain('/static/brand/logo-full-256.webp');
   });

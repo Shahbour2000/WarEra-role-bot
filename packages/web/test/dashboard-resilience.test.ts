@@ -62,7 +62,10 @@ describe('dashboard never stays on the loading skeleton', () => {
   it('account with a server: lists it', async () => {
     const { root, settle } = await openApp(async (u) => (u.startsWith('/api/session') ? ok(SESSION) : ok({ guilds: [{ id: '123456789012345678', name: 'My Server', icon: null, installed: true }] })));
     await settle(() => root.querySelectorAll('.card').length === 1);
-    expect(root.textContent).toContain('My Server'); expect(root.querySelector('svg.icon')).not.toBeNull();
+    expect(root.textContent).toContain('My Server');
+    const tile = root.querySelector('.card.srv-tile'); expect(tile).not.toBeNull();
+    expect(tile!.querySelector('.srv-ava')).not.toBeNull();                 // the tile carries the server avatar
+    expect(tile!.querySelector('.row a.btn')).not.toBeNull();                // and its manage/install action
   });
   it('API error (503): localized message with a Retry button, and Retry refetches and recovers', async () => {
     let healthy = false, guildCalls = 0;
