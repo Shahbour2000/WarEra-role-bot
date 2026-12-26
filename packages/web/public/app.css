@@ -624,7 +624,7 @@ ul.checks .icon { color: var(--ok); margin-block-start: var(--sp-1); }
   .card.stat { --pad-y: var(--sp-3); --pad-x: var(--sp-4); padding-block-end: var(--sp-3); }
   .stat p { font-size: var(--fs-section); }
   .page-head h2 { font-size: var(--fs-section); }
-  .footer { flex-direction: column; padding-inline: var(--sp-3); }
+  .footer { flex-direction: column; padding-inline: var(--sp-3); align-items: center; text-align: center; gap: var(--sp-2); }
   .l-top .brand span { display: none; } .l-top .btn { padding: 0 var(--sp-2); font-size: var(--fs-button); letter-spacing: normal; }   /* three buttons share a phone: no tracking, so a label needs two lines at most */
   .l-top { column-gap: var(--sp-1); }
   .cta .btn { flex: 1 1 100%; }
