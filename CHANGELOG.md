@@ -1,5 +1,38 @@
 # Changelog
 
+## Site: the contact button in the game's own Discord blue
+
+No migration. Static site only (`packages/web/public/app.css`). No change to `i18n.js` and no markup change.
+
+The owner's rule (2026-12-26): a button on this site takes the colour the game gives the same action, and the developer-contact
+button was still the quiet grey outline. Every button on `warera.io` was measured on 2026-12-26 by reading its computed style:
+
+| button on the game | fill | label | corner marks |
+| --- | --- | --- | --- |
+| primary (JOIN NOW) | `linear-gradient(45deg, #943437, #602223)` | `#FDCBC9` | `#C6494C` |
+| Discord | `linear-gradient(45deg, #193062, #0D1416)` | `#76A4FF` | `#264892` |
+| X | `linear-gradient(45deg, #25373A, #0D1416)` | `#8BADB4` | `#385258` |
+| TikTok | `linear-gradient(45deg, #4A2145, #0D1416)` | `#D687C9` | `#6F3267` |
+| Buy Me a Coffee | `linear-gradient(45deg, #343513, #0D1416)` | `#A8AB6D` | `#4F511D` |
+| iOS | `linear-gradient(45deg, #25373A, #0D1416)` | `#ACC4C9` | `#385258` |
+| Android | `linear-gradient(45deg, #0F3C29, #0D1416)` | `#98CEB1` | `#155B3E` |
+
+All seven are one shape: a 45 degree gradient from the action's own colour into the page background `#0D1416`, the label in that
+action's pale tint, the corner marks one shade lighter than the fill at 90% alpha, the 6px radius and the `#090E0F` outer ring.
+
+**Changed**
+- The header contact button (Discord) and the popover's "open in Discord" link take the game's Discord button: the `#193062 ->
+  #0D1416` fill, the `#76A4FF` label, the `#264892` corner marks and the outer ring. They were a transparent grey outline whose
+  hover border went red.
+- `.btn.discord` is the reusable variant, so a later social button takes its own row of the table above.
+
+**Left alone, on purpose**
+- The primary button (`#943437 -> #602223`, label `#FDCBC9`, marks `#C6494C`) and the quiet secondary (`#25373A -> #0D1416`,
+  label `#ACC4C9`, marks `#385258`) already compute to exactly the game's red and grey rows.
+- "Copy handle" in the same popover stays the primary red, and the Discord button inside the embed preview keeps Discord's
+  blurple: that one is a picture of Discord's own message UI, not a button of this site.
+- The site has no X, TikTok, Buy Me a Coffee, iOS or Android button, so nothing there was repainted.
+
 ## Site: the game's own typeface, sizes and weights
 
 No migration. Static site only (`packages/web/public/`). No `i18n.js` change.
