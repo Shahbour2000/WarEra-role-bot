@@ -92,7 +92,7 @@ describe('dashboard never stays on the loading skeleton', () => {
   it('error text is localized (Arabic by default, English after the switch)', async () => {
     const { root, settle, w } = await openApp(async (u) => (u.startsWith('/api/session') ? ok(SESSION) : bad(503, 'discord_unavailable')));
     await settle(() => !!root.querySelector('#retry')); expect(w.document.documentElement.dir).toBe('rtl'); expect(root.querySelector('#retry')!.textContent).toBe('إعادة المحاولة');
-    (w.document.getElementById('lang-toggle') as HTMLElement).click(); await settle(() => w.document.documentElement.dir === 'ltr');
+    (w.document.getElementById('lang-toggle') as HTMLElement).click(); (w.document.querySelector('#lang-pop [data-lang="en"]') as HTMLElement).dispatchEvent(new w.MouseEvent('click', { bubbles: true })); await settle(() => w.document.documentElement.dir === 'ltr');
     await settle(() => root.querySelector('#retry')?.textContent === 'Retry'); expect(root.querySelector('#retry')!.textContent).toBe('Retry');
   });
   it('401 from the session endpoint still sends the visitor to the OAuth login (authentication is not bypassed)', async () => {

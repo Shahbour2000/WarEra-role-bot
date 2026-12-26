@@ -137,9 +137,12 @@ describe('names instead of ids on the other pages', () => {
     const { c, l } = await boot(); await updateGuildSettings(c.db, G1, { verification_channel_id: '699999' } as never, null);
     const p = await open(c, l, `#/g/${G1}/verify`); await waitFor(() => p.$('#vf-channel'), 'select'); const o = [...(p.$('#vf-channel') as HTMLSelectElement).options].find((x) => x.value === '699999')!; expect(o.textContent).toBe('Deleted channel (699999)');
   });
-  it('the dashboard loads the boot script, the four page scripts and the two deferred motion scripts (GSAP, motion.js), all self-hosted', () => {
-    const srcs = [...read('app.html').matchAll(/<script src="([^"]+)"([^>]*)>/g)].map((m) => m[1]);
-    expect(srcs).toEqual(['/static/boot.js', '/static/i18n.js', '/static/common.js', '/static/picker.js', '/static/app.js', '/static/vendor/gsap.min.js', '/static/motion.js']);
-    expect((read('app.html').match(/<script /g) ?? []).length).toBe(7);
+  it('the dashboard loads the boot script, the four page scripts, the two deferred motion scripts and the locale files, all self-hosted', () => {
+    const srcs = [...read('app.html').matchAll(/<script src="([^"]+)"([^>]*)>/g)].map((m) => String(m[1]));
+    // The locale files ride along right after i18n.js (wave 1: de es pt-BR fr tr; wave 2: it pl nl ro id sv hr); everything else is fixed.
+    const isLocale = (s: string) => /^\/static\/i18n-[a-zA-Z-]+\.js$/.test(s);
+    expect(srcs.filter((s) => !isLocale(s))).toEqual(['/static/boot.js', '/static/i18n.js', '/static/common.js', '/static/picker.js', '/static/app.js', '/static/vendor/gsap.min.js', '/static/motion.js']);
+    expect(srcs.filter(isLocale).length).toBe(12);
+    expect((read('app.html').match(/<script /g) ?? []).length).toBe(19);
   });
 });

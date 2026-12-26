@@ -37,7 +37,7 @@ describe('M4 page head', () => {
     const c = await makeApp({ guilds: [G1] }); const l = await login(c, '42', [{ ...guildInfo(G1, ADMIN), name: 'Nile Republic' } as never]);
     const p = await open(c, l, `#/g/${G1}/verify`, 'en');
     await waitFor(() => p.doc.querySelector('.page-head .eyebrow bdi')?.textContent === 'Nile Republic', 'eyebrow');
-    (p.doc.getElementById('lang-toggle') as HTMLElement).click();
+    (p.doc.getElementById('lang-toggle') as HTMLElement).click(); (p.doc.querySelector('#lang-pop [data-lang="ar"]') as HTMLElement).dispatchEvent(new p.win.MouseEvent('click', { bubbles: true }));
     await waitFor(() => p.doc.documentElement.dir === 'rtl' && p.doc.querySelector('.page-head .eyebrow bdi')?.textContent === 'Nile Republic', 'rtl + eyebrow');
     p.done(); await c.app.close();
   });

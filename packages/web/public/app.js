@@ -312,7 +312,7 @@
     if (!r.ok) return [el('p', { class: 'err', text: errText(r) })];
     const s = r.data.settings; const rules = s.typeRules; const legacy = s.communityType === 'alliance';
     const sel = (opts, v, tk) => { const x = el('select', {}, opts.map((o) => el('option', { value: o, text: t(`${tk}${o}`) }))); x.value = v; return x; };
-    const lang = el('select', {}, el('option', { value: 'ar', text: 'العربية' }), el('option', { value: 'en', text: 'English' })); lang.value = s.language;
+    const lang = el('select', {}, el('option', { value: 'ar', text: t('bot_lang_ar') }), el('option', { value: 'en', text: t('bot_lang_en') })); lang.value = s.language;
     // Alliance is NOT a configurable type. A legacy server that stores it sees only a disabled, localized "Closed" option and keeps its data.
     const type = sel(['general', 'country', 'party', 'military_unit'], legacy ? 'general' : s.communityType, 'type_');
     if (legacy) { type.append(el('option', { value: 'alliance', disabled: true, text: `${t('type_alliance')} — ${t('closed')}` })); type.value = 'alliance'; }
@@ -376,7 +376,7 @@
       if (res.ok) {
         const n = res.data.notices || { coercedModules: [], removedMappings: 0 };
         toast(t('saved')); if (n.removedMappings) toast(t('ty_removed', { n: n.removedMappings }));
-        if (n.coercedModules.length) toast(t('ty_modules_off', { names: n.coercedModules.map((m) => t(`mod_${m}`)).join('، ') }));
+        if (n.coercedModules.length) toast(t('ty_modules_off', { names: n.coercedModules.map((m) => t(`mod_${m}`)).join(t('list_sep')) }));
         return route();
       }
       if (res.data?.error === 'incompatible_mappings') {
@@ -606,7 +606,7 @@
     });
     const addBtn = el('button', { class: 'btn', type: 'button', text: t('rk_add'), onclick: () => {
       const top = Math.max(0, ...ranks.map((r) => r.order)); const hi = Math.max(0, ...ranks.filter((r) => r.enabled).map((r) => r.minDamage || 0));
-      ranks.push({ key: `custom_${Date.now().toString(36)}`, order: top + 1, nameAr: 'رتبة جديدة', nameEn: 'New rank', minDamage: hi + 1000, discordRoleId: null, enabled: true }); build();
+      ranks.push({ key: `custom_${Date.now().toString(36)}`, order: top + 1, nameAr: t('rk_new_name'), nameEn: t('rk_new_name'), minDamage: hi + 1000, discordRoleId: null, enabled: true }); build();
     } });
     const resetBtn = el('button', { class: 'btn', type: 'button', text: t('rk_reset'), onclick: async () => { if (!(await confirmDialog(t('rk_reset'), t('rk_reset_confirm'), true))) return; const res = await api('POST', `/api/guilds/${g}/ranks/reset`); if (res.ok) { toast(t('saved')); route(); } else toast(errText(res), true); } });
     void lang; void container;

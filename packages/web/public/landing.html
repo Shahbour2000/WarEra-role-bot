@@ -22,7 +22,7 @@
     <span class="grow"></span>
     <div class="top-actions">
       <button type="button" class="btn contact-btn js-contact" aria-haspopup="dialog" aria-controls="contact-pop" target="_blank" rel="noopener" data-i18n-aria="contact_dev" data-i18n-title="contact_dev"><span class="ico" data-icon="discord" data-icon-fill aria-hidden="true"></span><span class="lbl" data-i18n="contact_dev"></span><span class="lbl-short" data-i18n="contact_short"></span></button>
-      <button class="btn" id="lang-toggle" type="button"></button>
+      <button class="btn" id="lang-toggle" type="button"><span class="ico" data-icon="globe" aria-hidden="true"></span><span class="lbl" id="lang-lbl"></span></button>
       <a class="btn" id="open-dashboard" href="/app" data-i18n="open_dashboard"></a>
       <a class="btn primary" id="login-btn" href="/auth/login"><span class="lbl" data-i18n="login"></span><span class="lbl-short" data-i18n="login_short"></span></a>
       <a class="btn user-pill" id="user-pill" href="/app" hidden><span class="u-avatar" id="user-initial" aria-hidden="true"></span><span class="who" id="user-name"></span></a>
@@ -81,7 +81,6 @@
         <details class="card"><summary data-i18n="faq2_q"></summary><p class="muted" data-i18n="faq2_a"></p></details>
         <details class="card"><summary data-i18n="faq3_q"></summary><p class="muted" data-i18n="faq3_a"></p></details>
         <details class="card"><summary data-i18n="faq4_q"></summary><p class="muted" data-i18n="faq4_a"></p></details>
-        <details class="card"><summary data-i18n="faq5_q"></summary><p class="muted" data-i18n="faq5_a"></p></details>
       </div>
     </section>
     <section class="final-cta sec--red">
@@ -89,9 +88,14 @@
       <div class="cta"><a class="btn primary lg" id="add-bot-2" href="/auth/login" data-i18n="add_bot"></a><a class="btn lg" href="/app" data-i18n="open_dashboard"></a></div>
     </section>
   </main>
-  <footer class="footer"><span class="credit">Developed by <a href="https://app.warera.io/user/6b0d92bebf061076fddeb014" target="_blank" rel="noopener">Ghost</a></span><nav class="footer-links" aria-label="Legal"><a href="/privacy" data-i18n="legal_privacy"></a><a href="/terms" data-i18n="legal_terms"></a></nav></footer>
+  <footer class="footer"><span class="credit"><span data-i18n="footer_credit">Developed by</span> <a href="https://app.warera.io/user/6b0d92bebf061076fddeb014" target="_blank" rel="noopener">Ghost</a></span><nav class="footer-links" aria-label="Legal" data-i18n-aria="legal_nav"><a href="/privacy" data-i18n="legal_privacy"></a><a href="/terms" data-i18n="legal_terms"></a></nav></footer>
   <noscript><p class="l-wrap">JavaScript is required.</p></noscript>
-  <script src="/static/i18n.js"></script><script src="/static/common.js"></script><script src="/static/landing.js"></script>
+  <script src="/static/i18n.js"></script><script src="/static/i18n-de.js"></script><script src="/static/i18n-es.js"></script><script src="/static/i18n-pt-BR.js"></script><script src="/static/i18n-fr.js"></script><script src="/static/i18n-tr.js"></script>
+<script src="/static/i18n-it.js"></script>
+<script src="/static/i18n-pl.js"></script>
+<script src="/static/i18n-nl.js"></script>
+<script src="/static/i18n-ro.js"></script>
+<script src="/static/i18n-id.js"></script><script src="/static/i18n-sv.js"></script><script src="/static/i18n-hr.js"></script><script src="/static/common.js"></script><script src="/static/landing.js"></script>
   <script src="/static/vendor/gsap.min.js" defer></script><script src="/static/vendor/ScrollTrigger.min.js" defer></script><script src="/static/motion.js" defer></script>
   <div class="popover" id="contact-pop" role="dialog" aria-labelledby="contact-pop-h" hidden>
     <p class="pop-title" id="contact-pop-h" data-i18n="contact_dev"></p>

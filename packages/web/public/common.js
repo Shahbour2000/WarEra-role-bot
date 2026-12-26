@@ -3,8 +3,42 @@
 (() => {
   const dict = window.I18N;
   const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch { /* private mode */ } } };
-  let lang = store.get('aon_lang') === 'en' ? 'en' : 'ar';
-  const t = (key, params = {}) => String((dict[lang][key] ?? dict.en[key] ?? key)).replace(/\{(\w+)\}/g, (_, k) => (params[k] === undefined ? `{${k}}` : String(params[k])));
+  /* The languages the site ships. `endonym` is the name written in that language, so the switcher never needs a translation of itself;
+     `dir` drives <html dir>. A locale is only offered once its file (i18n-<code>.js) has loaded, so a missing file can never leave a
+     language in the list that would silently fall back to English. */
+  // flag: the country flag warera.io itself shows for that language (media.warera.io/images/flags/<cc>.svg, self-hosted here
+  // under /static/flags/). Owner asked for the same flags and the same dropdown shape (2026-12-26).
+  const LANGS = [
+    { code: 'ar', endonym: 'العربية', dir: 'rtl', flag: 'sa' },
+    { code: 'en', endonym: 'English', dir: 'ltr', flag: 'uk' },
+    { code: 'de', endonym: 'Deutsch', dir: 'ltr', flag: 'de' },
+    { code: 'es', endonym: 'Español', dir: 'ltr', flag: 'es' },
+    { code: 'pt-BR', endonym: 'Português (Brasil)', dir: 'ltr', flag: 'br' },
+    { code: 'fr', endonym: 'Français', dir: 'ltr', flag: 'fr' },
+    { code: 'tr', endonym: 'Türkçe', dir: 'ltr', flag: 'tr' },
+    { code: 'it', endonym: 'Italiano', dir: 'ltr', flag: 'it' },
+    { code: 'pl', endonym: 'Polski', dir: 'ltr', flag: 'pl' },
+    { code: 'nl', endonym: 'Nederlands', dir: 'ltr', flag: 'nl' },
+    { code: 'ro', endonym: 'Română', dir: 'ltr', flag: 'ro' },
+    { code: 'id', endonym: 'Bahasa Indonesia', dir: 'ltr', flag: 'id' },
+    { code: 'sv', endonym: 'Svenska', dir: 'ltr', flag: 'se' },
+    { code: 'hr', endonym: 'Hrvatski', dir: 'ltr', flag: 'hr' },
+  ];
+  /** The flag chip: same 4:3 rounded shape and 1em sizing the warera.io menu uses. Styles are inline so this stays out of app.css. */
+  const flagImg = (code) => {
+    const i = document.createElement('img');
+    i.src = `/static/flags/${code}.svg`; i.alt = ''; i.width = 32; i.height = 24; i.decoding = 'async'; i.loading = 'lazy';
+    i.setAttribute('aria-hidden', 'true');
+    applyStyle(i, 'width:1.5em;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:3px;flex:0 0 auto;display:inline-block;vertical-align:-0.25em');
+    return i;
+  };
+  const available = () => LANGS.filter((l) => l.code === 'ar' || l.code === 'en' || !!dict[l.code]);
+  const langOf = (code) => LANGS.find((l) => l.code === code) || LANGS[0];
+  // The language preference used to be stored as 'aon_lang'; it is 'warera_lang' now. The old key is still read so nobody loses
+  // their language, and it is rewritten under the new name on the next change (owner, 2026-12-26).
+  const stored = store.get('warera_lang') || store.get('aon_lang');
+  let lang = available().some((l) => l.code === stored) ? stored : 'ar';
+  const t = (key, params = {}) => String(((dict[lang] || {})[key] ?? dict.en[key] ?? key)).replace(/\{(\w+)\}/g, (_, k) => (params[k] === undefined ? `{${k}}` : String(params[k])));
   /** The production CSP (style-src 'self') blocks a style ATTRIBUTE, but allows the CSSOM. Declarations such as `background:#fff;--x:red` are applied property by property. */
   const applyStyle = (n, decl) => { for (const part of decl.split(';')) { const i = part.indexOf(':'); if (i > 0) n.style.setProperty(part.slice(0, i).trim(), part.slice(i + 1).trim()); } };
   const el = (tag, props = {}, ...kids) => {
@@ -100,18 +134,63 @@
     root.querySelectorAll('[data-icon]').forEach((n) => { if (!n.querySelector(':scope > svg.icon')) n.prepend(icon(n.getAttribute('data-icon'), n.hasAttribute('data-icon-fill') ? 'fill' : '')); });
   };
 
+  /**
+   * Language switcher: the header button opens a list of the languages the site really ships. It reuses the contact popover's own styles
+   * and placement, so no CSS is added and the topbar keeps one control. Picking a language runs the same 'aon:lang-before' / 'aon:lang'
+   * pair the old two-way toggle fired, so a page still captures unsaved input before it re-renders.
+   */
+  function initLangMenu() {
+    const btn = document.getElementById('lang-toggle'); if (!btn || document.getElementById('lang-pop')) return;
+    const pop = el('div', { class: 'popover', id: 'lang-pop', role: 'dialog', 'aria-labelledby': 'lang-pop-h', hidden: true },
+      el('p', { class: 'pop-title', id: 'lang-pop-h', text: t('switcher_aria') }),
+      el('div', { class: 'pop-row', role: 'listbox', 'aria-labelledby': 'lang-pop-h', 'data-lang-list': '' }, available().map((l) => {
+        const b = el('button', { class: 'btn', type: 'button', role: 'option', 'data-lang': l.code, lang: l.code }, flagImg(l.flag), el('span', { class: 'lbl', text: l.endonym }));
+        applyStyle(b, 'display:flex;align-items:center;gap:.55em;justify-content:flex-start;text-align:start;width:100%;flex:1 1 auto;color:inherit');
+        b.addEventListener('click', () => { close(); if (l.code === lang) return; document.dispatchEvent(new CustomEvent('aon:lang-before')); setLang(l.code); paintIcons(); document.dispatchEvent(new CustomEvent('aon:lang')); });
+        return b;
+      })));
+    // Anchored dropdown: the menu hangs under the button, aligned with it, and is clamped so it never leaves the viewport.
+    const place = () => {
+      const host = pop.parentElement; if (!host) return;
+      if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
+      const hb = host.getBoundingClientRect(); const bb = btn.getBoundingClientRect();
+      const vw = document.documentElement.clientWidth; const w = pop.offsetWidth;
+      let left = bb.left - hb.left;
+      left = Math.max(8 - hb.left, Math.min(left, vw - w - 8 - hb.left));
+      pop.style.left = `${Math.round(left)}px`; pop.style.right = 'auto';
+    };
+    const open = () => { pop.hidden = false; place(); btn.setAttribute('aria-expanded', 'true'); pop.querySelector(`[data-lang="${lang}"]`)?.focus?.(); };
+    const close = () => { if (pop.hidden) return; pop.hidden = true; btn.setAttribute('aria-expanded', 'false'); };
+    const ico = btn.querySelector('.ico');
+    if (ico) { ico.removeAttribute('data-icon'); ico.removeAttribute('data-icon-fill'); ico.replaceChildren(flagImg(available().find((l) => l.code === lang)?.flag || 'uk')); }
+    btn.setAttribute('aria-haspopup', 'dialog'); btn.setAttribute('aria-controls', 'lang-pop'); btn.setAttribute('aria-expanded', 'false');
+    btn.addEventListener('click', (e) => { e.preventDefault(); if (pop.hidden) open(); else close(); });
+    document.addEventListener('click', (e) => { if (!pop.hidden && !pop.contains(e.target) && !btn.contains(e.target)) close(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !pop.hidden) { close(); btn.focus?.(); } });
+    window.addEventListener('resize', close);
+    applyStyle(pop, 'color:var(--text-bright,#eaf2f0);position:absolute;left:auto;right:auto;top:calc(100% + 8px);z-index:95;inline-size:min(78vw,16rem);max-block-size:70dvh;overflow:auto;text-align:start');
+    const row = pop.querySelector('.pop-row'); if (row) applyStyle(row, 'display:grid;gap:2px;flex-wrap:nowrap');
+    (btn.parentElement || document.body).append(pop); place();
+  }
+
   const applyLang = () => {
-    const root = document.documentElement;
-    root.lang = lang; root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    const root = document.documentElement; const cur = langOf(lang);
+    root.lang = lang; root.dir = cur.dir;
     document.querySelectorAll('[data-i18n]').forEach((n) => { n.textContent = t(n.getAttribute('data-i18n')); });
     document.querySelectorAll('[data-i18n-aria]').forEach((n) => { n.setAttribute('aria-label', t(n.getAttribute('data-i18n-aria'))); });
     document.querySelectorAll('[data-i18n-title]').forEach((n) => { n.setAttribute('title', t(n.getAttribute('data-i18n-title'))); });
-    // The toggle is written in the other language: say so, for screen readers and so Arabic never gets Latin tracking.
-    const lt = document.getElementById('lang-toggle'); if (lt) { const ll = document.getElementById('lang-lbl'); if (ll) ll.textContent = t('lang_toggle'); else lt.textContent = t('lang_toggle'); lt.lang = lang === 'ar' ? 'en' : 'ar'; }   // the label lives in its own span so the phone shows the globe alone (owner, 2026-12-26)
+    // The button shows the language you are in, written in that language (so Arabic never gets Latin tracking); the label lives in its
+    // own span so the phone shows the globe alone (owner, 2026-12-26). The list itself is built once by initLangMenu().
+    const lt = document.getElementById('lang-toggle');
+    if (lt) { lt.setAttribute('aria-label', t('lang_toggle')); lt.setAttribute('title', t('lang_toggle')); const ll = document.getElementById('lang-lbl'); if (ll) { ll.textContent = cur.endonym; ll.lang = lang; } else { lt.textContent = cur.endonym; lt.lang = lang; } }
+    const fi = lt && lt.querySelector('.ico img');
+    if (fi) { const fc = cur.flag || 'uk'; if (!fi.src.endsWith(`/flags/${fc}.svg`)) fi.src = `/static/flags/${fc}.svg`; }
+    const pop = document.getElementById('lang-pop');
+    if (pop) { pop.querySelector('.pop-title')?.replaceChildren(t('switcher_aria')); pop.querySelectorAll('[data-lang]').forEach((b) => { const on = b.getAttribute('data-lang') === lang; b.setAttribute('aria-selected', String(on)); b.classList.toggle('primary', on); }); }
     document.title = t('app_name');
   };
-  const setLang = (l) => { lang = l === 'en' ? 'en' : 'ar'; store.set('aon_lang', lang); applyLang(); };
-  const locale = () => (lang === 'ar' ? 'ar-u-nu-latn' : 'en-US');
+  const setLang = (l) => { lang = available().some((x) => x.code === l) ? l : 'ar'; store.set('warera_lang', lang); applyLang(); };
+  const locale = () => (lang === 'ar' ? 'ar-u-nu-latn' : lang === 'en' ? 'en-US' : lang);
   const fmtNum = (n) => (n === null || n === undefined || Number.isNaN(Number(n)) ? '—' : Number(n).toLocaleString(locale()));
   /** 1.2M / 3.4K style for big counters; the exact value belongs in a title (see numNode). */
   const fmtCompact = (n) => (n === null || n === undefined || Number.isNaN(Number(n)) ? '—' : Math.abs(Number(n)) < 10000 ? fmtNum(n) : new Intl.NumberFormat(locale(), { notation: 'compact', maximumFractionDigits: 1 }).format(Number(n)));
@@ -169,13 +248,6 @@
 
   window.AON = { t, el, icon, paintIcons, applyLang, setLang, getLang: () => lang, fmtNum, fmtCompact, fmtDate, fmtDay, fmtRel, timeNode, numNode, idChip, copyText, labelTables, watchTables };
   document.addEventListener('DOMContentLoaded', () => {
-    applyLang(); paintIcons(); initContact();
-    // 'aon:lang-before' lets a page capture unsaved input first; a switch itself never saves anything.
-    document.getElementById('lang-toggle')?.addEventListener('click', () => {
-      document.dispatchEvent(new CustomEvent('aon:lang-before'));
-      setLang(lang === 'ar' ? 'en' : 'ar');
-      paintIcons();
-      document.dispatchEvent(new CustomEvent('aon:lang'));
-    });
+    applyLang(); paintIcons(); initContact(); initLangMenu();
   });
 })();

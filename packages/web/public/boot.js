@@ -14,6 +14,12 @@
   var fallback = Number((tag && tag.getAttribute('data-fallback')) || 1500);
   var mode = (tag && tag.getAttribute('data-hide')) || 'dom';
   try { if (sessionStorage.getItem('bootSeen')) el.className += ' boot-skip'; } catch (e) { /* private mode */ }
+  // Paint the chosen language before the first frame: the boot screen and the reading direction must not flip after it appears.
+  // The preference is stored as 'warera_lang'; 'aon_lang' is the older name and is still read so nobody loses their language.
+  try {
+    var lang = localStorage.getItem('warera_lang') || localStorage.getItem('aon_lang');
+    if (lang && lang !== 'ar') { el.lang = lang; el.dir = /^(ar|ur|fa|he)$/.test(lang) ? 'rtl' : 'ltr'; }
+  } catch (e) { /* private mode */ }
   var done = false;
   function hide() {
     if (done) return;
