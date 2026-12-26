@@ -3,32 +3,40 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0D1416">
-  <title>AoN Role Bot</title>
+  <title>WarEra Role Bot</title>
   <link rel="icon" href="/static/brand/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/static/brand/favicon-32.png">
   <link rel="apple-touch-icon" href="/static/brand/apple-touch-icon.png">
   <link rel="preload" href="/static/fonts/plex-arabic-500.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/static/fonts/saira-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/static/app.css">
+  <style>
+  /* First-visit boot screen (owner, 2026-12-26): the game shows a loading screen before its map, and the owner asked for the same
+     first impression. Kept inline and request-free so it can paint before app.css, and removed by script on DOM ready with a hard
+     800 ms cap (3 s on the dashboard, where it waits for the real session call). Returning visitors never see it: the head script
+     sets .boot-skip before the body paints. */
+  #boot { position: fixed; inset: 0; z-index: 200; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: #0D1416; }
+  #boot img { inline-size: 64px; block-size: 64px; opacity: .95; }
+  #boot span { font: 600 13px/1 Saira, "IBM Plex Sans Arabic", system-ui, sans-serif; letter-spacing: .18em; text-transform: uppercase; color: #B5CBCF; }
+  #boot i { position: relative; display: block; inline-size: 176px; block-size: 2px; background: #1B2729; overflow: hidden; }
+  #boot i::after { content: ""; position: absolute; inset-block: 0; inline-size: 44%; background: linear-gradient(90deg, transparent, #943437 45%, #F6A7A4 55%, transparent); transform: translateX(-100%); animation: boot-sweep 1.05s ease-in-out infinite; }
+  @keyframes boot-sweep { 0% { transform: translateX(-100%); } 100% { transform: translateX(230%); } }
+  html.boot-skip #boot { display: none; }
+  #boot.out { opacity: 0; transition: opacity .18s linear; }
+  @media (prefers-reduced-motion: reduce) { #boot i::after { animation: none; transform: none; inline-size: 100%; opacity: .45; } }
+  </style>
+  <script>try { if (sessionStorage.getItem('bootSeen')) document.documentElement.className += ' boot-skip'; } catch (e) {}</script>
 </head>
 <body>
-  <!-- First visit per tab; reuses the header mark, no extra request (docs: packages/web/test/boot.test.ts). -->
-  <div id="boot" hidden aria-hidden="true">
-    <div class="b-in">
-      <img src="/static/brand/mark-64.png" srcset="/static/brand/mark-128.png 2x" width="56" height="56" alt="">
-      <div class="b-bar"><i></i></div>
-      <p class="b-txt"><span lang="ar">جارٍ التحميل…</span><span lang="en">Loading…</span></p>
-      <div class="b-skel"><span></span><span></span><span></span></div>
-      <p class="b-ver">v0.1.0</p>
-    </div>
-  </div>
-  <script>(function(){var b=document.getElementById('boot');if(!b)return;
-  try{if(sessionStorage.getItem('warera-boot'))return;sessionStorage.setItem('warera-boot','1');}catch(e){}
-  b.hidden=false;function off(){if(b.parentNode)b.parentNode.removeChild(b);}
-  if(document.readyState!=='loading')off();else document.addEventListener('DOMContentLoaded',off,{once:true});
-  window.addEventListener('load',off,{once:true});setTimeout(off,1500);})();</script>
-
-  <div class="map" aria-hidden="true"><div class="map-fog"></div></div>
+  <div id="boot" aria-hidden="true"><img src="/static/brand/mark-64.png" width="64" height="64" alt=""><span>WarEra Role Bot</span><i></i></div>
+  <script>(function () { var b = document.getElementById('boot'); if (!b) return;
+    try { sessionStorage.setItem('bootSeen', '1'); } catch (e) {}
+    var t0 = Date.now(), done = false;
+    function hide() { if (done || !b) return; done = true; setTimeout(function () { if (!b) return; b.classList.add('out'); setTimeout(function () { b.remove(); }, 220); }, Math.max(0, 300 - (Date.now() - t0))); }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hide); else hide();
+    setTimeout(hide, 800);
+  })();</script>
+  <div class="map" aria-hidden="true"><div class="map-fog"></div><div class="map-clouds"></div><div class="map-clouds b"></div></div>
   <header class="l-top">
     <a class="brand" href="/"><img src="/static/brand/mark-64.png" srcset="/static/brand/mark-128.png 2x" width="34" height="34" alt=""><span data-i18n="app_name"></span></a>
     <span class="grow"></span>

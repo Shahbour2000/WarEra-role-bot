@@ -1582,9 +1582,9 @@
   document.addEventListener('DOMContentLoaded', async () => {
     let me, j;
     try { me = await fetch('/api/session', { credentials: 'same-origin', signal: AbortSignal.timeout(API_TIMEOUT_MS) }); if (me.ok) j = await me.json(); }
-    catch { root.replaceChildren(failPanel(t('e_network'), () => location.reload())); return; }
+    catch { window.__bootDone?.(); root.replaceChildren(failPanel(t('e_network'), () => location.reload())); return; }
     if (me.status === 401) { location.assign('/auth/login'); return; }
-    if (!me.ok || !j || !j.user) { root.replaceChildren(failPanel(t(me.status >= 500 ? 'e_server' : 'error_generic'), () => location.reload())); return; }
+    if (!me.ok || !j || !j.user) { window.__bootDone?.(); root.replaceChildren(failPanel(t(me.status >= 500 ? 'e_server' : 'error_generic'), () => location.reload())); return; }
     state.user = j.user; state.csrf = j.csrfToken;
     const who = document.getElementById('who'); who.textContent = j.user.username; who.title = j.user.username; const ua = document.getElementById('u-avatar'); if (ua) ua.textContent = initials(j.user.username);
     window.AON.watchTables(root);
@@ -1600,5 +1600,6 @@
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeDrawer(); document.querySelectorAll('.switcher .menu:not([hidden])').forEach((m) => { m.hidden = true; m.previousElementSibling?.setAttribute('aria-expanded', 'false'); }); } });
     document.addEventListener('click', (e) => { if (!e.target.closest?.('.switcher')) document.querySelectorAll('.switcher .menu:not([hidden])').forEach((m) => { m.hidden = true; m.previousElementSibling?.setAttribute('aria-expanded', 'false'); }); });
     route();
+    window.__bootDone?.();
   });
 })();
