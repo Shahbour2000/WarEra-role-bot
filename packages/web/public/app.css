@@ -395,7 +395,7 @@ td input[type="number"] { min-inline-size: 100px; inline-size: 100%; }
 .crumbs:empty { display: none; }
 .topbar .btn { white-space: nowrap; }
 .menu-toggle { display: none; }
-.content { padding: var(--sp-5) var(--sp-6) var(--sp-7); inline-size: 100%; max-inline-size: 1560px; margin-inline: auto; min-inline-size: 0; flex: 1; }
+.content { padding: var(--sp-5) var(--sp-6) var(--sp-7); inline-size: 100%; max-inline-size: 1440px; margin-inline: auto; min-inline-size: 0; flex: 1; }
 .page-head { margin-block-end: var(--sp-6); padding-block-end: var(--sp-4); border-block-end: 1px solid var(--line); }
 .page-head .eyebrow { display: none; align-items: center; gap: var(--sp-1); max-inline-size: 100%; margin-block-end: var(--sp-2); font-size: var(--fs-label); color: var(--muted); font-weight: var(--weight-primary); line-height: var(--lh-secondary); letter-spacing: var(--tr-label); text-transform: var(--tt-caps); }
 .page-head .eyebrow bdi { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -557,7 +557,7 @@ pre, .probe-pre { margin: var(--sp-2) 0; padding: var(--sp-3) var(--sp-4); max-i
 .l-nav { display: flex; gap: var(--sp-1); flex-wrap: wrap; }
 .l-nav a { text-decoration: none; }
 .l-top { position: sticky; inset-block-start: 0; z-index: 30; display: flex; align-items: center; gap: var(--sp-2); min-block-size: var(--topbar-h); padding: 0 var(--sp-3); background: color-mix(in srgb, var(--we-bg) 86%, transparent); backdrop-filter: blur(10px); border-block-end: 1px solid var(--we-bg-deep); }
-.l-wrap { inline-size: 100%; max-inline-size: 1320px; margin-inline: auto; padding: var(--sp-2) var(--sp-3); }
+.l-wrap { inline-size: 100%; max-inline-size: 1280px; margin-inline: auto; padding: var(--sp-2) var(--sp-3); }
 /* One row (owner, 2026-12-26): the landing header is a single flex row at the 64px bar height, so anchored headings only
    need to clear that row. The dashboard keeps .tabs for its own sections. */
 .tabs { display: flex; min-block-size: var(--tab-h); background: var(--nav-bg); border-block-end: 1px solid var(--we-bg-deep); }
