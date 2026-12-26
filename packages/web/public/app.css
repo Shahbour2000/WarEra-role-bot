@@ -139,6 +139,25 @@ code, .val-chip { font-family: var(--mono); font-size: var(--fs-mono); direction
 .num { font-variant-numeric: tabular-nums; }
 time { white-space: nowrap; }
 
+/* First-visit boot screen (owner, 2026-12-26): the game shows a loading screen before its map, and the owner asked for the same
+   first impression. The rules live here, not in a <style> block, because production sends style-src 'self' and would drop them:
+   app.css is render-blocking in the head, so the screen is painted before the body. /static/boot.js removes it on the page's own
+   signal or at the fallback its script tag carries, and never shows it twice in the same tab session. */
+#boot { position: fixed; inset: 0; z-index: 200; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: var(--we-bg); }
+#boot img { inline-size: 64px; block-size: 64px; opacity: .95; }
+#boot span { font-family: var(--font); font-size: 13px; font-weight: 600; line-height: 1; letter-spacing: .18em; text-transform: uppercase; color: #B5CBCF; }
+#boot i { position: relative; display: block; inline-size: 176px; block-size: 2px; background: #1B2729; overflow: hidden; }
+#boot i::after { content: ""; position: absolute; inset-block: 0; inline-size: 44%; background: linear-gradient(90deg, transparent, #943437 45%, #F6A7A4 55%, transparent); transform: translateX(-100%); animation: boot-sweep 1.05s ease-in-out infinite; }
+@keyframes boot-sweep { 0% { transform: translateX(-100%); } 100% { transform: translateX(230%); } }
+html.boot-skip #boot { display: none; }
+#boot.out { opacity: 0; transition: opacity .18s linear; }
+#boot .b-txt b { font-family: var(--font); font-size: var(--fs-mono); font-weight: 400; line-height: 1.4; letter-spacing: 0; text-transform: none; color: #8FA6AA; }
+html[lang="ar"] #boot .b-txt b[lang="en"], html[lang="en"] #boot .b-txt b[lang="ar"] { display: none; }
+#boot .b-skel { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; inline-size: 176px; }
+#boot .b-skel s { display: block; block-size: 26px; border-radius: 6px; background: #141E20; text-decoration: none; }
+#boot .b-ver { font-family: var(--mono); font-size: var(--fs-mono); font-weight: 400; line-height: 1; letter-spacing: .08em; color: #566B6F; font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { #boot i::after { animation: none; transform: none; inline-size: 100%; opacity: .45; } }
+
 /* ------------------------------------------------------------------ 3 components */
 .icon { inline-size: 16px; block-size: 16px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 :root[dir="rtl"] .icon.flip { transform: scaleX(-1); }
@@ -849,8 +868,19 @@ td.notes { min-inline-size: 116px; }
    (discord.com/channels/@me/<id>) and falls back to the profile card when Discord asks for a sign-in first. */
 .top-actions { display: flex; align-items: center; gap: var(--sp-2); min-inline-size: 0; }
 .top-actions > .btn, .top-actions > a { flex: none; }
-.contact-btn { border-color: var(--line-2); background: transparent; color: var(--text); font-weight: var(--weight-primary); text-decoration: none; }
-.contact-btn:hover, .contact-btn:focus-visible { background: rgb(255 255 255 / .04); border-color: var(--brand-line); color: var(--text-bright); }
+/* The contact button wears the game's own Discord button, measured on warera.io on 2026-12-26: the fill is the navy gradient
+   #193062 -> #0D1416, the label #76A4FF, the corner marks #264892 at .9 alpha (the same shade as --we-blue) and the outer ring
+   #090E0F, on the game's 6px radius. The owner's rule for this site is that an action button takes the game's own colour for
+   that action, so the contact button is Discord blue and not the quiet grey outline it was. The popover's "open in Discord"
+   link is the same action and takes the same colour; "copy handle" stays the primary red, and the Discord button inside the
+   embed preview (.dc-btn) keeps Discord's blurple because it is a picture of Discord's own UI, not a button of this site. */
+.btn.discord, .contact-btn, #contact-open {
+  --face: var(--we-blue); --mark: var(--we-blue);
+  background: linear-gradient(45deg, var(--we-blue-deep), var(--we-bg)) border-box;
+  border-color: transparent; color: var(--we-link); box-shadow: var(--we-ring);
+  font-weight: var(--weight-primary); text-decoration: none;
+}
+.btn.discord:hover, .btn.discord:focus-visible, .contact-btn:hover, .contact-btn:focus-visible, #contact-open:hover { color: var(--we-blue-ink); }
 .contact-btn .ico { display: inline-flex; align-items: center; }
 .contact-btn .icon.fill { inline-size: 1.25em; block-size: 1.25em; }
 .contact-btn .lbl-short, #login-btn .lbl-short { display: none; }

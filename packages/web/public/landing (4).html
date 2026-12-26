@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0D1416">
+  <title>WarEra Role Bot</title>
+  <link rel="icon" href="/static/brand/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/static/brand/favicon-32.png">
+  <link rel="apple-touch-icon" href="/static/brand/apple-touch-icon.png">
+  <link rel="preload" href="/static/fonts/plex-arabic-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/static/fonts/saira-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/app.css">
+  <script src="/static/boot.js" data-fallback="800" data-hide="dom"></script>
+</head>
+<body class="landing">
+  <div id="boot" aria-hidden="true"><img src="/static/brand/mark-64.png" width="64" height="64" alt=""><span>WarEra Role Bot</span><i></i><div class="b-txt"><b lang="ar">جارٍ التحميل…</b><b lang="en">Loading…</b></div><div class="b-skel"><s></s><s></s><s></s></div><div class="b-ver">v0.1.0</div></div>
+    <div class="map" aria-hidden="true"><div class="map-fog"></div><div class="map-clouds"></div><div class="map-clouds b"></div></div>
+  <div class="cloud-f a" aria-hidden="true"></div>
+  <div class="cloud-f b" aria-hidden="true"></div>
+  <header class="l-top">
+    <a class="brand" href="/"><img src="/static/brand/mark-64.png" srcset="/static/brand/mark-128.png 2x" width="34" height="34" alt=""><span data-i18n="app_name"></span></a>
+    <span class="grow"></span>
+    <div class="top-actions">
+      <button type="button" class="btn contact-btn js-contact" aria-haspopup="dialog" aria-controls="contact-pop" target="_blank" rel="noopener" data-i18n-aria="contact_dev" data-i18n-title="contact_dev"><span class="ico" data-icon="discord" data-icon-fill aria-hidden="true"></span><span class="lbl" data-i18n="contact_dev"></span><span class="lbl-short" data-i18n="contact_short"></span></button>
+      <button class="btn" id="lang-toggle" type="button"><span class="ico" data-icon="globe" aria-hidden="true"></span><span class="lbl" id="lang-lbl"></span></button>
+      <a class="btn" id="open-dashboard" href="/app" data-i18n="open_dashboard"></a>
+      <a class="btn primary" id="login-btn" href="/auth/login"><span class="lbl" data-i18n="login"></span><span class="lbl-short" data-i18n="login_short"></span></a>
+      <a class="btn user-pill" id="user-pill" href="/app" hidden><span class="u-avatar" id="user-initial" aria-hidden="true"></span><span class="who" id="user-name"></span></a>
+    </div>
+  </header>
+  <main class="l-wrap">
+    <div class="callout warn" id="login-error" role="alert" hidden data-i18n="error_generic"></div>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="badge ok" data-i18n="hero_badge"></span>
+        <h1 data-i18n="hero_title"></h1>
+        <p data-i18n="hero_text"></p>
+        <div class="cta">
+          <a class="btn primary lg" id="add-bot" href="/auth/login" data-i18n="add_bot"></a>
+          <a class="btn lg" href="/app" data-i18n="open_dashboard"></a>
+        </div>
+        <div class="chips"><span class="badge" data-i18n="chip_1"></span><span class="badge" data-i18n="chip_2"></span><span class="badge" data-i18n="chip_3"></span></div>
+      </div>
+      <img class="hero-logo" src="/static/brand/logo-full-512.webp" srcset="/static/brand/logo-full-256.webp 256w, /static/brand/logo-full-512.webp 512w, /static/brand/logo-full-1024.webp 1024w" sizes="(max-width: 1023px) 200px, 340px" width="340" height="340" alt="AoN Role Bot">
+    </section>
+    <nav class="l-nav l-wrap" aria-label="WarEra Role Bot"><a class="btn ghost" href="#feat-h" data-i18n="feat_h"></a><a class="btn ghost" href="#how-h" data-i18n="how_t"></a><a class="btn ghost" href="#faq-h" data-i18n="faq_h"></a></nav>
+    <section class="section sec--green" aria-labelledby="feat-h">
+      <h2 id="feat-h" data-i18n="feat_h"></h2><p class="lead" data-i18n="feat_lead"></p>
+      <div class="grid">
+        <article class="card feature"><span class="ico" data-icon="link"></span><h3 data-i18n="f1_t"></h3><p class="muted" data-i18n="f1_d"></p></article>
+        <article class="card feature"><span class="ico" data-icon="roles"></span><h3 data-i18n="f2_t"></h3><p class="muted" data-i18n="f2_d"></p></article>
+        <article class="card feature"><span class="ico" data-icon="ranks"></span><h3 data-i18n="f3_t"></h3><p class="muted" data-i18n="f3_d"></p></article>
+        <article class="card feature"><span class="ico" data-icon="shield"></span><h3 data-i18n="f4_t"></h3><p class="muted" data-i18n="f4_d"></p></article>
+        <article class="card feature"><span class="ico" data-icon="sync"></span><h3 data-i18n="f5_t"></h3><p class="muted" data-i18n="f5_d"></p></article>
+        <article class="card feature"><span class="ico" data-icon="card"></span><h3 data-i18n="f6_t"></h3><p class="muted" data-i18n="f6_d"></p></article>
+      </div>
+    </section>
+    <section class="section sec--blue" aria-labelledby="lt-h">
+      <h2 id="lt-h" data-i18n="lt_h"></h2><p class="lead" data-i18n="lt_lead"></p>
+      <div class="grid cols3">
+        <article class="card feature"><span class="ico" data-icon="flag"></span><h3 data-i18n="lt_country"></h3><p class="muted" data-i18n="lt_country_d"></p></article>
+        <article class="card feature"><span class="ico" data-icon="users"></span><h3 data-i18n="lt_party"></h3><p class="muted" data-i18n="lt_party_d"></p></article>
+        <article class="card feature"><span class="ico" data-icon="shield"></span><h3 data-i18n="lt_unit"></h3><p class="muted" data-i18n="lt_unit_d"></p></article>
+      </div>
+    </section>
+    <section class="section sec--red" aria-labelledby="how-h">
+      <h2 id="how-h" data-i18n="how_t"></h2>
+      <ol class="steps"><li data-i18n="how_1"></li><li data-i18n="how_2"></li><li data-i18n="how_3"></li><li data-i18n="how_4"></li></ol>
+    </section>
+    <section class="section sec--purple" aria-labelledby="safe-h">
+      <h2 id="safe-h" data-i18n="safe_h"></h2>
+      <div class="card"><ul class="checks">
+        <li><span data-icon="check"></span><span data-i18n="safe_1"></span></li><li><span data-icon="check"></span><span data-i18n="safe_2"></span></li>
+        <li><span data-icon="check"></span><span data-i18n="safe_3"></span></li><li><span data-icon="check"></span><span data-i18n="safe_4"></span></li>
+      </ul></div>
+    </section>
+    <section class="section sec--green" aria-labelledby="faq-h">
+      <h2 id="faq-h" data-i18n="faq_h"></h2>
+      <div class="faq">
+        <details class="card"><summary data-i18n="faq1_q"></summary><p class="muted" data-i18n="faq1_a"></p></details>
+        <details class="card"><summary data-i18n="faq2_q"></summary><p class="muted" data-i18n="faq2_a"></p></details>
+        <details class="card"><summary data-i18n="faq3_q"></summary><p class="muted" data-i18n="faq3_a"></p></details>
+        <details class="card"><summary data-i18n="faq4_q"></summary><p class="muted" data-i18n="faq4_a"></p></details>
+        <details class="card"><summary data-i18n="faq5_q"></summary><p class="muted" data-i18n="faq5_a"></p></details>
+      </div>
+    </section>
+    <section class="final-cta sec--red">
+      <h2 data-i18n="cta_h"></h2><p class="muted" data-i18n="cta_lead"></p>
+      <div class="cta"><a class="btn primary lg" id="add-bot-2" href="/auth/login" data-i18n="add_bot"></a><a class="btn lg" href="/app" data-i18n="open_dashboard"></a></div>
+    </section>
+  </main>
+  <footer class="footer"><span class="credit"><span data-i18n="footer_credit">Developed by</span> <a href="https://app.warera.io/user/6b0d92bebf061076fddeb014" target="_blank" rel="noopener">Ghost</a></span><nav class="footer-links" aria-label="Legal" data-i18n-aria="legal_nav"><a href="/privacy" data-i18n="legal_privacy"></a><a href="/terms" data-i18n="legal_terms"></a></nav></footer>
+  <noscript><p class="l-wrap">JavaScript is required.</p></noscript>
+  <script src="/static/i18n.js"></script><script src="/static/i18n-de.js"></script><script src="/static/i18n-es.js"></script><script src="/static/i18n-pt-BR.js"></script><script src="/static/i18n-fr.js"></script><script src="/static/i18n-tr.js"></script>
+<script src="/static/i18n-it.js"></script>
+<script src="/static/i18n-pl.js"></script>
+<script src="/static/i18n-nl.js"></script>
+<script src="/static/i18n-ro.js"></script>
+<script src="/static/i18n-id.js"></script><script src="/static/common.js"></script><script src="/static/landing.js"></script>
+  <script src="/static/vendor/gsap.min.js" defer></script><script src="/static/vendor/ScrollTrigger.min.js" defer></script><script src="/static/motion.js" defer></script>
+  <div class="popover" id="contact-pop" role="dialog" aria-labelledby="contact-pop-h" hidden>
+    <p class="pop-title" id="contact-pop-h" data-i18n="contact_dev"></p>
+    <p class="pop-handle" dir="ltr" data-i18n="contact_handle"></p>
+    <div class="pop-row"><button class="btn primary" id="contact-copy" type="button" data-i18n="contact_copy"></button><a class="btn" id="contact-open" href="https://discord.com/users/1559424134855917651" target="_blank" rel="noopener" data-i18n="contact_open"></a></div>
+    <p class="pop-hint" data-i18n="contact_hint"></p>
+  </div>
+</body>
+</html>
