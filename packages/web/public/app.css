@@ -33,7 +33,7 @@
   --we-ring:0 0 0 1px var(--we-bg-deep), 0 1px 0 1px var(--we-bg-deep);
   --we-shadow:0 0 0 1px var(--we-bg-deep), 0 1px 0 1px var(--we-bg-deep), 2px 2px 14px rgba(0,0,0,.6);
   --we-ease:cubic-bezier(.4,0,.2,1); --we-spring:cubic-bezier(.22,2.2,.4,1);
-  --we-font:'Saira','IBM Plex Sans Arabic',system-ui,sans-serif;
+  --we-font:'Saira','IBM Plex Sans Arabic','Segoe UI','Noto Sans',system-ui,sans-serif;   /* Saira covers Latin and Vietnamese; Plex Arabic covers Arabic; Segoe UI and Noto Sans carry Cyrillic, which the site has no locale for but a player or server name can contain */
   --we-mono:'Cascadia Mono','JetBrains Mono',ui-monospace,monospace;
 }
 :root {
@@ -78,11 +78,11 @@
   /* 16px in fields: iOS zooms the page when a focused field is smaller */
   --fs-input: 16px;
   /* Type scale, section 5 of the guide. Where the guide is silent the choice is stated here. */
-  --fs-h1: 36px; --fs-h2: 30px; --fs-section: 18.4px; --fs-body: 14px; --fs-secondary: 14px;
-  --fs-button: 14px; --fs-button-lg: 16px;   /* the guide gives a 14–16px range: 14 by default, 16 for the large button */
+  --fs-h1: 36px; --fs-h2: 30px; --fs-section: 18.4px; --fs-body: 14px; --fs-secondary: 14.4px;   /* 36, 30 and 16 are the game's own sizes; 14.4 is its small text, 0.9 of the base */
+  --fs-button: 13.6px; --fs-button-lg: 16px;   /* 13.6px is what warera.io's own button computes to, on a 95% width and 0.06em tracking */
   --fs-label: 10px; --fs-mono: 11px;
   --lh-head: 1.3; --lh-section: 1.5; --lh-body: 1.3; --lh-secondary: 1.4;
-  --tr-label: .12em; --tr-button: .96px; --tr-mono: .16em; --tt-caps: uppercase;
+  --tr-label: .12em; --tr-button: .06em; --tr-mono: .16em; --tt-caps: uppercase; --stretch-button: 95%;
   --weight-primary: 600;
   /* The guide gives no weight for secondary text or mono, so they are decided here once:
      secondary takes the lighter of the guide's two Arabic weights, mono the only weight it gives Cascadia Mono. */
@@ -104,6 +104,11 @@
 * { box-sizing: border-box; }
 html { color-scheme: dark; font-family: var(--font); font-size: 14.5px; background: var(--bg); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scrollbar-gutter: stable; }
 body { margin: 0; color: var(--text); line-height: var(--lh-body); min-block-size: 100dvh; font-feature-settings: "tnum" 1; -webkit-font-smoothing: antialiased; font-size: var(--fs-body); font-weight: var(--weight-primary); }
+/* The public pages take the game's own body size: warera.io reads 16px at weight 600 on a 1.3 line height. The dashboard keeps the
+   14px the game's own app uses. Both were read from the live sites on 2026-12-26, in en, ar and ru. */
+body.landing { --fs-body: 16px; }
+/* Arabic never falls through to a Latin face: the Arabic stack comes first, and Saira stays behind it for Latin words inside Arabic text. */
+:root[lang="ar"] body, :root[lang="ar"] .btn, :root[lang="ar"] input, :root[lang="ar"] select, :root[lang="ar"] textarea { font-family: "IBM Plex Sans Arabic", "Saira", system-ui, sans-serif; }
 /* Arabic: 12px minimum (owner; 12px is the guide's own larger mono size), no tracking or capitals, and body text takes the
    guide's 1.5 line height because 1.3 crowds the letters. */
 :root[lang="ar"] { --fs-tab: 12px; --fs-chip: 12px; --fs-label: 12px; --fs-mono: 12px; --lh-body: 1.5; --tr-label: normal; --tr-button: normal; --tr-mono: normal; --tt-caps: none; }
@@ -142,7 +147,7 @@ time { white-space: nowrap; }
 .btn {
   appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2); min-block-size: var(--btn-h); padding: 1px var(--sp-4);
   border: 1px solid transparent; background: linear-gradient(45deg, var(--btn2-from), var(--we-bg)) border-box; color: var(--btn2-ink); border-radius: var(--we-radius);
-  font: inherit; font-size: var(--fs-button); font-weight: var(--weight-primary); line-height: var(--lh-head); text-decoration: none; cursor: pointer; max-inline-size: 100%;
+  font: inherit; font-size: var(--fs-button); font-weight: var(--weight-primary); font-stretch: var(--stretch-button); line-height: var(--lh-head); text-decoration: none; cursor: pointer; max-inline-size: 100%;
   position: relative; isolation: isolate; --face: var(--btn2-from); --mark: #385258;
   transition: background-color var(--t-color), border-color var(--t-color), color var(--t-color), transform var(--t-hover), box-shadow var(--t-color); -webkit-tap-highlight-color: transparent; touch-action: manipulation; letter-spacing: var(--tr-button); text-transform: var(--tt-caps); }
 /* The game's corner marks: two short bars at each corner, one pseudo-element with eight layers. Each button carries its own face
