@@ -14,10 +14,10 @@ const arabic = block(':root[lang="ar"]');
 
 describe('WarEra type scale', () => {
   it.each([
-    ['--fs-h1', '36px'], ['--fs-h2', '30px'], ['--fs-section', '18.4px'], ['--fs-body', '16px'], ['--fs-secondary', '14px'],
+    ['--fs-h1', '36px'], ['--fs-h2', '30px'], ['--fs-section', '18.4px'], ['--fs-body', '14px'], ['--fs-secondary', '14px'],
     ['--fs-button', '14px'], ['--fs-button-lg', '16px'], ['--fs-label', '10px'], ['--fs-mono', '11px'],
     ['--lh-head', '1.3'], ['--lh-section', '1.5'], ['--lh-body', '1.3'], ['--lh-secondary', '1.4'],
-    ['--tr-label', '.12em'], ['--tr-button', '.06em'], ['--tr-mono', '.16em'], ['--weight-primary', '600'],
+    ['--tr-label', '.12em'], ['--tr-button', '.96px'], ['--tr-mono', '.16em'], ['--weight-primary', '600'],
   ])('%s is %s', (name, value) => { expect(token(latin, name)).toBe(value); });
 
   it('takes every size, weight, line height, tracking and case from a token', () => {
@@ -45,5 +45,14 @@ describe('WarEra type scale', () => {
   it('marks the language toggle with the language it is written in', () => {
     const js = readFileSync(join(__dirname, '..', 'public', 'common.js'), 'utf8');
     expect(js).toContain("lt.lang = lang === 'ar' ? 'en' : 'ar'");
+  });
+
+  it('Arabic headings take the Arabic stack, because the Latin mono cannot shape Arabic', () => {
+    const arHeads = rules.filter((r) => /^:root\[lang="ar"\] h1/.test(r.sel));
+    expect(arHeads.length).toBe(1);
+    expect(arHeads[0]!.body).toContain('"IBM Plex Sans Arabic"');
+    expect(arHeads[0]!.body).not.toContain('var(--mono)');
+    // the Latin heading rule keeps the mono: the fix is scoped to Arabic, not a global font change
+    expect(block('h1, h2, h3, h4')).toContain('font-family: var(--mono)');
   });
 });

@@ -111,6 +111,9 @@ bdi, :root [lang="ar"] { letter-spacing: normal; text-transform: none; }
 /* the browser's own bold is relative and would reach 900 on a 600 body */
 strong, b, th { font-weight: var(--weight-primary); }
 h1, h2, h3, h4 { line-height: var(--lh-head); margin: 0 0 var(--sp-2); font-weight: var(--weight-primary); text-wrap: balance;  color: var(--text-bright); font-family: var(--mono); }
+/* Arabic headings (owner's review, 2026-12-26): Cascadia Mono is a Latin mono and its Arabic subset has no shaping, so
+   every Arabic heading came out letter by letter. Arabic takes the body stack, which carries IBM Plex Sans Arabic. */
+:root[lang="ar"] h1, :root[lang="ar"] h2, :root[lang="ar"] h3, :root[lang="ar"] h4 { font-family: "IBM Plex Sans Arabic", "Saira", system-ui, sans-serif; letter-spacing: normal; }
 h2 { font-size: var(--fs-h2); } h3 { font-size: var(--fs-section); font-weight: var(--weight-primary); line-height: var(--lh-section); } h4 { font-size: var(--fs-secondary); color: var(--muted); font-weight: var(--weight-secondary); line-height: var(--lh-secondary); }
 p { margin: 0 0 var(--sp-3); }
 a { color: var(--link); text-underline-offset: 3px; }
