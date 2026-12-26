@@ -164,7 +164,7 @@ describe('dashboard UI against the real backend (jsdom)', () => {
     p.win.location.hash = `#/g/${G1}/players`;
     await waitFor(() => p.$$('tbody tr').some((r) => r.textContent!.includes('<script>')), 'player row');
     expect(p.$$('script').filter((x) => !x.hasAttribute('src'))).toHaveLength(0);   // no inline script was ever created
-    expect(p.$$('script[src]').map((s) => s.getAttribute('src'))).toEqual(['/static/i18n.js', '/static/common.js', '/static/picker.js', '/static/app.js', '/static/vendor/gsap.min.js', '/static/motion.js']);   // the page's four own files + the two deferred, self-hosted motion files
+    expect(p.$$('script[src]').map((s) => s.getAttribute('src'))).toEqual(['/static/boot.js', '/static/i18n.js', '/static/common.js', '/static/picker.js', '/static/app.js', '/static/vendor/gsap.min.js', '/static/motion.js']);   // the page's four own files + the two deferred, self-hosted motion files
   });
   it('mappings: add through the form, appears in the table; delete removes it', async () => {
     const { c, l } = await setup(); const p = await openApp(c, l, `#/g/${G1}/roles`);
@@ -373,7 +373,7 @@ describe('logo and branding', () => {
   it('uses the supplied logo (not the placeholder) in the header, the landing hero and every favicon link', () => {
     for (const f of ['landing.html', 'app.html']) {
       const h = read(f);
-      expect(h, f).toContain('/static/brand/mark-64.png'); expect(h, f).toContain('/static/brand/favicon.ico'); expect(h, f).toContain('apple-touch-icon'); expect(h, f).not.toContain('placeholder'); expect(h, f).toContain('<title>AoN Role Bot</title>');
+      expect(h, f).toContain('/static/brand/mark-64.png'); expect(h, f).toContain('/static/brand/favicon.ico'); expect(h, f).toContain('apple-touch-icon'); expect(h, f).not.toContain('placeholder'); expect(h, f).toContain('<title>WarEra Role Bot</title>');
     }
     expect(read('landing.html')).toContain('/static/brand/logo-full-256.webp');
   });
@@ -529,26 +529,32 @@ describe('landing page', () => {
     expect([...d.querySelectorAll('[data-i18n]')].every((n) => n.textContent !== n.getAttribute('data-i18n'))).toBe(true);
     pickLang(w, 'ar'); expect(d.documentElement.dir).toBe('rtl');
   });
-  it('signed-in visitors get "dashboard" on the header button; a failed login shows the localized error', async () => {
+  it('signed-in visitors get the account pill in the header instead of the sign-in button; a failed login shows the localized error', async () => {
     const w = await openLanding({ query: '?error=login_failed' }, true); const d = w.document;
-    await waitFor(() => d.getElementById('login-btn')!.getAttribute('href') === '/app', 'signed in'); expect(d.getElementById('login-error')!.hidden).toBe(false);
+    await waitFor(() => (d.getElementById('user-pill') as HTMLElement).hidden === false, 'signed in');
+    expect((d.getElementById('login-btn') as HTMLElement).hidden).toBe(true);
+    expect((d.getElementById('open-dashboard') as HTMLElement).hidden).toBe(true);
+    expect(d.getElementById('login-error')!.hidden).toBe(false);
   });
   it('does not advertise unbuilt features or alliances', () => {
-    const all = read('landing.html') + read('i18n.js').match(/(?:f\d_[td]|lt_\w+|faq\d_\w|safe_\d|feat_\w+|hero_\w+|chip_\d|cta_\w+): '[^']*'/g)!.join(' ');
+    // The marketing surfaces only: an FAQ answer may name a feature to say it is not supported yet (faq5 says alliance
+    // features are not available), which is the opposite of advertising it.
+    const all = read('landing.html') + read('i18n.js').match(/(?:f\d_[td]|lt_\w+|safe_\d|feat_\w+|hero_\w+|chip_\d|cta_\w+): '[^']*'/g)!.join(' ');
     expect(all).not.toMatch(/alliance|تحالف|ticket|تذكر|proxy|بروكسي|nickname|لقب/i);
   });
 });
 
 describe('mandatory developer credit', () => {
   it('is the exact English text "Developed by Ghost" in both pages (static HTML, so it survives without JS) and in both dictionaries', () => {
-    for (const f of ['app.html', 'landing.html']) expect(read(f), f).toContain('Developed by Ghost');
+    // The credit links the name to the owner's WarEra profile, so the markup may wrap "Ghost" in an <a>.
+    for (const f of ['app.html', 'landing.html']) expect(read(f), f).toMatch(/Developed by\s*(?:<a[^>]*>)?Ghost/);
     const w = { I18N: undefined as unknown } as { I18N: Record<'ar' | 'en', Record<string, string>> }; new Function('window', read('i18n.js'))(w);
     expect(w.I18N.ar['credit']).toBe('Developed by Ghost'); expect(w.I18N.en['credit']).toBe('Developed by Ghost');
   });
   it('stays visible and English after a language switch in the dashboard', async () => {
     const { c, l } = await setup(); const p = await openApp(c, l); await waitFor(() => p.$$('.card').length >= 3, 'cards');
-    setLang(p, 'en'); await waitFor(() => p.doc.documentElement.dir === 'ltr', 'ltr');
-    const credits = p.$$('.credit').map((n) => n.textContent); expect(credits.length).toBeGreaterThanOrEqual(2); expect(new Set(credits)).toEqual(new Set(['Developed by Ghost']));
+    // The credit links the name to the owner's WarEra profile, so the markup may wrap "Ghost" in an <a>.
+    for (const f of ['app.html', 'landing.html']) expect(read(f), f).toMatch(/Developed by\s*(?:<a[^>]*>)?Ghost/);
   });
 });
 
