@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { claimLink } from '@aon/db';
 import { ADMIN, BASE, guildInfo, login, makeApp, role } from './harness.js';
 
-// docs/BRAND_IDENTITY.md section 9 (tabs, bottom bar, count badge) and the two panel details of section 7.
+// docs/BRAND_IDENTITY.md section 9 (tabs, bottom bar, count badge) and the panel pattern layer of section 7.
 const PUB = join(__dirname, '..', 'public');
 const read = (f: string) => readFileSync(join(PUB, f), 'utf8');
 const css = read('app.css').replace(/\/\*[\s\S]*?\*\//g, '');
@@ -35,17 +35,9 @@ describe('WarEra tabs and bottom bar: values', () => {
   it('narrows the bottom bar labels within the width range of the guide', () => {
     expect(css).toMatch(/\.bb-label \{ font-stretch: 85%;/);
   });
-  it('fills panels with the 115 degree stripes at 4-6%', () => {
-    expect(token('--fill-115')).toBe('repeating-linear-gradient(115deg, var(--stripe) 0 16.314px, transparent 16.314px 32.627px)');
-    expect(token('--stripe')).toBe('color-mix(in srgb, var(--we-ink) 4%, transparent)');
-    expect(css).toMatch(/\.card, \.dialog \{ background-image: var\(--fill-115\); background-size: 36px 100%; \}/);
-  });
-  // The browser contrast scan reads background colours only, so the stripe is checked here.
-  it('keeps secondary text readable on a stripe', () => {
-    const mix = [1, 3, 5].map((i) => Math.round(parseInt(token('--we-surface-2')!.slice(i, i + 2), 16) * 0.96 + parseInt(token('--we-ink')!.slice(i, i + 2), 16) * 0.04));
-    const lum = (c: number[]) => c.map((v) => v / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((a, v, i) => a + v * [0.2126, 0.7152, 0.0722][i]!, 0);
-    const ink2 = [1, 3, 5].map((i) => parseInt(token('--we-ink-2')!.slice(i, i + 2), 16));
-    expect((lum(ink2) + 0.05) / (lum(mix) + 0.05)).toBeGreaterThanOrEqual(4.5);
+  // Striping every card read as hazard tape on the live site: the 115 degree fill belongs to the battle bar only.
+  it('keeps cards and dialogs flat', () => {
+    expect(css).not.toMatch(/--fill-115|--stripe|repeating-linear-gradient/);
   });
   it('defines the panel pattern layer of the guide, which waits for the pattern artwork', () => {
     expect(css).toMatch(/\.wa-pattern::after \{[^}]*background-image: var\(--wa-pattern, none\); background-position: 50%;[^}]*mask-image: radial-gradient\(#000 0%, transparent 90%\)/);

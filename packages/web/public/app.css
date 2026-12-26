@@ -72,9 +72,6 @@
      override here: it is the one place below the 12px floor, and --fs-tab is the single value to raise if that changes. */
   --tab-h: 36px; --botbar-h: 68px; --nav-bg: #0C1818; --nav-on: #ACC4C9; --nav-icon: var(--we-ink-3);
   --count-bg: #A03A3C; --count-ink: #FFF; --fs-tab: 10px; --fs-count: 10px;
-  /* Panel fill, section 7: the guide gives the geometry and 4-6% but not the two stripe colours, so: the text ink and clear, at the low end of the range so it competes least with the text. */
-  --stripe: color-mix(in srgb, var(--we-ink) 4%, transparent);
-  --fill-115: repeating-linear-gradient(115deg, var(--stripe) 0 16.314px, transparent 16.314px 32.627px);
   /* Type scale, section 5 of the guide. Where the guide is silent the choice is stated here. */
   --fs-h1: 36px; --fs-h2: 30px; --fs-section: 18.4px; --fs-body: 16px; --fs-secondary: 14px;
   --fs-button: 14px; --fs-button-lg: 16px;   /* the guide gives a 14–16px range: 14 by default, 16 for the large button */
@@ -537,8 +534,6 @@ ul.checks .icon { color: var(--ok); margin-block-start: .3em; }
 .faq { max-inline-size: 760px; }
 .faq details { margin-block: var(--sp-2); background: var(--we-surface-2); border: 0; box-shadow: var(--we-ring); border-radius: var(--we-radius); }
 
-/* panel fill (section 7) */
-.card, .dialog { background-image: var(--fill-115); background-size: 36px 100%; }
 /* The panel pattern layer of section 7. The guide names the image --wa-pattern but does not include it, so nothing uses this yet. */
 .wa-pattern { position: relative; }
 .wa-pattern::after { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: var(--wa-pattern, none); background-position: 50%; -webkit-mask-image: radial-gradient(#000 0%, transparent 90%); mask-image: radial-gradient(#000 0%, transparent 90%); }
