@@ -131,7 +131,7 @@ describe('verification page: panel editor (jsdom, real shipped scripts, real API
   });
   it('responsive/RTL rules exist in the stylesheet (static check: jsdom does no layout): stacked on narrow screens, logical properties only', () => {
     const css = read('app.css'); const block = css.slice(css.indexOf('verification panel editor'), css.lastIndexOf('7 motion'));
-    expect(block).toMatch(/@media \(max-width: 900px\)[^}]*\.panel-edit \{ grid-template-columns: minmax\(0, 1fr\)/); expect(block).toMatch(/@media \(max-width: 640px\)/);
+    expect(block).toMatch(/@media \(max-width: 1023px\)[\s\S]*?\.panel-edit \{ grid-template-columns: minmax\(0, 1fr\)/); expect(block).toMatch(/@media \(max-width: 640px\)/);
     expect(block).not.toMatch(/\b(margin|padding)-(left|right)\b|\b(left|right):|text-align:\s*(left|right)/);
   });
 });

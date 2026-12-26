@@ -10,7 +10,15 @@
   if (!g || !window.AON) return;
   const reduced = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const phone = () => !!(window.matchMedia && window.matchMedia('(max-width: 640px)').matches);
-  g.defaults({ ease: 'power3.out', duration: 0.35 });
+  // guide section 11: appearing takes 0.2-0.4 s on cubic-bezier(.4, 0, .2, 1); GSAP has no bezier strings, so solve it here
+  const bezier = (x1, y1, x2, y2) => (x) => {
+    const at = (a, b, t) => 3 * a * t * (1 - t) * (1 - t) + 3 * b * t * t * (1 - t) + t * t * t;
+    let lo = 0, hi = 1;
+    for (let i = 0; i < 20; i++) { const mid = (lo + hi) / 2; if (at(x1, x2, mid) < x) lo = mid; else hi = mid; }
+    return at(y1, y2, (lo + hi) / 2);
+  };
+  const ease = bezier(0.4, 0, 0.2, 1);
+  g.defaults({ ease, duration: 0.3 });
   g.config({ nullTargetWarn: false });
   const CLEAR = 'opacity,transform,visibility';
 
@@ -46,11 +54,11 @@
   const enterDialog = (ov) => {
     if (reduced()) return;
     const box = ov.firstElementChild;
-    g.from(ov, { opacity: 0, duration: 0.16, clearProps: 'opacity' });             // opacity only: focus is already inside and must stay valid
+    g.from(ov, { opacity: 0, duration: 0.2, clearProps: 'opacity' });             // opacity only: focus is already inside and must stay valid
     if (box) g.from(box, phone() ? { yPercent: 8, opacity: 0, duration: 0.28, clearProps: 'transform,opacity' } : { y: 12, scale: 0.98, opacity: 0, duration: 0.24, clearProps: 'transform,opacity' });
   };
   const enterToast = (n) => { if (!reduced()) g.from(n, { y: 14, opacity: 0, duration: 0.26, clearProps: 'transform,opacity' }); };
-  const enterMenu = (m) => { if (!reduced()) g.from(m, { y: -6, opacity: 0, duration: 0.16, clearProps: 'transform,opacity' }); };
+  const enterMenu = (m) => { if (!reduced()) g.from(m, { y: -6, opacity: 0, duration: 0.2, clearProps: 'transform,opacity' }); };
 
   new MutationObserver((list) => {
     for (const m of list) for (const n of m.addedNodes) {
@@ -70,15 +78,15 @@
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       const copy = hero.querySelectorAll('.hero-copy > *'); const logo = hero.querySelector('.hero-logo');
       const tl = g.timeline({ defaults: { clearProps: CLEAR } });
-      if (copy.length) tl.from(copy, { opacity: 0, y: 14, duration: 0.5, stagger: 0.07 }, 0);
-      if (logo) tl.from(logo, { opacity: 0, scale: 0.94, duration: 0.7, ease: 'power2.out' }, 0.1);
+      if (copy.length) tl.from(copy, { opacity: 0, y: 14, duration: 0.4, stagger: 0.07 }, 0);
+      if (logo) tl.from(logo, { opacity: 0, scale: 0.94, duration: 0.4, ease }, 0.1);
       const ST = window.ScrollTrigger;
       if (ST) {
         g.registerPlugin(ST);
         const vh = window.innerHeight || 800;
         const below = [...document.querySelectorAll('.section .feature, .section .steps li, .section ul.checks li, .section .faq details, .final-cta > *')].filter((n) => n.getBoundingClientRect().top > vh);
         g.set(below, { opacity: 0, y: 16 });
-        ST.batch(below, { start: 'top 90%', once: true, onEnter: (els) => g.to(els, { opacity: 1, y: 0, duration: 0.5, stagger: 0.07, overwrite: 'auto', clearProps: CLEAR }) });
+        ST.batch(below, { start: 'top 90%', once: true, onEnter: (els) => g.to(els, { opacity: 1, y: 0, duration: 0.4, stagger: 0.07, overwrite: 'auto', clearProps: CLEAR }) });
       }
       return () => { /* matchMedia cleans the tweens and triggers up if the preference changes */ };
     });
