@@ -696,23 +696,24 @@ ul.checks .icon { color: var(--ok); margin-block-start: var(--sp-1); }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 
-/* Cloud depth (owner, 2026-12-26): the clouds now pass in front of some elements and behind others, so the page reads as layers of
-   weather with the cards sitting inside them. Two foreground sheets (z 1 and 3) drift at 90 s and 120 s; the hero and alternate grid
-   cards are lifted between them (z 2 and 4) so one cloud crosses a card and the next one hides behind the card beside it. Nothing that
-   has to be read is ever dimmed: the foreground sheets are 7.5% and 5% screen white, under the 8% ceiling (measured:
-   body text 9.6:1 -> 8.0:1 under one sheet, 7.0:1 if both overlap; muted text 5.8:1 -> 4.6:1), the sticky header stays
-   at z 30 above every sheet, and the deep sheets (13% and 7%) are still behind all content. */
-.clouds { position: fixed; inset: 0; pointer-events: none; }
-.cloud-f { position: absolute; inset: -25%; background-image: url(/assets/warera-clouds-fg.webp); background-repeat: repeat; mix-blend-mode: screen; will-change: transform; }
-.cloud-f.a { z-index: 1; background-size: 1600px 1067px; opacity: .075; animation: cloud-f-a 90s linear infinite; }
-.cloud-f.b { z-index: 3; background-size: 2400px 1600px; opacity: .05; animation: cloud-f-b 120s linear infinite; }
+/* Cloud depth (owner, 2026-12-26): the clouds pass in front of some elements and behind others, so the page reads as layers of
+   weather with the cards sitting inside it. Each sheet is fixed at body level on purpose: a position:fixed wrapper would be one
+   stacking context and would trap every sheet behind the cards, so the sheets are siblings and interleave with the content on
+   their own. .a (z 1) drifts under every card; .b (z 3) crosses the hero and the odd cards, while the even cards (z 4) stay above
+   the weather. .b is 7% screen white and .a 5%, inside the 8% ceiling. A uniform white veil costs almost nothing in contrast,
+   because it lifts the text and the panel behind it together (measured on the theme tokens: body 11.0:1 -> 9.6:1 and muted
+   6.6:1 -> 6.1:1 at 7%; 8.5:1 and 5.5:1 with both sheets overlapping at 12%). The sticky header stays at z 30 above every sheet,
+   and the deep sheets (13% and 7%) are still behind all content. */
+.cloud-f { position: fixed; inset: -25%; pointer-events: none; background-image: url(/assets/warera-clouds-fg.webp); background-repeat: repeat; mix-blend-mode: screen; will-change: transform; }
+.cloud-f.a { z-index: 1; background-size: 1600px 1067px; opacity: .05; animation: cloud-f-a 90s linear infinite; }
+.cloud-f.b { z-index: 3; background-size: 2400px 1600px; opacity: .07; animation: cloud-f-b 120s linear infinite; }
 @keyframes cloud-f-a { from { transform: translate3d(0,0,0); } to { transform: translate3d(-1600px,0,0); } }
 @keyframes cloud-f-b { from { transform: translate3d(0,0,0); } to { transform: translate3d(-2400px,0,0); } }
 .l-wrap > .hero { z-index: 2; }                                  /* the hero sits inside the weather, not above it */
 .grid > .card { position: relative; }
-.grid > .card:nth-child(odd) { z-index: 2; }                      /* between the two foreground sheets */
-.grid > .card:nth-child(even) { z-index: 4; }                     /* above both */
-@media (max-width: 640px) { .cloud-f.b { display: none; } }        /* one sheet on a phone: same look, half the GPU */
+.grid > .card:nth-child(odd) { z-index: 2; }                      /* below the front sheet */
+.grid > .card:nth-child(even) { z-index: 4; }                     /* above both sheets */
+@media (max-width: 640px) { .cloud-f.a { display: none; } }        /* one sheet on a phone: the front one, half the GPU */
 
 
 /* Phase 3: forms and rows that must line up */
