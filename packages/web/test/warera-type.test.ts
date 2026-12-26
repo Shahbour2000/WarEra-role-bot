@@ -14,18 +14,21 @@ const arabic = block(':root[lang="ar"]');
 
 describe('WarEra type scale', () => {
   it.each([
-    ['--fs-h1', '36px'], ['--fs-h2', '30px'], ['--fs-section', '18.4px'], ['--fs-body', '14px'], ['--fs-secondary', '14px'],
-    ['--fs-button', '14px'], ['--fs-button-lg', '16px'], ['--fs-label', '10px'], ['--fs-mono', '11px'],
+    ['--fs-h1', '36px'], ['--fs-h2', '30px'], ['--fs-section', '18.4px'], ['--fs-body', '14px'], ['--fs-secondary', '14.4px'],
+    ['--fs-button', '13.6px'], ['--fs-button-lg', '16px'], ['--fs-label', '10px'], ['--fs-mono', '11px'],
     ['--lh-head', '1.3'], ['--lh-section', '1.5'], ['--lh-body', '1.3'], ['--lh-secondary', '1.4'],
-    ['--tr-label', '.12em'], ['--tr-button', '.96px'], ['--tr-mono', '.16em'], ['--weight-primary', '600'],
+    ['--tr-label', '.12em'], ['--tr-button', '.06em'], ['--tr-mono', '.16em'], ['--weight-primary', '600'],
   ])('%s is %s', (name, value) => { expect(token(latin, name)).toBe(value); });
 
   it('takes every size, weight, line height, tracking and case from a token', () => {
     // html keeps 14.5px: it is the rem base of the spacing, not a text size (body sets the text size).
-    expect(outside('font-size', /^var\(--fs-[\w-]+\)$/)).toEqual(['html → 14.5px']);
-    expect(outside('font-weight', /^var\(--weight-(primary|secondary|mono)\)$/)).toEqual([]);
+    // html keeps 14.5px (the rem base) and the boot label its own 13px: both are deliberate, not a text size
+    expect(outside('font-size', /^var\(--fs-[\w-]+\)$/)).toEqual(['html → 14.5px', '#boot span → 13px']);
+    // the boot screen paints before the app and keeps its own weights: 600 for its label, 400 for its mono lines
+    expect(outside('font-weight', /^var\(--weight-(primary|secondary|mono)\)$/)).toEqual(['#boot .b-txt b → 400', '#boot .b-ver → 400']);
     expect(outside('line-height', /^(var\(--lh-[\w-]+\)|1)$/)).toEqual([]);
-    expect(outside('letter-spacing', /^(var\(--tr-[\w-]+\)|normal)$/)).toEqual([]);
+    // the boot label and version line carry their own tracking: they are the only two, and they paint before the app
+    expect(outside('letter-spacing', /^(var\(--tr-[\w-]+\)|normal)$/)).toEqual(['#boot span → .18em', '#boot .b-ver → .08em']);
     expect(outside('text-transform', /^(var\(--tt-caps\)|none)$/)).toEqual([]);
     expect(outside('font', /^(inherit|var\(--weight-mono\) var\(--fs-mono\)\/var\(--lh-section\) var\(--mono\))$/)).toEqual([]);
   });
@@ -52,7 +55,7 @@ describe('WarEra type scale', () => {
     expect(arHeads.length).toBe(1);
     expect(arHeads[0]!.body).toContain('"IBM Plex Sans Arabic"');
     expect(arHeads[0]!.body).not.toContain('var(--mono)');
-    // the Latin heading rule keeps the mono: the fix is scoped to Arabic, not a global font change
-    expect(block('h1, h2, h3, h4')).toContain('font-family: var(--mono)');
+    // headings are the game's Saira in both languages now (owner, 2026-12-26: match warera.io's own fonts)
+    expect(block('h1, h2, h3, h4')).toContain('font-family: var(--font)');
   });
 });

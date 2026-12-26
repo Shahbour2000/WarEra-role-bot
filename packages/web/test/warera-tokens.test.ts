@@ -28,7 +28,7 @@ describe('WarEra tokens are the source of the site colours and fonts', () => {
   });
   // The guide states no weight for these two roles, so each is decided once, here, and screens refer to the token.
   it('defines the secondary-text and mono weights once', () => {
-    expect([value('--weight-secondary'), value('--weight-mono')]).toEqual(['500', '600']);
+    expect([value('--weight-secondary'), value('--weight-mono')]).toEqual(['600', '600']);   // the game sets body text at 600
     for (const name of ['--weight-secondary', '--weight-mono']) expect(rules.split(`${name}:`)).toHaveLength(2);
   });
 });

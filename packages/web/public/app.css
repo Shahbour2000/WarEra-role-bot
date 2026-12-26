@@ -145,16 +145,16 @@ time { white-space: nowrap; }
    signal or at the fallback its script tag carries, and never shows it twice in the same tab session. */
 #boot { position: fixed; inset: 0; z-index: 200; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: var(--we-bg); }
 #boot img { inline-size: 64px; block-size: 64px; opacity: .95; }
-#boot span { font-family: var(--font); font-size: 13px; font-weight: 600; line-height: 1; letter-spacing: .18em; text-transform: uppercase; color: #B5CBCF; }
+#boot span { font-family: var(--font); font-size: 13px; font-weight: var(--weight-primary); line-height: 1; letter-spacing: .18em; text-transform: var(--tt-caps); color: #B5CBCF; }
 #boot i { position: relative; display: block; inline-size: 176px; block-size: 2px; background: #1B2729; overflow: hidden; }
 #boot i::after { content: ""; position: absolute; inset-block: 0; inline-size: 44%; background: linear-gradient(90deg, transparent, #943437 45%, #F6A7A4 55%, transparent); transform: translateX(-100%); animation: boot-sweep 1.05s ease-in-out infinite; }
 @keyframes boot-sweep { 0% { transform: translateX(-100%); } 100% { transform: translateX(230%); } }
 html.boot-skip #boot { display: none; }
 #boot.out { opacity: 0; transition: opacity var(--t-fade); }
-#boot .b-txt b { font-family: var(--font); font-size: var(--fs-mono); font-weight: 400; line-height: 1.4; letter-spacing: 0; text-transform: none; color: #8FA6AA; }
+#boot .b-txt b { font-family: var(--font); font-size: var(--fs-mono); font-weight: 400; line-height: var(--lh-secondary); letter-spacing: normal; text-transform: none; color: #8FA6AA; }
 html[lang="ar"] #boot .b-txt b[lang="en"], html[lang="en"] #boot .b-txt b[lang="ar"] { display: none; }
 #boot .b-skel { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; inline-size: 176px; }
-#boot .b-skel s { display: block; block-size: 24px; border-radius: 6px; background: #141E20; text-decoration: none; }
+#boot .b-skel s { display: block; block-size: 24px; border-radius: var(--r-sm); background: #141E20; text-decoration: none; }
 #boot .b-ver { font-family: var(--mono); font-size: var(--fs-mono); font-weight: 400; line-height: 1; letter-spacing: .08em; color: #566B6F; font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: reduce) { #boot i::after { animation: none; transform: none; inline-size: 100%; opacity: .45; } }
 
@@ -329,7 +329,7 @@ td.rank-actions, td:has(> .btn.icon-only) { white-space: nowrap; text-align: end
 td.rank-actions .btn { margin-inline-start: var(--sp-1); }
 td.rank-actions .btn:first-child { margin-inline-start: 0; }
 td.notes { min-inline-size: 208px; }   /* the row hint gets room to sit on two lines instead of three, which halves the row height */
-td.notes .hint { line-height: 1.5; }
+td.notes .hint { line-height: var(--lh-section); }
 th { position: sticky; inset-block-start: 0; z-index: 1; }
 td .row + .row { margin-block-start: var(--sp-2); }
 tr.invalid td { background: var(--danger-soft); }

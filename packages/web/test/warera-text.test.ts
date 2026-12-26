@@ -24,7 +24,7 @@ describe('WarEra text colours', () => {
     expect(faint.sort()).toEqual(['.card li::marker', '.crumbs .icon', '.shortcut > .icon:last-child']);
   });
   it('writes no white text outside the imitation of Discord buttons', () => {
-    expect(rules.filter((r) => /^#f{3}(f{3})?$/i.test(colourOf(r.body) ?? '')).map((r) => r.sel)).toEqual(['.dc-btn']);
+    expect(rules.filter((r) => /^#f{3}(f{3})?$/i.test(colourOf(r.body) ?? '')).map((r) => r.sel)).toEqual(['.dc-btn', '.btn.user-pill:hover, .btn.user-pill:focus-visible']);   // the account pill is a button surface
   });
   it('keeps every text role readable on the surfaces it sits on', () => {
     for (const bg of ['--bg', '--bg-2', '--panel', '--panel-2']) for (const fg of ['--text', '--muted', '--text-bright', '--link']) {
