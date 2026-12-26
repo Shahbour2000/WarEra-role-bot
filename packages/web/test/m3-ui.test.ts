@@ -138,7 +138,7 @@ describe('names instead of ids on the other pages', () => {
     const p = await open(c, l, `#/g/${G1}/verify`); await waitFor(() => p.$('#vf-channel'), 'select'); const o = [...(p.$('#vf-channel') as HTMLSelectElement).options].find((x) => x.value === '699999')!; expect(o.textContent).toBe('Deleted channel (699999)');
   });
   it('the dashboard loads exactly the four page scripts plus the two deferred motion scripts (GSAP, motion.js), all self-hosted', () => {
-    const srcs = [...read('app.html').matchAll(/<script src="([^"]+)"([^>]*)>/g)].map((m) => m[1]);
+    const srcs = [...read('app.html').matchAll(/<script src="([^"]+)"([^>]*)>/g)].map((m) => String(m[1]));
     // The locale files ride along right after i18n.js (wave 1: de es pt-BR fr tr; wave 2 adds more); everything else is fixed.
     const isLocale = (s: string) => /^\/static\/i18n-[a-zA-Z-]+\.js$/.test(s);
     expect(srcs.filter((s) => !isLocale(s))).toEqual(['/static/i18n.js', '/static/common.js', '/static/picker.js', '/static/app.js', '/static/vendor/gsap.min.js', '/static/motion.js']);
