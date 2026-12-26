@@ -1,5 +1,31 @@
 # Changelog
 
+## Site: the game's own typeface, sizes and weights
+
+No migration. Static site only (`packages/web/public/`). No `i18n.js` change.
+
+Measured on the live game on 2026-12-26, in English, Arabic and Russian, by reading the computed style of each element:
+`warera.io` runs **Saira** for headings, body and buttons in every language; headings 36px and 30px at weight 600 on a 1.3 line
+height; body 16px at weight 600 on a 1.3 line height; small text 14.4px; buttons 13.6px, weight 600, `letter-spacing: .816px`
+(0.06em), `font-stretch: 95%`, uppercase. `app.warera.io` runs 14px for its app text. The game loads no Arabic and no Cyrillic
+face: Saira covers Latin only, so its Arabic and Russian fall through to the system font.
+
+**Changed**
+- Headings are Saira. They were Cascadia Mono. Cascadia Mono stays where the game uses it: code, ids, timers and value chips.
+- One weight across the type: 600. Secondary text was 500. The game carries a single weight through the whole page and gets its
+  hierarchy from colour and size, not from a lighter face.
+- The public pages take the game's body size, 16px, and its small text, 14.4px (0.9 of the base). The dashboard keeps the 14px
+  the game's own app uses. The hero paragraph sits on the body's 1.3 leading, as the game's does.
+- Buttons compute to exactly what the game's button computes to: 13.6px, 0.06em tracking, 95% width, uppercase, weight 600.
+- The legal pages' body is 16px.
+- Font stacks are set per script: Saira for Latin, `IBM Plex Sans Arabic` first for Arabic (Arabic never falls through to a Latin
+  face), and `Segoe UI`/`Noto Sans` after them for Cyrillic, which the site has no locale for but a player or server name can carry.
+
+**Not copied, on purpose**
+- The game has no Arabic typeface: its Arabic renders in whatever the reader's system supplies. Arabic here keeps IBM Plex Sans
+  Arabic at the game's sizes and weight, and keeps the owner's 12px floor, no tracking and 1.5 leading, because the game's 1.3
+  crowds Arabic letters and its letter-spacing breaks their joins.
+
 ## Site: the marks back in each button's own colour, one baseline for the form rows, and a ranks table that reads
 
 No migration. Static site only (`packages/web/public/`). No change to `i18n.js`: no new string was needed.
