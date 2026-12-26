@@ -82,6 +82,7 @@
     const token = ++renderToken; const r = parseRoute();
     closeDrawer(); loading();
     if (!r.guild) { renderNav(null); renderSwitcher(null); renderCrumbs(null); renderRail(null); }
+    root.dataset.group = TAB_GROUP[r.tab] || 'general';
     let view;
     try { view = r.guild ? await guildShell(r.guild, r.tab, token) : await guildList(token); }
     catch (e) { console.error('dashboard render failed', e); view = [failPanel(t('error_generic'), route)]; }
@@ -103,6 +104,8 @@
 
   // ---------------------------------------------------------------- guild shell (sidebar nav, server switcher, page header)
   const TABS = ['overview', 'setup', 'verify', 'roles', 'proxy', 'builds', 'ranks', 'players', 'applications', 'embassies', 'templates', 'card', 'admins', 'sync', 'audit', 'diag'];
+  /** Which nav group a tab belongs to: the card frame on that page takes the group's colour (owner, 2026-12-26). */
+  const TAB_GROUP = { overview: 'general', setup: 'general', verify: 'general', roles: 'roles', proxy: 'roles', builds: 'roles', ranks: 'roles', players: 'community', applications: 'community', embassies: 'community', templates: 'community', card: 'community', admins: 'community', sync: 'ops', audit: 'ops', diag: 'ops' };
   const PAGES = { overview, setup, verify: verifyPage, roles: rolesPage, proxy: proxyPage, builds: buildsPage, ranks: ranksPage, players, applications: applicationsPage, embassies: embassiesPage, templates: templatesPage, card: cardPage, admins: adminsPage, sync: syncPage, audit, diag };
   const NAV_GROUPS = [['nav_general', ['overview', 'setup', 'verify']], ['nav_roles', ['roles', 'proxy', 'builds', 'ranks']], ['nav_community', ['players', 'applications', 'embassies', 'templates', 'card', 'admins']], ['nav_ops', ['sync', 'audit', 'diag']]];
   const guildName = (g) => (state.guilds || []).find((x) => x.id === g)?.name || t('sw_unknown');

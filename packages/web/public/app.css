@@ -47,7 +47,7 @@
   --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px; --sp-7: 48px;   /* 4px grid, guide section 11 */
   --rail-w: 72px; --sidebar-w: 264px; --topbar-h: 64px;
   /* Buttons and cards, section 10. These are the values the 27 identity tokens do not carry. */
-  --btn-h: 48px; --btn2-from: #25373A; --btn2-ink: #ACC4C9; --outline-fill: rgba(0,0,0,.25); --locked-opacity: .45;
+  --btn-h: 48px; --btn2-from: #25373A; --btn2-ink: #ACC4C9; --btn2-mark: #385258;   /* the gray button's corner-mark colour, measured on the game's own gray #25373A -> #385258 */ --outline-fill: rgba(0,0,0,.25); --locked-opacity: .45;
   --badge-bg: #0C1818;
   --shadow-hard-1: 1px 1px 0 #000; --shadow-hard-2: 0 2px 10px #00000040; --shadow-hard-3: 2px 2px 4px #00000040;
   --fs-timer: 12px; --fs-chip: 9px;
@@ -143,18 +143,33 @@ time { white-space: nowrap; }
   appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2); min-block-size: var(--btn-h); padding: 1px var(--sp-4);
   border: 1px solid transparent; background: linear-gradient(45deg, var(--btn2-from), var(--we-bg)) border-box; color: var(--btn2-ink); border-radius: var(--we-radius);
   font: inherit; font-size: var(--fs-button); font-weight: var(--weight-primary); line-height: var(--lh-head); text-decoration: none; cursor: pointer; max-inline-size: 100%;
+  position: relative; isolation: isolate; --mark: var(--btn2-mark);
   transition: background-color var(--t-color), border-color var(--t-color), color var(--t-color), transform var(--t-hover), box-shadow var(--t-color); -webkit-tap-highlight-color: transparent; touch-action: manipulation; letter-spacing: var(--tr-button); text-transform: var(--tt-caps); }
+/* The game's corner marks: two short bars at each corner, one pseudo-element with eight layers. --mark is the button's own
+   accent lifted five steps; the values are measured from warera.io, not invented. */
+.btn::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: -1; border-radius: inherit;
+  background-repeat: no-repeat;
+  background-size: 5px 2px, 2px 5px, 5px 2px, 2px 5px, 5px 2px, 2px 5px, 5px 2px, 2px 5px;
+  background-position:
+    3px 3px, 3px 3px,
+    calc(100% - 3px) 3px, calc(100% - 3px) 3px,
+    3px calc(100% - 3px), 3px calc(100% - 3px),
+    calc(100% - 3px) calc(100% - 3px), calc(100% - 3px) calc(100% - 3px);
+  background-image:
+    linear-gradient(var(--mark), var(--mark)), linear-gradient(var(--mark), var(--mark)),
+    linear-gradient(var(--mark), var(--mark)), linear-gradient(var(--mark), var(--mark)),
+    linear-gradient(var(--mark), var(--mark)), linear-gradient(var(--mark), var(--mark)),
+    linear-gradient(var(--mark), var(--mark)), linear-gradient(var(--mark), var(--mark));
+}
 .btn:hover { box-shadow: var(--we-shadow); }   /* the guide gives no hover colours: a hovered button takes its raised shadow */
 .btn:active { transform: translateY(1px); }
-.btn.primary { background: linear-gradient(45deg, var(--we-red), var(--we-red-deep)) border-box; color: var(--we-red-pale); font-weight: var(--weight-primary); }
-.btn.confirm { background: linear-gradient(45deg, var(--we-green), var(--we-bg)) border-box; color: var(--we-green-ink); }
-.btn.outlined, .btn.locked { background: var(--outline-fill); border-color: var(--gold-line); color: var(--gold-ink); }
-.btn.locked { opacity: var(--locked-opacity); cursor: not-allowed; }
-.btn.locked > .icon { inline-size: 12px; block-size: 12px; }
-.chip-supporter { display: inline-block; padding: 0 var(--sp-1); border-radius: var(--r-pill); background: var(--gold-bg); border: 1px solid var(--gold-line); color: var(--gold-ink); font-size: var(--fs-chip); font-weight: var(--weight-primary); }
-.btn.ghost { background: transparent; border-color: transparent; color: var(--muted); }
-.btn.ghost:hover { color: var(--text); background: var(--panel-2); box-shadow: none; }
-.btn.danger { color: var(--we-red-ink); border-color: var(--we-red); background: transparent; }   /* owner: outline, never filled */
+.btn.primary { --mark: #C6494C; background: linear-gradient(45deg, var(--we-red), var(--we-red-deep)) border-box; color: var(--we-red-pale); font-weight: var(--weight-primary); }
+.btn.confirm { --mark: #155B3E; background: linear-gradient(45deg, var(--we-green), var(--we-bg)) border-box; color: var(--we-green-ink); }
+/* The game has no outlined, locked or supporter button: those three styles are gone (owner, 2026-12-26). */
+.btn.ghost { background: linear-gradient(45deg, var(--btn2-from), var(--we-bg)) border-box; color: var(--btn2-ink); }   /* the game has no transparent button: ghost is the gray gradient too */
+.btn.ghost:hover { color: var(--text-bright); }
+.btn.danger { --mark: #8A3133; background: linear-gradient(45deg, #561E1F, var(--we-bg)) border-box; color: var(--we-red-ink); }   /* the game's dark-red gradient replaces the outlined danger (owner, 2026-12-26) */
 .btn.danger:hover { color: var(--we-red-ink); }
 .btn.lg { padding-inline: 20px; font-size: var(--fs-button-lg); }
 .btn.sm { padding: var(--sp-1) var(--sp-3); font-size: var(--fs-button); }
@@ -163,6 +178,9 @@ time { white-space: nowrap; }
 .btn[disabled]:hover, .btn[aria-disabled="true"]:hover { box-shadow: none; }
 
 /* surfaces */
+/* In the dashboard every card takes its nav group's colour, the same four the sections use (owner, 2026-12-26). */
+.content[data-group="general"] { --sec: #255A36; } .content[data-group="roles"] { --sec: #58378B; } .content[data-group="community"] { --sec: #264892; } .content[data-group="ops"] { --sec: #802D30; }
+.content[data-group] .card { border: 2px solid var(--sec); }
 .card { background: var(--panel-fill); border: 0; border-radius: var(--we-radius); --pad-y: var(--sp-5); --pad-x: var(--sp-5); padding: var(--pad-y) var(--pad-x); min-inline-size: 0; margin-block-end: var(--sp-4); box-shadow: var(--panel-shadow); }
 .grid > .card, .stats > .card { margin-block-end: 0; }
 .card > :last-child { margin-block-end: 0; }
@@ -541,6 +559,14 @@ pre, .probe-pre { margin: var(--sp-2) 0; padding: var(--sp-3) var(--sp-4); max-i
 .cta { display: flex; gap: var(--sp-3); flex-wrap: wrap; margin-block-start: var(--sp-5); }
 .chips.hero-chips, .hero .chips { display: flex; margin-block-start: var(--sp-5); }
 .section { min-block-size: 500px; padding-block: var(--sp-7); border-block-start: 1px solid var(--line); }
+/* The game's section frame (owner, 2026-12-26): a 2px border in the section's own colour over a 45 degree dark fill, with a
+   radial wash in the top-start corner at 40%. Five landing sections in order green, blue, red, purple, green; the final call to action is red. */
+.section.sec--green { --sec: #255A36; } .section.sec--blue { --sec: #264892; } .section.sec--red { --sec: #802D30; } .section.sec--purple { --sec: #58378B; }
+.final-cta.sec--red { --sec: #802D30; }
+.section[class*="sec--"], .final-cta[class*="sec--"] { position: relative; isolation: isolate; border: 2px solid var(--sec); border-radius: var(--we-radius); padding: var(--sp-6); background: linear-gradient(45deg, #050607, #0D1416); margin-block: var(--sp-5); }
+.section[class*="sec--"]::before, .final-cta[class*="sec--"]::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: radial-gradient(ellipse 60% 60% at 100% 0%, color-mix(in srgb, var(--sec) 40%, transparent), transparent 100%); }
+:root[dir="rtl"] .section[class*="sec--"]::before, :root[dir="rtl"] .final-cta[class*="sec--"]::before { background: radial-gradient(ellipse 60% 60% at 0% 0%, color-mix(in srgb, var(--sec) 40%, transparent), transparent 100%); }
+
 .section > h2 { font-size: var(--fs-h2); margin-block-end: var(--sp-2); font-weight: var(--weight-primary); line-height: var(--lh-head); }
 .section > .lead { color: var(--muted); max-inline-size: 60ch; margin-block-end: var(--sp-5); }
 .feature { display: flex; flex-direction: column; gap: var(--sp-2); }

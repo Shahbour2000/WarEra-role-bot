@@ -27,17 +27,40 @@ describe('WarEra cards and buttons', () => {
     expect(get('.dialog', 'box-shadow')).toBe('var(--panel-shadow)');
   });
 
-  it('draws the five buttons of the guide', () => {
+  // Owner, 2026-12-26: the game's four gradients replace the guide's five buttons; outlined, locked and supporter are gone because the game has none.
+  it('draws the game\'s four button gradients with their own text colours', () => {
     expect([get('.btn', 'min-block-size'), get('.btn', 'border-radius')]).toEqual(['var(--btn-h)', 'var(--we-radius)']);
     expect([get('.btn', 'background'), get('.btn', 'color')]).toEqual(['linear-gradient(45deg, var(--btn2-from), var(--we-bg)) border-box', 'var(--btn2-ink)']);
     expect([get('.btn.primary', 'background'), get('.btn.primary', 'color')]).toEqual(['linear-gradient(45deg, var(--we-red), var(--we-red-deep)) border-box', 'var(--we-red-pale)']);
     expect([get('.btn.confirm', 'background'), get('.btn.confirm', 'color')]).toEqual(['linear-gradient(45deg, var(--we-green), var(--we-bg)) border-box', 'var(--we-green-ink)']);
-    expect([get('.btn.outlined, .btn.locked', 'background'), get('.btn.outlined, .btn.locked', 'border-color'), get('.btn.outlined, .btn.locked', 'color')])
-      .toEqual(['var(--outline-fill)', 'var(--gold-line)', 'var(--gold-ink)']);
-    expect(get('.btn.locked', 'opacity')).toBe('var(--locked-opacity)');
+    expect([get('.btn.danger', 'background'), get('.btn.danger', 'color')]).toEqual(['linear-gradient(45deg, #561E1F, var(--we-bg)) border-box', 'var(--we-red-ink)']);
+    expect(get('.btn.ghost', 'background')).toBe('linear-gradient(45deg, var(--btn2-from), var(--we-bg)) border-box');
   });
-  it('keeps the delete button a red outline without fill (owner decision)', () => {
-    expect([get('.btn.danger', 'background'), get('.btn.danger', 'border-color'), get('.btn.danger', 'color')]).toEqual(['transparent', 'var(--we-red)', 'var(--we-red-ink)']);
+  it('has no outlined, locked or supporter button any more', () => {
+    expect(css).not.toContain('.btn.outlined');
+    expect(css).not.toContain('.btn.locked');
+    expect(css).not.toContain('.chip-supporter');
+  });
+  it('carries the game\'s eight-layer corner marks, one colour per button', () => {
+    expect(get('.btn::before', 'background-size')).toBe('5px 2px, 2px 5px, 5px 2px, 2px 5px, 5px 2px, 2px 5px, 5px 2px, 2px 5px');
+    expect(get('.btn::before', 'background-image')).toContain('linear-gradient(var(--mark), var(--mark))');
+    expect(get('.btn', '--mark')).toBe('var(--btn2-mark)');
+    expect([get('.btn.primary', '--mark'), get('.btn.confirm', '--mark'), get('.btn.danger', '--mark')]).toEqual(['#C6494C', '#155B3E', '#8A3133']);
+    expect(css).toContain('--btn2-mark: #385258');
+  });
+  // The five landing sections in order green, blue, red, purple, green, and the final call to action red (owner, 2026-12-26).
+  it('gives each landing section its colour, a 2px frame and the corner wash', () => {
+    expect(['.section.sec--green', '.section.sec--blue', '.section.sec--red', '.section.sec--purple'].map((s2) => get(s2, '--sec'))).toEqual(['#255A36', '#264892', '#802D30', '#58378B']);
+    const landing = readFileSync(join(PUB, 'landing.html'), 'utf8');
+    expect([...landing.matchAll(/<section class="section (sec--\w+)"/g)].map((m) => m[1])).toEqual(['sec--green', 'sec--blue', 'sec--red', 'sec--purple', 'sec--green']);
+    expect(landing).toContain('<section class="final-cta sec--red">');
+    const frame = rules.find((r) => r.sel.includes('.section[class*="sec--"]') && r.body.includes('border: 2px'));
+    expect(frame?.body).toContain('linear-gradient(45deg, #050607, #0D1416)');
+  });
+  it('gives each dashboard card its nav group colour', () => {
+    expect(['general', 'roles', 'community', 'ops'].map((g) => get(`.content[data-group="${g}"]`, '--sec'))).toEqual(['#255A36', '#58378B', '#264892', '#802D30']);
+    expect(get('.content[data-group] .card', 'border')).toBe('2px solid var(--sec)');
+    expect(app).toContain("root.dataset.group = TAB_GROUP[r.tab] || 'general'");
   });
   // A size override would break the 48px rule silently.
   it('lets no button variant be shorter than the guide height', () => {

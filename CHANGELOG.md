@@ -1,5 +1,34 @@
 # Changelog
 
+## Site: the game's own buttons, sections and card colours, a contact card, and the owner's design review
+
+No migration. Static site only (`packages/web/public/`) plus one server route (`/auth/login`); no bot or data change.
+
+**Changed**
+- Buttons are the game's four gradients and nothing else: red `linear-gradient(45deg,#943437,#602223)` with `#FDCBC9` text, green `linear-gradient(45deg,#0F3C29,#0D1416)` with `#98CEB1`, dark red `linear-gradient(45deg,#561E1F,#0D1416)` with `#F6A7A4`, and gray `linear-gradient(45deg,#25373A,#0D1416)` with `#ACC4C9` for everything else, ghost buttons included. Each carries the game's eight-layer corner marks (two 5x2 and 2x5 bars per corner, 3px in, in the accent lifted five steps: `#C6494C` red, `#155B3E` green, `#8A3133` dark red, `#385258` gray). The outlined, locked and supporter styles are removed: the game has none.
+- The five landing sections take the game's frame in order green, blue, red, purple, green, and the final call to action is red: a 2px border in the section colour, a `linear-gradient(45deg,#050607,#0D1416)` fill, and a radial wash in the top-start corner at 40% (the right in Arabic).
+- Every dashboard card takes its nav group's colour: general green `#255A36`, roles purple `#58378B`, community blue `#264892`, operations red `#802D30`.
+- Arabic headings use IBM Plex Sans Arabic instead of the Latin mono, which could not shape Arabic and broke every heading letter by letter.
+- The footer is three things: the developer credit (Ghost, linked to the player profile), the privacy policy and the terms. The read-only note and the duplicate contact link are gone, and the two links sit in a nav so a support link is one more line. On a phone the footer is centred.
+- The contact button opens a small card instead of leaving the site: the handle `@ghosts581` in a clear left-to-right line, a Copy button that becomes "Copied" for a second, an Open Discord button to the profile, and one line offering to help. It closes on Escape, on an outside click and on resize, and stays inside the viewport on a phone.
+- The hero title and its paragraph share one measure (34rem), so the title no longer breaks into four ragged lines while the paragraph runs wider.
+- The dashboard bar title is hidden on a phone, where the contact and language buttons had squeezed it to "Choos...".
+- Server tiles on the picker are neutral dark grey with a neutral badge; a green card with a green badge on the red brand read as two accents fighting.
+- The dashboard credit in the sidebar is gone; the footer already carries it.
+
+**Added**
+- `/auth/login` returns a small page in the site's colours with the boot screen's sweep and the brand mark, then replaces itself with Discord's authorize URL. A bare 302 left the browser showing its own white canvas for the whole round trip. A `<noscript>` link covers JavaScript off.
+
+**Fixed**
+- The page canvas is the site's dark colour before anything paints (`color-scheme: dark` plus the background on `<html>`), so no white frame appears on the way back from Discord.
+
+**Tests**
+- `warera-type` pins the Arabic heading rule and that the Latin heading keeps the mono.
+- `warera-surfaces` pins the four gradients with their text colours, the eight-layer corner marks with one colour per button, the absence of the outlined/locked/supporter styles, the four section colours with the frame, and the four card group colours.
+- `footer` pins the three footer items and their destinations.
+- `auth` and `oauth-flow` read the Discord URL out of the hop page instead of a Location header, and the first auth test asserts the page is HTML in the site's colours with no redirect header.
+
+
 ## Site: one header bar with a contact button, the account after sign-in, a rewritten FAQ, and the cloud seam fixed
 
 No migration. Static site only (`packages/web/public/`); no bot or API change.
