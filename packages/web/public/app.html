@@ -32,7 +32,7 @@
   </style>
   <script>try { if (sessionStorage.getItem('bootSeen')) document.documentElement.className += ' boot-skip';
     /* Paint in the chosen language before the first frame: the boot screen and the reading direction must not flip after it appears. */
-    var __l = localStorage.getItem('aon_lang'); if (__l && __l !== 'ar') { document.documentElement.lang = __l; document.documentElement.dir = /^(ar|ur|fa|he)$/.test(__l) ? 'rtl' : 'ltr'; } } catch (e) {}</script>
+    var __l = (localStorage.getItem('warera_lang') || localStorage.getItem('aon_lang')); if (__l && __l !== 'ar') { document.documentElement.lang = __l; document.documentElement.dir = /^(ar|ur|fa|he)$/.test(__l) ? 'rtl' : 'ltr'; } } catch (e) {}</script>
 </head>
 <body>
   <div id="boot" aria-hidden="true"><img src="/static/brand/mark-64.png" width="64" height="64" alt=""><span>WarEra Role Bot</span><i></i><div class="b-txt"><b lang="ar">جارٍ التحميل…</b><b lang="en">Loading…</b></div><div class="b-skel"><s></s><s></s><s></s></div><div class="b-ver">v0.1.0</div></div>
@@ -72,7 +72,8 @@
     </div>
   </div>
   <noscript><p class="content">JavaScript is required.</p></noscript>
-  <script src="/static/i18n.js"></script><script src="/static/i18n-de.js"></script><script src="/static/i18n-es.js"></script><script src="/static/i18n-pt-BR.js"></script><script src="/static/i18n-fr.js"></script><script src="/static/i18n-tr.js"></script><script src="/static/common.js"></script><script src="/static/picker.js"></script><script src="/static/app.js"></script>
+  <script src="/static/i18n.js"></script><script src="/static/i18n-de.js"></script><script src="/static/i18n-es.js"></script><script src="/static/i18n-pt-BR.js"></script><script src="/static/i18n-fr.js"></script><script src="/static/i18n-tr.js"></script>
+<script src="/static/i18n-it.js"></script><script src="/static/common.js"></script><script src="/static/picker.js"></script><script src="/static/app.js"></script>
   <script src="/static/vendor/gsap.min.js" defer></script><script src="/static/motion.js" defer></script>
   <div class="popover" id="contact-pop" role="dialog" aria-labelledby="contact-pop-h" hidden>
     <p class="pop-title" id="contact-pop-h" data-i18n="contact_dev"></p>

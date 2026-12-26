@@ -16,18 +16,21 @@
     { code: 'pt-BR', endonym: 'Português (Brasil)', dir: 'ltr', flag: 'br' },
     { code: 'fr', endonym: 'Français', dir: 'ltr', flag: 'fr' },
     { code: 'tr', endonym: 'Türkçe', dir: 'ltr', flag: 'tr' },
+    { code: 'it', endonym: 'Italiano', dir: 'ltr', flag: 'it' },
   ];
   /** The flag chip: same 4:3 rounded shape and 1em sizing the warera.io menu uses. Styles are inline so this stays out of app.css. */
   const flagImg = (code) => {
     const i = document.createElement('img');
     i.src = `/static/flags/${code}.svg`; i.alt = ''; i.width = 32; i.height = 24; i.decoding = 'async'; i.loading = 'lazy';
     i.setAttribute('aria-hidden', 'true');
-    i.style.cssText = 'width:1.5em;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:3px;flex:0 0 auto;display:inline-block;vertical-align:-0.25em';
+    applyStyle(i, 'width:1.5em;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:3px;flex:0 0 auto;display:inline-block;vertical-align:-0.25em');
     return i;
   };
   const available = () => LANGS.filter((l) => l.code === 'ar' || l.code === 'en' || !!dict[l.code]);
   const langOf = (code) => LANGS.find((l) => l.code === code) || LANGS[0];
-  const stored = store.get('aon_lang');
+  // The language preference used to be stored as 'aon_lang'; it is 'warera_lang' now. The old key is still read so nobody loses
+  // their language, and it is rewritten under the new name on the next change (owner, 2026-12-26).
+  const stored = store.get('warera_lang') || store.get('aon_lang');
   let lang = available().some((l) => l.code === stored) ? stored : 'ar';
   const t = (key, params = {}) => String(((dict[lang] || {})[key] ?? dict.en[key] ?? key)).replace(/\{(\w+)\}/g, (_, k) => (params[k] === undefined ? `{${k}}` : String(params[k])));
   /** The production CSP (style-src 'self') blocks a style ATTRIBUTE, but allows the CSSOM. Declarations such as `background:#fff;--x:red` are applied property by property. */
@@ -132,10 +135,11 @@
    */
   function initLangMenu() {
     const btn = document.getElementById('lang-toggle'); if (!btn || document.getElementById('lang-pop')) return;
-    const pop = el('div', { class: 'popover', id: 'lang-pop', role: 'dialog', 'aria-labelledby': 'lang-pop-h', hidden: true, style: 'color:var(--text-bright,#eaf2f0);position:absolute;left:auto;right:auto;top:calc(100% + 8px);z-index:95;inline-size:min(78vw,16rem);max-block-size:70dvh;overflow:auto;text-align:start' },
+    const pop = el('div', { class: 'popover', id: 'lang-pop', role: 'dialog', 'aria-labelledby': 'lang-pop-h', hidden: true },
       el('p', { class: 'pop-title', id: 'lang-pop-h', text: t('switcher_aria') }),
-      el('div', { class: 'pop-row', role: 'listbox', 'aria-labelledby': 'lang-pop-h', style: 'display:grid;gap:2px;flex-wrap:nowrap' }, available().map((l) => {
-        const b = el('button', { class: 'btn', type: 'button', role: 'option', 'data-lang': l.code, lang: l.code, style: 'display:flex;align-items:center;gap:.55em;justify-content:flex-start;text-align:start;width:100%;flex:1 1 auto;color:inherit' }, flagImg(l.flag), el('span', { class: 'lbl', text: l.endonym }));
+      el('div', { class: 'pop-row', role: 'listbox', 'aria-labelledby': 'lang-pop-h', 'data-lang-list': '' }, available().map((l) => {
+        const b = el('button', { class: 'btn', type: 'button', role: 'option', 'data-lang': l.code, lang: l.code }, flagImg(l.flag), el('span', { class: 'lbl', text: l.endonym }));
+        applyStyle(b, 'display:flex;align-items:center;gap:.55em;justify-content:flex-start;text-align:start;width:100%;flex:1 1 auto;color:inherit');
         b.addEventListener('click', () => { close(); if (l.code === lang) return; document.dispatchEvent(new CustomEvent('aon:lang-before')); setLang(l.code); paintIcons(); document.dispatchEvent(new CustomEvent('aon:lang')); });
         return b;
       })));
@@ -158,6 +162,8 @@
     document.addEventListener('click', (e) => { if (!pop.hidden && !pop.contains(e.target) && !btn.contains(e.target)) close(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !pop.hidden) { close(); btn.focus?.(); } });
     window.addEventListener('resize', close);
+    applyStyle(pop, 'color:var(--text-bright,#eaf2f0);position:absolute;left:auto;right:auto;top:calc(100% + 8px);z-index:95;inline-size:min(78vw,16rem);max-block-size:70dvh;overflow:auto;text-align:start');
+    const row = pop.querySelector('.pop-row'); if (row) applyStyle(row, 'display:grid;gap:2px;flex-wrap:nowrap');
     (btn.parentElement || document.body).append(pop); place();
   }
 
@@ -177,7 +183,7 @@
     if (pop) { pop.querySelector('.pop-title')?.replaceChildren(t('switcher_aria')); pop.querySelectorAll('[data-lang]').forEach((b) => { const on = b.getAttribute('data-lang') === lang; b.setAttribute('aria-selected', String(on)); b.classList.toggle('primary', on); }); }
     document.title = t('app_name');
   };
-  const setLang = (l) => { lang = available().some((x) => x.code === l) ? l : 'ar'; store.set('aon_lang', lang); applyLang(); };
+  const setLang = (l) => { lang = available().some((x) => x.code === l) ? l : 'ar'; store.set('warera_lang', lang); applyLang(); };
   const locale = () => (lang === 'ar' ? 'ar-u-nu-latn' : lang === 'en' ? 'en-US' : lang);
   const fmtNum = (n) => (n === null || n === undefined || Number.isNaN(Number(n)) ? '—' : Number(n).toLocaleString(locale()));
   /** 1.2M / 3.4K style for big counters; the exact value belongs in a title (see numNode). */
