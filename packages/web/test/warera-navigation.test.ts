@@ -21,6 +21,12 @@ describe('WarEra tabs and bottom bar: values', () => {
     ['--tab-h', '36px'], ['--botbar-h', '68px'], ['--nav-bg', '#0C1818'], ['--nav-on', '#ACC4C9'], ['--count-bg', '#A03A3C'],
     ['--count-ink', '#FFF'], ['--fs-tab', '10px'], ['--fs-count', '10px'],
   ])('%s is %s', (name, value) => { expect(token(name)).toBe(value); });
+  // Owner rule 2026-12-26: 12px for Arabic, 10px only for numerals and Latin. The tab and bottom-bar labels are Arabic; the count badge is a numeral.
+  it('raises the tab labels to 12px in Arabic and leaves the count badge at 10px', () => {
+    const ar = css.match(/:root\[lang="ar"\] \{([^}]*)\}/)?.[1] ?? '';
+    expect(ar).toMatch(/--fs-tab: 12px/);
+    expect(ar).not.toMatch(/--fs-count/);
+  });
   it('draws the active tab and the inactive tab', () => {
     expect(css).toMatch(/\.nav a, \.tabs a \{[^}]*min-block-size: var\(--tab-h\)[^}]*color: var\(--we-ink-2\)/);
     expect(css).toMatch(/\.nav a\[aria-current\], \.tabs a\[aria-current\] \{[^}]*background: var\(--we-surface-2\); color: var\(--we-ink-bright\); border-block-end-color: var\(--brand\)/);

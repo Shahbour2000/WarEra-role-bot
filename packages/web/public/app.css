@@ -68,8 +68,8 @@
   --info: var(--rare-blue-ink); --info-soft: var(--rare-blue-bg); --info-line: var(--rare-blue-line);
   --warn: var(--gold-ink); --warn-soft: var(--gold-bg); --warn-line: var(--gold-line);
   --danger: var(--rare-red-ink); --danger-soft: var(--rare-red-bg); --danger-line: var(--rare-red-line);
-  /* Tabs, bottom bar and count badge, section 9. The guide names 10px for these labels in Arabic too, so there is no Arabic
-     override here: it is the one place below the 12px floor, and --fs-tab is the single value to raise if that changes. */
+  /* Tabs, bottom bar and count badge, section 9. The guide names 10px, but the owner's rule of 2026-12-26 is 12px for Arabic and
+     10px only for numerals and Latin: --fs-tab is raised under :root[lang="ar"], and the count badge, which is a numeral, stays 10. */
   --tab-h: 36px; --botbar-h: 68px; --nav-bg: #0C1818; --nav-on: #ACC4C9; --nav-icon: var(--we-ink-3);
   --count-bg: #A03A3C; --count-ink: #FFF; --fs-tab: 10px; --fs-count: 10px;
   /* Type scale, section 5 of the guide. Where the guide is silent the choice is stated here. */
@@ -100,7 +100,7 @@ html { font-family: var(--font); font-size: 14.5px; background: var(--bg); -webk
 body { margin: 0; color: var(--text); line-height: var(--lh-body); min-block-size: 100dvh; font-feature-settings: "tnum" 1; -webkit-font-smoothing: antialiased; font-size: var(--fs-body); font-weight: var(--weight-primary); }
 /* Arabic: 12px minimum (owner; 12px is the guide's own larger mono size), no tracking or capitals, and body text takes the
    guide's 1.5 line height because 1.3 crowds the letters. */
-:root[lang="ar"] { --fs-chip: 12px; --fs-label: 12px; --fs-mono: 12px; --lh-body: 1.5; --tr-label: normal; --tr-button: normal; --tr-mono: normal; --tt-caps: none; }
+:root[lang="ar"] { --fs-tab: 12px; --fs-chip: 12px; --fs-label: 12px; --fs-mono: 12px; --lh-body: 1.5; --tr-label: normal; --tr-button: normal; --tr-mono: normal; --tt-caps: none; }
 bdi, :root [lang="ar"] { letter-spacing: normal; text-transform: none; }
 /* the browser's own bold is relative and would reach 900 on a 600 body */
 strong, b, th { font-weight: var(--weight-primary); }
