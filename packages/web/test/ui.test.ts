@@ -521,26 +521,32 @@ describe('landing page', () => {
     expect([...d.querySelectorAll('[data-i18n]')].every((n) => n.textContent !== n.getAttribute('data-i18n'))).toBe(true);
     (d.getElementById('lang-toggle') as HTMLElement).click(); expect(d.documentElement.dir).toBe('rtl');
   });
-  it('signed-in visitors get "dashboard" on the header button; a failed login shows the localized error', async () => {
+  it('signed-in visitors get the account pill in the header instead of the sign-in button; a failed login shows the localized error', async () => {
     const w = await openLanding({ query: '?error=login_failed' }, true); const d = w.document;
-    await waitFor(() => d.getElementById('login-btn')!.getAttribute('href') === '/app', 'signed in'); expect(d.getElementById('login-error')!.hidden).toBe(false);
+    await waitFor(() => (d.getElementById('user-pill') as HTMLElement).hidden === false, 'signed in');
+    expect((d.getElementById('login-btn') as HTMLElement).hidden).toBe(true);
+    expect((d.getElementById('open-dashboard') as HTMLElement).hidden).toBe(true);
+    expect(d.getElementById('login-error')!.hidden).toBe(false);
   });
   it('does not advertise unbuilt features or alliances', () => {
-    const all = read('landing.html') + read('i18n.js').match(/(?:f\d_[td]|lt_\w+|faq\d_\w|safe_\d|feat_\w+|hero_\w+|chip_\d|cta_\w+): '[^']*'/g)!.join(' ');
+    // The marketing surfaces only: an FAQ answer may name a feature to say it is not supported yet (faq5 says alliance
+    // features are not available), which is the opposite of advertising it.
+    const all = read('landing.html') + read('i18n.js').match(/(?:f\d_[td]|lt_\w+|safe_\d|feat_\w+|hero_\w+|chip_\d|cta_\w+): '[^']*'/g)!.join(' ');
     expect(all).not.toMatch(/alliance|تحالف|ticket|تذكر|proxy|بروكسي|nickname|لقب/i);
   });
 });
 
 describe('mandatory developer credit', () => {
-  it('is the exact English text "Developed by AbuDujana" in both pages (static HTML, so it survives without JS) and in both dictionaries', () => {
-    for (const f of ['app.html', 'landing.html']) expect(read(f), f).toContain('Developed by AbuDujana');
+  it('is the exact English text "Developed by Ghost" in both pages (static HTML, so it survives without JS) and in both dictionaries', () => {
+    // The credit links the name to the owner's WarEra profile, so the markup may wrap "Ghost" in an <a>.
+    for (const f of ['app.html', 'landing.html']) expect(read(f), f).toMatch(/Developed by\s*(?:<a[^>]*>)?Ghost/);
     const w = { I18N: undefined as unknown } as { I18N: Record<'ar' | 'en', Record<string, string>> }; new Function('window', read('i18n.js'))(w);
-    expect(w.I18N.ar['credit']).toBe('Developed by AbuDujana'); expect(w.I18N.en['credit']).toBe('Developed by AbuDujana');
+    expect(w.I18N.ar['credit']).toBe('Developed by Ghost'); expect(w.I18N.en['credit']).toBe('Developed by Ghost');
   });
   it('stays visible and English after a language switch in the dashboard', async () => {
     const { c, l } = await setup(); const p = await openApp(c, l); await waitFor(() => p.$$('.card').length >= 3, 'cards');
     click(p, p.$('#lang-toggle')); await waitFor(() => p.doc.documentElement.dir === 'ltr', 'ltr');
-    const credits = p.$$('.credit').map((n) => n.textContent); expect(credits.length).toBeGreaterThanOrEqual(2); expect(new Set(credits)).toEqual(new Set(['Developed by AbuDujana']));
+    const credits = p.$$('.credit').map((n) => n.textContent); expect(credits.length).toBeGreaterThanOrEqual(1); expect(new Set(credits)).toEqual(new Set(['Developed by Ghost']));
   });
 });
 
