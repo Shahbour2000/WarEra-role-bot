@@ -410,7 +410,9 @@ td input[type="number"] { min-inline-size: 100px; inline-size: 100%; }
 .timeline .dot { inline-size: 8px; block-size: 8px; border-radius: 50%; background: var(--brand); align-self: center; }
 .timeline time { color: var(--muted); font-size: var(--fs-secondary); font-weight: var(--weight-secondary); line-height: var(--lh-secondary); }
 .srv-card { display: flex; align-items: center; gap: var(--sp-3); }
-.srv-card h3 { margin: 0; min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.srv-card h3 { margin: 0; min-inline-size: 0; overflow-wrap: anywhere; }
+/* A server name is the one thing on this card a person has to read in full, so it wraps instead of being cut with an ellipsis
+   (owner's report, 2026-12-26: the 14px base plus the mono headings left room for five characters of it). */
 .srv-card .avatar { inline-size: 40px; block-size: 40px; border-radius: var(--r-sm); }
 .srv-card .avatar .icon { inline-size: 20px; block-size: 20px; }
 .srv-meta { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
