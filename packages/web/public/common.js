@@ -22,6 +22,7 @@
     { code: 'ro', endonym: 'Română', dir: 'ltr', flag: 'ro' },
     { code: 'id', endonym: 'Bahasa Indonesia', dir: 'ltr', flag: 'id' },
     { code: 'sv', endonym: 'Svenska', dir: 'ltr', flag: 'se' },
+    { code: 'hr', endonym: 'Hrvatski', dir: 'ltr', flag: 'hr' },
   ];
   /** The flag chip: same 4:3 rounded shape and 1em sizing the warera.io menu uses. Styles are inline so this stays out of app.css. */
   const flagImg = (code) => {
