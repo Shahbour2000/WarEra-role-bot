@@ -60,13 +60,13 @@ describe('type and buttons', () => {
     expect(token('--fs-input')).toBe('16px');
     expect(get('input, select, textarea', 'font-size')).toBe('var(--fs-input)');
   });
-  it('sets headings in Cascadia Mono, the main one 36px on a 46.8px line', () => {
-    expect(get('h1, h2, h3, h4', 'font-family')).toBe('var(--mono)');
+  it('sets headings in the game\'s Saira, the main one 36px on a 46.8px line', () => {
+    expect(get('h1, h2, h3, h4', 'font-family')).toBe('var(--font)');
     expect(parseFloat(token('--fs-h1')!) * parseFloat(token('--lh-head')!)).toBeCloseTo(46.8);
   });
   it('gives buttons the game radius, padding and tracking, at 48px', () => {
     expect([get('.btn', 'border-radius'), get('.btn', 'padding'), get('.btn', 'min-block-size')]).toEqual(['var(--we-radius)', '1px var(--sp-4)', 'var(--btn-h)']);
-    expect(token('--tr-button')).toBe('.96px');
+    expect(token('--tr-button')).toBe('.06em');   // the game's .816px on a 13.6px button
     expect(css).toMatch(/:root\[lang="ar"\] \{[^}]*--tr-button: normal;[^}]*--tt-caps: none;/);
   });
 });

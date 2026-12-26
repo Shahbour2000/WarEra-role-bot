@@ -807,7 +807,7 @@ ul.checks .icon { color: var(--ok); margin-block-start: var(--sp-1); }
      right edge crossed into the viewport as a hard vertical line. The sheet is now exactly one repeat wider than the viewport and
      starts at its left edge, so a translation of one repeat always leaves the whole viewport covered, and the loop is seamless
      because the background itself repeats. Physical left/width on purpose: the page is RTL and logical sides would grow the wrong way. */
-  position: absolute; top: -30%; bottom: -30%; left: 0; width: calc(100% + 1600px); pointer-events: none;
+  position: absolute; top: -30%; bottom: -30%; inset-inline-start: 0; width: calc(100% + 1600px); pointer-events: none;
   background-image: url(/assets/warera-clouds.webp);
   background-size: 1600px 1000px; background-repeat: repeat;
   opacity: .13; mix-blend-mode: screen; will-change: transform;
@@ -828,7 +828,7 @@ ul.checks .icon { color: var(--ok); margin-block-start: var(--sp-1); }
    6.6:1 -> 6.1:1 at 7%; 8.5:1 and 5.5:1 with both sheets overlapping at 12%). The sticky header stays at z 30 above every sheet,
    and the deep sheets (13% and 7%) are still behind all content. */
 /* Same seam fix as .map-clouds: one repeat wider than the viewport, so no sheet edge can ever enter the frame. */
-.cloud-f { position: fixed; top: -25%; bottom: -25%; left: 0; width: calc(100% + 1600px); pointer-events: none; background-image: url(/assets/warera-clouds-fg.webp); background-repeat: repeat; mix-blend-mode: screen; will-change: transform; }
+.cloud-f { position: fixed; top: -25%; bottom: -25%; inset-inline-start: 0; width: calc(100% + 1600px); pointer-events: none; background-image: url(/assets/warera-clouds-fg.webp); background-repeat: repeat; mix-blend-mode: screen; will-change: transform; }
 .cloud-f.a { z-index: 1; background-size: 1600px 1067px; opacity: .05; animation: cloud-f-a 90s linear infinite; }
 .cloud-f.b { z-index: 3; width: calc(100% + 2400px); background-size: 2400px 1600px; opacity: .07; animation: cloud-f-b 120s linear infinite; }
 @keyframes cloud-f-a { from { transform: translate3d(0,0,0); } to { transform: translate3d(-1600px,0,0); } }

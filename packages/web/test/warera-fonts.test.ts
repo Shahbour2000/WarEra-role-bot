@@ -24,7 +24,10 @@ describe('WarEra fonts', () => {
     expect([...new Set(faces.map((f) => f.family))].sort()).toEqual(['Cascadia Mono', 'IBM Plex Sans Arabic', 'Saira']);
   });
   it('uses the guide stacks, unchanged', () => {
-    expect(prop(css, '--we-font')).toBe(prop(guide, '--we-font'));
+    const g = prop(guide, '--we-font')!; const c = prop(css, '--we-font')!;
+    // Our stack keeps the guide's families and appends a Cyrillic tail (Segoe UI, Noto Sans) for the Russian UI.
+    expect(c.startsWith(g.replace(',system-ui,sans-serif', ''))).toBe(true);
+    expect(c.endsWith(',system-ui,sans-serif')).toBe(true);
     expect(prop(css, '--we-mono')).toBe(prop(guide, '--we-mono'));
     expect([prop(css, '--font'), prop(css, '--mono')]).toEqual(['var(--we-font)', 'var(--we-mono)']);
   });

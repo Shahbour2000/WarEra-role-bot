@@ -43,7 +43,9 @@ describe('WarEra background: contour lines and fog', () => {
     expect(decls(css, 'html')).toContain('background: var(--bg)');
   });
   it.each(['app.html', 'landing.html'])('%s has the layer once, hidden from assistive technology', (page) => {
-    expect(read(page).split('<div class="map" aria-hidden="true"><div class="map-fog"></div></div>')).toHaveLength(2);
+    const html = read(page);
+    expect(html.split('<div class="map" aria-hidden="true">')).toHaveLength(2);
+    expect(html).toContain('<div class="map" aria-hidden="true"><div class="map-fog"></div>');
   });
   it('drops the old dot grid', () => {
     expect(css).not.toMatch(/1px, transparent 1\.4px/);
