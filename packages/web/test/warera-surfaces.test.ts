@@ -41,12 +41,12 @@ describe('WarEra cards and buttons', () => {
     expect(css).not.toContain('.btn.locked');
     expect(css).not.toContain('.chip-supporter');
   });
-  it('carries the game\'s eight-layer corner marks, one colour per button', () => {
+  it('carries the game\'s eight-layer corner marks, each in its button\'s own colour', () => {
     expect(get('.btn::before', 'background-size')).toBe('5px 2px, 2px 5px, 5px 2px, 2px 5px, 5px 2px, 2px 5px, 5px 2px, 2px 5px');
-    expect(get('.btn::before', 'background-image')).toContain('linear-gradient(var(--mark), var(--mark))');
-    expect(get('.btn', '--mark')).toBe('var(--btn2-mark)');
-    expect([get('.btn.primary', '--mark'), get('.btn.confirm', '--mark'), get('.btn.danger', '--mark')]).toEqual(['#C6494C', '#155B3E', '#8A3133']);
-    expect(css).toContain('--btn2-mark: #385258');
+    // The marks take the button's own colour (currentColor), so no button can carry another family's marks (owner, 2026-12-26).
+    expect(get('.btn::before', 'background-image')).toContain('linear-gradient(currentColor, currentColor)');
+    expect(css).not.toContain('--mark:');
+    expect(css).not.toContain('--btn2-mark');
   });
   // The five landing sections in order green, blue, red, purple, green, and the final call to action red (owner, 2026-12-26).
   it('gives each landing section its colour, a 2px frame and the corner wash', () => {
