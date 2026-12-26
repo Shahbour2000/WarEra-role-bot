@@ -819,7 +819,7 @@ td.notes { min-inline-size: 116px; }
 .btn.user-pill .u-avatar.img { object-fit: cover; background: var(--panel-2); }
 .btn.user-pill .who { max-inline-size: 12ch; }
 .footer .footer-links { display: inline-flex; align-items: center; gap: var(--sp-4); flex-wrap: wrap; }
-.footer .footer-links a { color: var(--muted); text-decoration: none; }
+.footer .footer-links a { color: var(--brand-text); text-decoration: none; }
 .footer .footer-links a:hover, .footer .footer-links a:focus-visible { color: var(--text); text-decoration: underline; }
 .footer .credit a { color: var(--brand-text); text-decoration: none; }
 .footer .credit a:hover, .footer .credit a:focus-visible { text-decoration: underline; }

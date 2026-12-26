@@ -8,7 +8,7 @@
 .legal { max-inline-size: 62rem; font-size: 15px; line-height: 1.7; }
 .legal-hero { padding-block: var(--sp-6) var(--sp-5); }
 .legal-hero h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin-block: var(--sp-2) var(--sp-2); }
-.legal-meta { color: var(--muted); font-size: .88rem; display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; align-items: baseline; margin-block: 0; }
+.legal-meta { color: var(--muted); font-size: .95rem; display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; align-items: baseline; margin-block: 0; }
 .legal-meta > span { display: inline-flex; gap: .4rem; align-items: baseline; }
 .legal-meta .sep { color: var(--faint); }
 
@@ -43,7 +43,7 @@
 
 /* footer: the site's .footer plus the legal links */
 .legal-links { display: inline-flex; flex-wrap: wrap; gap: var(--sp-3); align-items: baseline; }
-.legal-links a { color: var(--muted); text-decoration: none; }
+.legal-links a { color: var(--brand-text); text-decoration: none; }
 .legal-links a:hover, .legal-links a:focus-visible { color: var(--text); text-decoration: underline; }
 
 /* Two language blocks in the same document: Arabic is the default (the site's default language), English shows when the visitor's
