@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ar" dir="rtl" style="background:#0D1416;color-scheme:dark">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0D1416">
+  <title>WarEra Role Bot</title>
+  <link rel="icon" href="/static/brand/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/static/brand/favicon-32.png">
+  <link rel="apple-touch-icon" href="/static/brand/apple-touch-icon.png">
+  <link rel="preload" href="/static/fonts/plex-arabic-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/static/fonts/saira-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/app.css">
+  <style>
+  /* First-visit boot screen (owner, 2026-12-26): the game shows a loading screen before its map, and the owner asked for the same
+     first impression. Kept inline and request-free so it can paint before app.css, and removed by script on DOM ready with a hard
+     800 ms cap (3 s on the dashboard, where it waits for the real session call). Returning visitors never see it: the head script
+     sets .boot-skip before the body paints. */
+  #boot { position: fixed; inset: 0; z-index: 200; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: #0D1416; }
+  #boot img { inline-size: 64px; block-size: 64px; opacity: .95; }
+  #boot span { font: 600 13px/1 Saira, "IBM Plex Sans Arabic", system-ui, sans-serif; letter-spacing: .18em; text-transform: uppercase; color: #B5CBCF; }
+  #boot i { position: relative; display: block; inline-size: 176px; block-size: 2px; background: #1B2729; overflow: hidden; }
+  #boot i::after { content: ""; position: absolute; inset-block: 0; inline-size: 44%; background: linear-gradient(90deg, transparent, #943437 45%, #F6A7A4 55%, transparent); transform: translateX(-100%); animation: boot-sweep 1.05s ease-in-out infinite; }
+  @keyframes boot-sweep { 0% { transform: translateX(-100%); } 100% { transform: translateX(230%); } }
+  html.boot-skip #boot { display: none; }
+  #boot.out { opacity: 0; transition: opacity .18s linear; }
+  #boot .b-txt b { font: 400 var(--fs-mono)/1.4 Saira, "IBM Plex Sans Arabic", system-ui, sans-serif; letter-spacing: 0; text-transform: none; color: #8FA6AA; }
+  html[lang="ar"] #boot .b-txt b[lang="en"], html:not([lang="ar"]) #boot .b-txt b[lang="ar"] { display: none; }
+  #boot .b-skel { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; inline-size: 176px; }
+  #boot .b-skel s { display: block; block-size: 26px; border-radius: 6px; background: #141E20; text-decoration: none; }
+  #boot .b-ver { font: 400 var(--fs-mono)/1 Saira, "IBM Plex Sans Arabic", system-ui, sans-serif; letter-spacing: .08em; color: #566B6F; font-variant-numeric: tabular-nums; }
+  @media (prefers-reduced-motion: reduce) { #boot i::after { animation: none; transform: none; inline-size: 100%; opacity: .45; } }
+  </style>
+  <script>try { if (sessionStorage.getItem('bootSeen')) document.documentElement.className += ' boot-skip';
+    /* Paint in the chosen language before the first frame: the boot screen and the reading direction must not flip after it appears. */
+    var __l = (localStorage.getItem('warera_lang') || localStorage.getItem('aon_lang')); if (__l && __l !== 'ar') { document.documentElement.lang = __l; document.documentElement.dir = /^(ar|ur|fa|he)$/.test(__l) ? 'rtl' : 'ltr'; } } catch (e) {}</script>
+</head>
+<body>
+  <div id="boot" aria-hidden="true"><img src="/static/brand/mark-64.png" width="64" height="64" alt=""><span>WarEra Role Bot</span><i></i><div class="b-txt"><b lang="ar">جارٍ التحميل…</b><b lang="en">Loading…</b></div><div class="b-skel"><s></s><s></s><s></s></div><div class="b-ver">v0.1.0</div></div>
+  <script>(function () { var b = document.getElementById('boot'); if (!b) return;
+    try { sessionStorage.setItem('bootSeen', '1'); } catch (e) {}   // once per tab session
+    var done = false;
+    window.__bootDone = function () { if (done || !b) return; done = true; if (!b) return; b.classList.add('out'); setTimeout(function () { if (b) b.remove(); }, 220); };
+    setTimeout(window.__bootDone, 1500);   // fallback only: the app hides it as soon as it is ready
+  })();</script>
+  <div class="map" aria-hidden="true"><div class="map-fog"></div><div class="map-clouds"></div><div class="map-clouds b"></div></div>
+  <a class="skip" href="#root" data-i18n="skip_to_content"></a>
+  <div class="app">
+    <nav class="rail" id="rail" data-i18n-aria="rail_aria">
+      <a class="rail-brand" href="/app" data-i18n-aria="app_name"><img src="/static/brand/mark-64.png" srcset="/static/brand/mark-128.png 2x" width="40" height="40" alt=""></a>
+      <div class="rail-list" id="rail-list"></div>
+    </nav>
+    <aside class="sidebar" id="sidebar" data-i18n-aria="nav_aria">
+      <div class="switcher" id="switcher" hidden></div>
+      <nav class="nav" id="nav" data-i18n-aria="nav_aria"></nav>
+      <div class="sidebar-foot">
+        <div class="user-pill" id="user-pill"><span class="u-avatar" id="u-avatar" aria-hidden="true"></span><span class="who" id="who" title=""></span><button class="btn icon-only ghost" id="logout" type="button" data-icon="logout" hidden data-i18n-aria="logout" data-i18n-title="logout"></button></div>
+      </div>
+    </aside>
+    <div class="scrim" id="scrim"></div>
+    <div class="main-col">
+      <header class="topbar" id="topbar">
+        <button class="btn icon-only menu-toggle" id="menu-toggle" type="button" aria-controls="sidebar" aria-expanded="false" data-icon="menu" data-i18n-aria="menu_open"></button>
+        <a class="top-brand" href="/app" data-i18n-aria="app_name"><img src="/static/brand/mark-64.png" width="30" height="30" alt=""></a>
+        <nav class="crumbs" id="crumbs" data-i18n-aria="nav_aria"></nav>
+        <span class="grow"></span>
+        <button type="button" class="btn contact-btn js-contact" aria-haspopup="dialog" aria-controls="contact-pop" target="_blank" rel="noopener" data-i18n-aria="contact_dev" data-i18n-title="contact_dev"><span class="ico" data-icon="discord" data-icon-fill aria-hidden="true"></span><span class="lbl" data-i18n="contact_dev"></span><span class="lbl-short" data-i18n="contact_short"></span></button>
+        <button class="btn" id="lang-toggle" type="button"><span class="ico" data-icon="globe" aria-hidden="true"></span><span class="lbl" id="lang-lbl"></span></button>
+      </header>
+      <main class="content" id="root" aria-live="polite"></main>
+      <nav class="botbar" id="botbar" data-i18n-aria="nav_aria" hidden></nav>
+      <footer class="footer"><span class="credit"><span data-i18n="footer_credit">Developed by</span> <a href="https://app.warera.io/user/6b0d92bebf061076fddeb014" target="_blank" rel="noopener">Ghost</a></span><nav class="footer-links" aria-label="Legal" data-i18n-aria="legal_nav"><a href="/privacy" data-i18n="legal_privacy"></a><a href="/terms" data-i18n="legal_terms"></a></nav></footer>
+    </div>
+  </div>
+  <noscript><p class="content">JavaScript is required.</p></noscript>
+  <script src="/static/i18n.js"></script><script src="/static/i18n-de.js"></script><script src="/static/i18n-es.js"></script><script src="/static/i18n-pt-BR.js"></script><script src="/static/i18n-fr.js"></script><script src="/static/i18n-tr.js"></script>
+<script src="/static/i18n-it.js"></script>
+<script src="/static/i18n-pl.js"></script>
+<script src="/static/i18n-nl.js"></script>
+<script src="/static/i18n-ro.js"></script>
+<script src="/static/i18n-id.js"></script><script src="/static/common.js"></script><script src="/static/picker.js"></script><script src="/static/app.js"></script>
+  <script src="/static/vendor/gsap.min.js" defer></script><script src="/static/motion.js" defer></script>
+  <div class="popover" id="contact-pop" role="dialog" aria-labelledby="contact-pop-h" hidden>
+    <p class="pop-title" id="contact-pop-h" data-i18n="contact_dev"></p>
+    <p class="pop-handle" dir="ltr" data-i18n="contact_handle"></p>
+    <div class="pop-row"><button class="btn primary" id="contact-copy" type="button" data-i18n="contact_copy"></button><a class="btn" id="contact-open" href="https://discord.com/users/1559424134855917651" target="_blank" rel="noopener" data-i18n="contact_open"></a></div>
+    <p class="pop-hint" data-i18n="contact_hint"></p>
+  </div>
+</body>
+</html>
