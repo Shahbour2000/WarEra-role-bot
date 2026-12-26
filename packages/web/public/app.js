@@ -95,9 +95,9 @@
     if (!Array.isArray(res.data.guilds)) return [failPanel(t('error_generic'), route)];
     const gs = res.data.guilds; state.guilds = gs; renderRail(null);
     return [el('div', { class: 'page-head' }, el('h2', { text: t('pick_server') }), el('p', { text: t('pd_pick') })),
-      gs.length ? el('div', { class: 'grid' }, gs.map((g) => el('div', { class: 'card' },
+      gs.length ? el('div', { class: 'grid' }, gs.map((g) => el('div', { class: 'card srv-tile' },
         el('div', { class: 'srv-card' }, guildAvatar(g, 'lg'), el('div', { class: 'srv-txt' }, el('h3', {}, el('bdi', { text: g.name })),
-          el('div', { class: 'srv-meta' }, g.installed ? badge(t('manage'), 'ok') : badge(t('not_installed'), 'warn'), g.access === 'trusted' ? badge(t('ad_level_trusted')) : null))),
+          el('div', { class: 'srv-meta' }, g.installed ? badge(t('manage')) : badge(t('not_installed'), 'warn'), g.access === 'trusted' ? badge(t('ad_level_trusted')) : null))),
         el('div', { class: 'row' }, g.installed ? el('a', { class: 'btn primary', href: `#/g/${g.id}/overview`, text: t('manage') }) : el('a', { class: 'btn', href: g.inviteUrl, text: t('install') }))))) : el('div', { class: 'empty', text: t('no_servers') })];
   }
 
