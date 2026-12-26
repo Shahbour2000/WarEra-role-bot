@@ -6,15 +6,25 @@
   /* The languages the site ships. `endonym` is the name written in that language, so the switcher never needs a translation of itself;
      `dir` drives <html dir>. A locale is only offered once its file (i18n-<code>.js) has loaded, so a missing file can never leave a
      language in the list that would silently fall back to English. */
+  // flag: the country flag warera.io itself shows for that language (media.warera.io/images/flags/<cc>.svg, self-hosted here
+  // under /static/flags/). Owner asked for the same flags and the same dropdown shape (2026-12-26).
   const LANGS = [
-    { code: 'ar', endonym: 'العربية', dir: 'rtl' },
-    { code: 'en', endonym: 'English', dir: 'ltr' },
-    { code: 'de', endonym: 'Deutsch', dir: 'ltr' },
-    { code: 'es', endonym: 'Español', dir: 'ltr' },
-    { code: 'pt-BR', endonym: 'Português (Brasil)', dir: 'ltr' },
-    { code: 'fr', endonym: 'Français', dir: 'ltr' },
-    { code: 'tr', endonym: 'Türkçe', dir: 'ltr' },
+    { code: 'ar', endonym: 'العربية', dir: 'rtl', flag: 'sa' },
+    { code: 'en', endonym: 'English', dir: 'ltr', flag: 'uk' },
+    { code: 'de', endonym: 'Deutsch', dir: 'ltr', flag: 'de' },
+    { code: 'es', endonym: 'Español', dir: 'ltr', flag: 'es' },
+    { code: 'pt-BR', endonym: 'Português (Brasil)', dir: 'ltr', flag: 'pt' },
+    { code: 'fr', endonym: 'Français', dir: 'ltr', flag: 'fr' },
+    { code: 'tr', endonym: 'Türkçe', dir: 'ltr', flag: 'tr' },
   ];
+  /** The flag chip: same 4:3 rounded shape and 1em sizing the warera.io menu uses. Styles are inline so this stays out of app.css. */
+  const flagImg = (code) => {
+    const i = document.createElement('img');
+    i.src = `/static/flags/${code}.svg`; i.alt = ''; i.width = 32; i.height = 24; i.decoding = 'async'; i.loading = 'lazy';
+    i.setAttribute('aria-hidden', 'true');
+    i.style.cssText = 'width:1.5em;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:3px;flex:0 0 auto;display:inline-block;vertical-align:-0.25em';
+    return i;
+  };
   const available = () => LANGS.filter((l) => l.code === 'ar' || l.code === 'en' || !!dict[l.code]);
   const langOf = (code) => LANGS.find((l) => l.code === code) || LANGS[0];
   const stored = store.get('aon_lang');
@@ -122,26 +132,33 @@
    */
   function initLangMenu() {
     const btn = document.getElementById('lang-toggle'); if (!btn || document.getElementById('lang-pop')) return;
-    const pop = el('div', { class: 'popover', id: 'lang-pop', role: 'dialog', 'aria-labelledby': 'lang-pop-h', hidden: true },
+    const pop = el('div', { class: 'popover', id: 'lang-pop', role: 'dialog', 'aria-labelledby': 'lang-pop-h', hidden: true, style: 'color:var(--text-bright,#eaf2f0);position:absolute;left:auto;right:auto;top:calc(100% + 8px);z-index:95;inline-size:min(78vw,16rem);max-block-size:70dvh;overflow:auto;text-align:start' },
       el('p', { class: 'pop-title', id: 'lang-pop-h', text: t('switcher_aria') }),
-      el('div', { class: 'pop-row', role: 'listbox', 'aria-labelledby': 'lang-pop-h' }, available().map((l) => {
-        const b = el('button', { class: 'btn', type: 'button', role: 'option', 'data-lang': l.code, lang: l.code, text: l.endonym });
+      el('div', { class: 'pop-row', role: 'listbox', 'aria-labelledby': 'lang-pop-h', style: 'display:grid;gap:2px;flex-wrap:nowrap' }, available().map((l) => {
+        const b = el('button', { class: 'btn', type: 'button', role: 'option', 'data-lang': l.code, lang: l.code, style: 'display:flex;align-items:center;gap:.55em;justify-content:flex-start;text-align:start;width:100%;flex:1 1 auto;color:inherit' }, flagImg(l.flag), el('span', { class: 'lbl', text: l.endonym }));
         b.addEventListener('click', () => { close(); if (l.code === lang) return; document.dispatchEvent(new CustomEvent('aon:lang-before')); setLang(l.code); paintIcons(); document.dispatchEvent(new CustomEvent('aon:lang')); });
         return b;
       })));
+    // Anchored dropdown: the menu hangs under the button, aligned with it, and is clamped so it never leaves the viewport.
     const place = () => {
-      const b = btn.getBoundingClientRect(); const w = pop.offsetWidth, h = pop.offsetHeight, vw = window.innerWidth, vh = window.innerHeight;
-      const left = Math.min(Math.max(8, b.left), Math.max(8, vw - w - 8)); let top = b.bottom + 8; if (top + h > vh - 8) top = Math.max(8, b.top - h - 8);
-      pop.style.setProperty('left', `${Math.round(left)}px`); pop.style.setProperty('top', `${Math.round(top)}px`);
+      const host = pop.parentElement; if (!host) return;
+      if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
+      const hb = host.getBoundingClientRect(); const bb = btn.getBoundingClientRect();
+      const vw = document.documentElement.clientWidth; const w = pop.offsetWidth;
+      let left = bb.left - hb.left;
+      left = Math.max(8 - hb.left, Math.min(left, vw - w - 8 - hb.left));
+      pop.style.left = `${Math.round(left)}px`; pop.style.right = 'auto';
     };
     const open = () => { pop.hidden = false; place(); btn.setAttribute('aria-expanded', 'true'); pop.querySelector(`[data-lang="${lang}"]`)?.focus?.(); };
     const close = () => { if (pop.hidden) return; pop.hidden = true; btn.setAttribute('aria-expanded', 'false'); };
+    const ico = btn.querySelector('.ico');
+    if (ico) { ico.removeAttribute('data-icon'); ico.removeAttribute('data-icon-fill'); ico.replaceChildren(flagImg(available().find((l) => l.code === lang)?.flag || 'uk')); }
     btn.setAttribute('aria-haspopup', 'dialog'); btn.setAttribute('aria-controls', 'lang-pop'); btn.setAttribute('aria-expanded', 'false');
     btn.addEventListener('click', (e) => { e.preventDefault(); if (pop.hidden) open(); else close(); });
     document.addEventListener('click', (e) => { if (!pop.hidden && !pop.contains(e.target) && !btn.contains(e.target)) close(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !pop.hidden) { close(); btn.focus?.(); } });
     window.addEventListener('resize', close);
-    document.body.append(pop);
+    (btn.parentElement || document.body).append(pop); place();
   }
 
   const applyLang = () => {
@@ -154,6 +171,8 @@
     // own span so the phone shows the globe alone (owner, 2026-12-26). The list itself is built once by initLangMenu().
     const lt = document.getElementById('lang-toggle');
     if (lt) { lt.setAttribute('aria-label', t('lang_toggle')); lt.setAttribute('title', t('lang_toggle')); const ll = document.getElementById('lang-lbl'); if (ll) { ll.textContent = cur.endonym; ll.lang = lang; } else { lt.textContent = cur.endonym; lt.lang = lang; } }
+    const fi = lt && lt.querySelector('.ico img');
+    if (fi) { const fc = cur.flag || 'uk'; if (!fi.src.endsWith(`/flags/${fc}.svg`)) fi.src = `/static/flags/${fc}.svg`; }
     const pop = document.getElementById('lang-pop');
     if (pop) { pop.querySelector('.pop-title')?.replaceChildren(t('switcher_aria')); pop.querySelectorAll('[data-lang]').forEach((b) => { const on = b.getAttribute('data-lang') === lang; b.setAttribute('aria-selected', String(on)); b.classList.toggle('primary', on); }); }
     document.title = t('app_name');
