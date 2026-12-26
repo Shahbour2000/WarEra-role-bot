@@ -44,7 +44,9 @@ describe('M4 design system (static)', () => {
   });
   it('mirrors the only physical value it needs (the select chevron) for RTL', () => {
     expect(M4).toMatch(/select \{[^}]*background-position:\s*right \.95rem center, right \.62rem center/); expect(M4).toMatch(/:root\[dir="rtl"\] select\s*\{[^}]*background-position:\s*left \.62rem center, left \.95rem center/);
-    expect(M4).toMatch(/\.nav a\[aria-current\], \.tabs a\[aria-current\]\s*\{[^}]*var\(--we-surface-2\)[^}]*border-block-end-color: var\(--brand\)/);   // the current page is the section 9 tab (no physical-side marker)
+    // the current page is a quiet fill with one thin accent line on its leading edge (owner, 2026-12-26), not a solid block
+    expect(M4).toMatch(/\.nav a\[aria-current\], \.tabs a\[aria-current\]\s*\{[^}]*background:\s*rgb\(255 255 255 \/ \.045\)[^}]*box-shadow:\s*inset 3px 0 0 var\(--brand\)/);
+    expect(M4).toMatch(/:root\[dir="rtl"\] \.nav a\[aria-current\][^{]*\{[^}]*inset -3px 0 0 var\(--brand\)/);
     expect(M4).toMatch(/:root\[dir="rtl"\] \.rail-item::before\s*\{\s*border-radius:\s*4px 0 0 4px/);                // the rail marker mirrors in RTL
   });
   it('loads no remote asset and uses no inline-style requirement (CSP style-src self)', () => {
@@ -56,7 +58,8 @@ describe('M4 design system (static)', () => {
     const used = new Set<string>();
     for (const m of js.matchAll(/class:\s*'([^']+)'|class:\s*`([^`]+)`|class="([^"]+)"/g)) for (const c of (m[1] ?? m[2] ?? m[3] ?? '').replace(/\$\{[^}]*\}/g, ' ').split(/\s+/)) if (c) used.add(c);
     const defined = new Set([...css.matchAll(/\.([a-zA-Z][\w-]*)/g)].map((m) => m[1]!));
-    expect([...used].filter((c) => !defined.has(c)).sort()).toEqual([]);
+    // js-* classes are hooks for the scripts (they carry no styling by design), so they are not expected to have a rule
+    expect([...used].filter((c) => !defined.has(c) && !c.startsWith('js-')).sort()).toEqual([]);
   });
   it('respects reduced motion and keeps a visible focus style', () => {
     expect(css).toMatch(/prefers-reduced-motion/); expect(css).toMatch(/:focus-visible/);

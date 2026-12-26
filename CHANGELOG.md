@@ -32,6 +32,27 @@ action's pale tint, the corner marks one shade lighter than the fill at 90% alph
 - "Copy handle" in the same popover stays the primary red, and the Discord button inside the embed preview keeps Discord's
   blurple: that one is a picture of Discord's own message UI, not a button of this site.
 - The site has no X, TikTok, Buy Me a Coffee, iOS or Android button, so nothing there was repainted.
+## Site: the boot screen and the active nav item made CSP-safe, and the tests that pinned them brought up to date
+
+No migration. Static site only (`packages/web/public/`) plus tests.
+
+**Fixed**
+- The first-visit boot screen no longer depends on an inline `<style>` block or two inline `<script>`s. Production sends
+  `style-src 'self'` and `script-src 'self'`, so the browser dropped both: the screen would have painted as loose text and could
+  never hide itself. Its rules now live in `app.css` (render-blocking in the head, so it is still styled before the body paints) and
+  its behaviour in the new `/static/boot.js`, loaded from the head with `data-fallback` and `data-hide` on the tag. The `<html>`
+  inline background is gone too: `app.css` already sets the background and colour scheme.
+- `boot.js` keeps both behaviours: the landing hides on DOMContentLoaded with an 800 ms cap, the dashboard waits for
+  `window.__bootDone` from its own session call with a 1500 ms cap, and neither has a minimum display time.
+
+**Tests**
+- `boot.test.ts` now reads the files the browser is actually served: the script tag and its cap, `boot.js` for the session logic and
+  the two end modes, and `app.css` for the rules and the reduced-motion block. The old version asserted inline content, which the CSP
+  forbids.
+- `m4-ui.test.ts` and `redesign-ui.test.ts` assert the active nav item as it is now: a faint fill and one inset accent line, in
+  both directions, instead of the old `--we-surface-2` pill.
+- `ui.test.ts` lists `/static/boot.js` among the page's own scripts.
+- `m4-ui.test.ts` ignores `js-*` classes in the "every class has a rule" check: they are hooks for the scripts and carry no styling.
 
 ## Site: the game's own typeface, sizes and weights
 
