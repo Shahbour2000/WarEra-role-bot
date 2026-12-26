@@ -301,7 +301,7 @@ th { font-size: var(--fs-label); font-weight: var(--weight-primary); color: var(
 td { font-size: var(--fs-secondary); font-weight: var(--weight-secondary); line-height: var(--lh-secondary); }
 td.idx { white-space: nowrap; inline-size: 1%; color: var(--muted); font-variant-numeric: tabular-nums; }
 td .row { margin: 0; gap: var(--sp-2); } td .btn { padding-inline: var(--sp-3); }
-td.rank-actions { white-space: nowrap; text-align: end; }
+td.rank-actions, td:has(> .btn.icon-only) { white-space: nowrap; text-align: end; }   /* the row's move and delete buttons stay on one line whatever wraps them */
 td.rank-actions .btn { margin-inline-start: var(--sp-1); }
 td.rank-actions .btn:first-child { margin-inline-start: 0; }
 th { position: sticky; inset-block-start: 0; z-index: 1; }
