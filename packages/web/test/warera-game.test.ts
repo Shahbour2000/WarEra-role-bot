@@ -69,3 +69,20 @@ describe('type and buttons', () => {
     expect(css).toMatch(/:root\[lang="ar"\] \{[^}]*--tr-button: normal;[^}]*--tt-caps: none;/);
   });
 });
+
+describe('pattern and contact link', () => {
+  // The pattern was twice pushed back above the text by later edits; this pins the stacking so it cannot happen quietly again.
+  it('paints the panel pattern under the words', () => {
+    expect(get('.wa-pattern, .card, .dialog', 'isolation')).toBe('isolate');
+    expect(css).toMatch(/\.wa-pattern::after, \.card::after, \.dialog::after \{[^}]*z-index: -1/);
+  });
+  // A guest who taps the button must land on the profile, not on their own friends list.
+  it('the developer contact link opens the profile', () => {
+    const read = (f: string) => readFileSync(join(__dirname, '..', 'public', f), 'utf8');
+    for (const page of ['landing.html', 'app.html']) {
+      const html = read(page);
+      expect(html).not.toContain('discord.com/channels/@me');
+      expect(html).toContain('https://discord.com/users/1559424134855917651');
+    }
+  });
+});

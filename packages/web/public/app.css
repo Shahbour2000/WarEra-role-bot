@@ -410,6 +410,12 @@ td input[type="number"] { min-inline-size: 100px; inline-size: 100%; }
 .timeline .dot { inline-size: 8px; block-size: 8px; border-radius: 50%; background: var(--brand); align-self: center; }
 .timeline time { color: var(--muted); font-size: var(--fs-secondary); font-weight: var(--weight-secondary); line-height: var(--lh-secondary); }
 .srv-card { display: flex; align-items: center; gap: var(--sp-3); }
+/* Name and status stack in their own column beside the server icon, so neither can overlap the other or the icon. */
+.srv-txt { min-inline-size: 0; display: grid; gap: var(--sp-1); align-content: center; }
+.srv-txt h3 { margin: 0; }
+#u-avatar { position: relative; overflow: hidden; display: grid; place-items: center; }
+#u-avatar img { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; border-radius: inherit; }
+#u-avatar .u-ini { line-height: 1; }
 .srv-card h3 { margin: 0; min-inline-size: 0; overflow-wrap: anywhere; }
 /* A server name is the one thing on this card a person has to read in full, so it wraps instead of being cut with an ellipsis
    (owner's report, 2026-12-26: the 14px base plus the mono headings left room for five characters of it). */
@@ -549,8 +555,8 @@ ul.checks .icon { color: var(--ok); margin-block-start: var(--sp-1); }
 
 /* The panel pattern layer of section 7. The artwork is the game's own tile, supplied by the owner on 2026-12-26: 368x368 with a 720
    viewBox, dashed contours at stroke #131C1E, tiled at 600px. The colour is inside the file and is meant to stay near-invisible. */
-.wa-pattern, .card, .dialog { position: relative; }
-.wa-pattern::after, .card::after, .dialog::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; background-image: var(--wa-pattern, none); background-size: 600px auto; background-repeat: repeat; background-position: 50%; -webkit-mask-image: radial-gradient(#000 0%, transparent 90%); mask-image: radial-gradient(#000 0%, transparent 90%); }
+.wa-pattern, .card, .dialog { position: relative; isolation: isolate; }
+.wa-pattern::after, .card::after, .dialog::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; background-image: var(--wa-pattern, none); background-size: 600px auto; background-repeat: repeat; background-position: 50%; z-index: -1; -webkit-mask-image: radial-gradient(#000 0%, transparent 90%); mask-image: radial-gradient(#000 0%, transparent 90%); }
 
 /* ------------------------------------------------------------------ bottom bar (section 9) */
 .botbar { display: none; }
