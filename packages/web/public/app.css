@@ -546,6 +546,21 @@ ul.checks .icon { color: var(--ok); margin-block-start: var(--sp-1); }
 .wa-pattern, .card, .dialog { position: relative; isolation: isolate; }
 .wa-pattern::after, .card::after, .dialog::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit; background-image: var(--wa-pattern, none); background-size: 600px auto; background-repeat: repeat; background-position: 50%; -webkit-mask-image: radial-gradient(#000 0%, transparent 90%); mask-image: radial-gradient(#000 0%, transparent 90%); }
 
+/* First-visit boot screen (owner, 2026-12-26). It lives in this stylesheet rather than in a <style> block so the page gains no
+   inline bytes: app.css is render-blocking, so these rules are always in place before the boot div is revealed. */
+#boot { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; background: #0D1416; color: #B5CBCF; }
+#boot[hidden] { display: none; }
+#boot .b-in { display: grid; gap: 12px; justify-items: center; inline-size: min(84vw, 340px); text-align: center; }
+#boot .b-bar { inline-size: 100%; block-size: 3px; background: #1D2A2D; border-radius: 2px; overflow: hidden; }
+#boot .b-bar i { display: block; block-size: 100%; inline-size: 38%; background: #C0392B; animation: b-boot 1s ease-in-out infinite; }
+#boot .b-txt { margin: 0; font-size: 14px; }
+#boot .b-skel { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; inline-size: 100%; }
+#boot .b-skel span { block-size: 42px; border-radius: 8px; background: #172225; }
+#boot .b-ver { margin: 0; font-size: 11px; color: #5C7276; font-variant-numeric: tabular-nums; }
+html[lang="ar"] #boot .b-txt [lang="en"], html[lang="en"] #boot .b-txt [lang="ar"] { display: none; }
+@keyframes b-boot { 0% { transform: translateX(-110%); } 100% { transform: translateX(280%); } }
+@media (prefers-reduced-motion: reduce) { #boot .b-bar i { animation: none; inline-size: 100%; } }
+
 /* ------------------------------------------------------------------ bottom bar (section 9) */
 .botbar { display: none; }
 .botbar a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--sp-1); min-inline-size: 0; text-align: center; text-decoration: none; color: var(--we-ink-2); font-size: var(--fs-tab); line-height: var(--lh-head); }

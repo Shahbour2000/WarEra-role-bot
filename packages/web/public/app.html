@@ -12,6 +12,22 @@
   <link rel="stylesheet" href="/static/app.css">
 </head>
 <body>
+  <!-- First visit per tab; reuses the header mark, no extra request (docs: packages/web/test/boot.test.ts). -->
+  <div id="boot" hidden aria-hidden="true">
+    <div class="b-in">
+      <img src="/static/brand/mark-64.png" srcset="/static/brand/mark-128.png 2x" width="56" height="56" alt="">
+      <div class="b-bar"><i></i></div>
+      <p class="b-txt"><span lang="ar">جارٍ التحميل…</span><span lang="en">Loading…</span></p>
+      <div class="b-skel"><span></span><span></span><span></span></div>
+      <p class="b-ver">v0.1.0</p>
+    </div>
+  </div>
+  <script>(function(){var b=document.getElementById('boot');if(!b)return;
+  try{if(sessionStorage.getItem('warera-boot'))return;sessionStorage.setItem('warera-boot','1');}catch(e){}
+  b.hidden=false;function off(){if(b.parentNode)b.parentNode.removeChild(b);}
+  if(document.readyState!=='loading')off();else document.addEventListener('DOMContentLoaded',off,{once:true});
+  window.addEventListener('load',off,{once:true});setTimeout(off,1500);})();</script>
+
   <div class="map" aria-hidden="true"><div class="map-fog"></div></div>
   <a class="skip" href="#root" data-i18n="skip_to_content"></a>
   <div class="app">
