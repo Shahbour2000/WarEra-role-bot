@@ -530,10 +530,11 @@ pre, .probe-pre { margin: var(--sp-2) 0; padding: var(--sp-3) var(--sp-4); max-i
 .section > h2 { scroll-margin-block-start: calc(var(--topbar-h) + var(--sp-2)); }
 .hero { position: relative; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: var(--sp-7); align-items: center; padding-block: var(--sp-7); min-block-size: 670px; isolation: isolate; }
 .hero::before { content: ""; position: absolute; inset-block: -2rem; inset-inline: 0; z-index: -1; background: radial-gradient(ellipse 26% 52% at 74% 50%, color-mix(in srgb, var(--we-panel-from) var(--glow-hero), transparent), transparent 100%); }
-.hero-copy { min-inline-size: 0; }
+/* One measure for the hero: the title was pinned to 18ch (about 380px) while the paragraph ran to 56ch (about 524px), so the title broke into four or five ragged lines (owner's review, item 9). */
+.hero-copy { min-inline-size: 0; max-inline-size: 34rem; }
 .hero-logo { inline-size: min(100%, 340px); block-size: auto; aspect-ratio: 1; border-radius: 50%; justify-self: center; box-shadow: 0 0 0 1px var(--line-2), 0 0 0 14px color-mix(in srgb, var(--we-red) 7%, transparent), 0 0 0 15px var(--line); }
-.hero h1 { font-size: var(--fs-h1); font-weight: var(--weight-primary); line-height: var(--lh-head); max-inline-size: 18ch; margin-block: var(--sp-3) var(--sp-4); }
-.hero p { color: var(--muted); font-size: var(--fs-body); max-inline-size: 56ch; font-weight: var(--weight-secondary); line-height: var(--lh-section); }
+.hero h1 { font-size: var(--fs-h1); font-weight: var(--weight-primary); line-height: var(--lh-head); max-inline-size: 100%; margin-block: var(--sp-3) var(--sp-4); }
+.hero p { color: var(--muted); font-size: var(--fs-body); max-inline-size: 100%; font-weight: var(--weight-secondary); line-height: var(--lh-section); }
 .cta { display: flex; gap: var(--sp-3); flex-wrap: wrap; margin-block-start: var(--sp-5); }
 .chips.hero-chips, .hero .chips { display: flex; margin-block-start: var(--sp-5); }
 .section { min-block-size: 500px; padding-block: var(--sp-7); border-block-start: 1px solid var(--line); }
