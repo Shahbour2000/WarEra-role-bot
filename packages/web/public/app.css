@@ -87,6 +87,7 @@
   --shadow-1: var(--we-ring);
   --shadow-2: var(--we-shadow);
   --ring: 0 0 0 3px color-mix(in srgb, var(--we-link) 32%, transparent);
+  --wa-pattern: url(/assets/warera-pattern.svg);   /* the game's own panel tile, owner-supplied 2026-12-26 */
   --sb-size: 10px; --sb-thumb: var(--we-panel-from); --sb-thumb-hover: var(--we-ink-3); --sb-track: transparent;
   /* Motion, guide section 11: colour, hover movement, and appearing (the guide's .2-.4s range), which drawers and switches share. */
   --t-color: .15s ease; --t-hover: .32s var(--we-spring); --t-fade: .24s var(--we-ease);
@@ -507,7 +508,7 @@ pre, .probe-pre { margin: var(--sp-2) 0; padding: var(--sp-3) var(--sp-4); max-i
 /* a grid cannot wrap, so the first row is always 8 + 48 + 8 = 64px and a long button label wraps inside the button instead */
 .l-top > :not(.tabs) { margin-block: var(--sp-2); min-inline-size: 0; }
 .l-tabs { grid-column: 1 / -1; grid-row: 2; }
-.l-tabs a { flex: 1 1 0; min-inline-size: 0; justify-content: center; text-align: center; padding-inline: var(--sp-1); }
+.l-tabs a { flex: 1 1 0; min-inline-size: 0; justify-content: center; text-align: center; padding-inline: var(--sp-1); white-space: nowrap; }
 .section > h2 { scroll-margin-block-start: calc(var(--topbar-h) + var(--tab-h) + var(--sp-2)); }
 .hero { position: relative; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: var(--sp-7); align-items: center; padding-block: var(--sp-7); min-block-size: 670px; isolation: isolate; }
 .hero::before { content: ""; position: absolute; inset-block: -2rem; inset-inline: 0; z-index: -1; background: radial-gradient(ellipse 26% 52% at 74% 50%, color-mix(in srgb, var(--we-panel-from) var(--glow-hero), transparent), transparent 100%); }
@@ -537,9 +538,10 @@ ul.checks .icon { color: var(--ok); margin-block-start: var(--sp-1); }
 .faq { max-inline-size: 760px; }
 .faq details { margin-block: var(--sp-2); background: var(--we-surface-2); border: 0; box-shadow: var(--we-ring); border-radius: var(--we-radius); }
 
-/* The panel pattern layer of section 7. The guide names the image --wa-pattern but does not include it, so nothing uses this yet. */
-.wa-pattern { position: relative; }
-.wa-pattern::after { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: var(--wa-pattern, none); background-position: 50%; -webkit-mask-image: radial-gradient(#000 0%, transparent 90%); mask-image: radial-gradient(#000 0%, transparent 90%); }
+/* The panel pattern layer of section 7. The artwork is the game's own tile, supplied by the owner on 2026-12-26: 368x368 with a 720
+   viewBox, dashed contours at stroke #131C1E, tiled at 600px. The colour is inside the file and is meant to stay near-invisible. */
+.wa-pattern, .card, .dialog { position: relative; }
+.wa-pattern::after, .card::after, .dialog::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; background-image: var(--wa-pattern, none); background-size: 600px auto; background-repeat: repeat; background-position: 50%; -webkit-mask-image: radial-gradient(#000 0%, transparent 90%); mask-image: radial-gradient(#000 0%, transparent 90%); }
 
 /* ------------------------------------------------------------------ bottom bar (section 9) */
 .botbar { display: none; }
@@ -582,6 +584,8 @@ ul.checks .icon { color: var(--ok); margin-block-start: var(--sp-1); }
 /* Kept below the single breakpoint: tables become labelled cards and dialogs become bottom sheets. Both are for a phone held in one
    hand; from 641px a table still fits and reads better as a table. */
 @media (max-width: 640px) {
+  .l-tabs { overflow-x: auto; scrollbar-width: none; }
+  .l-tabs a { flex: 0 0 auto; padding-inline: var(--sp-3); }
   .kv { grid-template-columns: minmax(5.5rem, 38%) minmax(0, 1fr); gap: var(--sp-2) var(--sp-3); }
   .row > .field, .row > .btn { flex: 1 1 100%; }
   .row > .field select, .row > .field input.wide { inline-size: 100%; }

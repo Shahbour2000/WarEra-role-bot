@@ -45,8 +45,13 @@ describe('WarEra tabs and bottom bar: values', () => {
   it('keeps cards and dialogs flat', () => {
     expect(css).not.toMatch(/--fill-115|--stripe|repeating-linear-gradient/);
   });
-  it('defines the panel pattern layer of the guide, which waits for the pattern artwork', () => {
-    expect(css).toMatch(/\.wa-pattern::after \{[^}]*background-image: var\(--wa-pattern, none\); background-position: 50%;[^}]*mask-image: radial-gradient\(#000 0%, transparent 90%\)/);
+  // The artwork is the game's own tile (owner, 2026-12-26): 368x368 at a 720 viewBox, tiled at 600px, colour fixed inside the file.
+  it('tiles the panel pattern on cards and dialogs at the game size', () => {
+    expect(css).toMatch(/\.wa-pattern::after, \.card::after, \.dialog::after \{[^}]*background-image: var\(--wa-pattern, none\); background-size: 600px auto; background-repeat: repeat; background-position: 50%;[^}]*mask-image: radial-gradient\(#000 0%, transparent 90%\)/);
+    expect(css).toMatch(/--wa-pattern: url\(\/assets\/warera-pattern\.svg\)/);
+    const svg = readFileSync(join(PUB, 'assets', 'warera-pattern.svg'), 'utf8');
+    expect(svg).toMatch(/width='368' height='368' viewBox='0 0 720 720'/);
+    expect(svg).toMatch(/stroke='#131C1E'/);
   });
 });
 
