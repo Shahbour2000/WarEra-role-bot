@@ -139,7 +139,10 @@ describe('names instead of ids on the other pages', () => {
   });
   it('the dashboard loads exactly the four page scripts plus the two deferred motion scripts (GSAP, motion.js), all self-hosted', () => {
     const srcs = [...read('app.html').matchAll(/<script src="([^"]+)"([^>]*)>/g)].map((m) => m[1]);
-    expect(srcs).toEqual(['/static/i18n.js', '/static/common.js', '/static/picker.js', '/static/app.js', '/static/vendor/gsap.min.js', '/static/motion.js']);
-    expect((read('app.html').match(/<script /g) ?? []).length).toBe(6);
+    // The locale files ride along right after i18n.js (wave 1: de es pt-BR fr tr; wave 2 adds more); everything else is fixed.
+    const isLocale = (s: string) => /^\/static\/i18n-[a-zA-Z-]+\.js$/.test(s);
+    expect(srcs.filter((s) => !isLocale(s))).toEqual(['/static/i18n.js', '/static/common.js', '/static/picker.js', '/static/app.js', '/static/vendor/gsap.min.js', '/static/motion.js']);
+    expect(srcs.filter(isLocale).length).toBe(6);
+    expect((read('app.html').match(/<script /g) ?? []).length).toBe(12);
   });
 });
