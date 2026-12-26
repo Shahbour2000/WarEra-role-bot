@@ -849,8 +849,19 @@ td.notes { min-inline-size: 116px; }
    (discord.com/channels/@me/<id>) and falls back to the profile card when Discord asks for a sign-in first. */
 .top-actions { display: flex; align-items: center; gap: var(--sp-2); min-inline-size: 0; }
 .top-actions > .btn, .top-actions > a { flex: none; }
-.contact-btn { border-color: var(--line-2); background: transparent; color: var(--text); font-weight: var(--weight-primary); text-decoration: none; }
-.contact-btn:hover, .contact-btn:focus-visible { background: rgb(255 255 255 / .04); border-color: var(--brand-line); color: var(--text-bright); }
+/* The contact button wears the game's own Discord button, measured on warera.io on 2026-12-26: the fill is the navy gradient
+   #193062 -> #0D1416, the label #76A4FF, the corner marks #264892 at .9 alpha (the same shade as --we-blue) and the outer ring
+   #090E0F, on the game's 6px radius. The owner's rule for this site is that an action button takes the game's own colour for
+   that action, so the contact button is Discord blue and not the quiet grey outline it was. The popover's "open in Discord"
+   link is the same action and takes the same colour; "copy handle" stays the primary red, and the Discord button inside the
+   embed preview (.dc-btn) keeps Discord's blurple because it is a picture of Discord's own UI, not a button of this site. */
+.btn.discord, .contact-btn, #contact-open {
+  --face: var(--we-blue); --mark: var(--we-blue);
+  background: linear-gradient(45deg, var(--we-blue-deep), var(--we-bg)) border-box;
+  border-color: transparent; color: var(--we-link); box-shadow: var(--we-ring);
+  font-weight: var(--weight-primary); text-decoration: none;
+}
+.btn.discord:hover, .btn.discord:focus-visible, .contact-btn:hover, .contact-btn:focus-visible, #contact-open:hover { color: var(--we-blue-ink); }
 .contact-btn .ico { display: inline-flex; align-items: center; }
 .contact-btn .icon.fill { inline-size: 1.25em; block-size: 1.25em; }
 .contact-btn .lbl-short, #login-btn .lbl-short { display: none; }
