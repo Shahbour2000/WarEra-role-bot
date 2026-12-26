@@ -38,11 +38,12 @@ describe('panels', () => {
 });
 
 describe('panel title bar', () => {
-  it('is the game gradient on card, stat tile and dialog headers', () => {
-    expect(token('--title-bar')).toBe('linear-gradient(90deg, #193062, #264892 60%, #193062)');
+  // Neutral charcoal since the owner's 2026-12-26 decision: the group colour belongs to the card frame, and one accent per page.
+  it('is one neutral charcoal bar on card, stat tile and dialog headers', () => {
+    expect(token('--title-bar')).toBe('linear-gradient(90deg, #141B1D, #172225 60%, #141B1D)');
     expect(get(HEADERS, 'background')).toBe('var(--title-bar)');
     expect(get(HEADERS, 'color')).toBe('var(--text-bright)');
-    for (const end of ['#193062', '#264892']) expect(contrast(hex('--text-bright'), end)).toBeGreaterThanOrEqual(4.5);
+    for (const end of ['#141B1D', '#172225']) expect(contrast(hex('--text-bright'), end)).toBeGreaterThanOrEqual(4.5);
   });
 });
 

@@ -76,8 +76,9 @@ describe('WarEra cards and buttons', () => {
     expect(all('border-radius').filter(([, v]) => !ok.test(v))).toEqual([]);
   });
   it('uses ring and hard shadows instead of soft ones', () => {
-    const ok = /^(var\(--(we-ring|we-shadow|panel-shadow|ring|shadow-1|shadow-2)\)|none)$/;
-    // The rings around the logo images belong to the logo step, which is waiting for the artwork.
+    const ok = /^(var\(--(we-ring|we-shadow|panel-shadow|ring|shadow-1|shadow-2)\)|none|inset -?3px 0 0 var\(--brand\))$/;
+    // The rings around the logo images belong to the logo step, which is waiting for the artwork. The inset bar is the quiet
+    // accent line of the active nav item (owner, 2026-12-26), a hard edge, not a soft shadow.
     expect(all('box-shadow').filter(([sel, v]) => !ok.test(v) && !/ img|hero-logo|\.rail-item|\.role-dot/.test(sel))).toEqual([]);
   });
   it('defines the battle card parts from the guide', () => {
