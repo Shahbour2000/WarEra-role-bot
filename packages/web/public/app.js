@@ -585,7 +585,7 @@
         // Moving a rank swaps positions but the damage thresholds stay in their slots, so the ladder is always consistent.
         const swap = (j) => { const o = list[j]; [r.order, o.order] = [o.order, r.order]; [r.minDamage, o.minDamage] = [o.minDamage, r.minDamage]; build(); };
         return el('tr', { 'data-key': r.key }, el('td', { class: 'idx', text: String(i + 1) }), el('td', {}, el('div', { class: 'name-cell' }, name, resetName)), el('td', {}, dmg), el('td', {}, role), el('td', {}, on),
-          el('td', {}, el('button', { class: 'btn icon-only sm', type: 'button', title: t('rk_up'), 'aria-label': t('rk_up'), disabled: i === 0, onclick: () => swap(i - 1) }, icon('up')), el('button', { class: 'btn icon-only sm', type: 'button', title: t('rk_down'), 'aria-label': t('rk_down'), disabled: i === list.length - 1, onclick: () => swap(i + 1) }, icon('down')),
+          el('td', { class: 'rank-actions' }, el('button', { class: 'btn icon-only sm', type: 'button', title: t('rk_up'), 'aria-label': t('rk_up'), disabled: i === 0, onclick: () => swap(i - 1) }, icon('up')), el('button', { class: 'btn icon-only sm', type: 'button', title: t('rk_down'), 'aria-label': t('rk_down'), disabled: i === list.length - 1, onclick: () => swap(i + 1) }, icon('down')),
             el('button', { class: 'btn danger icon-only sm', type: 'button', title: t('remove'), 'aria-label': t('remove'), onclick: async () => { if (!(await confirmDialog(t('rk_delete_t'), t('rk_delete_d'), true))) return; ranks = ranks.filter((x) => x.key !== r.key); build(); } }, icon('close'))),
           el('td', { class: 'notes' }, el('div', { class: 'errs' }), el('div', { class: 'muted hint' })));
       }));

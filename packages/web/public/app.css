@@ -143,11 +143,12 @@ time { white-space: nowrap; }
   appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2); min-block-size: var(--btn-h); padding: 1px var(--sp-4);
   border: 1px solid transparent; background: linear-gradient(45deg, var(--btn2-from), var(--we-bg)) border-box; color: var(--btn2-ink); border-radius: var(--we-radius);
   font: inherit; font-size: var(--fs-button); font-weight: var(--weight-primary); line-height: var(--lh-head); text-decoration: none; cursor: pointer; max-inline-size: 100%;
-  position: relative; isolation: isolate;
+  position: relative; isolation: isolate; --face: var(--btn2-from); --mark: #385258;
   transition: background-color var(--t-color), border-color var(--t-color), color var(--t-color), transform var(--t-hover), box-shadow var(--t-color); -webkit-tap-highlight-color: transparent; touch-action: manipulation; letter-spacing: var(--tr-button); text-transform: var(--tt-caps); }
-/* The game's corner marks: two short bars at each corner, one pseudo-element with eight layers. Their colour is the button's own
-   text colour (currentColor), which every variant already sets to a tint of its own fill, so a red button can never carry grey
-   marks or the other way round (owner, 2026-12-26: the marks must come from the button's colour, not a fixed variable). */
+/* The game's corner marks: two short bars at each corner, one pseudo-element with eight layers. Each button carries its own face
+   colour and the bracket that belongs to it, measured from the game's own buttons (app.warera.io and warera.io, 2026-12-26):
+   red #943437 -> #C6494C, green #0F3C29 -> #155B3E, dark red #561E1F -> #802D30, gray #25373A -> #385258. currentColor is
+   wrong here: the label is near-white, so every bracket came out white. */
 .btn::before {
   content: ""; position: absolute; inset: 0; pointer-events: none; z-index: -1; border-radius: inherit;
   background-repeat: no-repeat;
@@ -158,19 +159,19 @@ time { white-space: nowrap; }
     3px calc(100% - 3px), 3px calc(100% - 3px),
     calc(100% - 3px) calc(100% - 3px), calc(100% - 3px) calc(100% - 3px);
   background-image:
-    linear-gradient(currentColor, currentColor), linear-gradient(currentColor, currentColor),
-    linear-gradient(currentColor, currentColor), linear-gradient(currentColor, currentColor),
-    linear-gradient(currentColor, currentColor), linear-gradient(currentColor, currentColor),
-    linear-gradient(currentColor, currentColor), linear-gradient(currentColor, currentColor);
+    linear-gradient(var(--mark), var(--mark)), linear-gradient(var(--mark), var(--mark)),
+    linear-gradient(var(--mark), var(--mark)), linear-gradient(var(--mark), var(--mark)),
+    linear-gradient(var(--mark), var(--mark)), linear-gradient(var(--mark), var(--mark)),
+    linear-gradient(var(--mark), var(--mark)), linear-gradient(var(--mark), var(--mark));
 }
 .btn:hover { box-shadow: var(--we-shadow); }   /* the guide gives no hover colours: a hovered button takes its raised shadow */
 .btn:active { transform: translateY(1px); }
-.btn.primary { background: linear-gradient(45deg, var(--we-red), var(--we-red-deep)) border-box; color: var(--we-red-pale); font-weight: var(--weight-primary); }
-.btn.confirm { background: linear-gradient(45deg, var(--we-green), var(--we-bg)) border-box; color: var(--we-green-ink); }
+.btn.primary { --face: var(--we-red); --mark: #C6494C; background: linear-gradient(45deg, var(--we-red), var(--we-red-deep)) border-box; color: var(--we-red-pale); font-weight: var(--weight-primary); }
+.btn.confirm { --face: var(--we-green); --mark: #155B3E; background: linear-gradient(45deg, var(--we-green), var(--we-bg)) border-box; color: var(--we-green-ink); }
 /* The game has no outlined, locked or supporter button: those three styles are gone (owner, 2026-12-26). */
 .btn.ghost { background: linear-gradient(45deg, var(--btn2-from), var(--we-bg)) border-box; color: var(--btn2-ink); }   /* the game has no transparent button: ghost is the gray gradient too */
 .btn.ghost:hover { color: var(--text-bright); }
-.btn.danger { background: linear-gradient(45deg, #561E1F, var(--we-bg)) border-box; color: var(--we-red-ink); }   /* the game's dark-red gradient replaces the outlined danger (owner, 2026-12-26) */
+.btn.danger { --face: #561E1F; --mark: #802D30; background: linear-gradient(45deg, #561E1F, var(--we-bg)) border-box; color: var(--we-red-ink); }   /* the game's dark-red gradient replaces the outlined danger (owner, 2026-12-26) */
 .btn.danger:hover { color: var(--we-red-ink); }
 .btn.lg { padding-inline: 20px; font-size: var(--fs-button-lg); }
 .btn.sm { padding: var(--sp-1) var(--sp-3); font-size: var(--fs-button); }
@@ -225,7 +226,7 @@ time { white-space: nowrap; }
 .badge.warn { color: var(--warn); border-color: var(--warn-line); background: var(--warn-soft); }
 .badge.bad { color: var(--danger); border-color: var(--danger-line); background: var(--danger-soft); }
 
-.notice, .callout { border: 1px solid var(--line-2); background: rgb(255 255 255 / .03); color: var(--text); border-radius: var(--r-md); padding: var(--sp-3) var(--sp-4); margin-block: var(--sp-4); }   /* one accent per page: a notice speaks with the interface, not a third colour (owner, 2026-12-26) */
+.notice, .callout { border: 1px solid var(--line-2); background: rgb(255 255 255 / .03); color: var(--text); border-radius: var(--r-md); padding: var(--sp-3) var(--sp-4); margin-block: var(--sp-4); display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); flex-wrap: wrap; }   /* one accent per page: a notice speaks with the interface, not a third colour (owner, 2026-12-26) */
 .callout > :last-child { margin-block-end: 0; }
 .callout.info { border-color: var(--info-line); background: var(--info-soft); color: var(--info); }
 .callout.warn { border-color: var(--line-2); background: rgb(255 255 255 / .03); color: var(--text); }   /* one accent per page: the notice speaks with the interface, not a third colour (owner, 2026-12-26) */
@@ -253,7 +254,7 @@ time { white-space: nowrap; }
 .nm-fallback ~ .id-chip.compact { display: none; }
 
 /* forms */
-input, select, textarea { font: inherit; font-size: var(--fs-input); color: var(--text); background: var(--bg-2); border: 1px solid var(--line-2); border-radius: var(--r-sm); padding: var(--sp-2) var(--sp-3); max-inline-size: 100%; min-block-size: 40px; transition: border-color var(--t-color), box-shadow var(--t-color), background-color var(--t-color); font-weight: var(--weight-secondary); }
+input, select, textarea { font: inherit; font-size: var(--fs-input); color: var(--text); background: var(--bg-2); border: 1px solid var(--line-2); border-radius: var(--r-sm); padding: var(--sp-2) var(--sp-3); max-inline-size: 100%; min-block-size: var(--btn-h);   /* one control height everywhere, so a row of fields and its button share a baseline (owner, 2026-12-26) */ transition: border-color var(--t-color), box-shadow var(--t-color), background-color var(--t-color); font-weight: var(--weight-secondary); }
 input:hover, select:hover, textarea:hover { border-color: var(--line-3); }
 input:focus-visible, select:focus-visible, textarea:focus-visible { outline: none; border-color: var(--focus); box-shadow: var(--ring); }
 input[type="number"] { inline-size: 11ch; } input.wide { inline-size: min(100%, 24ch); }
@@ -300,6 +301,10 @@ th { font-size: var(--fs-label); font-weight: var(--weight-primary); color: var(
 td { font-size: var(--fs-secondary); font-weight: var(--weight-secondary); line-height: var(--lh-secondary); }
 td.idx { white-space: nowrap; inline-size: 1%; color: var(--muted); font-variant-numeric: tabular-nums; }
 td .row { margin: 0; gap: var(--sp-2); } td .btn { padding-inline: var(--sp-3); }
+td.rank-actions { white-space: nowrap; text-align: end; }
+td.rank-actions .btn { margin-inline-start: var(--sp-1); }
+td.rank-actions .btn:first-child { margin-inline-start: 0; }
+th { position: sticky; inset-block-start: 0; z-index: 1; }
 td .row + .row { margin-block-start: var(--sp-2); }
 tr.invalid td { background: var(--danger-soft); }
 tr.disabled-rank td { opacity: .55; }
@@ -497,15 +502,16 @@ details.adv > summary h3 { margin: 0; font-size: var(--fs-section); font-weight:
 /* The chosen role is drawn inside the field, so the field's own fill moves to the box: the input is transparent and the
    placeholder is hidden while a role is shown, which keeps the role and the search text from ever overlapping
    (owner, 2026-12-26: the second box under the input is gone). */
-.rolepick .picker-box { background: var(--bg-2); border-radius: var(--r-sm); }
-.rolepick .picker-box .rp-search { background: transparent; }
+.rolepick .picker-box { background: var(--bg-2); border: 1px solid var(--line-2); border-radius: var(--r-sm); }
+.rolepick .picker-box:focus-within { border-color: var(--focus); box-shadow: var(--ring); }
+.rolepick .picker-box .rp-search { background: transparent; border: 0; box-shadow: none; margin-block-start: 0; padding-inline-end: 2.2rem; }   /* the box owns the frame (owner, 2026-12-26: a field must not sit inside another field) */
 .rolepick:not(.searching) .picker-box .rp-search::placeholder { color: transparent; }
 
 .rolepick .picker-name { flex: 1; min-inline-size: 0; overflow-wrap: anywhere; }
 .rolepick .picker-opt.disabled { opacity: .5; cursor: not-allowed; }
 .rolepick .picker-opt.empty { color: var(--muted); justify-content: center; }
 .rolepick .picker-list { max-block-size: 232px; overflow-y: auto; }
-.rolepick .rp-search { inline-size: 100%; margin-block-start: var(--sp-2); }
+.rolepick .rp-search { inline-size: 100%; }
 
 /* rows of entities (proxy countries, party / unit roles, admin roles) */
 .proxy-list { display: grid; gap: var(--sp-3); margin-block: var(--sp-3); }
@@ -655,7 +661,10 @@ ul.checks .icon { color: var(--ok); margin-block-start: var(--sp-1); }
   .topbar { padding-inline: var(--sp-3); }
   .content { padding: var(--sp-4) var(--sp-4) var(--sp-6); }
   .page-head .eyebrow { display: inline-flex; }
-  .nav a { min-block-size: 44px; }   /* a finger needs more than the 36px of the strip */
+  .nav a { min-block-size: 44px; }
+  th, td { padding: var(--sp-2) var(--sp-2); }
+  td.rank-actions .btn { margin-inline-start: 0; }
+  table { min-inline-size: 520px; }   /* a finger needs more than the 36px of the strip */
   .botbar:not([hidden]) { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); position: fixed; inset-inline: 0; inset-block-end: 0; z-index: 30; block-size: calc(var(--botbar-h) + env(safe-area-inset-bottom, 0px)); padding-block-end: env(safe-area-inset-bottom, 0px); background: var(--nav-bg); }
   .main-col:has(> .botbar:not([hidden])) { padding-block-end: calc(var(--botbar-h) + env(safe-area-inset-bottom, 0px)); }
   body:has(.botbar:not([hidden])) .toast { inset-block-end: calc(var(--botbar-h) + env(safe-area-inset-bottom, 0px) + var(--sp-2)); }
