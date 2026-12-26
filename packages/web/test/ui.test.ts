@@ -748,8 +748,11 @@ describe('Phase 3: rank names, labels, sidebar', () => {
     await waitFor(() => nameOf(p, 'soldier') === 'Soldier', 'default restored');
     expect((rowOf(p, 'sergeant').querySelector('button[title]') as HTMLButtonElement).disabled).toBe(true);        // already default: nothing to reset
     const inp = rowOf(p, 'sergeant').querySelector('input') as HTMLInputElement; inp.value = 'الرقيب خالد'; inp.dispatchEvent(new p.win.Event('input', { bubbles: true }));
-    // the header now carries its own primary buttons, so take the page's save button by its label first
-    click(p, p.$$('button').find((b) => b.textContent === 'Save ranks') ?? p.$$('button').find((b) => b.className.includes('primary'))!); await waitFor(() => p.$('.dialog'), 'confirm');
+    // the save label is the dictionary's rk_save ("Save changes"); the header has primary buttons of its own
+    const save = p.$$('button').find((b) => /^Save (ranks|changes)$/.test(b.textContent || '')) as HTMLButtonElement | undefined;
+    expect(save, 'save button present').toBeTruthy();
+    expect(save!.disabled, `save enabled; invalid rows: ${p.$$('tr.invalid').map((r) => r.getAttribute('data-key')).join(',')}`).toBe(false);
+    click(p, save!); await waitFor(() => p.$('.dialog'), 'confirm');
     click(p, p.$$('.dialog button').at(-1)!); await waitFor(() => p.calls.some((x) => x.method === 'PUT' && x.url.endsWith('/ranks') && x.status === 200), 'saved');
     const row = (await getLadder(c.db, G1)).find((r) => r.key === 'sergeant')!; expect([row.nameAr, row.nameEn]).toEqual(['الرقيب خالد', 'الرقيب خالد']);
     const soldier = (await getLadder(c.db, G1)).find((r) => r.key === 'soldier')!; expect([soldier.nameAr, soldier.nameEn]).toEqual(['عسكري', 'Soldier']);
