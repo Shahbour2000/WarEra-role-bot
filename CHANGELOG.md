@@ -1,5 +1,20 @@
 # Changelog
 
+## Site: the marks back in each button's own colour, one baseline for the form rows, and a ranks table that reads
+
+No migration. Static site only (`packages/web/public/`). No change to `i18n.js`: no new string was needed.
+
+**Changed**
+- The corner marks are back on a per-variant colour taken from the button's own fill, one shade lighter, as the game does it: `#385258` on the quiet button, `#C6494C` on the red, `#155B3E` on the green, `#802D30` on the dark red. The previous pass took the colour from `currentColor`, which gave a red button pale red text but its marks came out white. A `color-mix(..., white)` cannot reproduce the game's shades (the closest 90% mix is still about 128 total off the measured `#802D30`), so the exact measured hexes are used. The dark red was re-measured on app.warera.io: `#802D30`, not the earlier `#8A3133`.
+- Every form control is one height: `input, select, textarea` take `min-block-size: var(--btn-h)`, so a text field and the button beside it share a baseline on every page instead of drifting by a few pixels.
+- The role field is one frame: the picker box owns the border and the focus ring, and the search input inside it is transparent and borderless. Before, the input drew its own border inside the box's border, which read as a double frame.
+- The military ranks table: the row's three icon buttons sit on one line (`white-space: nowrap` on the action cell, and the same rule via `:has()` so it holds before the cell class deploys), the hint under them gets its own column width so a row is two lines instead of three, headers stick while the ladder scrolls, the cells get room on a phone, and the table keeps a 520px minimum so it scrolls sideways rather than crushing.
+- A notice or callout is a flex row with space between, so the "نظام الرتب العسكرية مفغل" banner no longer sits under its own button.
+- The overview's four quick tiles sit on one row: the tile grid's minimum drops from 220px to 200px, which is what the 4th tile needed to stop wrapping alone.
+
+**Tests**
+- `warera-surfaces` pins the four per-face mark colours and the absence of `currentColor` in the mark layers.
+
 ## Site: one accent per page, a quiet active item, a real empty state, and a globe on a phone
 
 No migration. Static site only (`packages/web/public/`).

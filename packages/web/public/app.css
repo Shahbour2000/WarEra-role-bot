@@ -206,7 +206,7 @@ time { white-space: nowrap; }
 .card, .dialog, .scroll, details, .panel-side, .menu, .picker-list, .toast, .faq details { --muted: var(--text); }
 
 /* stat tiles: a coloured baseline wash (the accent says what kind of number it is), the figure is the loudest thing on the page */
-.stats { display: grid; gap: var(--sp-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); margin-block-end: var(--sp-5); }
+.stats { display: grid; gap: var(--sp-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); margin-block-end: var(--sp-5); }   /* 200px lets the overview's four tiles sit on one row; 220px pushed the fourth onto a row of its own */
 .card.stat { --accent: var(--we-ink-2); position: relative; overflow: hidden; isolation: isolate; --pad-y: var(--sp-4); --pad-x: var(--sp-5); padding: var(--pad-y) var(--pad-x) var(--sp-5); display: flex; flex-direction: column; gap: var(--sp-3); min-block-size: 132px; }
 .card.stat::after { content: ""; position: absolute; inset-inline: 0; inset-block-end: 0; block-size: 52%; z-index: -1; pointer-events: none; background: linear-gradient(to top, color-mix(in srgb, var(--accent) 26%, transparent), transparent); border-block-end: 2px solid var(--accent); }
 .card.stat[data-tone="ok"] { --accent: var(--ok); } .card.stat[data-tone="warn"] { --accent: var(--warn); } .card.stat[data-tone="info"] { --accent: var(--info); } .card.stat[data-tone="bad"] { --accent: var(--danger); }
