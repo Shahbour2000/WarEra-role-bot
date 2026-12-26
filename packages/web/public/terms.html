@@ -12,13 +12,14 @@
   <link rel="preload" href="/static/fonts/saira-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/static/app.css">
   <link rel="stylesheet" href="/static/legal.css">
+  <script>try { var __l = localStorage.getItem('aon_lang'); if (__l && __l !== 'ar') { document.documentElement.lang = __l; document.documentElement.dir = /^(ar|ur|fa|he)$/.test(__l) ? 'rtl' : 'ltr'; document.documentElement.setAttribute('data-legal', 'en'); } } catch (e) {}</script>
 </head>
 <body>
   <div class="map" aria-hidden="true"><div class="map-fog"></div><div class="map-clouds"></div><div class="map-clouds b"></div></div>
   <header class="l-top">
     <a class="brand" href="/"><img src="/static/brand/mark-64.png" srcset="/static/brand/mark-128.png 2x" width="34" height="34" alt=""><span>WarEra Role Bot</span></a>
     <span class="grow"></span>
-    <button class="btn" id="lang-toggle" type="button"></button>
+    <button class="btn" id="lang-toggle" type="button"><span class="ico" data-icon="globe" aria-hidden="true"></span><span class="lbl" id="lang-lbl"></span></button>
     <a class="btn" href="/app"><span class="lg-ar">لوحة التحكم</span><span class="lg-en">Dashboard</span></a>
     <nav class="tabs l-tabs" aria-label="WarEra Role Bot">
       <a href="/"><span class="lg-ar">الرئيسية</span><span class="lg-en">Home</span></a>
@@ -259,7 +260,7 @@
   </main>
 
   <footer class="footer">
-    <span class="credit">Developed by <a href="https://app.warera.io/user/6b0d92bebf061076fddeb014" target="_blank" rel="noopener">Ghost</a></span>
+    <span class="credit"><span data-i18n="footer_credit"></span> <a href="https://app.warera.io/user/6b0d92bebf061076fddeb014" target="_blank" rel="noopener">Ghost</a></span>
     <span class="legal-links">
       <a href="/terms"><span class="lg-ar">الشروط</span><span class="lg-en">Terms</span></a>
       <a href="/privacy"><span class="lg-ar">الخصوصية</span><span class="lg-en">Privacy</span></a>
@@ -267,6 +268,6 @@
   </footer>
 
   <noscript><p class="l-wrap">JavaScript is required to switch language; the Arabic text above is complete.</p></noscript>
-  <script src="/static/i18n.js"></script><script src="/static/common.js"></script><script src="/static/legal.js"></script>
+  <script src="/static/i18n.js"></script><script src="/static/i18n-de.js"></script><script src="/static/i18n-es.js"></script><script src="/static/i18n-pt-BR.js"></script><script src="/static/i18n-fr.js"></script><script src="/static/i18n-tr.js"></script><script src="/static/common.js"></script><script src="/static/legal.js"></script>
 </body>
 </html>

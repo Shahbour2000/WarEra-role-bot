@@ -3,8 +3,23 @@
 (() => {
   const dict = window.I18N;
   const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch { /* private mode */ } } };
-  let lang = store.get('aon_lang') === 'en' ? 'en' : 'ar';
-  const t = (key, params = {}) => String((dict[lang][key] ?? dict.en[key] ?? key)).replace(/\{(\w+)\}/g, (_, k) => (params[k] === undefined ? `{${k}}` : String(params[k])));
+  /* The languages the site ships. `endonym` is the name written in that language, so the switcher never needs a translation of itself;
+     `dir` drives <html dir>. A locale is only offered once its file (i18n-<code>.js) has loaded, so a missing file can never leave a
+     language in the list that would silently fall back to English. */
+  const LANGS = [
+    { code: 'ar', endonym: 'العربية', dir: 'rtl' },
+    { code: 'en', endonym: 'English', dir: 'ltr' },
+    { code: 'de', endonym: 'Deutsch', dir: 'ltr' },
+    { code: 'es', endonym: 'Español', dir: 'ltr' },
+    { code: 'pt-BR', endonym: 'Português (Brasil)', dir: 'ltr' },
+    { code: 'fr', endonym: 'Français', dir: 'ltr' },
+    { code: 'tr', endonym: 'Türkçe', dir: 'ltr' },
+  ];
+  const available = () => LANGS.filter((l) => l.code === 'ar' || l.code === 'en' || !!dict[l.code]);
+  const langOf = (code) => LANGS.find((l) => l.code === code) || LANGS[0];
+  const stored = store.get('aon_lang');
+  let lang = available().some((l) => l.code === stored) ? stored : 'ar';
+  const t = (key, params = {}) => String(((dict[lang] || {})[key] ?? dict.en[key] ?? key)).replace(/\{(\w+)\}/g, (_, k) => (params[k] === undefined ? `{${k}}` : String(params[k])));
   /** The production CSP (style-src 'self') blocks a style ATTRIBUTE, but allows the CSSOM. Declarations such as `background:#fff;--x:red` are applied property by property. */
   const applyStyle = (n, decl) => { for (const part of decl.split(';')) { const i = part.indexOf(':'); if (i > 0) n.style.setProperty(part.slice(0, i).trim(), part.slice(i + 1).trim()); } };
   const el = (tag, props = {}, ...kids) => {
@@ -100,18 +115,51 @@
     root.querySelectorAll('[data-icon]').forEach((n) => { if (!n.querySelector(':scope > svg.icon')) n.prepend(icon(n.getAttribute('data-icon'), n.hasAttribute('data-icon-fill') ? 'fill' : '')); });
   };
 
+  /**
+   * Language switcher: the header button opens a list of the languages the site really ships. It reuses the contact popover's own styles
+   * and placement, so no CSS is added and the topbar keeps one control. Picking a language runs the same 'aon:lang-before' / 'aon:lang'
+   * pair the old two-way toggle fired, so a page still captures unsaved input before it re-renders.
+   */
+  function initLangMenu() {
+    const btn = document.getElementById('lang-toggle'); if (!btn || document.getElementById('lang-pop')) return;
+    const pop = el('div', { class: 'popover', id: 'lang-pop', role: 'dialog', 'aria-labelledby': 'lang-pop-h', hidden: true },
+      el('p', { class: 'pop-title', id: 'lang-pop-h', text: t('switcher_aria') }),
+      el('div', { class: 'pop-row', role: 'listbox', 'aria-labelledby': 'lang-pop-h' }, available().map((l) => {
+        const b = el('button', { class: 'btn', type: 'button', role: 'option', 'data-lang': l.code, lang: l.code, text: l.endonym });
+        b.addEventListener('click', () => { close(); if (l.code === lang) return; document.dispatchEvent(new CustomEvent('aon:lang-before')); setLang(l.code); paintIcons(); document.dispatchEvent(new CustomEvent('aon:lang')); });
+        return b;
+      })));
+    const place = () => {
+      const b = btn.getBoundingClientRect(); const w = pop.offsetWidth, h = pop.offsetHeight, vw = window.innerWidth, vh = window.innerHeight;
+      const left = Math.min(Math.max(8, b.left), Math.max(8, vw - w - 8)); let top = b.bottom + 8; if (top + h > vh - 8) top = Math.max(8, b.top - h - 8);
+      pop.style.setProperty('left', `${Math.round(left)}px`); pop.style.setProperty('top', `${Math.round(top)}px`);
+    };
+    const open = () => { pop.hidden = false; place(); btn.setAttribute('aria-expanded', 'true'); pop.querySelector(`[data-lang="${lang}"]`)?.focus?.(); };
+    const close = () => { if (pop.hidden) return; pop.hidden = true; btn.setAttribute('aria-expanded', 'false'); };
+    btn.setAttribute('aria-haspopup', 'dialog'); btn.setAttribute('aria-controls', 'lang-pop'); btn.setAttribute('aria-expanded', 'false');
+    btn.addEventListener('click', (e) => { e.preventDefault(); if (pop.hidden) open(); else close(); });
+    document.addEventListener('click', (e) => { if (!pop.hidden && !pop.contains(e.target) && !btn.contains(e.target)) close(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !pop.hidden) { close(); btn.focus?.(); } });
+    window.addEventListener('resize', close);
+    document.body.append(pop);
+  }
+
   const applyLang = () => {
-    const root = document.documentElement;
-    root.lang = lang; root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    const root = document.documentElement; const cur = langOf(lang);
+    root.lang = lang; root.dir = cur.dir;
     document.querySelectorAll('[data-i18n]').forEach((n) => { n.textContent = t(n.getAttribute('data-i18n')); });
     document.querySelectorAll('[data-i18n-aria]').forEach((n) => { n.setAttribute('aria-label', t(n.getAttribute('data-i18n-aria'))); });
     document.querySelectorAll('[data-i18n-title]').forEach((n) => { n.setAttribute('title', t(n.getAttribute('data-i18n-title'))); });
-    // The toggle is written in the other language: say so, for screen readers and so Arabic never gets Latin tracking.
-    const lt = document.getElementById('lang-toggle'); if (lt) { const ll = document.getElementById('lang-lbl'); if (ll) ll.textContent = t('lang_toggle'); else lt.textContent = t('lang_toggle'); lt.lang = lang === 'ar' ? 'en' : 'ar'; }   // the label lives in its own span so the phone shows the globe alone (owner, 2026-12-26)
+    // The button shows the language you are in, written in that language (so Arabic never gets Latin tracking); the label lives in its
+    // own span so the phone shows the globe alone (owner, 2026-12-26). The list itself is built once by initLangMenu().
+    const lt = document.getElementById('lang-toggle');
+    if (lt) { lt.setAttribute('aria-label', t('lang_toggle')); lt.setAttribute('title', t('lang_toggle')); const ll = document.getElementById('lang-lbl'); if (ll) { ll.textContent = cur.endonym; ll.lang = lang; } else { lt.textContent = cur.endonym; lt.lang = lang; } }
+    const pop = document.getElementById('lang-pop');
+    if (pop) { pop.querySelector('.pop-title')?.replaceChildren(t('switcher_aria')); pop.querySelectorAll('[data-lang]').forEach((b) => { const on = b.getAttribute('data-lang') === lang; b.setAttribute('aria-selected', String(on)); b.classList.toggle('primary', on); }); }
     document.title = t('app_name');
   };
-  const setLang = (l) => { lang = l === 'en' ? 'en' : 'ar'; store.set('aon_lang', lang); applyLang(); };
-  const locale = () => (lang === 'ar' ? 'ar-u-nu-latn' : 'en-US');
+  const setLang = (l) => { lang = available().some((x) => x.code === l) ? l : 'ar'; store.set('aon_lang', lang); applyLang(); };
+  const locale = () => (lang === 'ar' ? 'ar-u-nu-latn' : lang === 'en' ? 'en-US' : lang);
   const fmtNum = (n) => (n === null || n === undefined || Number.isNaN(Number(n)) ? '—' : Number(n).toLocaleString(locale()));
   /** 1.2M / 3.4K style for big counters; the exact value belongs in a title (see numNode). */
   const fmtCompact = (n) => (n === null || n === undefined || Number.isNaN(Number(n)) ? '—' : Math.abs(Number(n)) < 10000 ? fmtNum(n) : new Intl.NumberFormat(locale(), { notation: 'compact', maximumFractionDigits: 1 }).format(Number(n)));
@@ -169,13 +217,6 @@
 
   window.AON = { t, el, icon, paintIcons, applyLang, setLang, getLang: () => lang, fmtNum, fmtCompact, fmtDate, fmtDay, fmtRel, timeNode, numNode, idChip, copyText, labelTables, watchTables };
   document.addEventListener('DOMContentLoaded', () => {
-    applyLang(); paintIcons(); initContact();
-    // 'aon:lang-before' lets a page capture unsaved input first; a switch itself never saves anything.
-    document.getElementById('lang-toggle')?.addEventListener('click', () => {
-      document.dispatchEvent(new CustomEvent('aon:lang-before'));
-      setLang(lang === 'ar' ? 'en' : 'ar');
-      paintIcons();
-      document.dispatchEvent(new CustomEvent('aon:lang'));
-    });
+    applyLang(); paintIcons(); initContact(); initLangMenu();
   });
 })();

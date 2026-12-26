@@ -24,13 +24,15 @@
   html.boot-skip #boot { display: none; }
   #boot.out { opacity: 0; transition: opacity .18s linear; }
   #boot .b-txt b { font: 400 var(--fs-mono)/1.4 Saira, "IBM Plex Sans Arabic", system-ui, sans-serif; letter-spacing: 0; text-transform: none; color: #8FA6AA; }
-  html[lang="ar"] #boot .b-txt b[lang="en"], html[lang="en"] #boot .b-txt b[lang="ar"] { display: none; }
+  html[lang="ar"] #boot .b-txt b[lang="en"], html:not([lang="ar"]) #boot .b-txt b[lang="ar"] { display: none; }
   #boot .b-skel { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; inline-size: 176px; }
   #boot .b-skel s { display: block; block-size: 26px; border-radius: 6px; background: #141E20; text-decoration: none; }
   #boot .b-ver { font: 400 var(--fs-mono)/1 Saira, "IBM Plex Sans Arabic", system-ui, sans-serif; letter-spacing: .08em; color: #566B6F; font-variant-numeric: tabular-nums; }
   @media (prefers-reduced-motion: reduce) { #boot i::after { animation: none; transform: none; inline-size: 100%; opacity: .45; } }
   </style>
-  <script>try { if (sessionStorage.getItem('bootSeen')) document.documentElement.className += ' boot-skip'; } catch (e) {}</script>
+  <script>try { if (sessionStorage.getItem('bootSeen')) document.documentElement.className += ' boot-skip';
+    /* Paint in the chosen language before the first frame: the boot screen and the reading direction must not flip after it appears. */
+    var __l = localStorage.getItem('aon_lang'); if (__l && __l !== 'ar') { document.documentElement.lang = __l; document.documentElement.dir = /^(ar|ur|fa|he)$/.test(__l) ? 'rtl' : 'ltr'; } } catch (e) {}</script>
 </head>
 <body>
   <div id="boot" aria-hidden="true"><img src="/static/brand/mark-64.png" width="64" height="64" alt=""><span>WarEra Role Bot</span><i></i><div class="b-txt"><b lang="ar">جارٍ التحميل…</b><b lang="en">Loading…</b></div><div class="b-skel"><s></s><s></s><s></s></div><div class="b-ver">v0.1.0</div></div>
@@ -66,11 +68,11 @@
       </header>
       <main class="content" id="root" aria-live="polite"></main>
       <nav class="botbar" id="botbar" data-i18n-aria="nav_aria" hidden></nav>
-      <footer class="footer"><span class="credit">Developed by <a href="https://app.warera.io/user/6b0d92bebf061076fddeb014" target="_blank" rel="noopener">Ghost</a></span><nav class="footer-links" aria-label="Legal"><a href="/privacy" data-i18n="legal_privacy"></a><a href="/terms" data-i18n="legal_terms"></a></nav></footer>
+      <footer class="footer"><span class="credit"><span data-i18n="footer_credit"></span> <a href="https://app.warera.io/user/6b0d92bebf061076fddeb014" target="_blank" rel="noopener">Ghost</a></span><nav class="footer-links" aria-label="Legal" data-i18n-aria="legal_nav"><a href="/privacy" data-i18n="legal_privacy"></a><a href="/terms" data-i18n="legal_terms"></a></nav></footer>
     </div>
   </div>
   <noscript><p class="content">JavaScript is required.</p></noscript>
-  <script src="/static/i18n.js"></script><script src="/static/common.js"></script><script src="/static/picker.js"></script><script src="/static/app.js"></script>
+  <script src="/static/i18n.js"></script><script src="/static/i18n-de.js"></script><script src="/static/i18n-es.js"></script><script src="/static/i18n-pt-BR.js"></script><script src="/static/i18n-fr.js"></script><script src="/static/i18n-tr.js"></script><script src="/static/common.js"></script><script src="/static/picker.js"></script><script src="/static/app.js"></script>
   <script src="/static/vendor/gsap.min.js" defer></script><script src="/static/motion.js" defer></script>
   <div class="popover" id="contact-pop" role="dialog" aria-labelledby="contact-pop-h" hidden>
     <p class="pop-title" id="contact-pop-h" data-i18n="contact_dev"></p>
