@@ -23,8 +23,8 @@ describe('WarEra cards and buttons', () => {
 
   it('draws the card from the guide values', () => {
     expect([get('.card', 'background'), get('.card', 'border'), get('.card', 'border-radius'), get('.card', 'box-shadow')])
-      .toEqual(['var(--we-surface-2)', '0', 'var(--we-radius)', 'var(--we-ring)']);
-    expect(get('.dialog', 'box-shadow')).toBe('var(--we-shadow)');
+      .toEqual(['var(--panel-fill)', '0', 'var(--we-radius)', 'var(--panel-shadow)']);   // the game's panel replaces the guide's flat card
+    expect(get('.dialog', 'box-shadow')).toBe('var(--panel-shadow)');
   });
 
   it('draws the five buttons of the guide', () => {
@@ -49,11 +49,11 @@ describe('WarEra cards and buttons', () => {
   });
 
   it('uses only the radii the guide lists (and circles)', () => {
-    const ok = /^(var\(--(we-radius|r-(flag|xs|sm|md|lg|pill|bar))\)|50%|inherit|4px 0 0 4px|0 4px 4px 0)$/;
+    const ok = /^(var\(--(we-radius|r-(flag|xs|sm|md|lg|pill|bar))\)|50%|inherit|4px 0 0 4px|0 4px 4px 0|var\(--we-radius\) var\(--we-radius\) 0 0)$/;
     expect(all('border-radius').filter(([, v]) => !ok.test(v))).toEqual([]);
   });
   it('uses ring and hard shadows instead of soft ones', () => {
-    const ok = /^(var\(--(we-ring|we-shadow|ring|shadow-1|shadow-2)\)|none)$/;
+    const ok = /^(var\(--(we-ring|we-shadow|panel-shadow|ring|shadow-1|shadow-2)\)|none)$/;
     // The rings around the logo images belong to the logo step, which is waiting for the artwork.
     expect(all('box-shadow').filter(([sel, v]) => !ok.test(v) && !/ img|hero-logo|\.rail-item|\.role-dot/.test(sel))).toEqual([]);
   });
@@ -76,11 +76,11 @@ describe('WarEra cards and buttons', () => {
   // Surfaces that act as cards under other class names: tables, folding sections, side panel, and the floating layers.
   it.each(['.scroll', 'details', '.panel-side'])('%s takes the card values', (sel) => {
     expect([get(sel, 'background'), get(sel, 'border'), get(sel, 'border-radius'), get(sel, 'box-shadow')])
-      .toEqual(['var(--we-surface-2)', '0', 'var(--we-radius)', 'var(--we-ring)']);
+      .toEqual(['var(--panel-fill)', '0', 'var(--we-radius)', 'var(--panel-shadow)']);
   });
   it.each(['.menu', '.picker-list', '.toast'])('%s floats, so it takes the raised card values', (sel) => {
     expect([get(sel, 'background'), get(sel, 'border'), get(sel, 'border-radius'), get(sel, 'box-shadow')])
-      .toEqual(['var(--we-surface-2)', '0', 'var(--we-radius)', 'var(--we-shadow)']);
+      .toEqual(['var(--panel-fill)', '0', 'var(--we-radius)', 'var(--panel-shadow)']);
   });
   it('keeps the failed toast told apart by its border', () => {
     expect(get('.toast.bad', 'border')).toBe('1px solid var(--danger-line)');
