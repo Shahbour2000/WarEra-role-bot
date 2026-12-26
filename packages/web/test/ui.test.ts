@@ -43,6 +43,14 @@ async function openApp(c: Ctx, l: Login, hash = '#/', override?: (url: string, m
 }
 const type = (p: Page, el: Element, value: string) => { (el as HTMLInputElement).value = value; el.dispatchEvent(new p.win.Event('input', { bubbles: true })); };
 const click = (p: Page, el: Element | null) => { if (!el) throw new Error('element not found'); el.dispatchEvent(new p.win.MouseEvent('click', { bubbles: true })); };
+/** The header button opens the language list (it no longer flips ar<->en itself): pick a language from it. */
+const pickLang = (win: Window & typeof globalThis, code: string) => {
+  (win.document.getElementById('lang-toggle') as HTMLElement).click();
+  const opt = win.document.querySelector('#lang-pop [data-lang="' + code + '"]') as HTMLElement | null;
+  if (!opt) throw new Error('the language list does not offer ' + code);
+  opt.dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
+};
+const setLang = (p: Page, code: string) => pickLang(p.win, code);
 const rowOf = (p: Page, key: string) => p.$(`tr[data-key="${key}"]`) as HTMLTableRowElement;
 const dmgInput = (p: Page, key: string) => rowOf(p, key).querySelector('input[type="number"]') as HTMLInputElement;
 
@@ -60,10 +68,10 @@ describe('dashboard UI against the real backend (jsdom)', () => {
     await waitFor(() => p.$('.card h3'), 'guild list');
     expect(p.doc.documentElement.dir).toBe('rtl'); expect(p.doc.documentElement.lang).toBe('ar');
     expect(p.$('h2')!.textContent).toBe('اختر سيرفراً');
-    click(p, p.$('#lang-toggle'));
+    setLang(p, 'en');
     await waitFor(() => p.doc.documentElement.dir === 'ltr', 'ltr');
     await waitFor(() => p.$('h2')?.textContent === 'Choose a server', 'english heading');
-    click(p, p.$('#lang-toggle')); await waitFor(() => p.doc.documentElement.dir === 'rtl', 'rtl again');
+    setLang(p, 'ar'); await waitFor(() => p.doc.documentElement.dir === 'rtl', 'rtl again');
   });
   it('lists only manageable guilds with install state (installed => Manage link, not installed => invite link)', async () => {
     const { c, l } = await setup(); const p = await openApp(c, l);
@@ -342,7 +350,7 @@ describe('sync page: schedule controls and transparency', () => {
     const t1 = p.$('#sync-status')!.textContent!; expect(t1).not.toContain('لم تتم بعد'); expect(t1).toContain('رتب أُضيفت 4'); expect(t1).toContain('أُزيلت 2');
     const d1 = p.$('#sync-details')!.textContent!;
     expect(d1).toContain('بيانات التحالفات غير متاحة'); expect(d1).toContain('قائمة الحكومة: تجاوز حد الطلبات'); expect(d1).toContain('الرتبة محذوفة من ديسكورد'); expect(d1).toContain('لا تُسحب أي رتبة');
-    click(p, p.$('#lang-toggle'));
+    setLang(p, 'en');
     await waitFor(() => p.$('#sync-status')?.textContent?.includes('Roles added 4'), 'english status');
     expect(p.$('#sync-status')!.textContent).toContain('removed 2');
     expect(p.$('#sync-details')!.textContent).toContain('alliance data is not available'); expect(p.$('#sync-details')!.textContent).toContain('Government roster: rate limited');
@@ -478,18 +486,18 @@ describe('language switching keeps the page state', () => {
     typeSel().value = 'party'; typeSel().dispatchEvent(new p.win.Event('change', { bubbles: true }));          // rebuilds the area: party picker + party/ranks modules only
     (p.$('#mod-ranks') as HTMLInputElement).checked = true; type(p, search(), 'unsaved-search');
     const writesBefore = p.calls.filter((x) => x.method !== 'GET').length;
-    click(p, p.$('#lang-toggle')); await waitFor(() => p.doc.documentElement.dir === 'ltr', 'ltr');
+    setLang(p, 'en'); await waitFor(() => p.doc.documentElement.dir === 'ltr', 'ltr');
     await waitFor(() => (p.$('#tab-content .picker-input') as HTMLInputElement | null)?.value === 'unsaved-search', 'restored');
     expect(typeSel().value).toBe('party'); expect((p.$('#mod-ranks') as HTMLInputElement).checked).toBe(true); expect((p.$('#mod-party') as HTMLInputElement).checked).toBe(true); expect(p.$('#mod-government')).toBeNull();
     expect(p.win.location.hash).toBe(`#/g/${G1}/setup`); expect(p.$('#nav a[aria-current="page"]')!.getAttribute('href')).toBe(`#/g/${G1}/setup`);
     expect(p.$('#nav a[aria-current="page"] span')!.textContent).toBe('Server setup'); expect(p.$('#type-desc')!.textContent).toMatch(/^Party:/);        // texts follow the new language
-    click(p, p.$('#lang-toggle')); await waitFor(() => p.doc.documentElement.dir === 'rtl', 'rtl'); await waitFor(() => search()?.value === 'unsaved-search', 'restored again');
+    setLang(p, 'ar'); await waitFor(() => p.doc.documentElement.dir === 'rtl', 'rtl'); await waitFor(() => search()?.value === 'unsaved-search', 'restored again');
     expect(typeSel().value).toBe('party'); expect(p.calls.filter((x) => x.method !== 'GET').length).toBe(writesBefore);       // switching language never saves anything
   });
   it('a saved (auto-applied) value is not re-fired on restore, and switching on another tab does not leak state', async () => {
     const { c, l } = await setup(); const p = await openApp(c, l, `#/g/${G1}/builds`); await waitFor(() => p.$('#build-war'), 'form');
     const war = p.$('#build-war') as HTMLSelectElement; war.value = '900001'; war.dispatchEvent(new p.win.Event('change', { bubbles: true }));
-    click(p, p.$('#lang-toggle')); await waitFor(() => p.doc.documentElement.dir === 'ltr', 'ltr');
+    setLang(p, 'en'); await waitFor(() => p.doc.documentElement.dir === 'ltr', 'ltr');
     await waitFor(() => (p.$('#build-war') as HTMLSelectElement | null)?.value === '900001', 'war role kept');
     p.win.location.hash = `#/g/${G1}/setup`; await waitFor(() => p.$('#mod-government'), 'setup');
     expect((p.$$('#tab-content input.wide')[0] as HTMLInputElement).value).toBe('');      // nothing from the builds page leaked into setup
@@ -515,11 +523,11 @@ describe('landing page', () => {
   });
   it('switches to English LTR and back; all visible strings come from the dictionary (no untranslated keys left on the page)', async () => {
     const w = await openLanding(); const d = w.document;
-    expect(d.documentElement.dir).toBe('rtl'); (d.getElementById('lang-toggle') as HTMLElement).click();
+    expect(d.documentElement.dir).toBe('rtl'); pickLang(w, 'en');
     expect(d.documentElement.dir).toBe('ltr'); expect(d.querySelector('h1')!.textContent).toBe('Link player accounts to Discord and let roles manage themselves');
     const text = d.body.textContent!; for (const k of [...d.querySelectorAll('[data-i18n]')].map((n) => n.getAttribute('data-i18n')!)) expect(text, k).not.toContain(`${k} `);
     expect([...d.querySelectorAll('[data-i18n]')].every((n) => n.textContent !== n.getAttribute('data-i18n'))).toBe(true);
-    (d.getElementById('lang-toggle') as HTMLElement).click(); expect(d.documentElement.dir).toBe('rtl');
+    pickLang(w, 'ar'); expect(d.documentElement.dir).toBe('rtl');
   });
   it('signed-in visitors get "dashboard" on the header button; a failed login shows the localized error', async () => {
     const w = await openLanding({ query: '?error=login_failed' }, true); const d = w.document;
@@ -532,15 +540,15 @@ describe('landing page', () => {
 });
 
 describe('mandatory developer credit', () => {
-  it('is the exact English text "Developed by AbuDujana" in both pages (static HTML, so it survives without JS) and in both dictionaries', () => {
-    for (const f of ['app.html', 'landing.html']) expect(read(f), f).toContain('Developed by AbuDujana');
+  it('is the exact English text "Developed by Ghost" in both pages (static HTML, so it survives without JS) and in both dictionaries', () => {
+    for (const f of ['app.html', 'landing.html']) expect(read(f), f).toContain('Developed by Ghost');
     const w = { I18N: undefined as unknown } as { I18N: Record<'ar' | 'en', Record<string, string>> }; new Function('window', read('i18n.js'))(w);
-    expect(w.I18N.ar['credit']).toBe('Developed by AbuDujana'); expect(w.I18N.en['credit']).toBe('Developed by AbuDujana');
+    expect(w.I18N.ar['credit']).toBe('Developed by Ghost'); expect(w.I18N.en['credit']).toBe('Developed by Ghost');
   });
   it('stays visible and English after a language switch in the dashboard', async () => {
     const { c, l } = await setup(); const p = await openApp(c, l); await waitFor(() => p.$$('.card').length >= 3, 'cards');
-    click(p, p.$('#lang-toggle')); await waitFor(() => p.doc.documentElement.dir === 'ltr', 'ltr');
-    const credits = p.$$('.credit').map((n) => n.textContent); expect(credits.length).toBeGreaterThanOrEqual(2); expect(new Set(credits)).toEqual(new Set(['Developed by AbuDujana']));
+    setLang(p, 'en'); await waitFor(() => p.doc.documentElement.dir === 'ltr', 'ltr');
+    const credits = p.$$('.credit').map((n) => n.textContent); expect(credits.length).toBeGreaterThanOrEqual(2); expect(new Set(credits)).toEqual(new Set(['Developed by Ghost']));
   });
 });
 
@@ -718,7 +726,7 @@ describe('Phase 3: rank names, labels, sidebar', () => {
     await waitFor(() => p.$$('tr[data-key]').length === 17, 'rows');
     expect(p.$$('thead th').map((h) => h.textContent)).not.toContain('الاسم بالإنجليزية');
     expect(nameOf(p, 'soldier')).toBe('عسكري'); expect(nameOf(p, 'corporal')).toBe('عريف');
-    click(p, p.$('#lang-toggle')); await waitFor(() => p.doc.documentElement.dir === 'ltr', 'ltr'); await waitFor(() => p.$$('tr[data-key]').length === 17 && nameOf(p, 'soldier') === 'Soldier', 'English names');
+    setLang(p, 'en'); await waitFor(() => p.doc.documentElement.dir === 'ltr', 'ltr'); await waitFor(() => p.$$('tr[data-key]').length === 17 && nameOf(p, 'soldier') === 'Soldier', 'English names');
     expect(nameOf(p, 'soldier')).toBe('Soldier'); expect(nameOf(p, 'corporal')).toBe('Corporal');
   });
   it('a custom name is shown exactly as stored in BOTH languages; typing stores it for both; reset restores the localized defaults; legacy single-language edits are kept', async () => {
@@ -727,7 +735,7 @@ describe('Phase 3: rank names, labels, sidebar', () => {
     await c.db.query(`UPDATE military_ranks SET name_en=$1 WHERE guild_id=$2 AND key='corporal'`, ['Custom Corporal', G1]);                // older data: only the English field was customised
     const p = await openApp(c, l, `#/g/${G1}/ranks`); await waitFor(() => p.$$('tr[data-key]').length === 17, 'rows');
     expect(nameOf(p, 'soldier')).toBe('الجنرال أحمد'); expect(nameOf(p, 'corporal')).toBe('Custom Corporal');
-    click(p, p.$('#lang-toggle')); await waitFor(() => p.doc.documentElement.dir === 'ltr', 'ltr'); await waitFor(() => p.$$('tr[data-key]').length === 17 && nameOf(p, 'sergeant') === 'Sergeant', 'English page');
+    setLang(p, 'en'); await waitFor(() => p.doc.documentElement.dir === 'ltr', 'ltr'); await waitFor(() => p.$$('tr[data-key]').length === 17 && nameOf(p, 'sergeant') === 'Sergeant', 'English page');
     expect(nameOf(p, 'soldier')).toBe('الجنرال أحمد');                                                    // never translated or replaced
     expect(nameOf(p, 'sergeant')).toBe('Sergeant');
     const reset = rowOf(p, 'soldier').querySelector('button[title]') as HTMLButtonElement; expect(reset.disabled).toBe(false); click(p, reset);
