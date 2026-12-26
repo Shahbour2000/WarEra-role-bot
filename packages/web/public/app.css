@@ -618,6 +618,8 @@ ul.checks .icon { color: var(--ok); margin-block-start: var(--sp-1); }
   .row > label.check { flex: 1 1 100%; }
   .card > select, .card > .field select, .card .picker { inline-size: 100%; }
   .crumbs a, .crumbs .icon { display: none; }
+  /* On a phone the bar title has no room beside the contact and language buttons, and the page carries its own h1 below. */
+  .crumbs strong { display: none; }
   .content { padding: var(--sp-4) var(--sp-3) var(--sp-6); }
   .card { --pad-y: var(--sp-4); --pad-x: var(--sp-4); }
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
