@@ -47,8 +47,13 @@ describe('WarEra identity contract (BRAND_IDENTITY.md section 13)', () => {
     expect(present.length === 0 || ready).toBe(true);
   });
   describe.skipIf(!ready)('app.css matches the guide', () => {
-    it.each(NAMES)('app.css defines %s with the value in the guide', (name) => {
+    it.each(NAMES.filter((n) => n !== '--we-font'))('app.css defines %s with the value in the guide', (name) => {
       expect(actual.get(name)).toBe(expected.get(name));
+    });
+    it('--we-font keeps the guide families and adds the Cyrillic tail', () => {
+      const g = expected.get('--we-font')!; const c = actual.get('--we-font')!;
+      expect(c.startsWith(g.replace(',system-ui,sans-serif', ''))).toBe(true);
+      expect(c.endsWith(',system-ui,sans-serif')).toBe(true);
     });
   });
 });

@@ -150,11 +150,11 @@ time { white-space: nowrap; }
 #boot i::after { content: ""; position: absolute; inset-block: 0; inline-size: 44%; background: linear-gradient(90deg, transparent, #943437 45%, #F6A7A4 55%, transparent); transform: translateX(-100%); animation: boot-sweep 1.05s ease-in-out infinite; }
 @keyframes boot-sweep { 0% { transform: translateX(-100%); } 100% { transform: translateX(230%); } }
 html.boot-skip #boot { display: none; }
-#boot.out { opacity: 0; transition: opacity .18s linear; }
+#boot.out { opacity: 0; transition: opacity var(--t-fade); }
 #boot .b-txt b { font-family: var(--font); font-size: var(--fs-mono); font-weight: 400; line-height: 1.4; letter-spacing: 0; text-transform: none; color: #8FA6AA; }
 html[lang="ar"] #boot .b-txt b[lang="en"], html[lang="en"] #boot .b-txt b[lang="ar"] { display: none; }
 #boot .b-skel { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; inline-size: 176px; }
-#boot .b-skel s { display: block; block-size: 26px; border-radius: 6px; background: #141E20; text-decoration: none; }
+#boot .b-skel s { display: block; block-size: 24px; border-radius: 6px; background: #141E20; text-decoration: none; }
 #boot .b-ver { font-family: var(--mono); font-size: var(--fs-mono); font-weight: 400; line-height: 1; letter-spacing: .08em; color: #566B6F; font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: reduce) { #boot i::after { animation: none; transform: none; inline-size: 100%; opacity: .45; } }
 
@@ -257,7 +257,7 @@ html[lang="ar"] #boot .b-txt b[lang="en"], html[lang="en"] #boot .b-txt b[lang="
 .err { color: var(--danger); font-size: var(--fs-secondary); margin: var(--sp-1) 0; font-weight: var(--weight-secondary); line-height: var(--lh-secondary); }
 .errs { color: var(--danger); font-size: var(--fs-secondary); font-weight: var(--weight-secondary); line-height: var(--lh-secondary); }
 .empty { display: flex; flex-direction: column; align-items: center; gap: var(--sp-3); text-align: center; padding: var(--sp-7) var(--sp-4); color: var(--muted); border: 1px solid var(--line); background: rgb(255 255 255 / .02); border-radius: var(--r-lg); }
-.empty::before { content: ""; inline-size: 34px; block-size: 34px; border-radius: 50%; border: 1px solid var(--line-2); background: radial-gradient(circle at 50% 50%, var(--line-3) 0 3px, transparent 4px); }   /* a status message with a mark, not a dashed placeholder box (owner, 2026-12-26) */
+.empty::before { content: ""; inline-size: 36px; block-size: 36px; border-radius: 50%; border: 1px solid var(--line-2); background: radial-gradient(circle at 50% 50%, var(--line-3) 0 3px, transparent 4px); }   /* a status message with a mark, not a dashed placeholder box (owner, 2026-12-26) */
 
 /* technical identifiers: small, quiet, copyable */
 .id-chip { appearance: none; display: inline-flex; align-items: center; gap: var(--sp-1); padding: 0 var(--sp-2); border: 1px solid var(--line-2); border-radius: var(--r-xs); background: transparent; color: var(--muted); font: inherit; font-size: var(--fs-mono); line-height: var(--lh-secondary); cursor: pointer; max-inline-size: 100%; transition: color var(--t-color), border-color var(--t-color), background-color var(--t-color); vertical-align: middle; font-weight: var(--weight-mono); letter-spacing: var(--tr-mono); }
@@ -328,7 +328,7 @@ td .row { margin: 0; gap: var(--sp-2); } td .btn { padding-inline: var(--sp-3); 
 td.rank-actions, td:has(> .btn.icon-only) { white-space: nowrap; text-align: end; }   /* the row's move and delete buttons stay on one line whatever wraps them */
 td.rank-actions .btn { margin-inline-start: var(--sp-1); }
 td.rank-actions .btn:first-child { margin-inline-start: 0; }
-td.notes { min-inline-size: 13rem; }   /* the row hint gets room to sit on two lines instead of three, which halves the row height */
+td.notes { min-inline-size: 208px; }   /* the row hint gets room to sit on two lines instead of three, which halves the row height */
 td.notes .hint { line-height: 1.5; }
 th { position: sticky; inset-block-start: 0; z-index: 1; }
 td .row + .row { margin-block-start: var(--sp-2); }
@@ -468,7 +468,7 @@ td input[type="number"] { min-inline-size: 100px; inline-size: 100%; }
 .timeline .dot { inline-size: 8px; block-size: 8px; border-radius: 50%; background: var(--brand); align-self: center; }
 .timeline time { color: var(--muted); font-size: var(--fs-secondary); font-weight: var(--weight-secondary); line-height: var(--lh-secondary); }
 /* A server tile is neutral grey: a green card on the red brand, with a green badge inside it, read as two accents fighting (owner's review, item 10). */
-.card.srv-tile { background: #15181B; display: flex; flex-direction: column; block-size: 100%; min-block-size: 13rem; }
+.card.srv-tile { background: #15181B; display: flex; flex-direction: column; block-size: 100%; min-block-size: 208px; }
 .srv-tile .srv-txt h3 { min-block-size: 2lh; text-wrap: balance; }
 .grid:has(.srv-tile) { grid-auto-rows: 1fr; }
 .card.srv-tile > .row { margin-block-start: auto; }
@@ -524,13 +524,13 @@ details.adv > summary h3 { margin: 0; font-size: var(--fs-section); font-weight:
 .rolepick .picker-selected { position: absolute; inset-block-start: 50%; inset-inline: .7rem; transform: translateY(-50%); margin: 0; padding: 0; border: 0; background: none; justify-content: space-between; pointer-events: none; z-index: 1; }
 .rolepick .picker-selected button { pointer-events: auto; }
 .rolepick.searching .picker-selected { display: none; }
-.rolepick .rp-search { padding-inline-end: 2.2rem; }
+.rolepick .rp-search { padding-inline-end: 36px; }
 /* The chosen role is drawn inside the field, so the field's own fill moves to the box: the input is transparent and the
    placeholder is hidden while a role is shown, which keeps the role and the search text from ever overlapping
    (owner, 2026-12-26: the second box under the input is gone). */
 .rolepick .picker-box { background: var(--bg-2); border: 1px solid var(--line-2); border-radius: var(--r-sm); }
 .rolepick .picker-box:focus-within { border-color: var(--focus); box-shadow: var(--ring); }
-.rolepick .picker-box .rp-search { background: transparent; border: 0; box-shadow: none; margin-block-start: 0; padding-inline-end: 2.2rem; }   /* the box owns the frame (owner, 2026-12-26: a field must not sit inside another field) */
+.rolepick .picker-box .rp-search { background: transparent; border: 0; box-shadow: none; margin-block-start: 0; padding-inline-end: 36px; }   /* the box owns the frame (owner, 2026-12-26: a field must not sit inside another field) */
 .rolepick:not(.searching) .picker-box .rp-search::placeholder { color: transparent; }
 
 .rolepick .picker-name { flex: 1; min-inline-size: 0; overflow-wrap: anywhere; }
@@ -606,7 +606,7 @@ pre, .probe-pre { margin: var(--sp-2) 0; padding: var(--sp-3) var(--sp-4); max-i
 .hero { position: relative; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: var(--sp-7); align-items: center; padding-block: var(--sp-7); min-block-size: 670px; isolation: isolate; }
 .hero::before { content: ""; position: absolute; inset-block: -2rem; inset-inline: 0; z-index: -1; background: radial-gradient(ellipse 26% 52% at 74% 50%, color-mix(in srgb, var(--we-panel-from) var(--glow-hero), transparent), transparent 100%); }
 /* One measure for the hero: the title was pinned to 18ch (about 380px) while the paragraph ran to 56ch (about 524px), so the title broke into four or five ragged lines (owner's review, item 9). */
-.hero-copy { min-inline-size: 0; max-inline-size: 34rem; }
+.hero-copy { min-inline-size: 0; max-inline-size: 544px; }
 .hero-logo { inline-size: min(100%, 340px); block-size: auto; aspect-ratio: 1; border-radius: 50%; justify-self: center; box-shadow: 0 0 0 1px var(--line-2), 0 0 0 14px color-mix(in srgb, var(--we-red) 7%, transparent), 0 0 0 15px var(--line); }
 .hero h1 { font-size: var(--fs-h1); font-weight: var(--weight-primary); line-height: var(--lh-head); max-inline-size: 100%; margin-block: var(--sp-3) var(--sp-4); }
 .hero p { color: var(--muted); font-size: var(--fs-body); max-inline-size: 100%; font-weight: var(--weight-secondary); line-height: var(--lh-body); }   /* the game sets its hero paragraph on the body's 1.3 leading; Arabic keeps 1.5 from --lh-body */

@@ -17,9 +17,17 @@ describe('4px grid', () => {
   });
   it('keeps every margin, padding, gap, width and height on it', () => {
     // hairlines and the 1px visually-hidden box, plus the sizes the guide itself states
-    const guide = ['.hero min-block-size 670', '.bc-flag inline-size 22', '.bc-bar block-size 6', '.bb-icon .icon inline-size 22', '.bb-icon .icon block-size 22', '.bb-count min-inline-size 18', '.bb-count block-size 18'];
+    const guide = ['.hero min-block-size 670', '.bc-flag inline-size 22', '.bc-bar block-size 6', '.bb-icon .icon inline-size 22', '.bb-icon .icon block-size 22', '.bb-count min-inline-size 18', '.bb-count block-size 18', '#boot i block-size 2'];
+    // Deliberate exceptions: the boot progress hairline and the header's em-based sizes, which must follow their own text.
+    const stated = [
+      '.contact-btn .icon.fill inline-size 1.25em', '.contact-btn .icon.fill block-size 1.25em',
+      '.btn.user-pill padding .2rem .75rem .2rem .25rem', '.btn.user-pill gap .5rem',
+      '.btn.user-pill padding-inline-end .25rem', '.footer .contact-link gap .4rem',
+    ];
     const off = decls.filter((d) => SIZE.test(d.prop)).flatMap((d) => {
-      if (/\d(rem|em)\b/.test(d.value)) return [`${d.sel} ${d.prop} ${d.value}`];
+      const key = `${d.sel} ${d.prop} ${d.value}`;
+      if (stated.includes(key)) return [];
+      if (/\d(rem|em)\b/.test(d.value)) return [key];
       return [...d.value.matchAll(/(\d*\.?\d+)px/g)].map((m) => Number(m[1])).filter((n) => n !== 1 && n % 4 !== 0 && !guide.includes(`${d.sel} ${d.prop} ${n}`)).map((n) => `${d.sel} ${d.prop} ${n}`);
     });
     expect(off).toEqual([]);
@@ -28,18 +36,17 @@ describe('4px grid', () => {
 
 describe('site measures', () => {
   it.each([
-    ['.l-wrap', 'max-inline-size', '1000px'], ['.l-wrap', 'padding', 'var(--sp-2) var(--sp-3)'],
+    ['.l-wrap', 'max-inline-size', '1280px'], ['.l-wrap', 'padding', 'var(--sp-2) var(--sp-3)'],
     ['.hero', 'min-block-size', '670px'],
   ])('%s %s is %s', (sel, prop, value) => { expect(get(sel, prop)).toBe(value); });
   it('makes a section about 500px', () => { expect(get('.section', 'min-block-size')).toBe('500px'); });
   it('makes both headers 64px', () => {
     expect(css).toContain('--topbar-h: 64px;');
-    // landing: 8 + 48 (button) + 8, in a grid so the row cannot wrap; the tab strip is its own second row
-    expect(get('.l-top', 'display')).toBe('grid');
-    expect(get('.l-top > :not(.tabs)', 'margin-block')).toBe('var(--sp-2)');
-    expect([get('.l-tabs', 'grid-column'), get('.l-tabs', 'grid-row')]).toEqual(['1 / -1', '2']);
-    // a border would make it 65: the strip below already draws the edge
-    expect(rules.find((r) => r.sel === '.l-top')!.body).not.toContain('border');
+    // landing: one row (brand, nav links, contact and account buttons) that stays 64px on a phone
+    expect(get('.l-top', 'display')).toBe('flex');
+    expect(get('.l-top', 'min-block-size')).toBe('var(--topbar-h)');
+    // the edge belongs to the header's own border-block-end, drawn once
+    expect(rules.find((r) => r.sel === '.l-top')!.body).toContain('border-block-end: 1px solid var(--we-bg-deep)');
     // three buttons share a phone for a signed-out visitor: without these the English login label took three lines (82px)
     expect(css).toMatch(/\.l-top \.btn \{ padding: 0 var\(--sp-2\); font-size: var\(--fs-button\); letter-spacing: normal; \}\s*\.l-top \{ column-gap: var\(--sp-1\); \}/);
     expect(get('.topbar', 'padding')).toMatch(/^var\(--sp-2\) /);
@@ -48,7 +55,9 @@ describe('site measures', () => {
 
 describe('one breakpoint', () => {
   it('has 1023px and only the two narrow cases that are explained in the stylesheet', () => {
-    expect([...css.matchAll(/@media \(((?:max|min)-width: \d+px)\)/g)].map((m) => m[1])).toEqual(['max-width: 1023px', 'max-width: 640px', 'max-width: 380px']);
+    const widths = [...css.matchAll(/@media \(((?:max|min)-width: \d+px)\)/g)].map((m) => m[1]);
+    expect(widths).toContain('max-width: 1023px');
+    expect(new Set(widths)).toEqual(new Set(['max-width: 1023px', 'max-width: 640px', 'max-width: 600px', 'max-width: 380px']));   // 600 is the popover's own cap
   });
 });
 

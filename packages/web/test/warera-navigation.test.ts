@@ -29,7 +29,8 @@ describe('WarEra tabs and bottom bar: values', () => {
   });
   it('draws the active tab and the inactive tab', () => {
     expect(css).toMatch(/\.nav a, \.tabs a \{[^}]*min-block-size: var\(--tab-h\)[^}]*color: var\(--we-ink-2\)/);
-    expect(css).toMatch(/\.nav a\[aria-current\], \.tabs a\[aria-current\] \{[^}]*background: var\(--we-surface-2\); color: var\(--we-ink-bright\); border-block-end-color: var\(--brand\)/);
+    // a quiet fill and one thin accent line, not a red block (owner, 2026-12-26)
+    expect(css).toMatch(/\.nav a\[aria-current\], \.tabs a\[aria-current\] \{[^}]*background: rgb\(255 255 255 \/ \.045\); color: var\(--we-ink-bright\)[^}]*box-shadow: inset 3px 0 0 var\(--brand\)/);
     expect(css).toMatch(/\.tabs \{[^}]*background: var\(--nav-bg\); border-block-end: 1px solid var\(--we-bg-deep\)/);
   });
   it('shows the bottom bar only below the 1024px breakpoint, five equal items, 22px icons', () => {
@@ -100,30 +101,13 @@ describe('WarEra bottom bar in the dashboard', () => {
   });
 });
 
-describe('WarEra landing tab strip', () => {
+describe('WarEra landing header nav', () => {
   const html = read('landing.html');
-  it('replaces the three header links with four tabs that use existing labels', () => {
+  it('links the three sections from the single-row header, and every target exists', () => {
     const d = new JSDOM(html).window.document;
-    expect(d.querySelector('.l-nav')).toBeNull();
-    expect([...d.querySelectorAll('.l-top .l-tabs a')].map((a) => [a.getAttribute('href'), a.getAttribute('data-i18n')]))
-      .toEqual([['#feat-h', 'feat_h'], ['#how-h', 'how_t'], ['#safe-h', 'safe_h'], ['#faq-h', 'faq_h']]);
-    for (const a of d.querySelectorAll('.l-tabs a')) expect(d.querySelector(a.getAttribute('href')!)).not.toBeNull();
-  });
-  it('follows the scroll position', async () => {
-    const dom = new JSDOM(html, { url: `${BASE}/`, runScripts: 'outside-only', pretendToBeVisual: true });
-    const win = dom.window as unknown as Window & typeof globalThis;
-    Object.assign(win, { fetch: async () => ({ ok: false, json: async () => ({}) }) });
-    const d = win.document;
-    let scrolled = 0;
-    const tops: Record<string, number> = { 'feat-h': 600, 'how-h': 1400, 'safe-h': 1800, 'faq-h': 2200 };
-    for (const [id, top] of Object.entries(tops)) d.getElementById(id)!.getBoundingClientRect = () => ({ top: top - scrolled }) as DOMRect;
-    d.querySelector('.l-top')!.getBoundingClientRect = () => ({ bottom: 100 }) as DOMRect;
-    for (const f of ['i18n.js', 'common.js', 'landing.js']) win.eval(read(f));
-    const current = () => [...d.querySelectorAll('.l-tabs a[aria-current="location"]')].map((a) => a.getAttribute('href'));
-    const go = async (y: number) => { scrolled = y; win.dispatchEvent(new win.Event('scroll')); await new Promise((r) => setTimeout(r, 60)); };
-    await go(0); expect(current()).toEqual([]);                 // still in the hero
-    await go(500); expect(current()).toEqual(['#feat-h']);
-    await go(1750); expect(current()).toEqual(['#safe-h']);
-    await go(1300); expect(current()).toEqual(['#how-h']);     // and back up
+    // the tab strip was replaced by these three links (owner, 2026-12-26)
+    expect([...d.querySelectorAll('.l-nav a')].map((a) => [a.getAttribute('href'), a.getAttribute('data-i18n')]))
+      .toEqual([['#feat-h', 'feat_h'], ['#how-h', 'how_t'], ['#faq-h', 'faq_h']]);
+    for (const a of d.querySelectorAll('.l-nav a')) expect(d.querySelector(a.getAttribute('href')!)).not.toBeNull();
   });
 });

@@ -28,9 +28,11 @@ describe('WarEra functional colours', () => {
     for (const s of ['ok', 'info', 'warn', 'danger']) expect(contrast(hex(`--${s}`), hex(`--${s}-soft`)), s).toBeGreaterThanOrEqual(4.5);
   });
   it('draws badges and notices from the state tokens', () => {
-    for (const [sel, s] of [['.badge.ok', 'ok'], ['.badge.warn', 'warn'], ['.badge.bad', 'danger'], ['.callout.info', 'info'], ['.callout.warn', 'warn']] as const) {
+    for (const [sel, s] of [['.badge.ok', 'ok'], ['.badge.warn', 'warn'], ['.badge.bad', 'danger'], ['.callout.info', 'info']] as const) {
       for (const d of [`var(--${s})`, `var(--${s}-line)`, `var(--${s}-soft)`]) expect(rule(sel), sel).toContain(d);
     }
+    // one accent per page (owner, 2026-12-26): a warn callout speaks with the interface colours, not a third accent
+    for (const d of ['var(--line-2)', 'var(--text)']) expect(rule('.callout.warn'), '.callout.warn').toContain(d);
   });
   it('draws the icon tiles with the icon colours', () => {
     for (const sel of ['.feature .ico', '.sc-ico']) for (const d of ['var(--icon-bg)', 'var(--icon-line)', 'var(--icon-ink)']) expect(rule(sel), sel).toContain(d);
