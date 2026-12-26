@@ -180,7 +180,10 @@ time { white-space: nowrap; }
 
 /* surfaces */
 /* In the dashboard every card takes its nav group's colour, the same four the sections use (owner, 2026-12-26). */
-.content[data-group="general"] { --sec: #255A36; } .content[data-group="roles"] { --sec: #58378B; } .content[data-group="community"] { --sec: #264892; } .content[data-group="ops"] { --sec: #802D30; }
+/* Dashboard group colours (owner, 2026-12-26: the first four were garish). One desaturated family that belongs to the red-on-charcoal
+   identity: brand red for the general pages, bronze for roles, steel blue for community and slate for operations. Every frame keeps
+   the 2px card border, so the group reads as a quiet tint, never a second brand. */
+.content[data-group="general"] { --sec: #8A2F32; } .content[data-group="roles"] { --sec: #8A6A2B; } .content[data-group="community"] { --sec: #2F5566; } .content[data-group="ops"] { --sec: #4B5058; }
 .content[data-group] .card { border: 2px solid var(--sec); }
 .card { background: var(--panel-fill); border: 0; border-radius: var(--we-radius); --pad-y: var(--sp-5); --pad-x: var(--sp-5); padding: var(--pad-y) var(--pad-x); min-inline-size: 0; margin-block-end: var(--sp-4); box-shadow: var(--panel-shadow); }
 .grid > .card, .stats > .card { margin-block-end: 0; }
@@ -484,7 +487,11 @@ details.adv > summary h3 { margin: 0; font-size: var(--fs-section); font-weight:
 /* role picker, role colours */
 .role-dot { flex: none; inline-size: 12px; block-size: 12px; border-radius: 50%; background: #99aab5; box-shadow: 0 0 0 2px rgb(255 255 255 / .1); }   /* fallback; the real colour is applied through the CSSOM (CSP-safe) */
 .role-chip { background: var(--brand-soft); }
-.rolepick .picker-selected { min-block-size: 36px; }
+/* The chosen role sits inside the search field; there is no second box under it (owner, 2026-12-26). */
+.rolepick .picker-selected { position: absolute; inset-block-start: 50%; inset-inline: .7rem; transform: translateY(-50%); margin: 0; padding: 0; border: 0; background: none; justify-content: space-between; pointer-events: none; z-index: 1; }
+.rolepick .picker-selected button { pointer-events: auto; }
+.rolepick.searching .picker-selected { display: none; }
+.rolepick .rp-search { padding-inline-end: 2.2rem; }
 .rolepick .picker-name { flex: 1; min-inline-size: 0; overflow-wrap: anywhere; }
 .rolepick .picker-opt.disabled { opacity: .5; cursor: not-allowed; }
 .rolepick .picker-opt.empty { color: var(--muted); justify-content: center; }
@@ -796,6 +803,10 @@ ul.checks .icon { color: var(--ok); margin-block-start: var(--sp-1); }
 .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: var(--sp-3); align-items: start; }
 .form-row > .field { min-inline-size: 0; } .form-row select, .form-row input { inline-size: 100%; }
 .form-action .btn { inline-size: 100%; }
+/* The mapping row keeps its three controls on one line: the button sits level with the inputs and takes its own width (owner, 2026-12-26). */
+.form-row { align-items: end; }
+.form-row > .form-action { margin-block-start: 0; justify-self: start; }
+.form-row > .form-action .btn { inline-size: auto; padding-inline: var(--sp-5); }
 .map-kind { display: grid; gap: var(--sp-1); min-inline-size: 0; } .map-kind > :not(strong) { color: var(--muted); font-size: var(--fs-secondary); font-weight: var(--weight-secondary); line-height: var(--lh-secondary); }
 .name-cell { display: flex; align-items: center; gap: var(--sp-2); min-inline-size: 0; } .name-cell input { flex: 1 1 auto; min-inline-size: 116px; }
 td.notes { min-inline-size: 116px; }

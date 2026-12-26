@@ -58,7 +58,7 @@ describe('WarEra cards and buttons', () => {
     expect(frame?.body).toContain('linear-gradient(45deg, #050607, #0D1416)');
   });
   it('gives each dashboard card its nav group colour', () => {
-    expect(['general', 'roles', 'community', 'ops'].map((g) => get(`.content[data-group="${g}"]`, '--sec'))).toEqual(['#255A36', '#58378B', '#264892', '#802D30']);
+    expect(['general', 'roles', 'community', 'ops'].map((g) => get(`.content[data-group="${g}"]`, '--sec'))).toEqual(['#8A2F32', '#8A6A2B', '#2F5566', '#4B5058']);
     expect(get('.content[data-group] .card', 'border')).toBe('2px solid var(--sec)');
     expect(app).toContain("root.dataset.group = TAB_GROUP[r.tab] || 'general'");
   });
