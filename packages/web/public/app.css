@@ -304,6 +304,8 @@ td .row { margin: 0; gap: var(--sp-2); } td .btn { padding-inline: var(--sp-3); 
 td.rank-actions, td:has(> .btn.icon-only) { white-space: nowrap; text-align: end; }   /* the row's move and delete buttons stay on one line whatever wraps them */
 td.rank-actions .btn { margin-inline-start: var(--sp-1); }
 td.rank-actions .btn:first-child { margin-inline-start: 0; }
+td.notes { min-inline-size: 13rem; }   /* the row hint gets room to sit on two lines instead of three, which halves the row height */
+td.notes .hint { line-height: 1.5; }
 th { position: sticky; inset-block-start: 0; z-index: 1; }
 td .row + .row { margin-block-start: var(--sp-2); }
 tr.invalid td { background: var(--danger-soft); }
