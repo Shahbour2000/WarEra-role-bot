@@ -86,7 +86,7 @@
   --weight-primary: 600;
   /* The guide gives no weight for secondary text or mono, so they are decided here once:
      secondary takes the lighter of the guide's two Arabic weights, mono the only weight it gives Cascadia Mono. */
-  --weight-secondary: 500; --weight-mono: 600;
+  --weight-secondary: 600; --weight-mono: 600;   /* the game carries one weight everywhere: 600, with hierarchy from colour and size, never from a lighter face */
   --font: var(--we-font);
   --mono: var(--we-mono);
   --shadow-1: var(--we-ring);
@@ -115,7 +115,7 @@ body.landing { --fs-body: 16px; }
 bdi, :root [lang="ar"] { letter-spacing: normal; text-transform: none; }
 /* the browser's own bold is relative and would reach 900 on a 600 body */
 strong, b, th { font-weight: var(--weight-primary); }
-h1, h2, h3, h4 { line-height: var(--lh-head); margin: 0 0 var(--sp-2); font-weight: var(--weight-primary); text-wrap: balance;  color: var(--text-bright); font-family: var(--mono); }
+h1, h2, h3, h4 { line-height: var(--lh-head); margin: 0 0 var(--sp-2); font-weight: var(--weight-primary); text-wrap: balance;  color: var(--text-bright); font-family: var(--font); }   /* Saira, as the game sets its headings; the mono face stays on code, ids and timers */
 /* Arabic headings (owner's review, 2026-12-26): Cascadia Mono is a Latin mono and its Arabic subset has no shaping, so
    every Arabic heading came out letter by letter. Arabic takes the body stack, which carries IBM Plex Sans Arabic. */
 :root[lang="ar"] h1, :root[lang="ar"] h2, :root[lang="ar"] h3, :root[lang="ar"] h4 { font-family: "IBM Plex Sans Arabic", "Saira", system-ui, sans-serif; letter-spacing: normal; }
@@ -590,7 +590,7 @@ pre, .probe-pre { margin: var(--sp-2) 0; padding: var(--sp-3) var(--sp-4); max-i
 .hero-copy { min-inline-size: 0; max-inline-size: 34rem; }
 .hero-logo { inline-size: min(100%, 340px); block-size: auto; aspect-ratio: 1; border-radius: 50%; justify-self: center; box-shadow: 0 0 0 1px var(--line-2), 0 0 0 14px color-mix(in srgb, var(--we-red) 7%, transparent), 0 0 0 15px var(--line); }
 .hero h1 { font-size: var(--fs-h1); font-weight: var(--weight-primary); line-height: var(--lh-head); max-inline-size: 100%; margin-block: var(--sp-3) var(--sp-4); }
-.hero p { color: var(--muted); font-size: var(--fs-body); max-inline-size: 100%; font-weight: var(--weight-secondary); line-height: var(--lh-section); }
+.hero p { color: var(--muted); font-size: var(--fs-body); max-inline-size: 100%; font-weight: var(--weight-secondary); line-height: var(--lh-body); }   /* the game sets its hero paragraph on the body's 1.3 leading; Arabic keeps 1.5 from --lh-body */
 .cta { display: flex; gap: var(--sp-3); flex-wrap: wrap; margin-block-start: var(--sp-5); }
 .chips.hero-chips, .hero .chips { display: flex; margin-block-start: var(--sp-5); }
 .section { min-block-size: 500px; padding-block: var(--sp-7); border-block-start: 1px solid var(--line); }
