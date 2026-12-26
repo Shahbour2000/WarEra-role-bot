@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { loadWebConfig, canManageGuild, roleManageability, seal, open, safeEqual } from '../src/index.js';
-import { ADMIN, BASE, MANAGE_GUILD, SEND_ONLY, get, guildInfo, login, makeApp, mut, role } from './harness.js';
+import { ADMIN, BASE, MANAGE_GUILD, SEND_ONLY, get, guildInfo, login, loginUrl, makeApp, mut, role } from './harness.js';
 
 const G1 = '100000001', G2 = '100000002', G3 = '100000003';
 
@@ -8,8 +8,11 @@ describe('OAuth2 login flow', () => {
   it('redirects to Discord with state + PKCE(S256) and scope identify guilds; the state cookie is HttpOnly + SameSite=Lax + Secure', async () => {
     const c = await makeApp();
     const r = await c.app.inject({ method: 'GET', url: '/auth/login' });
-    expect(r.statusCode).toBe(302);
-    const u = new URL(r.headers['location'] as string);
+    expect(r.statusCode).toBe(200);                       // a hop page, not a bare 302: it paints the site's colours first
+    expect(r.headers['content-type']).toContain('text/html');
+    expect(r.body).toContain('background:#0D1416');       // never the browser's white canvas on the way to Discord
+    expect(r.headers['location']).toBeUndefined();
+    const u = new URL(loginUrl(r));
     expect(u.searchParams.get('code_challenge_method')).toBe('S256'); expect(u.searchParams.get('state')!.length).toBeGreaterThan(20); expect(u.searchParams.get('scope')).toBe('identify guilds');
     const ck = r.cookies.find((x) => x.name === 'aon_oauth')!;
     expect(ck).toMatchObject({ httpOnly: true, secure: true, sameSite: 'Lax', path: '/auth' });
@@ -18,7 +21,7 @@ describe('OAuth2 login flow', () => {
   it('rejects a wrong state, a missing state cookie, and an expired state — and creates NO session', async () => {
     const c = await makeApp(); c.oauth.users.set('c1', { id: '1', username: 'u' });
     const r1 = await c.app.inject({ method: 'GET', url: '/auth/login' });
-    const state = new URL(r1.headers['location'] as string).searchParams.get('state')!;
+    const state = new URL(loginUrl(r1)).searchParams.get('state')!;
     const oc = r1.cookies.find((x) => x.name === 'aon_oauth')!.value;
     for (const [url, cookies] of [[`/auth/callback?code=c1&state=WRONG`, { aon_oauth: oc }], [`/auth/callback?code=c1&state=${state}`, {}], ['/auth/callback?state=x', { aon_oauth: oc }]] as const) {
       const r = await c.app.inject({ method: 'GET', url, cookies: { ...cookies } });
@@ -32,7 +35,7 @@ describe('OAuth2 login flow', () => {
   it('a tampered state cookie is rejected', async () => {
     const c = await makeApp(); c.oauth.users.set('c1', { id: '1', username: 'u' });
     const r1 = await c.app.inject({ method: 'GET', url: '/auth/login' });
-    const state = new URL(r1.headers['location'] as string).searchParams.get('state')!;
+    const state = new URL(loginUrl(r1)).searchParams.get('state')!;
     const oc = r1.cookies.find((x) => x.name === 'aon_oauth')!.value;
     const r = await c.app.inject({ method: 'GET', url: `/auth/callback?code=c1&state=${state}`, cookies: { aon_oauth: oc.slice(0, -4) + 'AAAA' } });
     expect(r.headers['location']).toBe('/?error=login_failed');
@@ -43,7 +46,7 @@ describe('OAuth2 login flow', () => {
     expect(rows).toHaveLength(1);
     expect(rows[0]!.token_hash).not.toBe(l.cookies['aon_session']); expect(rows[0]!.access_token_enc).not.toContain('tok_code_42');
     const r1 = await c.app.inject({ method: 'GET', url: '/auth/login' });       // fresh login only to inspect cookie flags
-    const st = new URL(r1.headers['location'] as string).searchParams.get('state')!;
+    const st = new URL(loginUrl(r1)).searchParams.get('state')!;
     const r2 = await c.app.inject({ method: 'GET', url: `/auth/callback?code=code_42&state=${st}`, cookies: { aon_oauth: r1.cookies.find((x) => x.name === 'aon_oauth')!.value } });
     expect(r2.headers['location']).toBe('/app');
     expect(r2.cookies.find((x) => x.name === 'aon_session')).toMatchObject({ httpOnly: true, secure: true, sameSite: 'Lax', path: '/' });
@@ -52,7 +55,7 @@ describe('OAuth2 login flow', () => {
     const c = await makeApp(); const a = await login(c, '42', [], 'k1'); const b = await login(c, '42', [], 'k2');
     expect(a.cookies['aon_session']).not.toBe(b.cookies['aon_session']);
     const r1 = await c.app.inject({ method: 'GET', url: '/auth/login' });
-    const st = new URL(r1.headers['location'] as string).searchParams.get('state')!; const oc = r1.cookies.find((x) => x.name === 'aon_oauth')!.value;
+    const st = new URL(loginUrl(r1)).searchParams.get('state')!; const oc = r1.cookies.find((x) => x.name === 'aon_oauth')!.value;
     c.oauth.users.set('k3', { id: '42', username: 'u' });
     await c.app.inject({ method: 'GET', url: `/auth/callback?code=k3&state=${st}`, cookies: { aon_oauth: oc } });
     const replay = await c.app.inject({ method: 'GET', url: `/auth/callback?code=k3&state=${st}`, cookies: {} });  // browser dropped the cleared cookie
@@ -61,7 +64,7 @@ describe('OAuth2 login flow', () => {
   it('a failed code exchange bounces without a session, and secrets never reach the logs', async () => {
     const c = await makeApp(); c.oauth.failExchange = true; c.oauth.users.set('c1', { id: '1', username: 'u' });
     const r1 = await c.app.inject({ method: 'GET', url: '/auth/login' });
-    const st = new URL(r1.headers['location'] as string).searchParams.get('state')!;
+    const st = new URL(loginUrl(r1)).searchParams.get('state')!;
     const r = await c.app.inject({ method: 'GET', url: `/auth/callback?code=c1&state=${st}`, cookies: { aon_oauth: r1.cookies.find((x) => x.name === 'aon_oauth')!.value } });
     expect(r.headers['location']).toBe('/?error=login_failed');
     const all = c.logs.join(' '); expect(all).not.toMatch(/c1|tok_|client-secret|bot-token/);

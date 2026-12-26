@@ -24,6 +24,13 @@ import { open, pkceChallenge, randomToken, safeEqual, seal, sha256 } from './cry
 import { DiscordAuthError, type DiscordBotRest, type DiscordGuildInfo, type DiscordOAuth } from './discord.js';
 import { canManageGuild, roleManageability } from './permissions.js';
 
+/** The login hop page: the site's own colours and the same sweep as the boot screen, then straight on to Discord. */
+function loginHopPage(url: string): string {
+  const href = url.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  const js = JSON.stringify(url).replace(/</g, '\\u003c');
+  return `<!doctype html><html lang="ar" dir="rtl" style="background:#0D1416;color-scheme:dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0D1416"><title>WarEra Role Bot</title><link rel="icon" href="/static/brand/favicon.ico" sizes="any"><style>html,body{margin:0;block-size:100%;background:#0D1416;color:#B5CBCF;font:600 13px/1 Saira,"IBM Plex Sans Arabic",system-ui,sans-serif}body{display:grid;place-items:center}.hop{display:grid;justify-items:center;gap:16px}.hop span{letter-spacing:.18em;text-transform:uppercase}.hop i{position:relative;display:block;inline-size:176px;block-size:2px;background:#1B2729;overflow:hidden}.hop i::after{content:"";position:absolute;inset-block:0;inline-size:44%;background:linear-gradient(90deg,transparent,#943437 45%,#F6A7A4 55%,transparent);animation:hop 1.05s ease-in-out infinite}@keyframes hop{0%{transform:translateX(-100%)}100%{transform:translateX(230%)}}</style></head><body><div class="hop"><img src="/static/brand/mark-64.png" width="64" height="64" alt=""><span>WarEra Role Bot</span><i></i></div><noscript><p style="margin:24px"><a href="${href}" style="color:#B5CCCF">Continue to Discord</a></p></noscript><script>location.replace(${js})</script></body></html>`;
+}
+
 export interface WebGame {
   playerByName(u: string): Promise<Fetched<PlayerIdentity>>;
   countryParties(id: string): Promise<Fetched<PartySummary[]>>;
@@ -196,7 +203,10 @@ export async function buildApp(deps: WebDeps): Promise<FastifyInstance> {
     if (!authLimit(`a:${req.ip}`)) return fail(reply, 429, 'rate_limited');
     const state = randomToken(24), verifier = randomToken(48);
     reply.setCookie(OAUTH_COOKIE, seal(cfg.sessionSecret, JSON.stringify({ state, verifier, exp: clock().getTime() + 600_000 })), cookieOpts(600, '/auth'));
-    return reply.redirect(deps.oauth.authorizeUrl({ state, challenge: pkceChallenge(verifier) }), 302);
+    // A hop page, not a bare 302: while Discord answers, a 302 leaves the browser showing its own white canvas for the whole
+    // round trip. This page paints in the site's colours first and then replaces itself (owner's review, item 8).
+    reply.type('text/html; charset=utf-8');
+    return reply.send(loginHopPage(deps.oauth.authorizeUrl({ state, challenge: pkceChallenge(verifier) })));
   });
 
   app.get('/auth/callback', async (req, reply) => {

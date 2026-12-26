@@ -101,10 +101,13 @@ export async function makeApp(over: { cfg?: Partial<WebConfig>; guilds?: string[
 }
 
 export interface Login { cookies: Record<string, string>; csrf: string; headers: Record<string, string> }
+/** /auth/login answers with the hop page, so the Discord URL lives in its body, not in a Location header. */
+export const loginUrl = (r: { body: string }) => /location\.replace\("([^"]+)"\)/.exec(r.body)?.[1] ?? '';
+
 export async function login(c: Ctx, userId: string, guilds: DiscordGuildInfo[], code = `code_${userId}`): Promise<Login> {
   c.oauth.users.set(code, { id: userId, username: `user${userId}` }); c.oauth.guildsByUser.set(userId, guilds);
   const r1 = await c.app.inject({ method: 'GET', url: '/auth/login' });
-  const state = new URL(r1.headers['location'] as string).searchParams.get('state')!;
+  const state = new URL(loginUrl(r1)).searchParams.get('state')!;
   const oc = r1.cookies.find((x) => x.name === 'aon_oauth')!.value;
   const r2 = await c.app.inject({ method: 'GET', url: `/auth/callback?code=${code}&state=${state}`, cookies: { aon_oauth: oc } });
   const sc = r2.cookies.find((x) => x.name === 'aon_session');

@@ -1,7 +1,7 @@
 /** The REAL Discord OAuth adapter driven through the real routes; only Discord's HTTP endpoints are simulated. */
 import { describe, expect, it } from 'vitest';
 import { createDiscordOAuth } from '../src/discord.js';
-import { ADMIN, guildInfo, makeApp } from './harness.js';
+import { ADMIN, guildInfo, loginUrl, makeApp } from './harness.js';
 
 describe('login through the real OAuth adapter', () => {
   it.each([['an administrator', ADMIN, ['100000001'], 200], ['an ordinary member', '0', [], 403]] as const)('%s', async (_who, permissions, visible, settingsStatus) => {
@@ -16,7 +16,7 @@ describe('login through the real OAuth adapter', () => {
     const c = await makeApp({ guilds: ['100000001'], deps: { oauth: createDiscordOAuth({ clientId: 'cid', clientSecret: 'sec', redirectUri: 'https://x.example/auth/callback', fetchImpl }) } });
 
     const start = await c.app.inject({ method: 'GET', url: '/auth/login' });
-    const to = new URL(start.headers['location'] as string);
+    const to = new URL(loginUrl(start));
     expect(to.searchParams.get('scope')).toBe('identify guilds');
     const back = await c.app.inject({ method: 'GET', url: `/auth/callback?code=abc&state=${to.searchParams.get('state')}`, cookies: { aon_oauth: start.cookies.find((x) => x.name === 'aon_oauth')!.value } });
     const session = back.cookies.find((x) => x.name === 'aon_session')!.value;
