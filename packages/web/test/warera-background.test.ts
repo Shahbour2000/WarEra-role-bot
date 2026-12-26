@@ -18,7 +18,7 @@ const decls = (source: string, selector: string) => {
 
 describe('WarEra background: contour lines and fog', () => {
   const drift = (s: string) => /@keyframes fog-drift \{((?:[^{}]*\{[^{}]*\})+) ?\}/.exec(s)![1]!;
-  it.each(['.map::before', '.map-fog', 'from', 'to'])('%s carries every declaration of the guide', (sel) => {
+  it.each(['.map-fog', 'from', 'to'])('%s carries every declaration of the guide', (sel) => {
     const inKeyframes = sel === 'from' || sel === 'to';
     const source = inKeyframes ? drift(flat(guideCss)) : flat(guideCss);
     const actual = inKeyframes ? drift(css) : css;
@@ -30,9 +30,12 @@ describe('WarEra background: contour lines and fog', () => {
     const off = css.indexOf('@media (prefers-reduced-motion: reduce) { .map-fog { animation: none; } }');
     expect(off).toBeGreaterThan(css.indexOf('animation: fog-drift'));
   });
-  it('sits behind the page, takes no clicks and uses the guide page gradient', () => {
+  // Owner decision 2026-12-26: the game is the reference here. The page is the game's own wavy tile over a flat #0D1416, and the
+  // guide's concentric ring layer is gone (it read as the wrong shape on the live site).
+  it('sits behind the page, takes no clicks and paints the game pattern', () => {
     const map = decls(css, '.map');
-    for (const d of ['position: fixed', 'inset: 0', 'z-index: -1', 'overflow: hidden', 'pointer-events: none', 'background: linear-gradient(45deg, #050607, #0D1416)']) expect(map).toContain(d);
+    for (const d of ['position: fixed', 'inset: 0', 'z-index: -1', 'overflow: hidden', 'pointer-events: none', 'background-color: #0D1416', 'background-image: var(--wa-pattern)', 'background-size: 600px auto', 'background-repeat: repeat']) expect(map).toContain(d);
+    expect(css).not.toMatch(/repeating-radial-gradient|\\.map::before/);
   });
   // An opaque body background is painted above a negative layer and would hide the whole map.
   it('leaves the body unpainted so the layer shows', () => {

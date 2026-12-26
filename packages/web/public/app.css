@@ -659,15 +659,9 @@ ul.checks .icon { color: var(--ok); margin-block-start: var(--sp-1); }
 /* ------------------------------------------------------------------ map: contour lines and fog (guide section 7)
    The page is the map, so unlike the guide's in-page .map the layer is fixed behind everything, takes no clicks, and carries
    the guide's page gradient (section 1). The rules after .map are the guide's code unchanged. */
-.map { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: linear-gradient(45deg, #050607, #0D1416); }
-.map::before {                     /* خطوط كنتورية */
-  content: ""; position: absolute; inset: 0;
-  background-image: repeating-radial-gradient(circle at 30% 40%,
-    transparent 0 38px, rgba(255,255,255,.045) 38px 39px);
-  -webkit-mask-image: radial-gradient(#000 0%, transparent 90%);
-  mask-image: radial-gradient(#000 0%, transparent 90%);
-}
-
+/* Page background: the game's own wavy tile (owner, 2026-12-26), flat #0D1416 under it. The guide's 45 degree page gradient and its
+   concentric ring layer are gone: the rings read as the wrong shape on the live site and the game does not use either. */
+.map { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background-color: #0D1416; background-image: var(--wa-pattern); background-size: 600px auto; background-repeat: repeat; }
 .map-fog {                         /* ضباب */
   position: absolute; inset: -10%;
   background:
