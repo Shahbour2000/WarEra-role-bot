@@ -558,6 +558,16 @@ ul.checks .icon { color: var(--ok); margin-block-start: var(--sp-1); }
 .wa-pattern, .card, .dialog { position: relative; isolation: isolate; }
 .wa-pattern::after, .card::after, .dialog::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; background-image: var(--wa-pattern, none); background-size: 600px auto; background-repeat: repeat; background-position: 50%; z-index: -1; -webkit-mask-image: radial-gradient(#000 0%, transparent 90%); mask-image: radial-gradient(#000 0%, transparent 90%); }
 
+/* Contact popover: Discord cannot open a direct message from a link, so this card carries the handle, a copy button and the profile URL. */
+.popover { position: fixed; z-index: 90; inline-size: min(92vw, 320px); background: var(--panel-fill); box-shadow: var(--panel-shadow); border-radius: var(--we-radius); padding: var(--sp-4); display: grid; gap: var(--sp-2); }
+.popover[hidden] { display: none; }
+.popover .pop-title { margin: 0; font-size: var(--fs-secondary); font-weight: var(--weight-primary); color: var(--text-bright); }
+.popover .pop-handle { margin: 0; font-family: var(--mono); font-size: var(--fs-secondary); color: var(--brand-text); unicode-bidi: isolate; }
+.popover .pop-row { display: flex; gap: var(--sp-2); flex-wrap: wrap; }
+.popover .pop-row .btn { flex: 1 1 auto; }
+.popover .pop-hint { margin: 0; font-size: var(--fs-label); color: var(--muted); line-height: var(--lh-secondary); }
+@media (max-width: 600px) { .popover { inline-size: min(94vw, 340px); } }
+
 /* ------------------------------------------------------------------ bottom bar (section 9) */
 .botbar { display: none; }
 .botbar a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--sp-1); min-inline-size: 0; text-align: center; text-decoration: none; color: var(--we-ink-2); font-size: var(--fs-tab); line-height: var(--lh-head); }

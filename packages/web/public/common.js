@@ -18,6 +18,35 @@
     return n;
   };
 
+  /**
+   * Contact popover. Discord cannot open a direct message from a link, so the button shows the handle, copies it in one tap,
+   * and offers the profile URL as the best thing that does open. Closes on Escape, on a click outside, and on resize.
+   */
+  function initContact() {
+    const pop = document.getElementById('contact-pop'); if (!pop) return;
+    const triggers = Array.from(document.querySelectorAll('.js-contact'));
+    const copyBtn = document.getElementById('contact-copy');
+    const handle = pop.querySelector('.pop-handle');
+    const place = () => {
+      const b = (triggers[0] || pop).getBoundingClientRect();
+      const w = pop.offsetWidth, h = pop.offsetHeight, vw = window.innerWidth, vh = window.innerHeight;
+      const left = Math.min(Math.max(8, b.left), Math.max(8, vw - w - 8));
+      let top = b.bottom + 8; if (top + h > vh - 8) top = Math.max(8, b.top - h - 8);
+      pop.style.setProperty('left', `${Math.round(left)}px`); pop.style.setProperty('top', `${Math.round(top)}px`);
+    };
+    const open = (ev) => { if (ev) ev.preventDefault(); pop.hidden = false; place(); (copyBtn || pop).focus?.(); };
+    const close = () => { pop.hidden = true; };
+    for (const b of triggers) b.addEventListener('click', open);
+    document.addEventListener('click', (e) => { if (pop.hidden) return; if (pop.contains(e.target) || triggers.some((b) => b.contains(e.target))) return; close(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !pop.hidden) { close(); triggers[0]?.focus?.(); } });
+    window.addEventListener('resize', () => { if (!pop.hidden) place(); });
+    if (copyBtn) copyBtn.addEventListener('click', async () => {
+      const done = await copyText(String(handle ? handle.textContent : '').trim());
+      copyBtn.textContent = t(done ? 'contact_copied' : 'contact_copy');
+      setTimeout(() => { copyBtn.textContent = t('contact_copy'); }, 1000);
+    });
+  }
+
   // ---- icons: 24x24 stroke paths (each entry = list of path "d" strings). Unknown names fall back to a dot, never to an error.
   const ICONS = {
     overview: ['M3 13h8V3H3z', 'M13 21h8V11h-8z', 'M13 3h8v6h-8z', 'M3 17h8v4H3z'],
@@ -139,7 +168,7 @@
 
   window.AON = { t, el, icon, paintIcons, applyLang, setLang, getLang: () => lang, fmtNum, fmtCompact, fmtDate, fmtDay, fmtRel, timeNode, numNode, idChip, copyText, labelTables, watchTables };
   document.addEventListener('DOMContentLoaded', () => {
-    applyLang(); paintIcons();
+    applyLang(); paintIcons(); initContact();
     // 'aon:lang-before' lets a page capture unsaved input first; a switch itself never saves anything.
     document.getElementById('lang-toggle')?.addEventListener('click', () => {
       document.dispatchEvent(new CustomEvent('aon:lang-before'));

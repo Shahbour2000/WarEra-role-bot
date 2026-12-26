@@ -187,6 +187,7 @@ window.I18N = {
     faq5_q: 'هل ميزات التحالف متاحة؟',
     faq5_a: 'ليس بعد. واجهة WarEra لا توفّر بيانات موثوقة لعضوية التحالف أو دولة اللاعب داخل التحالف، لذلك لا يمنح البوت رتباً بناءً عليها.',
     contact_dev: 'تواصل مع المطور', contact_short: 'تواصل', login_short: 'دخول ديسكورد',
+    contact_handle: '@ghosts581', contact_copy: 'نسخ', contact_copied: 'اتنسخ', contact_open: 'افتح ديسكورد', contact_hint: 'ابعتلنا رسالة على ديسكورد لو في مشكلة أو عطل.',
     cta_h: 'جاهز للبدء؟', cta_lead: 'أضف البوت ثم افتح لوحة التحكم.', credit: 'Developed by Ghost',
     /* setup, selectors, server types, country reservation (Phase 3) */
     pk_l_country: 'الدولة', pk_l_party: 'الحزب', pk_l_unit: 'الوحدة العسكرية',
@@ -516,6 +517,7 @@ window.I18N = {
     faq5_q: 'Are alliance features available?',
     faq5_a: 'Not yet. The WarEra API does not provide reliable alliance membership or a player’s country inside an alliance, so the bot grants no roles from it.',
     contact_dev: 'Contact the developer', contact_short: 'Contact', login_short: 'Sign in',
+    contact_handle: '@ghosts581', contact_copy: 'Copy', contact_copied: 'Copied', contact_open: 'Open Discord', contact_hint: 'Message us on Discord if something is wrong or broken.',
     cta_h: 'Ready to start?', cta_lead: 'Add the bot, then open the dashboard.', credit: 'Developed by Ghost',
     /* setup, selectors, server types, country reservation (Phase 3) */
     pk_l_country: 'Country', pk_l_party: 'Party', pk_l_unit: 'Military unit',
