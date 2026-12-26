@@ -73,4 +73,21 @@ describe('WarEra cards and buttons', () => {
   it('spaces a feature card title from its text', () => {
     expect(get('.feature h3', 'margin')).toBe('var(--sp-2) 0');
   });
+  // Surfaces that act as cards under other class names: tables, folding sections, side panel, and the floating layers.
+  it.each(['.scroll', 'details', '.panel-side'])('%s takes the card values', (sel) => {
+    expect([get(sel, 'background'), get(sel, 'border'), get(sel, 'border-radius'), get(sel, 'box-shadow')])
+      .toEqual(['var(--we-surface-2)', '0', 'var(--we-radius)', 'var(--we-ring)']);
+  });
+  it.each(['.menu', '.picker-list', '.toast'])('%s floats, so it takes the raised card values', (sel) => {
+    expect([get(sel, 'background'), get(sel, 'border'), get(sel, 'border-radius'), get(sel, 'box-shadow')])
+      .toEqual(['var(--we-surface-2)', '0', 'var(--we-radius)', 'var(--we-shadow)']);
+  });
+  it('keeps the failed toast told apart by its border', () => {
+    expect(get('.toast.bad', 'border')).toBe('1px solid var(--danger-line)');
+  });
+  // Forced-colours mode drops shadows, so every surface drawn with a ring needs a real border there.
+  it('gives ringed surfaces a border in forced-colours mode', () => {
+    const forced = /@media \(forced-colors: active\) \{([\s\S]*?\})\s*\}/.exec(css)![1]!;
+    for (const sel of ['.card', '.scroll', 'details', '.panel-side', '.menu', '.picker-list', '.toast', '.dialog']) expect(forced, sel).toContain(sel);
+  });
 });
