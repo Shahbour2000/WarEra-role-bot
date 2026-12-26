@@ -13,7 +13,7 @@
     { code: 'en', endonym: 'English', dir: 'ltr', flag: 'uk' },
     { code: 'de', endonym: 'Deutsch', dir: 'ltr', flag: 'de' },
     { code: 'es', endonym: 'Español', dir: 'ltr', flag: 'es' },
-    { code: 'pt-BR', endonym: 'Português (Brasil)', dir: 'ltr', flag: 'pt' },
+    { code: 'pt-BR', endonym: 'Português (Brasil)', dir: 'ltr', flag: 'br' },
     { code: 'fr', endonym: 'Français', dir: 'ltr', flag: 'fr' },
     { code: 'tr', endonym: 'Türkçe', dir: 'ltr', flag: 'tr' },
   ];
