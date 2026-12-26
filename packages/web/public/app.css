@@ -539,9 +539,12 @@ ul.checks .icon { color: var(--ok); margin-block-start: var(--sp-1); }
 .faq details { margin-block: var(--sp-2); background: var(--we-surface-2); border: 0; box-shadow: var(--we-ring); border-radius: var(--we-radius); }
 
 /* The panel pattern layer of section 7. The artwork is the game's own tile, supplied by the owner on 2026-12-26: 368x368 with a 720
-   viewBox, dashed contours at stroke #131C1E, tiled at 600px. The colour is inside the file and is meant to stay near-invisible. */
-.wa-pattern, .card, .dialog { position: relative; }
-.wa-pattern::after, .card::after, .dialog::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; background-image: var(--wa-pattern, none); background-size: 600px auto; background-repeat: repeat; background-position: 50%; -webkit-mask-image: radial-gradient(#000 0%, transparent 90%); mask-image: radial-gradient(#000 0%, transparent 90%); }
+   viewBox, dashed contours at stroke #131C1E, tiled at 600px. The colour is inside the file and is meant to stay near-invisible.
+   It sits at z-index -1 inside its own isolated stacking context, so it paints above the surface colour and BELOW every word in the
+   panel. Without `isolation: isolate` the -1 would drop behind the panel's own background and vanish; without the -1 the pseudo-element
+   paints after the content and the contours run across the text (owner's report, 2026-12-26). */
+.wa-pattern, .card, .dialog { position: relative; isolation: isolate; }
+.wa-pattern::after, .card::after, .dialog::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit; background-image: var(--wa-pattern, none); background-size: 600px auto; background-repeat: repeat; background-position: 50%; -webkit-mask-image: radial-gradient(#000 0%, transparent 90%); mask-image: radial-gradient(#000 0%, transparent 90%); }
 
 /* ------------------------------------------------------------------ bottom bar (section 9) */
 .botbar { display: none; }
