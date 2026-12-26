@@ -501,15 +501,12 @@ pre, .probe-pre { margin: var(--sp-2) 0; padding: var(--sp-3) var(--sp-4); max-i
 .brand { display: flex; align-items: center; gap: var(--sp-3); font-weight: var(--weight-primary); font-size: var(--fs-body); text-decoration: none; color: var(--text); padding: var(--sp-1) var(--sp-1); }
 .brand:hover { color: var(--text); }
 .brand img { inline-size: 36px; block-size: 36px; border-radius: var(--we-radius); box-shadow: 0 0 0 1px var(--line-2), 0 0 0 4px var(--we-hairline); }
-.l-top { position: sticky; inset-block-start: 0; z-index: 30; display: grid; grid-template-columns: auto minmax(0, 1fr) repeat(3, auto); align-items: center; column-gap: var(--sp-2); padding: 0 var(--sp-3); background: color-mix(in srgb, var(--we-bg) 86%, transparent); backdrop-filter: blur(10px); flex-wrap: wrap; }
+.l-top { position: sticky; inset-block-start: 0; z-index: 30; display: flex; align-items: center; gap: var(--sp-2); min-block-size: var(--topbar-h); padding: 0 var(--sp-3); background: color-mix(in srgb, var(--we-bg) 86%, transparent); backdrop-filter: blur(10px); border-block-end: 1px solid var(--we-bg-deep); }
 .l-wrap { inline-size: 100%; max-inline-size: 1000px; margin-inline: auto; padding: var(--sp-2) var(--sp-3); }
-/* the strip is a second row of the sticky header, so it stays in view; anchored headings stop below both rows */
+/* One row (owner, 2026-12-26): the landing header is a single flex row at the 64px bar height, so anchored headings only
+   need to clear that row. The dashboard keeps .tabs for its own sections. */
 .tabs { display: flex; min-block-size: var(--tab-h); background: var(--nav-bg); border-block-end: 1px solid var(--we-bg-deep); }
-/* a grid cannot wrap, so the first row is always 8 + 48 + 8 = 64px and a long button label wraps inside the button instead */
-.l-top > :not(.tabs) { margin-block: var(--sp-2); min-inline-size: 0; }
-.l-tabs { grid-column: 1 / -1; grid-row: 2; }
-.l-tabs a { flex: 1 1 0; min-inline-size: 0; justify-content: center; text-align: center; padding-inline: var(--sp-1); white-space: nowrap; }
-.section > h2 { scroll-margin-block-start: calc(var(--topbar-h) + var(--tab-h) + var(--sp-2)); }
+.section > h2 { scroll-margin-block-start: calc(var(--topbar-h) + var(--sp-2)); }
 .hero { position: relative; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: var(--sp-7); align-items: center; padding-block: var(--sp-7); min-block-size: 670px; isolation: isolate; }
 .hero::before { content: ""; position: absolute; inset-block: -2rem; inset-inline: 0; z-index: -1; background: radial-gradient(ellipse 26% 52% at 74% 50%, color-mix(in srgb, var(--we-panel-from) var(--glow-hero), transparent), transparent 100%); }
 .hero-copy { min-inline-size: 0; }
@@ -584,8 +581,6 @@ ul.checks .icon { color: var(--ok); margin-block-start: var(--sp-1); }
 /* Kept below the single breakpoint: tables become labelled cards and dialogs become bottom sheets. Both are for a phone held in one
    hand; from 641px a table still fits and reads better as a table. */
 @media (max-width: 640px) {
-  .l-tabs { overflow-x: auto; scrollbar-width: none; }
-  .l-tabs a { flex: 0 0 auto; padding-inline: var(--sp-3); }
   .kv { grid-template-columns: minmax(5.5rem, 38%) minmax(0, 1fr); gap: var(--sp-2) var(--sp-3); }
   .row > .field, .row > .btn { flex: 1 1 100%; }
   .row > .field select, .row > .field input.wide { inline-size: 100%; }
@@ -684,13 +679,17 @@ ul.checks .icon { color: var(--ok); margin-block-start: var(--sp-1); }
    seamlessly in both axes. Two layers drift at different scales and speeds for parallax. Both sit under the content (z-index -1 via
    .map) at 13% and 7% screen blend, so they read as atmosphere and never compete with text. */
 .map-clouds {
-  position: absolute; inset: -30%; pointer-events: none;
+  /* Seam fix (owner, 2026-12-26): the sheet used to be inset: -30% and then translated by one full repeat, so after ~20 s its own
+     right edge crossed into the viewport as a hard vertical line. The sheet is now exactly one repeat wider than the viewport and
+     starts at its left edge, so a translation of one repeat always leaves the whole viewport covered, and the loop is seamless
+     because the background itself repeats. Physical left/width on purpose: the page is RTL and logical sides would grow the wrong way. */
+  position: absolute; top: -30%; bottom: -30%; left: 0; width: calc(100% + 1600px); pointer-events: none;
   background-image: url(/assets/warera-clouds.webp);
   background-size: 1600px 1000px; background-repeat: repeat;
   opacity: .13; mix-blend-mode: screen; will-change: transform;
   animation: clouds-drift 240s linear infinite;
 }
-.map-clouds.b { background-size: 2600px 1625px; opacity: .07; filter: blur(3px); animation: clouds-drift-b 420s linear infinite; }
+.map-clouds.b { width: calc(100% + 2600px); background-size: 2600px 1625px; opacity: .07; filter: blur(3px); animation: clouds-drift-b 420s linear infinite; }
 @keyframes clouds-drift   { from { transform: translate3d(0,0,0); } to { transform: translate3d(-1600px,0,0); } }
 @keyframes clouds-drift-b { from { transform: translate3d(0,0,0); } to { transform: translate3d(-2600px,0,0); } }
 
@@ -704,9 +703,10 @@ ul.checks .icon { color: var(--ok); margin-block-start: var(--sp-1); }
    because it lifts the text and the panel behind it together (measured on the theme tokens: body 11.0:1 -> 9.6:1 and muted
    6.6:1 -> 6.1:1 at 7%; 8.5:1 and 5.5:1 with both sheets overlapping at 12%). The sticky header stays at z 30 above every sheet,
    and the deep sheets (13% and 7%) are still behind all content. */
-.cloud-f { position: fixed; inset: -25%; pointer-events: none; background-image: url(/assets/warera-clouds-fg.webp); background-repeat: repeat; mix-blend-mode: screen; will-change: transform; }
+/* Same seam fix as .map-clouds: one repeat wider than the viewport, so no sheet edge can ever enter the frame. */
+.cloud-f { position: fixed; top: -25%; bottom: -25%; left: 0; width: calc(100% + 1600px); pointer-events: none; background-image: url(/assets/warera-clouds-fg.webp); background-repeat: repeat; mix-blend-mode: screen; will-change: transform; }
 .cloud-f.a { z-index: 1; background-size: 1600px 1067px; opacity: .05; animation: cloud-f-a 90s linear infinite; }
-.cloud-f.b { z-index: 3; background-size: 2400px 1600px; opacity: .07; animation: cloud-f-b 120s linear infinite; }
+.cloud-f.b { z-index: 3; width: calc(100% + 2400px); background-size: 2400px 1600px; opacity: .07; animation: cloud-f-b 120s linear infinite; }
 @keyframes cloud-f-a { from { transform: translate3d(0,0,0); } to { transform: translate3d(-1600px,0,0); } }
 @keyframes cloud-f-b { from { transform: translate3d(0,0,0); } to { transform: translate3d(-2400px,0,0); } }
 .l-wrap > .hero { z-index: 2; }                                  /* the hero sits inside the weather, not above it */
@@ -732,3 +732,34 @@ td.notes { min-inline-size: 116px; }
 /* Phase 4: embassy registry */
 .badges { display: flex; flex-wrap: wrap; gap: var(--sp-1); align-items: center; }
 .row-actions { display: flex; flex-wrap: wrap; gap: var(--sp-2); justify-content: flex-end; }
+
+/* ------------------------------------------------------------------ header actions (owner, 2026-12-26)
+   The header is one bar: the developer contact button, the language toggle, the dashboard link and the account (the sign-in
+   button, or the avatar and username once signed in). The contact button is the only action with a brand tint, because the
+   owner wants a broken feature to be one click away from a conversation with him; it opens the Discord DM directly
+   (discord.com/channels/@me/<id>) and falls back to the profile card when Discord asks for a sign-in first. */
+.top-actions { display: flex; align-items: center; gap: var(--sp-2); min-inline-size: 0; }
+.top-actions > .btn, .top-actions > a { flex: none; }
+.contact-btn { border-color: var(--brand-line); background: var(--brand-soft); color: var(--brand-text); font-weight: 600; text-decoration: none; }
+.contact-btn:hover, .contact-btn:focus-visible { background: var(--brand-soft); border-color: var(--brand); color: var(--text); }
+.contact-btn .ico { display: inline-flex; align-items: center; }
+.contact-btn .icon.fill { inline-size: 1.25em; block-size: 1.25em; }
+.contact-btn .lbl-short, #login-btn .lbl-short { display: none; }
+/* the Discord mark is a filled glyph, the rest of the icon set is stroked */
+.icon.fill { fill: currentColor; stroke: none; }
+/* the signed-in account: the same pill the dashboard sidebar uses, sized for the bar */
+.btn.user-pill { padding: .2rem .75rem .2rem .25rem; gap: .5rem; text-decoration: none; }
+.btn.user-pill:hover, .btn.user-pill:focus-visible { background: var(--brand-hover); color: #fff; }
+.btn.user-pill .u-avatar { inline-size: 28px; block-size: 28px; font-size: .78rem; }
+.btn.user-pill .u-avatar.img { object-fit: cover; background: var(--panel-2); }
+.btn.user-pill .who { max-inline-size: 12ch; }
+.footer .contact-link { display: inline-flex; align-items: center; gap: .4rem; color: var(--muted); text-decoration: none; }
+.footer .contact-link:hover, .footer .contact-link:focus-visible { color: var(--text); }
+.footer .contact-link .ico { display: inline-flex; }
+@media (max-width: 640px) {
+  /* a phone keeps four targets: the mark, the contact button, the language toggle and the account */
+  .l-top #open-dashboard { display: none; }
+  .contact-btn .lbl, #login-btn .lbl { display: none; }
+  .contact-btn .lbl-short, #login-btn .lbl-short { display: inline; }
+  .btn.user-pill .who { max-inline-size: 8ch; }
+}

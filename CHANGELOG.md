@@ -1,5 +1,27 @@
 # Changelog
 
+## Site: one header bar with a contact button, the account after sign-in, a rewritten FAQ, and the cloud seam fixed
+
+No migration. Static site only (`packages/web/public/`); no bot or API change.
+
+**Added**
+- Terms of Service and Privacy Policy pages (`terms.html`, `privacy.html`, `legal.css`, `legal.js`), served at `/terms` and `/privacy`, with the developer's Discord handle credited in both languages.
+- A developer contact button in the header and the footer of the landing page and the dashboard. It opens a Discord DM with @ghosts581 directly (`https://discord.com/channels/@me/1559424134855917651`), not just the profile card.
+
+**Changed**
+- The landing header is one row. The section strip (What it does / How it works / Safety / FAQ) is gone at the owner's request, and the bar now holds the brand, the contact button, the language toggle, the dashboard link and the account.
+- A signed-in visitor sees their Discord avatar and username where the sign-in button was, linking to the dashboard. The avatar hash is validated before it goes into a CDN URL and the initial is the fallback.
+- On a phone the bar keeps four targets: the dashboard button is hidden (the hero and the account both lead to it) and the sign-in label shortens.
+- The developer credit ("Developed by Ghost") in both footers and in the dashboard sidebar opens the player profile `app.warera.io/user/6b0d92bebf061076fddeb014`.
+- FAQ rewritten from what the bot does: /link and ownership, the server types, build roles from skill points, no role removed on incomplete data, and alliance features not being available yet.
+
+**Fixed**
+- Cloud seam. Each weather sheet used to be `inset: -25%/-30%` and then translated by a full repeat, so after ~20 s the sheet's own right edge crossed into the viewport as a hard vertical line. Each sheet is now exactly one repeat wider than the viewport and starts at its left edge (`left: 0; width: calc(100% + <repeat>)`), so a drift of one repeat always covers the frame and the loop is seamless by construction. Measured on a frozen 20 s frame: a 6.6-8.0 step in brightness at one column before, nothing above texture noise after. Transform only, so the layer stays composited; `prefers-reduced-motion` still stops every sheet.
+
+**Behaviour to know**
+- The contact link needs the visitor signed in to Discord; Discord then opens the DM and keeps that redirect.
+- The bar is CSS only: `.top-actions`, `.contact-btn`, `.btn.user-pill` at the end of `app.css`. The Discord mark is the one filled glyph in an otherwise stroked icon set, painted through `data-icon-fill`.
+
 ## Repository cleanup (documentation and legacy files only — no behaviour change)
 - Removed the first standalone WarEra prototype (`src/`, `test/`, root `tsconfig*.json`, `vitest.config.ts`, `.env.example`); its evidence and decisions are archived under `docs/archive/legacy-prototype/`, and its unique unit-owner / party-membership evidence is now the test `packages/warera-client/test/legacy-evidence.test.ts`.
 - Moved stage reports and chat hand-offs to `docs/archive/warera-stages/`; added `docs/README.md` (documentation map) and `docs/archive/README.md` (path mapping).
