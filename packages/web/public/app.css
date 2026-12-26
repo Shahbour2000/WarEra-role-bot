@@ -564,8 +564,9 @@ pre, .probe-pre { margin: var(--sp-2) 0; padding: var(--sp-3) var(--sp-4); max-i
 .section.sec--green { --sec: #255A36; } .section.sec--blue { --sec: #264892; } .section.sec--red { --sec: #802D30; } .section.sec--purple { --sec: #58378B; }
 .final-cta.sec--red { --sec: #802D30; }
 .section[class*="sec--"], .final-cta[class*="sec--"] { position: relative; isolation: isolate; border: 2px solid var(--sec); border-radius: var(--we-radius); padding: var(--sp-6); background: linear-gradient(45deg, #050607, #0D1416); margin-block: var(--sp-5); }
-.section[class*="sec--"]::before, .final-cta[class*="sec--"]::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: radial-gradient(ellipse 60% 60% at 100% 0%, color-mix(in srgb, var(--sec) 40%, transparent), transparent 100%); }
-:root[dir="rtl"] .section[class*="sec--"]::before, :root[dir="rtl"] .final-cta[class*="sec--"]::before { background: radial-gradient(ellipse 60% 60% at 0% 0%, color-mix(in srgb, var(--sec) 40%, transparent), transparent 100%); }
+.section[class*="sec--"]::before, .final-cta[class*="sec--"]::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: radial-gradient(ellipse 60% 60% at 0% 0%, color-mix(in srgb, var(--sec) 40%, transparent), transparent 100%); }
+/* top-start: the left corner in a left-to-right page, the right corner in Arabic */
+:root[dir="rtl"] .section[class*="sec--"]::before, :root[dir="rtl"] .final-cta[class*="sec--"]::before { background: radial-gradient(ellipse 60% 60% at 100% 0%, color-mix(in srgb, var(--sec) 40%, transparent), transparent 100%); }
 
 .section > h2 { font-size: var(--fs-h2); margin-block-end: var(--sp-2); font-weight: var(--weight-primary); line-height: var(--lh-head); }
 .section > .lead { color: var(--muted); max-inline-size: 60ch; margin-block-end: var(--sp-5); }
