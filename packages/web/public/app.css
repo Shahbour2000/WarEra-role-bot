@@ -431,7 +431,8 @@ td input[type="number"] { min-inline-size: 100px; inline-size: 100%; }
 .timeline .dot { inline-size: 8px; block-size: 8px; border-radius: 50%; background: var(--brand); align-self: center; }
 .timeline time { color: var(--muted); font-size: var(--fs-secondary); font-weight: var(--weight-secondary); line-height: var(--lh-secondary); }
 /* A server tile is neutral grey: a green card on the red brand, with a green badge inside it, read as two accents fighting (owner's review, item 10). */
-.card.srv-tile { background: #15181B; }
+.card.srv-tile { background: #15181B; display: flex; flex-direction: column; }
+.card.srv-tile > .row { margin-block-start: auto; }
 .card.srv-tile .badge { color: var(--muted); border-color: var(--line-2); background: rgb(255 255 255 / .04); }
 .srv-card { display: flex; align-items: center; gap: var(--sp-3); }
 /* Name and status stack in their own column beside the server icon, so neither can overlap the other or the icon. */
@@ -804,8 +805,8 @@ td.notes { min-inline-size: 116px; }
    (discord.com/channels/@me/<id>) and falls back to the profile card when Discord asks for a sign-in first. */
 .top-actions { display: flex; align-items: center; gap: var(--sp-2); min-inline-size: 0; }
 .top-actions > .btn, .top-actions > a { flex: none; }
-.contact-btn { border-color: var(--brand-line); background: var(--brand-soft); color: var(--brand-text); font-weight: var(--weight-primary); text-decoration: none; }
-.contact-btn:hover, .contact-btn:focus-visible { background: var(--brand-soft); border-color: var(--brand); color: var(--text); }
+.contact-btn { border-color: var(--line-2); background: transparent; color: var(--text); font-weight: var(--weight-primary); text-decoration: none; }
+.contact-btn:hover, .contact-btn:focus-visible { background: rgb(255 255 255 / .04); border-color: var(--brand-line); color: var(--text-bright); }
 .contact-btn .ico { display: inline-flex; align-items: center; }
 .contact-btn .icon.fill { inline-size: 1.25em; block-size: 1.25em; }
 .contact-btn .lbl-short, #login-btn .lbl-short { display: none; }
@@ -830,5 +831,6 @@ td.notes { min-inline-size: 116px; }
   .l-top #open-dashboard { display: none; }
   .contact-btn .lbl, #login-btn .lbl { display: none; }
   .contact-btn .lbl-short, #login-btn .lbl-short { display: inline; }
-  .btn.user-pill .who { max-inline-size: 8ch; }
+  .btn.user-pill .who { display: none; }
+  .btn.user-pill { padding-inline-end: .25rem; }
 }
