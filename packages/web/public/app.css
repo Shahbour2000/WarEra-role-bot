@@ -469,7 +469,7 @@ td input[type="number"] { min-inline-size: 100px; inline-size: 100%; }
 .timeline .dot { inline-size: 8px; block-size: 8px; border-radius: 50%; background: var(--brand); align-self: center; }
 .timeline time { color: var(--muted); font-size: var(--fs-secondary); font-weight: var(--weight-secondary); line-height: var(--lh-secondary); }
 /* A server tile is neutral grey: a green card on the red brand, with a green badge inside it, read as two accents fighting (owner's review, item 10). */
-.card.srv-tile { background: #15181B; display: flex; flex-direction: column; block-size: 100%; min-block-size: 208px; }
+.card.srv-tile { background: var(--panel-fill); display: flex; flex-direction: column; block-size: 100%; min-block-size: 208px; }
 .srv-tile .srv-txt h3 { min-block-size: 2lh; text-wrap: balance; }
 .grid:has(.srv-tile) { grid-auto-rows: 1fr; }
 .card.srv-tile > .row { margin-block-start: auto; }

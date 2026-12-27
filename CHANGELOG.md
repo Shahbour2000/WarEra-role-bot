@@ -12,6 +12,8 @@ tile over flat `#0D1416`), the danger button and the contact button's ring stay 
   gradient, and `--panel-shadow` is the guide's two-part ring `0 0 0 1px #090E0F, 0 1px 0 1px #090E0F` with no soft shadow (§13.5
   asks for the ring instead of the soft shadow). Every panel that draws from those two tokens follows: card, dialog, scroll box,
   details, side panel, menu, picker, toast, FAQ.
+- The server tiles were the one card that ignored the token: `.card.srv-tile` carried a hardcoded `#15181B`, so the five tiles stayed a
+  shade darker than every other panel. They take `var(--panel-fill)` like the rest.
 - The dashboard's nav-group colour is the guide's section rule, not a frame around every card (§4): one 2px line above the page head
   in `--sec`. Five cards each wearing a 2px red border read as one thick red grid.
 - The boot screen's mark: `mix-blend-mode: lighten` on `#boot img`. The PNG carries an opaque `#02070A` square, which showed as a
