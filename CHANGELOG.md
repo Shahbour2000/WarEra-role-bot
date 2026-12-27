@@ -1,5 +1,30 @@
 # Changelog
 
+## Site: the guide's card, the section line, and two clipped details
+
+No migration. Static site only (`packages/web/public/app.css`) plus the tests that pin it. No markup, `i18n.js` or data change.
+
+The owner read the live site against `docs/BRAND_IDENTITY.md` on 2026-12-27 and called four things. The background (the game's wavy
+tile over flat `#0D1416`), the danger button and the contact button's ring stay as they are: those are his own 2026-12-26 decisions.
+
+**Changed**
+- The card is the guide's card again: `--panel-fill` is the flat `#172225` of §10 instead of the game's `135deg #293D41 -> #233425`
+  gradient, and `--panel-shadow` is the guide's two-part ring `0 0 0 1px #090E0F, 0 1px 0 1px #090E0F` with no soft shadow (§13.5
+  asks for the ring instead of the soft shadow). Every panel that draws from those two tokens follows: card, dialog, scroll box,
+  details, side panel, menu, picker, toast, FAQ.
+- The dashboard's nav-group colour is the guide's section rule, not a frame around every card (§4): one 2px line above the page head
+  in `--sec`. Five cards each wearing a 2px red border read as one thick red grid.
+- The boot screen's mark: `mix-blend-mode: lighten` on `#boot img`. The PNG carries an opaque `#02070A` square, which showed as a
+  darker box on the `#0D1416` field. Lighten drops the square into the background and keeps the mark. The image itself is untouched.
+- The rail's active marker was half off-screen: `inset-inline-start: -14px` on a 48px item centred in the 72px rail left 2px of the
+  4px bar outside the viewport, so a white sliver showed beside the active icon. It now sits flush at the rail edge (`-12px`) in
+  `--text-bright`, the guide's brightest ink, instead of pure `#fff`.
+
+**Tests**
+- `warera-game.test.ts` pins the new panel tokens and checks every text ink against the flat fill; its header now records the card as
+  the one place the guide beats the game.
+- `warera-surfaces.test.ts` pins the section line on `.page-head` and asserts no `data-group` card border is left.
+
 ## Site: the contact button in the game's own Discord blue
 
 No migration. Static site only (`packages/web/public/app.css`). No change to `i18n.js` and no markup change.

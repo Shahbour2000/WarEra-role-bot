@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 // Owner decision 2026-12-26: where the game's stylesheet and docs/BRAND_IDENTITY.md disagree, the game wins.
+// Owner decision 2026-12-27: the card is the one exception, it follows the guide (§10 fill, §13.5 ring).
 // These values were read from the game by the owner; the corner marks, section colours and button roles are still to be decided.
 const css = readFileSync(join(__dirname, '..', 'public', 'app.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
 const rules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map((m) => ({ sel: m[1]!.trim().replace(/\s+/g, ' '), body: m[2]! }));
@@ -17,8 +18,8 @@ const HEADERS = '.card > h3:first-child, .stat > h3:first-child, .dialog > h3:fi
 
 describe('panels', () => {
   it('have the game fill and edge', () => {
-    expect(token('--panel-fill')).toBe('linear-gradient(135deg, #293D41, #233425)');
-    expect(token('--panel-shadow')).toBe('0 0 0 1px #090E0F, 2px 2px 14px rgba(0,0,0,.6)');
+    expect(token('--panel-fill')).toBe('#172225');                                  // guide §10 card fill (owner, 2026-12-27)
+    expect(token('--panel-shadow')).toBe('0 0 0 1px #090E0F, 0 1px 0 1px #090E0F');  // guide §13.5 ring, no soft shadow
   });
   it.each(PANELS)('%s is a panel', (sel) => {
     expect([get(sel, 'background'), get(sel, 'box-shadow')]).toEqual(['var(--panel-fill)', 'var(--panel-shadow)']);
@@ -26,11 +27,11 @@ describe('panels', () => {
   it('keeps the pattern on top of the fill', () => {
     expect(css).toMatch(/\.wa-pattern::after, \.card::after, \.dialog::after \{[^}]*background-image: var\(--wa-pattern, none\); background-size: 600px auto/);
   });
-  // The secondary ink is 4.08:1 on the light end of the fill, so panels lift it; every other text ink already passes.
-  it('keeps text readable on both ends of the fill', () => {
+  // The flat fill is lighter than the page, so panels still lift the secondary ink; every other text ink passes on it.
+  it('keeps text readable on the fill', () => {
     expect(get(PANELS.join(', '), '--muted')).toBe('var(--text)');
-    for (const end of ['#293D41', '#233425']) for (const ink of ['--text', '--text-bright', '--link', '--brand-text', '--ok', '--warn', '--danger', '--info']) {
-      expect(contrast(hex(ink), end), `${ink} on ${end}`).toBeGreaterThanOrEqual(4.5);
+    for (const ink of ['--text', '--text-bright', '--link', '--brand-text', '--ok', '--warn', '--danger', '--info']) {
+      expect(contrast(hex(ink), '#172225'), `${ink} on the card fill`).toBeGreaterThanOrEqual(4.5);
     }
   });
   // Inputs stay dark inside panels, where a lifted placeholder would read as a typed value.

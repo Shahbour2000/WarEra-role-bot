@@ -58,9 +58,11 @@ describe('WarEra cards and buttons', () => {
     const frame = rules.find((r) => r.sel.includes('.section[class*="sec--"]') && r.body.includes('border: 2px'));
     expect(frame?.body).toContain('linear-gradient(45deg, #050607, #0D1416)');
   });
-  it('gives each dashboard card its nav group colour', () => {
+  it('gives each dashboard page its nav group colour', () => {
     expect(['general', 'roles', 'community', 'ops'].map((g) => get(`.content[data-group="${g}"]`, '--sec'))).toEqual(['#8A2F32', '#8A6A2B', '#2F5566', '#4B5058']);
-    expect(get('.content[data-group] .card', 'border')).toBe('2px solid var(--sec)');
+    // Owner, 2026-12-27: the group colour is the guide's 2px line above the section, not a frame around every card.
+    expect(get('.content[data-group] .page-head', 'border-block-start')).toBe('2px solid var(--sec)');
+    expect(get('.content[data-group] .card', 'border')).toBeUndefined();
     expect(app).toContain("root.dataset.group = TAB_GROUP[r.tab] || 'general'");
   });
   // A size override would break the 48px rule silently.
