@@ -1,3 +1,4 @@
+import { guardWrites, MEMBER_WRITES, CHANNEL_WRITES } from '@aon/sync';
 import { createServer } from 'node:http';
 import { fileURLToPath } from 'node:url';
 import { Client, Events, GatewayIntentBits, REST, Routes } from 'discord.js';
@@ -51,10 +52,10 @@ export async function runBot(o: RunBotOptions): Promise<void> {
   log(`recovered ${await recoverStaleJobs(db)} interrupted sync job(s) (their guilds are rescheduled immediately)`);
 
   const client = new Client({ intents: [GatewayIntentBits.Guilds] });   // no privileged intents required
-  const discord = new DiscordJsGateway(client);
+  const discord = guardWrites(db, new DiscordJsGateway(client), MEMBER_WRITES);      // every member write is gated (moved or ended links)
   const panelPublisher = createDiscordPanelPublisher(client);        // one publisher for the /admin verify-panel command AND the dashboard
   const reviewGateway = new DiscordReviewGateway(client, db);          // review channels + applicant DMs (application engine)
-  const embassyGateway = new DiscordEmbassyGateway(client, db);        // embassy role / channel checks, creation, channel access, revocation DMs
+  const embassyGateway = guardWrites(db, new DiscordEmbassyGateway(client, db), CHANNEL_WRITES);        // embassy role / channel checks, creation, channel access, revocation DMs
   const templateGateway = new DiscordTemplateGateway(client);          // server templates: read + create only (no delete / edit anywhere)
   const deps: BotDeps = { db, game, discord,
     panelPublisher, reviewGateway, embassyGateway,

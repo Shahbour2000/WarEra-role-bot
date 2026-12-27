@@ -54,7 +54,7 @@ describe('verification ticket: failures and attacks', () => {
     const owner = h.game.companies.get('p1')!;
     h.game.names.set('alpha', player('p1', 'Alpha'));
     const thief = await send(h, { group: 'verify', userId: 'u2', str: { username: 'Alpha' } });
-    expect(thief.last().content).toContain('already linked to another Discord account');                   // a proven link is not displaceable
+    expect(thief.last().content).toContain('Replace it?');                   // a proven link is not displaceable
     expect(owner.status).toBe('ok');
   });
   it('another member cannot use / close / refresh somebody else\'s ticket buttons', async () => {
@@ -86,7 +86,7 @@ describe('verification ticket: failures and attacks', () => {
     h.game.names.set('beta', player('p2', 'Beta'));
     const c = await send(h, { group: 'verify', userId: 'u1', str: { username: 'Beta' } });
     expect(c.last().content).toContain('already verified');                                                  // u1 is already linked: no second identity
-    const link = await send(h, { group: 'link', userId: 'u3', str: { username: 'Alpha' } }); expect(link.last().content).toContain('already linked to another Discord account');   // /link is an alias
+    const link = await send(h, { group: 'link', userId: 'u3', str: { username: 'Alpha' } }); expect(link.last().content).toContain('Replace it?');   // /link is an alias
   });
 });
 

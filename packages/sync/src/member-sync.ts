@@ -1,3 +1,4 @@
+import { WriteRefused, inWriteScope } from './write-guard.js';
 import {
   SHARED_PARTY_ROLE_VALUE, isMinisterialOffice, isRetiredCountryKind, ministryKindOffice,
   classifyBuild, classifyWareraBuild, computeRank, planNickname, evaluateRankRules, membershipFamilyOf, planRoleChanges, validateLadder, citizenshipOf, partiesOf, rolesByPlayer, guardDamage, evaluateCustomPosition, observeCustomPosition,
@@ -89,6 +90,7 @@ async function runRoleOp(ctx: SyncContext, op: () => Promise<void>): Promise<{ o
   for (let attempt = 0; ; attempt++) {
     try { await op(); return { ok: true }; }
     catch (e) {
+      if (e instanceof WriteRefused) throw e;          // not a Discord failure: the member must not be written at all
       const f = classifyDiscordError(e);
       if ((f.kind === 'rate_limited' || f.kind === 'transient') && attempt < 2) { await sleep(f.retryAfterMs ?? 500 * 3 ** attempt); continue; }
       return { ok: false, failure: f };
@@ -333,7 +335,7 @@ async function withMemberLock<T>(key: string, fn: () => Promise<T>): Promise<T> 
 
 /** Syncs ONE linked member. Never throws for API/Discord trouble; returns a structured result. */
 export function syncMember(ctx: SyncContext, link: ActiveLink): Promise<UserSyncResult> {
-  return withMemberLock(`${ctx.cfg.guildId}:${link.discordUserId}`, () => syncMemberUnlocked(ctx, link));
+  return withMemberLock(`${ctx.cfg.guildId}:${link.discordUserId}`, () => inWriteScope({ linkId: link.id }, () => syncMemberUnlocked(ctx, link)));
 }
 
 /** Explain-only variant (no lock needed: it writes nothing). */
@@ -467,6 +469,8 @@ async function syncMemberUnlocked(ctx: SyncContext, link: ActiveLink): Promise<U
     return { ...base, outcome: 'unchanged', preview: { add: [...plan.add], remove: [...plan.remove], evaluations: lastEvaluations.map((e) => ({ roleId: e.roleId, evidence: e.evidence, why: e.why })),
       ...(np && np.action !== 'none' ? { nickname: np.action === 'set' ? { action: 'set' as const, nick: np.nick } : { action: 'skip' as const, why: np.why } } : np ? { nickname: { action: 'none' as const } } : {}) } };
   }
+  let refused: string | undefined;
+  try {
   for (const [roleIds, op, done] of [[plan.remove, (r: string) => discord.removeRole(cfg.guildId, link.discordUserId, r, 'AoN role sync'), (r: string) => { base.removed.push(r); held.delete(r); }],
                                      [plan.add, (r: string) => discord.addRole(cfg.guildId, link.discordUserId, r, 'AoN role sync'), (r: string) => { base.added.push(r); held.add(r); }]] as const) {
     for (const roleId of roleIds) {
@@ -476,25 +480,29 @@ async function syncMemberUnlocked(ctx: SyncContext, link: ActiveLink): Promise<U
       base.blocked.push({ roleId, why: whyOf(res.failure) });          // deleted role / missing permission / persistent failure: report, keep going
     }
   }
+  } catch (e) { if (!(e instanceof WriteRefused)) throw e; refused = e.reason; }
 
   // M5c nickname sync (opt-in): the nickname becomes the exact in-game username from the profile read in THIS pass. Independent of the role plan; a failure never
   // blocks roles. Idempotent (no call when it already matches); never truncates; never touches members the bot cannot edit; unlinked players are never asked about.
   let nickChanged = false;
-  if (nickOn) {
+  if (nickOn && !refused) {
     const np = planNickname({ enabled: true, username: profile?.status === 'ok' ? profile.data.username : null, currentNick: member.nick, access: member.nickAccess });
     if (np.action === 'none') base.nickname = { action: 'unchanged' };
     else if (np.action === 'skip') base.nickname = { action: 'skipped', why: np.why };
     else if (!discord.setNickname) base.nickname = { action: 'skipped', why: 'nickname_not_supported' };
     else {
-      const res = await runRoleOp(ctx, () => discord.setNickname!(cfg.guildId, link.discordUserId, np.nick, 'AoN nickname sync'));
-      if (res.ok) { nickChanged = true; base.nickname = { action: 'set' }; }
+      const res = await runRoleOp(ctx, () => discord.setNickname!(cfg.guildId, link.discordUserId, np.nick, 'AoN nickname sync')).catch((e: unknown) => { if (e instanceof WriteRefused) return null; throw e; });
+      if (!res) refused = 'link_ended';
+      else if (res.ok) { nickChanged = true; base.nickname = { action: 'set' }; }
       else if (res.failure.kind === 'member_left') return left();
       else base.nickname = { action: 'failed', why: `nickname_${whyOf(res.failure)}` };
     }
   }
 
-  if (allFailed) return { ...base, outcome: 'failed', note: 'all_lookups_failed' }; // nothing trustworthy; no state recorded
+  // Writes made before the refusal are recorded, so an unlink still removes them.
+  if (allFailed && !refused) return { ...base, outcome: 'failed', note: 'all_lookups_failed' }; // nothing trustworthy; no state recorded
   await recordLinkSync(db, { linkId: link.id, guildId: cfg.guildId, damage: damage?.status === 'ok' ? damage.data : null, managedRoleIds: [...held].filter((r) => managed.has(r)), rankBelowSince: belowSince, ...(profile?.status === 'ok' ? { username: profile.data.username } : {}) });
+  if (refused) return { ...base, outcome: 'skipped', note: refused };
   if (nickChanged) await audit(db, { guildId: cfg.guildId, actor: null, action: 'sync.nickname_changed', target: link.discordUserId, details: { playerId: link.playerId } });
   if (base.added.length || base.removed.length) {
     await audit(db, { guildId: cfg.guildId, actor: null, action: 'sync.roles_changed', target: link.discordUserId, details: { playerId: link.playerId, added: base.added, removed: base.removed } });

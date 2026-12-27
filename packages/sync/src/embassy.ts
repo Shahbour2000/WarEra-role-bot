@@ -1,3 +1,4 @@
+import { inWriteScope } from './write-guard.js';
 /**
  * Embassy applications: the business rules on top of the shared application engine (Phase 1 engine, Phase 2 citizenship pattern).
  *
@@ -323,6 +324,7 @@ export async function grantEmbassyAccess(deps: Pick<EmbassyDeps, 'db' | 'discord
   if (ready.status !== 'ready') return fail(`embassy_${ready.status}`);
   if (ready.embassy.id !== auth.embassyId) return fail('embassy_changed', true);
   try {
+    const refusal = await inWriteScope({ grantAuthorizationId: auth.id }, async () => {
     const member = await deps.discord.getMemberRoles(auth.guildId, auth.discordUserId);
     if (member.status === 'absent') return fail('member_not_in_server');
     if (member.status === 'error') return fail(`discord_${member.message}`.slice(0, 120));
@@ -332,6 +334,9 @@ export async function grantEmbassyAccess(deps: Pick<EmbassyDeps, 'db' | 'discord
       if (!(member.status === 'ok' && member.roleIds.has(roleId))) await deps.discord.addRole(auth.guildId, auth.discordUserId, roleId, `embassy ${auth.countryId}`);
     }
     await deps.embassyGateway.allowChannelAccess(auth.guildId, ready.embassy.channelId, auth.discordUserId, `ambassador of ${auth.countryId}`);
+      return null;
+    });
+    if (refusal) return refusal;
   } catch (e) {
     const kind = e instanceof GatewayError ? e.kind : 'unknown';
     return fail(`${kind}: ${e instanceof Error ? e.message : 'error'}`.slice(0, 200), kind === 'not_found');

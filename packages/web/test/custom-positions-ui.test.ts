@@ -60,6 +60,15 @@ describe('custom positions card (dashboard)', () => {
     expect(p.$('#cp-card h3')!.textContent).toBe('المناصب الحكومية المخصصة'); expect([...(p.$('#cp-title') as HTMLSelectElement).options].map((o) => o.textContent)).toContain('وزير الاتصالات');
     expect(p.$('#cp-card')!.textContent).not.toMatch(/cp_|cpt_/);       // no raw key leaks
   });
+  it('offers the four offices without a dedicated kind by name and maps one', async () => {
+    const { c, p } = await boot('en');
+    select(p, p.$('#map-kind'), 'government_role');
+    expect([...(p.$('#map-value') as HTMLSelectElement).options].map((o) => o.value)).toEqual(['', 'minOfInterior', 'minOfCommunication', 'chiefOfStaff', 'advisor']);
+    select(p, p.$('#map-value'), 'chiefOfStaff'); (p.$('#map-role') as unknown as { value: string }).value = R.a; click(p, p.$('#map-add'));
+    await waitFor(() => p.calls.some((x) => x.method === 'POST' && x.url.endsWith('/mappings') && x.status === 200), 'saved');
+    expect((await c.db.query(`SELECT game_ref FROM role_mappings WHERE kind='government_role'`)).rows).toEqual([{ game_ref: 'chiefOfStaff' }]);
+    await waitFor(() => p.$$('tbody tr').some((r) => r.textContent!.includes('Chief of Staff')), 'saved row shown by name');
+  });
   it('is not offered on a party server', async () => {
     const c = await makeApp(); const l = await login(c, '42', [guildInfo(G1, ADMIN)]); await c.db.query(`UPDATE guilds SET community_type='party' WHERE guild_id=$1`, [G1]); c.bot.roles.set(G1, [role(R.a, 3)]); c.bot.top.set(G1, 100);
     const p = await open(c, l, 'en'); await waitFor(() => p.$('#map-kind'), 'roles page'); await new Promise((r) => setTimeout(r, 100)); expect(p.$('#cp-card')).toBeNull();

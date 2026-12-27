@@ -3,8 +3,8 @@
  * database (`@aon/db` verification-repo); the proof itself is `findCodeInCompanies` over the companies the GAME API returned for the
  * attempt's player. A name typed by the member, or a claim of ownership, is never evidence.
  */
-import { audit, beginCheck, cancelAttempt, completeVerification, createAttempt, endCheck, ensureGuildLink, getAttempt, getGlobalLinkForUser, getGuildConfig, getPendingAttemptForUser, listApplications } from '@aon/db';
-import { findCodeInCompanies, VERIFICATION } from '@aon/core';
+import { audit, beginCheck, cancelAttempt, completeVerification, createAttempt, endCheck, ensureGuildLink, getAttempt, getGlobalLinkForUser, getGuildConfig, getPendingAttemptForUser, listApplications, getGlobalLinkForPlayer, replaceWasConfirmed } from '@aon/db';
+import { findCodeInCompanies, VERIFICATION, getVerificationProfile } from '@aon/core';
 import { noChannelGateway, recordVerificationEvent, removeUnverifiedRole, requestCitizenship, syncOneUser, type UnverifiedOutcome, type UserSyncResult } from '@aon/sync';
 import type { VerificationEventPayload } from '@aon/db';
 import type { BotDeps, Reply } from './handlers.js';
@@ -64,9 +64,10 @@ const withCard = (c: VerifyCtx, lang: Lang, key: 'vt_ok' | 'vt_already_linked', 
 /** Opens a ticket (`/verify`, the panel button, or `/link`). A member who is already verified just gets this server's roles. */
 export async function openTicket(c: VerifyCtx, username: string | undefined): Promise<Reply> {
   const lang = await langOf(c); const now = nowOf(c.deps);
-  const global = await getGlobalLinkForUser(c.deps.db, c.userId);
-  if (global) {
-    const ens = await ensureGuildLink(c.deps.db, { guildId: c.guildId, discordUserId: c.userId });   // explicit use of the bot in this server: no second verification
+  const found = await getGlobalLinkForUser(c.deps.db, c.userId);
+  const ens = found ? await ensureGuildLink(c.deps.db, { guildId: c.guildId, discordUserId: c.userId }) : null;   // explicit use of the bot in this server: no second verification
+  const global = ens?.status === 'no_global_link' ? null : found;       // another server's unproven link: verify here
+  if (global && ens) {
     if (ens.status === 'approval_required') return requestApproval(c, lang, global);                  // this server asks an administrator first: identity stays global, citizenship waits
     const sn = await syncNote(c, lang); await afterVerified(c, sn);                                     // an existing global link activated in THIS server uses this server's setting
     // Logged only when this server's link was actually created now (repeated /verify by an already activated member is not an event).
@@ -82,11 +83,12 @@ export async function openTicket(c: VerifyCtx, username: string | undefined): Pr
   return create(c, lang, res.data.id, res.data.username);
 }
 
-async function create(c: VerifyCtx, lang: Lang, playerId: string, username: string | null): Promise<Reply> {
-  const r = await createAttempt(c.deps.db, { guildId: c.guildId, discordUserId: c.userId, playerId, username, now: nowOf(c.deps) });
+async function create(c: VerifyCtx, lang: Lang, playerId: string, username: string | null, replace = false): Promise<Reply> {
+  const r = await createAttempt(c.deps.db, { guildId: c.guildId, discordUserId: c.userId, playerId, username, replace, now: nowOf(c.deps) });
   if (!r.ok) {
     if (r.code === 'ALREADY_LINKED_SELF') return openTicket(c, undefined);
     if (r.code === 'USER_LINKED_OTHER') { const g = await getGlobalLinkForUser(c.deps.db, c.userId); return { content: t(lang, 'vt_user_linked_other', { name: esc(g?.username ?? g?.playerId ?? '?') }) }; }
+    if (r.code === 'PLAYER_LINKED_OTHER' && getVerificationProfile().replaceProvenLink) return { content: t(lang, 'vt_replace_ask'), buttons: [{ id: `vr:${playerId}`, label: t(lang, 'vt_replace_btn'), primary: true }] };
     return { content: t(lang, r.code === 'PLAYER_LINKED_OTHER' ? 'vt_player_taken' : 'vt_rate_limited') };
   }
   return { content: t(lang, 'vt_instructions', { name: esc(username ?? playerId), id: playerId, code: r.code, exp: `<t:${Math.floor(r.expiresAt.getTime() / 1000)}:R>` }), buttons: ticketButtons(lang, r.attemptId) };
@@ -141,7 +143,14 @@ export async function newCode(c: VerifyCtx, attemptId: string): Promise<Reply> {
   const lang = await langOf(c);
   const old = await getAttempt(c.deps.db, attemptId);
   if (!old || old.discordUserId !== c.userId) return { content: t(lang, 'vt_gone') };
-  return create(c, lang, old.playerId, old.playerUsername);
+  return create(c, lang, old.playerId, old.playerUsername, await replaceWasConfirmed(c.deps.db, old));
+}
+/** "Replace": the member wants an account linked to another Discord user. Nothing changes until the company code is proven. */
+export async function replaceTicket(c: VerifyCtx, playerId: string): Promise<Reply> {
+  const lang = await langOf(c);
+  const owner = await getGlobalLinkForPlayer(c.deps.db, playerId);
+  if (!owner) return { content: t(lang, 'vt_gone') };
+  return create(c, lang, playerId, owner.username, true);
 }
 export async function closeTicket(c: VerifyCtx, attemptId: string): Promise<Reply> {
   const lang = await langOf(c);

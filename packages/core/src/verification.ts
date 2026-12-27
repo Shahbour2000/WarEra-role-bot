@@ -17,9 +17,13 @@ export const CODE_BODY_LENGTH = 10;
  */
 export interface VerificationProfile { readonly codePrefix: string; readonly ttlMs: number; /** Salt of the stored code hash. Changing it invalidates every pending attempt. */ readonly hashSalt: string;
   /** WarEra: one company cannot back the proven link of one player and a NEW proof for another player while the first link is active. Off for AoN (original behaviour). */
-  readonly companyReuseGuard: boolean }
-export const AON_VERIFICATION: VerificationProfile = { codePrefix: 'AON', ttlMs: 30 * 60_000, hashSalt: 'aon-verify:v1', companyReuseGuard: false };
-export const WARERA_VERIFICATION: VerificationProfile = { codePrefix: 'WAR', ttlMs: 10 * 60_000, hashSalt: 'warera-verify:v1', companyReuseGuard: true };
+  readonly companyReuseGuard: boolean;
+  /** Owner decision (both games): a member may move a PROVEN link to their Discord account after confirming and proving ownership again. */
+  readonly replaceProvenLink: boolean;
+  /** WarEra (owner decision): what an administrator of one server does never changes another server. */
+  readonly isolatedServers: boolean }
+export const AON_VERIFICATION: VerificationProfile = { codePrefix: 'AON', ttlMs: 30 * 60_000, hashSalt: 'aon-verify:v1', companyReuseGuard: false, replaceProvenLink: true, isolatedServers: false };
+export const WARERA_VERIFICATION: VerificationProfile = { codePrefix: 'WAR', ttlMs: 10 * 60_000, hashSalt: 'warera-verify:v1', companyReuseGuard: true, replaceProvenLink: true, isolatedServers: true };
 let profile: VerificationProfile = AON_VERIFICATION;
 export function setVerificationProfile(p: VerificationProfile): void { profile = p; }
 export const getVerificationProfile = (): VerificationProfile => profile;

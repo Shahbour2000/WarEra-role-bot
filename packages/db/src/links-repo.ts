@@ -1,3 +1,4 @@
+import { getVerificationProfile } from '@aon/core';
 import { audit } from './audit.js';
 import type { Db } from './db.js';
 import { isProof, unlinkGlobalTx, type GlobalMethod, type GlobalUnlinkResult } from './global-links-repo.js';
@@ -92,6 +93,12 @@ export async function forceLink(db: Db, a: { guildId: string; adminId: string; d
     const clashing = globals.filter((g) => !(g.discord_user_id === a.discordUserId && g.player_id === a.playerId));
     if (clashing.some((g) => isProof(g.method))) return { ok: false, code: 'GLOBAL_CONFLICT' } as const;
     if (clashing.length && !a.replace) return { ok: false, code: 'CONFLICT_REQUIRES_REPLACE' } as const;
+    if (getVerificationProfile().isolatedServers) for (const g of clashing) {
+      // `replace` may only end a link that no OTHER server made or uses.
+      const elsewhere = await t.query(`SELECT 1 FROM global_links WHERE status='active' AND player_id=$1 AND verified_in_guild IS DISTINCT FROM $3
+        UNION ALL SELECT 1 FROM account_links WHERE player_id=$1 AND discord_user_id=$2 AND guild_id<>$3 AND status IN ('verified','admin_linked','pending') LIMIT 1`, [g.player_id, g.discord_user_id, a.guildId]);
+      if (elsewhere.rows.length) return { ok: false, code: 'GLOBAL_CONFLICT' } as const;
+    }
     const displaced: GlobalUnlinkResult[] = [];
     for (const g of clashing) {
       const r = await unlinkGlobalTx(t, { by: { playerId: g.player_id }, actorId: a.adminId, action: 'link.unlinked_by_replace', reason: a.reason ?? 'replaced by admin link', auditGuildId: a.guildId });

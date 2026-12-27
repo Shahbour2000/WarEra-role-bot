@@ -11,3 +11,5 @@ coverage
 Thumbs.db
 .vscode/
 .idea/
+# database dumps contain real user data
+backups/

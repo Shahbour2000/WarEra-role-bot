@@ -375,9 +375,9 @@ export async function listActiveLinks(db: Db, guildId: string): Promise<ActiveLi
 export async function getActiveLinkForUser(db: Db, guildId: string, discordUserId: string): Promise<ActiveLink | null> {
   return (await listActiveLinks(db, guildId)).find((l) => l.discordUserId === discordUserId) ?? null;
 }
-export async function recordLinkSync(db: Db, a: { linkId: string; guildId: string; damage: number | null; managedRoleIds: string[]; rankBelowSince: Date | null; /** current in-game name (display only; the stable player id is what links) */ username?: string | null }): Promise<void> {
-  await db.query(`UPDATE account_links SET last_synced_at=now(), last_damage=COALESCE($3, last_damage), managed_role_ids=$4, rank_below_since=$5, player_username=COALESCE($6, player_username) WHERE id=$1 AND guild_id=$2`,
-    [a.linkId, a.guildId, a.damage, a.managedRoleIds, a.rankBelowSince, a.username ?? null]);
+export async function recordLinkSync(db: Db, a: { linkId: string; guildId: string; /** the account that was synced: a link moved meanwhile is not overwritten */ discordUserId?: string; damage: number | null; managedRoleIds: string[]; rankBelowSince: Date | null; /** current in-game name (display only; the stable player id is what links) */ username?: string | null }): Promise<void> {
+  await db.query(`UPDATE account_links SET last_synced_at=now(), last_damage=COALESCE($3, last_damage), managed_role_ids=$4, rank_below_since=$5, player_username=COALESCE($6, player_username) WHERE id=$1 AND guild_id=$2 AND ($7::text IS NULL OR discord_user_id=$7)`,
+    [a.linkId, a.guildId, a.damage, a.managedRoleIds, a.rankBelowSince, a.username ?? null, a.discordUserId ?? null]);
 }
 
 // ---- sync jobs ----------------------------------------------------------------------------------

@@ -1,4 +1,5 @@
 export * from './ports.js';
+export * from './write-guard.js';
 export * from './member-sync.js';
 export * from './guild-sync.js';
 export * from './panel.js';

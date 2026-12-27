@@ -1,3 +1,4 @@
+import { getVerificationProfile } from '@aon/core';
 import { audit } from './audit.js';
 import type { Db } from './db.js';
 
@@ -47,6 +48,8 @@ export async function ensureGuildLinkTx(t: Db, a: { guildId: string; discordUser
   if (!g) return { status: 'no_global_link' };
   const mine = (await t.query<{ id: string; player_id: string }>(`SELECT id, player_id FROM account_links WHERE guild_id=$1 AND discord_user_id=$2 AND status IN ('verified','admin_linked')`, [a.guildId, a.discordUserId])).rows[0];
   if (mine && mine.player_id === g.player_id) return { status: 'exists', linkId: mine.id };
+  // A link nobody proved (forced / approved / legacy) counts only in the server that made it.
+  if (getVerificationProfile().isolatedServers && !isProof(g.method) && g.verified_in_guild !== a.guildId) return { status: 'no_global_link' };
   if (!a.bypassApproval) {
     const gate = (await t.query<{ r: boolean }>('SELECT citizenship_approval_required AS r FROM guilds WHERE guild_id=$1', [a.guildId])).rows[0];
     if (gate?.r) return { status: 'approval_required' };

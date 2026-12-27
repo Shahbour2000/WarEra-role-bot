@@ -69,6 +69,7 @@ const M = {
     profile_pending: 'The link request is still waiting for moderator approval.', profile_player_missing: 'The linked game account could not be found (it may have been deleted). Your link was kept.',
 
 
+    vt_replace_ask: 'This account is already linked. Replace it?', vt_replace_btn: 'Replace',
     vt_check_btn: 'Check verification', vt_new_btn: 'New code', vt_close_btn: 'Close ticket',
     vt_modal_title: 'Verify your account', vt_modal_label: 'Your Age of Nations username',
     vt_instructions: '**Verification ticket**\nAccount: **{name}**\n\n**1.** In Age of Nations, rename one of **your own companies** so that its name contains this code:\n`{code}`\n**2.** Press **Check verification** (the game API refreshes about every 30 seconds).\n\nThe code works only for this ticket and expires {exp}. After you are verified you can restore the company name.',
@@ -228,6 +229,7 @@ const M = {
     profile_pending: 'طلب الربط لا يزال بانتظار موافقة المشرفين.', profile_player_missing: 'تعذّر العثور على حساب اللعبة المرتبط (ربما حُذف). تم الاحتفاظ بالربط.',
 
 
+    vt_replace_ask: 'الحساب مربوط، تحب تستبدله؟', vt_replace_btn: 'استبدال',
     vt_check_btn: 'تحقق من التوثيق', vt_new_btn: 'رمز جديد', vt_close_btn: 'إغلاق التذكرة',
     vt_modal_title: 'توثيق حسابك', vt_modal_label: 'اسم المستخدم في Age of Nations',
     vt_instructions: '**تذكرة التوثيق**\nالحساب: **{name}**\n\n**1.** في Age of Nations غيّر اسم إحدى **شركاتك أنت** ليحتوي على هذا الرمز:\n`{code}`\n**2.** اضغط **تحقق من التوثيق** (يتجدد الـ API تقريباً كل 30 ثانية).\n\nالرمز صالح لهذه التذكرة فقط وينتهي {exp}. بعد التوثيق يمكنك إعادة اسم الشركة.',

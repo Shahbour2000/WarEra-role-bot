@@ -419,12 +419,15 @@
     const job = st.ok ? (st.data.lastSuccess || st.data.lastJob) : null; const seen = (job && job.details && job.details.seenRoles) || { party: {}, unit: {}, governmentUnknown: [] };
     // What a mapping applies to is part of its first cell (party / unit / country name, or the party role): there is no separate technical "game value" column.
     const partyRoleName = (v) => { const k = `pr_${v}`; return t(k) !== k ? t(k) : v; };
-    const detailNode = (x) => (refKind(x) ? nameNode(g, refKind(x), x.gameRef) : x.kind === 'party_role' && x.gameRef ? el('span', { text: partyRoleName(x.gameRef) }) : x.gameRef ? el('code', { class: 'val-chip', text: x.gameRef }) : null);
+    const officeName = (v) => { const k = `cpt_${v}`; return t(k) !== k ? t(k) : v; };
+    const detailNode = (x) => (refKind(x) ? nameNode(g, refKind(x), x.gameRef) : x.kind === 'party_role' && x.gameRef ? el('span', { text: partyRoleName(x.gameRef) }) : x.kind === 'government_role' && x.gameRef ? el('span', { text: officeName(x.gameRef) }) : x.gameRef ? el('code', { class: 'val-chip', text: x.gameRef }) : null);
     const body = el('tbody', {}, m.data.mappings.map((x) => el('tr', {}, el('td', {}, el('div', { class: 'map-kind' }, el('strong', { text: kindLabel(x.kind) }), detailNode(x))), el('td', {}, roleNode(names, x.discordRoleId)),
       el('td', {}, el('button', { class: 'btn danger', type: 'button', text: t('remove'), onclick: async () => { const res = await api('DELETE', `/api/guilds/${g}/mappings/${x.id}`); if (res.ok) route(); else toast(errText(res), true); } })))));
     const unknownGov = Array.isArray(seen.governmentUnknown) ? seen.governmentUnknown : [];
     const typeNow = cfg.ok ? cfg.data.settings.communityType : null; const ownEntityServer = typeNow === 'party' || typeNow === 'military_unit';   // those servers map THEIR own party / unit: nothing to choose
-    const kindOk = (k) => (!allowed || allowed.has(k)) && (k !== 'government_role' || unknownGov.length > 0);          // government_role is offered only when the game reported an office the dedicated roles do not cover
+    // WarEra only: the four fixed offices that have no dedicated role kind, then anything the game reported that we do not know.
+    const extraGov = [...(allowed && allowed.has('government_custom') ? ['minOfInterior', 'minOfCommunication', 'chiefOfStaff', 'advisor'] : []), ...unknownGov];
+    const kindOk = (k) => (!allowed || allowed.has(k)) && (k !== 'government_role' || extraGov.length > 0);
     const kind = el('select', { id: 'map-kind' }, KIND_GROUPS.map(([gl, ks]) => [gl, ks.filter(kindOk)]).filter(([, ks]) => ks.length).map(([gl, ks]) => el('optgroup', { label: t(gl) }, ks.map((k) => el('option', { value: k, text: kindLabel(k) })))));
     const role = roleSelect(roles, '', false, rankRoles); role.id = 'map-role';
     const partyRoles = Array.isArray(m.data.partyRoleValues) ? m.data.partyRoleValues : ['treasurer', 'council', 'officer'];
@@ -434,7 +437,7 @@
     const partyField = el('div', { class: 'field', hidden: true }, partyPick.el); const unitField = el('div', { class: 'field', hidden: true }, unitPick.el);
     const syncForm = () => {
       const k = kind.value; const needs = NEEDS_VALUE.includes(k);
-      const opts = k === 'party_role' ? partyRoles.map((v) => [v, partyRoleName(v)]) : k === 'government_role' ? unknownGov.map((v) => [v, v]) : [];
+      const opts = k === 'party_role' ? partyRoles.map((v) => [v, partyRoleName(v)]) : k === 'government_role' ? extraGov.map((v) => [v, officeName(v)]) : [];
       valueSel.replaceChildren(el('option', { value: '', text: t('map_value_pick') }), ...opts.map(([v, label]) => el('option', { value: v, text: label })));
       valueField.hidden = !needs;
       const entityKind = !ownEntityServer && ['party_member', 'party_leader', 'unit_member', 'unit_leader', 'unit_owner'].includes(k) ? (k.startsWith('party') ? 'party' : 'unit') : null;

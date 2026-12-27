@@ -56,7 +56,7 @@ describe('verification ticket: failures and attacks', () => {
     const owner = h.game.companies.get('p1')!;
     h.game.names.set('alpha', player('p1', 'Alpha'));
     const thief = await send(h, { group: 'verify', userId: 'u2', str: { username: 'Alpha' } });
-    expect(thief.last().content).toContain('already linked to another Discord account');                   // a proven link is not displaceable
+    expect(thief.last().content).toContain('Replace it?');                   // nothing moves without consent and a new proof
     expect(owner.status).toBe('ok');
   });
   it('another member cannot use / close / refresh somebody else\'s ticket buttons', async () => {
@@ -88,7 +88,7 @@ describe('verification ticket: failures and attacks', () => {
     h.game.names.set('beta', player('p2', 'Beta'));
     const c = await send(h, { group: 'verify', userId: 'u1', str: { username: 'Beta' } });
     expect(c.last().content).toContain('already verified');                                                  // u1 is already linked: no second identity
-    const link = await send(h, { group: 'link', userId: 'u3', str: { username: 'Alpha' } }); expect(link.last().content).toContain('already linked to another Discord account');   // /link is an alias
+    const link = await send(h, { group: 'link', userId: 'u3', str: { username: 'Alpha' } }); expect(link.last().content).toContain('Replace it?');   // /link is an alias
   });
 });
 
@@ -187,6 +187,19 @@ describe('verification ticket: duplicate-company proof guard (WarEra)', () => {
     h.game.companies.set('p2', { status: 'ok', data: { companies: [{ id: 'c-p2', name: `Mine ${code2}` }] } });   // a different company of their own works
     h.deps.now = () => new Date(Date.now() + 120_000);
     expect((await press(h, t2.last().buttons![0]!.id, { userId: 'u2' })).content).toContain('Verified');
+  });
+  it('a linked account offers Replace; New code keeps the consent; the company proof moves the link', async () => {
+    const h = await setupPres();
+    await verifyViaTicket(h, { playerId: 'p1', username: 'Alpha', userId: 'u1' });
+    const t2 = await send(h, { group: 'verify', userId: 'u2', str: { username: 'Alpha' } });
+    expect(t2.last().content).toContain('Replace it?');
+    const asked = await press(h, t2.last().buttons![0]!.id, { userId: 'u2' });
+    h.deps.now = () => new Date(Date.now() + 60_000);
+    const fresh = await press(h, asked.buttons![1]!.id, { userId: 'u2' });
+    const code = /`(WAR-[A-Z0-9]{10})`/.exec(fresh.content!)![1]!;
+    h.game.companies.set('p1', { status: 'ok', data: { companies: [{ id: 'c-p1', name: `Mine ${code}` }] } });
+    expect((await press(h, fresh.buttons![0]!.id, { userId: 'u2' })).content).toContain('Verified');
+    expect(await getGlobalLinkForUser(h.db, 'u1')).toBeNull();
   });
   it('the new message exists in English and Arabic', () => { expect(MESSAGE_KEYS).toContain('vt_company_used'); expect(AR_KEYS).toContain('vt_company_used'); });
 });
