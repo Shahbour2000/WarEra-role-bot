@@ -47,7 +47,8 @@ describe('M4 design system (static)', () => {
     // the current page is a quiet fill with one thin accent line on its leading edge (owner, 2026-12-26), not a solid block
     expect(M4).toMatch(/\.nav a\[aria-current\], \.tabs a\[aria-current\]\s*\{[^}]*background:\s*rgb\(255 255 255 \/ \.045\)[^}]*box-shadow:\s*inset 3px 0 0 var\(--brand\)/);
     expect(M4).toMatch(/:root\[dir="rtl"\] \.nav a\[aria-current\][^{]*\{[^}]*inset -3px 0 0 var\(--brand\)/);
-    expect(M4).toMatch(/:root\[dir="rtl"\] \.rail-item::before\s*\{\s*border-radius:\s*4px 0 0 4px/);                // the rail marker mirrors in RTL
+    // Owner, 2026-12-27: the rail has no active marker at all, so nothing about it needs mirroring.
+    expect(M4).not.toMatch(/\.rail-item::before/);
   });
   it('loads no remote asset and uses no inline-style requirement (CSP style-src self)', () => {
     expect(css).not.toMatch(/url\(\s*["']?https?:/i); expect(css).not.toMatch(/@import/);

@@ -18,9 +18,10 @@ tile over flat `#0D1416`), the danger button and the contact button's ring stay 
   in `--sec`. Five cards each wearing a 2px red border read as one thick red grid.
 - The boot screen's mark: `mix-blend-mode: lighten` on `#boot img`. The PNG carries an opaque `#02070A` square, which showed as a
   darker box on the `#0D1416` field. Lighten drops the square into the background and keeps the mark. The image itself is untouched.
-- The rail's active marker was half off-screen: `inset-inline-start: -14px` on a 48px item centred in the 72px rail left 2px of the
-  4px bar outside the viewport, so a white sliver showed beside the active icon. It now sits inside the item (`inset-inline-start: 0`)
-  in `--text-bright`, the guide's brightest ink, instead of pure `#fff`.
+- The rail's active marker is gone. It was a 4px white bar at `inset-inline-start: -14px`, so 2px of it hung outside the viewport and
+  read as a stray line on the screen edge; moved inside the tile it read as a second element sitting on the icon. The guide has no
+  side rail at all (section 9 defines the game's tab bar and bottom nav), so there is no marker to copy: the red tile, its ring and
+  the bright icon carry the state.
 - The landing sections lose their frame: `.section[class*="sec--"]` and `.final-cta[class*="sec--"]` keep the 45 degree dark fill and
   the corner wash but draw one 2px line above the section in its own colour, the guide's §4 rule, instead of a 2px box around it.
 
