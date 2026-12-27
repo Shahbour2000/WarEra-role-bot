@@ -24,6 +24,8 @@ tile over flat `#0D1416`), the danger button and the contact button's ring stay 
   the bright icon carry the state.
 - The landing sections lose their frame: `.section[class*="sec--"]` and `.final-cta[class*="sec--"]` keep the 45 degree dark fill and
   the corner wash but draw one 2px line above the section in its own colour, the guide's §4 rule, instead of a 2px box around it.
+  The radius goes with the frame (no `border-radius` at all, which is what the guide's square section rule wants); writing `0`
+  explicitly failed the radii allowlist in `warera-surfaces.test.ts`, and a square section needs no declaration.
 
 **Tests**
 - `warera-game.test.ts` pins the new panel tokens and checks every text ink against the flat fill; its header now records the card as
