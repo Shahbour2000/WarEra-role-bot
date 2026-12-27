@@ -50,13 +50,16 @@ describe('WarEra cards and buttons', () => {
     expect(css).not.toContain('currentColor, currentColor');
   });
   // The five landing sections in order green, blue, red, purple, green, and the final call to action red (owner, 2026-12-26).
-  it('gives each landing section its colour, a 2px frame and the corner wash', () => {
+  it('gives each landing section its colour, a 2px line above it and the corner wash', () => {
     expect(['.section.sec--green', '.section.sec--blue', '.section.sec--red', '.section.sec--purple'].map((s2) => get(s2, '--sec'))).toEqual(['#255A36', '#264892', '#802D30', '#58378B']);
     const landing = readFileSync(join(PUB, 'landing.html'), 'utf8');
     expect([...landing.matchAll(/<section class="section (sec--\w+)"/g)].map((m) => m[1])).toEqual(['sec--green', 'sec--blue', 'sec--red', 'sec--purple', 'sec--green']);
     expect(landing).toContain('<section class="final-cta sec--red">');
-    const frame = rules.find((r) => r.sel.includes('.section[class*="sec--"]') && r.body.includes('border: 2px'));
+    // Owner, 2026-12-27: the section takes the guide's rule, one 2px line above it, not a frame around the whole section.
+    const frame = rules.find((r) => r.sel.includes('.section[class*="sec--"]') && r.body.includes('border-block-start: 2px solid var(--sec)'));
     expect(frame?.body).toContain('linear-gradient(45deg, #050607, #0D1416)');
+    expect(frame?.body).not.toContain('border: 2px solid var(--sec)');
+    expect(get('.section[class*="sec--"], .final-cta[class*="sec--"]', 'border')).toBe('0');
   });
   it('gives each dashboard page its nav group colour', () => {
     expect(['general', 'roles', 'community', 'ops'].map((g) => get(`.content[data-group="${g}"]`, '--sec'))).toEqual(['#8A2F32', '#8A6A2B', '#2F5566', '#4B5058']);

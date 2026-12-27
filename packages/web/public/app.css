@@ -365,7 +365,7 @@ td input[type="number"] { min-inline-size: 100px; inline-size: 100%; }
 .rail-item:hover { border-radius: var(--we-radius); color: var(--text); background: var(--panel-3); }
 .rail-item.active { border-color: var(--brand); box-shadow: 0 0 0 2px color-mix(in srgb, var(--we-red) 35%, transparent); color: var(--text-bright); }
 .rail-item.rail-all.active { background: var(--brand-strong); }
-.rail-item::before { content: ""; position: absolute; inset-inline-start: -12px; inline-size: 4px; block-size: 0; border-radius: 0 4px 4px 0; background: var(--text-bright); transition: block-size var(--t-fade); }   /* flush with the rail edge: -14px put 2px of the marker outside the viewport, a white sliver beside the active icon (owner, 2026-12-27) */
+.rail-item::before { content: ""; position: absolute; inset-inline-start: 0; inline-size: 4px; block-size: 0; border-radius: 0 4px 4px 0; background: var(--text-bright); transition: block-size var(--t-fade); }   /* inside the item: at -14px the marker hung off the rail edge and read as a white sliver on the screen edge (owner, 2026-12-27) */
 :root[dir="rtl"] .rail-item::before { border-radius: 4px 0 0 4px; }
 .rail-item.active::before { block-size: 24px; } .rail-item:hover:not(.active)::before { block-size: 12px; }
 .srv-ava { position: relative; display: grid; place-items: center; overflow: hidden; inline-size: 100%; block-size: 100%; border-radius: inherit; background: var(--panel-4); color: var(--text-bright); font-weight: var(--weight-primary); font-size: var(--fs-body); flex: none; }
@@ -614,11 +614,11 @@ pre, .probe-pre { margin: var(--sp-2) 0; padding: var(--sp-3) var(--sp-4); max-i
 .cta { display: flex; gap: var(--sp-3); flex-wrap: wrap; margin-block-start: var(--sp-5); }
 .chips.hero-chips, .hero .chips { display: flex; margin-block-start: var(--sp-5); }
 .section { min-block-size: 500px; padding-block: var(--sp-7); border-block-start: 1px solid var(--line); }
-/* The game's section frame (owner, 2026-12-26): a 2px border in the section's own colour over a 45 degree dark fill, with a
-   radial wash in the top-start corner at 40%. Five landing sections in order green, blue, red, purple, green; the final call to action is red. */
+/* The game's section colour (owner, 2026-12-26, frame removed 2026-12-27): a 2px line in the section's own colour above it over a 45 degree
+   dark fill, with a radial wash in the top-start corner at 40%. Five landing sections in order green, blue, red, purple, green; the final call to action is red. */
 .section.sec--green { --sec: #255A36; } .section.sec--blue { --sec: #264892; } .section.sec--red { --sec: #802D30; } .section.sec--purple { --sec: #58378B; }
 .final-cta.sec--red { --sec: #802D30; }
-.section[class*="sec--"], .final-cta[class*="sec--"] { position: relative; isolation: isolate; border: 2px solid var(--sec); border-radius: var(--we-radius); padding: var(--sp-6); background: linear-gradient(45deg, #050607, #0D1416); margin-block: var(--sp-5); }
+.section[class*="sec--"], .final-cta[class*="sec--"] { position: relative; isolation: isolate; border: 0; border-block-start: 2px solid var(--sec); border-radius: 0; padding: var(--sp-6) 0; background: linear-gradient(45deg, #050607, #0D1416); margin-block: var(--sp-5); }   /* the guide's section rule (§4): one 2px line above the section, not a frame around it (owner, 2026-12-27) */
 .section[class*="sec--"]::before, .final-cta[class*="sec--"]::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: radial-gradient(ellipse 60% 60% at 0% 0%, color-mix(in srgb, var(--sec) 40%, transparent), transparent 100%); }
 /* top-start: the left corner in a left-to-right page, the right corner in Arabic */
 :root[dir="rtl"] .section[class*="sec--"]::before, :root[dir="rtl"] .final-cta[class*="sec--"]::before { background: radial-gradient(ellipse 60% 60% at 100% 0%, color-mix(in srgb, var(--sec) 40%, transparent), transparent 100%); }
