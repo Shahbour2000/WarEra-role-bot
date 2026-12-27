@@ -13,5 +13,5 @@
     "brand": "python3 scripts/make-brand-assets.py",
     "start:warera": "npm start -w @warera/bot"
   },
-  "description": "AoN Role Bot \u2014 Age of Nations Discord role management (bot + dashboard)"
+  "description": "WarEra Role Bot \u2014 WarEra Discord role management (bot + dashboard)"
 }
