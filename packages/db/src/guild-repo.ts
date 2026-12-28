@@ -17,8 +17,8 @@ export interface GuildConfig {
   language: 'en' | 'ar';
   countryId: string | null; partyId: string | null; unitId: string | null; allianceId: string | null;
   modules: { government: boolean; party: boolean; unit: boolean; alliance: boolean; ranks: boolean };
-  /** Hours a custom position stays vacant before its role is removed; null = never automatically. */
-  vacancyRemovalHours: number | null;
+  /** Owner decision: the per-server switch. On = a custom position vacant for 6 hours loses its role at the next sync. Stored in vacancy_removal_hours (6 = on, NULL = off). */
+  vacancyRemoval: boolean;
   demotion: DemotionPolicy;
   requireStaffApproval: boolean; linkMode: 'direct' | 'staff_approval'; unitLeaderReplacesMember: boolean;
   autoSyncEnabled: boolean; syncIntervalMinutes: number; nextSyncAt: Date | null;
@@ -55,7 +55,7 @@ export async function getGuildConfig(db: Db, guildId: string): Promise<GuildConf
   return {
     guildId: g.guild_id, name: g.name, communityType: g.community_type, language: g.language,
     countryId: g.country_id, partyId: g.party_id, unitId: g.unit_id, allianceId: g.alliance_id,
-    modules: g.modules, vacancyRemovalHours: g.vacancy_removal_hours, requireStaffApproval: g.require_staff_approval, linkMode: g.require_staff_approval ? 'staff_approval' : 'direct', unitLeaderReplacesMember: g.unit_leader_replaces_member, autoSyncEnabled: g.auto_sync_enabled, syncIntervalMinutes: g.sync_interval_minutes, nextSyncAt: g.next_sync_at, verificationChannelId: g.verification_channel_id, unverifiedRoleEnabled: g.unverified_role_enabled, unverifiedRoleId: g.unverified_role_id, verificationLogEnabled: g.verification_log_enabled, verificationLogChannelId: g.verification_log_channel_id, nicknameSyncEnabled: g.nickname_sync_enabled,
+    modules: g.modules, vacancyRemoval: g.vacancy_removal_hours !== null, requireStaffApproval: g.require_staff_approval, linkMode: g.require_staff_approval ? 'staff_approval' : 'direct', unitLeaderReplacesMember: g.unit_leader_replaces_member, autoSyncEnabled: g.auto_sync_enabled, syncIntervalMinutes: g.sync_interval_minutes, nextSyncAt: g.next_sync_at, verificationChannelId: g.verification_channel_id, unverifiedRoleEnabled: g.unverified_role_enabled, unverifiedRoleId: g.unverified_role_id, verificationLogEnabled: g.verification_log_enabled, verificationLogChannelId: g.verification_log_channel_id, nicknameSyncEnabled: g.nickname_sync_enabled,
     demotion: g.demotion_mode === 'grace' ? { mode: 'grace', graceDays: g.demotion_grace_days } : { mode: g.demotion_mode },
   };
 }

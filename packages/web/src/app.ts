@@ -3,12 +3,12 @@ import { extname, join, normalize } from 'node:path';
 import fastifyCookie from '@fastify/cookie';
 import Fastify, { type FastifyInstance, type FastifyReply, type FastifyRequest } from 'fastify';
 import { z } from 'zod';
-import { DEFAULT_PANEL_COLOR, EMBASSY_PANEL_DEFAULTS, TEMPLATE_KINDS, isTemplateKind, MODULES_BY_TYPE, ENTITY_BY_TYPE, PANEL_BUTTON_STYLES, PANEL_DEFAULTS, PANEL_LIMITS, allowedKinds, allowedModules, disallowedEnabledModules, isKindAllowed, panelFingerprint, resolvePanel, validatePanelInput, type Fetched, IDENTITY_KINDS, isIdentityKind, isProxyKind } from '@aon/core';
+import { DEFAULT_PANEL_COLOR, EMBASSY_PANEL_DEFAULTS, TEMPLATE_KINDS, isTemplateKind, MODULES_BY_TYPE, ENTITY_BY_TYPE, PANEL_BUTTON_STYLES, PANEL_DEFAULTS, PANEL_LIMITS, allowedKinds, allowedModules, disallowedEnabledModules, isKindAllowed, listObservedCustomPositions, observeCustomPosition, customPositionKey, type GovernmentRoster, panelFingerprint, resolvePanel, validatePanelInput, type Fetched, IDENTITY_KINDS, isIdentityKind, isProxyKind } from '@aon/core';
 import { DEFAULT_RANKS, PARTY_ROLE_VALUES, SHARED_IDENTITY_KINDS, auditTargetKind, describeShape, normalizeSearch, validateProfileCardSettings } from '@aon/core';
 import { AON_BRAND, brandify, getBrand, playerProfileUrl } from '@aon/core';
 import { CUSTOM_LABEL_MAX, WARERA_GOVERNMENT_TITLES, assessBotRoleDeletion, normalizeCustomLabel } from '@aon/core';
 import { createNameResolver, type NamesRequest } from './names.js';
-import { InvalidHistoryFilterError, discordUsersKnownToGuild, getVerificationHistoryEvent, playerNamesForGuild, searchVerificationHistory, audit, getGlobalLinkForUser, getOutboxSummary, requeueFailedEvents, setVerificationLog, PanelChannelIsLogChannelError, setUnverifiedRole, setEntityMemberRole, removeEntityMemberRole, listEntityMemberRoles, addCustomPosition, getCustomPosition, listCustomPositions, listManagedHolders, recordCustomRoleOutcome, removeCustomPosition } from '@aon/db';
+import { InvalidHistoryFilterError, discordUsersKnownToGuild, getVerificationHistoryEvent, playerNamesForGuild, searchVerificationHistory, audit, getGlobalLinkForUser, getOutboxSummary, requeueFailedEvents, setVerificationLog, PanelChannelIsLogChannelError, setUnverifiedRole, setEntityMemberRole, removeEntityMemberRole, listEntityMemberRoles, addCustomPosition, getCustomPosition, listCustomPositions, listManagedHolders, recordCustomRoleOutcome, removeCustomPosition, moveCustomPosition } from '@aon/db';
 import { partyOptions, unitOptions, type EntityOption, type PartySummary, type PlayerIdentity, type UnitSummary } from '@aon/core';
 import {
   ROLE_KINDS, BUILD_ROLE_KEYS, acceptDamageBaseline, CountryReservedError, IncompatibleMappingsError, getCountryReservation, isCountryReservedByOther, releaseCountry, addRoleMapping, getBuildRoles, isBuildKind, setBuildRoles, unlinkWithRoles, cancelSyncJob, countLinksByStatus, createSessionRow, deleteSessionRow, forceLink, getGuildConfig, getLadder, getSessionRow, guildExists,
@@ -35,6 +35,8 @@ export interface WebGame {
   playerByName(u: string): Promise<Fetched<PlayerIdentity>>;
   countryParties(id: string): Promise<Fetched<PartySummary[]>>;
   countryUnits(id: string): Promise<Fetched<UnitSummary[]>>;
+  /** Optional: the dashboard flags saved custom positions that the current government no longer shows. */
+  governmentRoster?(countryId: string): Promise<Fetched<GovernmentRoster>>;
   /** Optional capabilities for the setup selectors. Missing => the selector reports `game_unavailable` and the dashboard keeps its manual fallback. */
   countryOptions?(): Promise<Fetched<EntityOption[]>>;
   searchUnits?(search: string, countryId?: string): Promise<Fetched<UnitSummary[]>>;
@@ -662,10 +664,43 @@ export async function buildApp(deps: WebDeps): Promise<FastifyInstance> {
   }).strict().refine((b) => (b.discordRoleId ? 1 : 0) + (b.createRole ? 1 : 0) === 1, { message: 'role_choice', path: ['discordRoleId'] });
   const customView = async (guildId: string) => (await listCustomPositions(db, guildId)).map((c) => ({ id: c.id, title: c.title, label: c.label, discordRoleId: c.discordRoleId, createdByBot: c.createdByBot }));
   const customFailure = (reply: FastifyReply, code: string) => fail(reply, code === 'ROLE_CONFLICT' || code === 'DUPLICATE' ? 409 : 422, code === 'KIND_NOT_ALLOWED' ? 'kind_not_allowed_for_type' : code.toLowerCase());
+  /** The current government, only when it can prove something: a read that worked and at least one office holder. */
+  const currentGovernment = async (guildId: string): Promise<{ countryId: string; roster: GovernmentRoster } | null> => {
+    const countryId = (await getGuildConfig(db, guildId))?.countryId; if (!countryId || !deps.game.governmentRoster) return null;
+    const r = await deps.game.governmentRoster(countryId).catch(() => null);
+    return r?.status === 'ok' && r.data.members.some((m) => m.role !== 'congress') ? { countryId, roster: r.data } : null;
+  };
+  /** `attention` = no holder under this title and label, or saved for another country. `candidates` = what the admin can move it to. */
+  const withAttention = async (guildId: string) => {
+    const [list, gov, mappings] = [await customView(guildId), await currentGovernment(guildId), await listRoleMappings(db, guildId)];
+    if (!gov) return list.map((c) => ({ ...c, attention: false, candidates: [] as string[] }));
+    const observed = listObservedCustomPositions(gov.roster);
+    const taken = new Set(mappings.filter((m) => m.kind === 'government_custom').map((m) => m.gameRef));
+    return list.map((c) => {
+      const saved = mappings.find((m) => m.id === c.id); const key = saved?.gameRef ?? '';
+      const elsewhere = saved?.countryId !== undefined && saved.countryId !== gov.countryId;
+      const attention = elsewhere || observeCustomPosition({ status: 'ok', data: gov.roster }, key).state === 'unobserved';
+      return { ...c, attention, candidates: attention ? observed.filter((o) => o.title === c.title && (!taken.has(o.key) || o.key === key)).map((o) => o.label) : [] };
+    });
+  };
+  app.post('/api/guilds/:guildId/custom-positions/:mappingId/move', async (req, reply) => {
+    const a = await guard(req, reply, { write: true }); if (!a) return;
+    const id = (req.params as { mappingId: string }).mappingId;
+    if (!/^[0-9a-f-]{36}$/.test(id)) return fail(reply, 400, 'invalid_id');
+    const p = z.object({ label: z.string().min(1).max(200) }).strict().safeParse(req.body); if (!p.success) return fail(reply, 422, 'validation');
+    const saved = await getCustomPosition(db, a.guildId, id); if (!saved) return fail(reply, 404, 'not_found');
+    const gov = await currentGovernment(a.guildId); if (!gov) return fail(reply, 503, 'game_unavailable');
+    // only a label the government shows right now, under the same title: nothing typed by hand
+    const key = customPositionKey(saved.position.title, p.data.label);
+    if (!listObservedCustomPositions(gov.roster).some((o) => o.key === key)) return fail(reply, 422, 'validation');
+    const moved = await moveCustomPosition(db, { guildId: a.guildId, mappingId: id, label: p.data.label, actor: a.session.discordUserId });
+    if (!moved.ok) return fail(reply, moved.code === 'DUPLICATE' ? 409 : moved.code === 'NOT_FOUND' ? 404 : 422, moved.code.toLowerCase());
+    return { positions: await withAttention(a.guildId) };
+  });
   app.get('/api/guilds/:guildId/custom-positions', async (req, reply) => {
     const a = await guard(req, reply); if (!a) return;
     const cfgC = await getGuildConfig(db, a.guildId);
-    return { positions: await customView(a.guildId), titles: WARERA_GOVERNMENT_TITLES, labelMax: CUSTOM_LABEL_MAX, allowed: !!cfgC && isKindAllowed(cfgC.communityType, 'government_custom'), canCreateRole: !!deps.botRest.createRole, canDeleteRole: !!(deps.botRest.deleteRole && deps.botRest.listRoleMemberIds) };
+    return { positions: await withAttention(a.guildId), titles: WARERA_GOVERNMENT_TITLES, labelMax: CUSTOM_LABEL_MAX, allowed: !!cfgC && isKindAllowed(cfgC.communityType, 'government_custom'), canCreateRole: !!deps.botRest.createRole, canDeleteRole: !!(deps.botRest.deleteRole && deps.botRest.listRoleMemberIds) };
   });
   app.post('/api/guilds/:guildId/custom-positions', async (req, reply) => {
     const a = await guard(req, reply, { write: true }); if (!a) return;

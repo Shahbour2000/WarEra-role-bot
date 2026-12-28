@@ -479,7 +479,17 @@
         if (o.outcome === 'role_deleted') toast(t('cp_role_deleted')); else if (o.outcome === 'role_kept') toast(keptText(o.reason), true); else if (o.outcome === 'role_delete_failed') toast(t('cp_role_failed'), true); else toast(t('saved'));
         route();
       });
-      return el('div', { class: 'proxy-row card', 'data-position': x.id }, el('div', { class: 'who' }, el('strong', {}, el('bdi', { text: x.label })), el('span', { class: 'muted', text: t(`cpt_${x.title}`) }), x.createdByBot ? el('span', { class: 'val-chip', text: t('cp_bot_made') }) : null), roleNode(names, x.discordRoleId), del);
+      // the game no longer shows it (renamed, emptied, or saved for another country): offer the labels it shows now under the same title
+      const next = el('select', { 'data-move': x.id, 'aria-label': `${t('emb_h_attention')}: ${x.label}` }, el('option', { value: '', text: t('map_value_pick') }), (x.candidates || []).map((v) => el('option', { value: v, text: v })));
+      const move = el('button', { class: 'btn', type: 'button', text: t('save') });
+      move.addEventListener('click', async () => {
+        if (!next.value) return;
+        move.disabled = true; const res = await api('POST', `/api/guilds/${g}/custom-positions/${encodeURIComponent(x.id)}/move`, { label: next.value });
+        if (!res.ok) { move.disabled = false; toast(errText(res), true); return; }
+        toast(t('saved')); route();
+      });
+      const attention = x.attention ? el('div', { class: 'row', 'data-attention': x.id }, badge(t('emb_h_attention'), 'warn'), x.candidates.length ? [next, move] : null) : null;
+      return el('div', { class: 'proxy-row card', 'data-position': x.id }, el('div', { class: 'who' }, el('strong', {}, el('bdi', { text: x.label })), el('span', { class: 'muted', text: t(`cpt_${x.title}`) }), x.createdByBot ? el('span', { class: 'val-chip', text: t('cp_bot_made') }) : null), roleNode(names, x.discordRoleId), attention, del);
     });
     const title = el('select', { id: 'cp-title' }, CP_TITLES.map((k) => el('option', { value: k, text: t(`cpt_${k}`) })));
     const label = el('input', { class: 'wide', id: 'cp-label', maxlength: labelMax, placeholder: t('cp_label_ph') });

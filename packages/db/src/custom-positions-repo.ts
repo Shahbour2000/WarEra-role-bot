@@ -46,6 +46,22 @@ export async function addCustomPosition(db: Db, a: { guildId: string; title: str
   });
 }
 
+/** The administrator points a saved position at its new label (same title, same Discord role). Also re-adopts it for the server's current country. */
+export async function moveCustomPosition(db: Db, a: { guildId: string; mappingId: string; label: string; actor: string | null }): Promise<{ ok: true } | { ok: false; code: 'NOT_FOUND' | 'INVALID_POSITION' | 'DUPLICATE' }> {
+  return db.tx<{ ok: true } | { ok: false; code: 'NOT_FOUND' | 'INVALID_POSITION' | 'DUPLICATE' }>(async (t) => {
+    await t.query('SELECT 1 FROM guilds WHERE guild_id=$1 FOR UPDATE', [a.guildId]);
+    const row = (await t.query<Row>(`SELECT id, guild_id, game_ref, display_label, discord_role_id, created_by_bot, created_at FROM role_mappings WHERE id=$1 AND guild_id=$2 AND kind='government_custom'`, [a.mappingId, a.guildId])).rows[0];
+    if (!row) return { ok: false, code: 'NOT_FOUND' };
+    const title = toPosition(row).title; const key = customPositionKey(title, a.label);
+    if (!key) return { ok: false, code: 'INVALID_POSITION' };
+    if ((await t.query(`SELECT 1 FROM role_mappings WHERE guild_id=$1 AND kind='government_custom' AND game_ref=$2 AND id<>$3`, [a.guildId, key, a.mappingId])).rows.length) return { ok: false, code: 'DUPLICATE' };
+    const display = a.label.replace(/\s+/g, ' ').trim();
+    await t.query(`UPDATE role_mappings SET game_ref=$2, display_label=$3, vacant_since=NULL, country_id=(SELECT country_id FROM guilds WHERE guild_id=$4) WHERE id=$1`, [a.mappingId, key, display, a.guildId]);
+    await audit(t, { guildId: a.guildId, actor: a.actor, action: 'custom_position.moved', target: key, details: { from: row.game_ref, label: display, discordRoleId: row.discord_role_id } });
+    return { ok: true };
+  });
+}
+
 /** One mapping with the number of OTHER mappings (any kind) of the server that use the same Discord role — input of the role-deletion safety check. */
 export async function getCustomPosition(db: Db, guildId: string, mappingId: string): Promise<{ position: CustomPosition; otherMappingsUsingRole: number } | null> {
   const row = (await db.query<Row>(`SELECT id, guild_id, game_ref, display_label, discord_role_id, created_by_bot, created_at FROM role_mappings WHERE id=$1 AND guild_id=$2 AND kind='government_custom'`, [mappingId, guildId])).rows[0];

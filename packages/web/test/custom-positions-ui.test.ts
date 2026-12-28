@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import type { Fetched } from '@aon/core';
 import { ADMIN, BASE, guildInfo, login, makeApp, role, type Ctx, type Login } from './harness.js';
 import { WARERA_OFFICE_CODES, setOfficeCodes } from '@aon/core';
+import { addCustomPosition, updateGuildSettings } from '@aon/db';
 setOfficeCodes(WARERA_OFFICE_CODES);   // these tests exercise WarEra's government office codes (the engine defaults to Age of Nations')
 
 const PUB = join(__dirname, '..', 'public'); const G1 = '100000001';
@@ -68,6 +69,22 @@ describe('custom positions card (dashboard)', () => {
     await waitFor(() => p.calls.some((x) => x.method === 'POST' && x.url.endsWith('/mappings') && x.status === 200), 'saved');
     expect((await c.db.query(`SELECT game_ref FROM role_mappings WHERE kind='government_role'`)).rows).toEqual([{ game_ref: 'chiefOfStaff' }]);
     await waitFor(() => p.$$('tbody tr').some((r) => r.textContent!.includes('Chief of Staff')), 'saved row shown by name');
+  });
+  it.each([0, 4, 9, 20])('a renamed position (government of %i) says "Needs attention" and is moved to the new label', async (size) => {
+    const members = Array.from({ length: size }, (_, i) => ({ playerId: `p${i}`, role: 'minOfDefense' as const, label: i === 0 ? 'Minister of Youth' : `Desk ${i}` }));
+    const { c, p } = await boot('en', (cx) => { Object.assign(cx.game, { governmentRoster: async () => ({ status: 'ok', data: { countryId: 'eg', countryName: null, unknownRoles: [], members } }) }); });
+    await updateGuildSettings(c.db, G1, { country_id: 'eg' }, null);
+    const saved = await addCustomPosition(c.db, { guildId: G1, title: 'minOfDefense', label: 'Minister of Sports', discordRoleId: R.a, createdByBot: false, actor: null });
+    if (!saved.ok) throw new Error(saved.code);
+    p.win.location.hash = `#/g/${G1}/overview`; p.win.dispatchEvent(new p.win.Event('hashchange'));
+    await waitFor(() => !p.$('#cp-card'), 'left the page');
+    p.win.location.hash = `#/g/${G1}/roles`; p.win.dispatchEvent(new p.win.Event('hashchange'));
+    await waitFor(() => p.$('#cp-card [data-position]'), 'saved row');
+    if (!size) { expect(p.$('[data-attention]')).toBeNull(); return; }          // an empty government proves nothing
+    expect(p.$('[data-attention]')!.textContent).toContain('Needs attention');
+    select(p, p.$('[data-move]'), 'Minister of Youth'); click(p, p.$('[data-attention] button'));
+    await waitFor(() => !p.$('[data-attention]') && p.$('#cp-card [data-position]')?.textContent?.includes('Minister of Youth'), 'moved');
+    expect((await c.db.query(`SELECT display_label, discord_role_id FROM role_mappings WHERE kind='government_custom'`)).rows).toEqual([{ display_label: 'Minister of Youth', discord_role_id: R.a }]);
   });
   it('is not offered on a party server', async () => {
     const c = await makeApp(); const l = await login(c, '42', [guildInfo(G1, ADMIN)]); await c.db.query(`UPDATE guilds SET community_type='party' WHERE guild_id=$1`, [G1]); c.bot.roles.set(G1, [role(R.a, 3)]); c.bot.top.set(G1, 100);

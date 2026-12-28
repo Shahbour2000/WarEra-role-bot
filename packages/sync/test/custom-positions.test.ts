@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Fetched, GovernmentMember, GovernmentRoster } from '@aon/core';
-import { addCustomPosition, updateGuildSettings } from '@aon/db';
+import { addCustomPosition, updateGuildSettings, moveCustomPosition } from '@aon/db';
 import { syncGuild, syncOneUser } from '../src/index.js';
 import { FakeGame, ROLE, link, map, setup } from './harness.js';
 import { WARERA_OFFICE_CODES, setOfficeCodes } from '@aon/core';
@@ -20,40 +20,57 @@ const custom = async (h: { db: any }, over: Partial<Parameters<typeof addCustomP
 };
 const held = (h: { discord: any }) => [...h.discord.has('A', 'd1')].sort();
 
-describe('vacant custom position: removed only after the server delay (owner decision 1)', () => {
+describe('vacant custom position: a fixed 6 hours behind a per-server switch, counted at syncs (owner decision)', () => {
   const HOUR = 3_600_000;
   const others = (n: number) => Array.from({ length: n }, (_, i) => member(`o${i}`, 'minOfEconomy', `Desk ${i}`));
-  const vacancy = async (size: number, delay: number | null) => {
+  const vacancy = async (size: number, on: boolean) => {
     const h = await wsetup(); await link(h.db, 'A', 'd1', 'p1'); await custom(h); h.discord.give('A', 'd1', ROLE.other);
-    if (delay) await updateGuildSettings(h.db, 'A', { vacancy_removal_hours: delay }, null);
+    if (on) await updateGuildSettings(h.db, 'A', { vacancy_removal_hours: 6 }, null);
     h.game.roster = roster(...others(size));
     let at = Date.parse('2026-12-28T00:00:00Z');
     const after = async (hours: number) => { at += hours * HOUR; const r = await syncOneUser({ db: h.db, game: h.game, discord: h.discord, now: () => new Date(at) }, 'A', 'd1'); if ('error' in r) throw new Error(r.error); return held(h); };
     return { h, after };
   };
-  it.each([4, 9, 20])('government of %i: kept until 6 hours have passed, then removed', async (size) => {
-    const { after } = await vacancy(size, 6);
+  it.each([[1, 6], [3, 2], [6, 1], [12, 1]])('syncing every %i h: removed on run %i after the one that first saw it empty', async (every, runs) => {
+    const { after } = await vacancy(4, true);
     expect(await after(0)).toEqual([ROLE.other]);
-    expect(await after(5)).toEqual([ROLE.other]);
-    expect(await after(1)).toEqual([]);
+    for (let i = 1; i < runs; i++) expect(await after(every)).toEqual([ROLE.other]);
+    expect(await after(every)).toEqual([]);
+  });
+  it.each([9, 20])('government of %i: same rule', async (size) => {
+    const { after } = await vacancy(size, true);
+    await after(0); expect(await after(6)).toEqual([]);
   });
   it('a government of 0 proves nothing: never removed', async () => {
-    const { after } = await vacancy(0, 6);
+    const { after } = await vacancy(0, true);
     await after(0); expect(await after(100)).toEqual([ROLE.other]);
   });
-  it('off: never removed automatically', async () => {
-    const { after } = await vacancy(4, null);
+  it('switch off: nothing is removed', async () => {
+    const { after } = await vacancy(4, false);
     await after(0); expect(await after(100)).toEqual([ROLE.other]);
   });
-  it('a holder appearing again, or a changed delay, restarts the clock', async () => {
-    const { h, after } = await vacancy(4, 6);
+  it('a holder appearing again restarts the count', async () => {
+    const { h, after } = await vacancy(4, true);
     await after(0);
     h.game.roster = roster(member('p1', 'minOfDefense', 'Minister of Sports'), ...others(3)); await after(3);
     h.game.roster = roster(...others(4));
-    expect(await after(10)).toEqual([ROLE.other]);                       // first vacant sight again
-    await updateGuildSettings(h.db, 'A', { vacancy_removal_hours: 12 }, null);
-    expect(await after(12)).toEqual([ROLE.other]);                       // counted from this sight, not the older one
-    expect(await after(12)).toEqual([]);
+    expect(await after(10)).toEqual([ROLE.other]);                       // first empty sight again
+    expect(await after(6)).toEqual([]);
+  });
+});
+
+describe('a renamed position is moved by the administrator (plan section 4, row 2)', () => {
+  it.each([4, 9, 20])('government of %i: after the move the holders keep the role, newcomers get it, others lose it', async (size) => {
+    const h = await wsetup(); await custom(h);
+    for (const [d, p] of [['d1', 'p1'], ['d2', 'p2'], ['d3', 'p3']] as const) { await link(h.db, 'A', d, p); h.discord.give('A', d); }
+    const rest = Array.from({ length: size - 2 }, (_, i) => member(`o${i}`, 'minOfEconomy', `Desk ${i}`));
+    h.game.roster = roster(member('p1', 'minOfDefense', 'Minister of Sports'), member('p3', 'minOfDefense', 'Minister of Sports'), ...rest);
+    const all = async () => { for (const d of ['d1', 'd2', 'd3']) await syncOneUser({ db: h.db, game: h.game, discord: h.discord }, 'A', d); return ['d1', 'd2', 'd3'].map((d) => [...h.discord.has('A', d)]); };
+    expect(await all()).toEqual([[ROLE.other], [], [ROLE.other]]);
+    h.game.roster = roster(member('p1', 'minOfDefense', 'Minister of Youth'), member('p2', 'minOfDefense', 'Minister of Youth'), ...rest);
+    const id = (await h.db.query<{ id: string }>(`SELECT id FROM role_mappings WHERE kind='government_custom'`)).rows[0]!.id;
+    expect(await moveCustomPosition(h.db, { guildId: 'A', mappingId: id, label: 'Minister of Youth', actor: null })).toEqual({ ok: true });
+    expect(await all()).toEqual([[ROLE.other], [ROLE.other], []]);
   });
 });
 

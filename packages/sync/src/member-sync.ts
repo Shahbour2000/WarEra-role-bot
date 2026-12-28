@@ -141,11 +141,12 @@ function enforceOneMembershipRole(maps: readonly RoleMapping[], evaluations: Rul
 
 const pausedByCountry = (m: RoleMapping, cfg: GuildConfig) => m.countryId !== undefined && m.countryId !== cfg.countryId;
 const vacancyClocks = new WeakMap<SyncContext, Map<string, Promise<Date | null>>>();   // one write per position per run
-/** Custom positions that have had no holder for the server's whole delay. A government with nobody in it proves nothing (transition). */
+/** Owner decision: fixed. There is no timer: the FIRST sync at or after this long since a sync first saw the position empty removes. */
+const VACANCY_REMOVAL_MS = 6 * 3_600_000;
+/** Custom positions that have had no holder for the whole delay. A government with nobody in it proves nothing (transition). */
 async function vacatedPositions(ctx: SyncContext, mappings: readonly RoleMapping[], roster: Fetched<GovernmentRoster> | undefined): Promise<Set<string>> {
   const out = new Set<string>();
-  const hours = ctx.cfg.vacancyRemovalHours;
-  if (!hours || roster?.status !== 'ok' || !roster.data.members.some((x) => x.role !== 'congress')) return out;
+  if (!ctx.cfg.vacancyRemoval || roster?.status !== 'ok' || !roster.data.members.some((x) => x.role !== 'congress')) return out;
   let clocks = vacancyClocks.get(ctx); if (!clocks) vacancyClocks.set(ctx, clocks = new Map());
   for (const m of mappings) {
     if (m.kind !== 'government_custom' || pausedByCountry(m, ctx.cfg)) continue;
@@ -155,7 +156,7 @@ async function vacatedPositions(ctx: SyncContext, mappings: readonly RoleMapping
     if (!clock) clocks.set(m.id, clock = ctx.dryRun ? Promise.resolve(state === 'held' ? null : m.vacantSince ?? null)
       : state === 'held' ? clearVacant(ctx.db, m.id).then(() => null) : markVacant(ctx.db, m.id, ctx.now()));
     const since = await clock;
-    if (since && ctx.now().getTime() - since.getTime() >= hours * 3_600_000) out.add(m.id);
+    if (since && ctx.now().getTime() - since.getTime() >= VACANCY_REMOVAL_MS) out.add(m.id);
   }
   return out;
 }
