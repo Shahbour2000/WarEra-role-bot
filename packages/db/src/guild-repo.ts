@@ -17,6 +17,8 @@ export interface GuildConfig {
   language: 'en' | 'ar';
   countryId: string | null; partyId: string | null; unitId: string | null; allianceId: string | null;
   modules: { government: boolean; party: boolean; unit: boolean; alliance: boolean; ranks: boolean };
+  /** Hours a custom position stays vacant before its role is removed; null = never automatically. */
+  vacancyRemovalHours: number | null;
   demotion: DemotionPolicy;
   requireStaffApproval: boolean; linkMode: 'direct' | 'staff_approval'; unitLeaderReplacesMember: boolean;
   autoSyncEnabled: boolean; syncIntervalMinutes: number; nextSyncAt: Date | null;
@@ -29,12 +31,12 @@ export interface GuildConfig {
   /** M5c: when on, a linked member's Discord nickname is set to the exact in-game username. Off by default. */
   nicknameSyncEnabled: boolean;
 }
-export interface RoleMapping { id: string; guildId: string; kind: RoleKind; gameRef: string; discordRoleId: string }
+export interface RoleMapping { id: string; guildId: string; kind: RoleKind; gameRef: string; discordRoleId: string; /** custom positions: first time it was seen with no holder */ vacantSince?: Date }
 
 interface GuildRow {
   guild_id: string; name: string; community_type: GuildConfig['communityType']; language: 'en' | 'ar';
   country_id: string | null; party_id: string | null; unit_id: string | null; alliance_id: string | null;
-  modules: GuildConfig['modules']; require_staff_approval: boolean; demotion_mode: 'never' | 'immediate' | 'grace';
+  vacancy_removal_hours: number | null; modules: GuildConfig['modules']; require_staff_approval: boolean; demotion_mode: 'never' | 'immediate' | 'grace';
   demotion_grace_days: number; sync_interval_minutes: number; auto_sync_enabled: boolean; next_sync_at: Date | null;
   unit_leader_replaces_member: boolean; verification_channel_id: string | null;
   unverified_role_enabled: boolean; unverified_role_id: string | null;
@@ -53,16 +55,23 @@ export async function getGuildConfig(db: Db, guildId: string): Promise<GuildConf
   return {
     guildId: g.guild_id, name: g.name, communityType: g.community_type, language: g.language,
     countryId: g.country_id, partyId: g.party_id, unitId: g.unit_id, allianceId: g.alliance_id,
-    modules: g.modules, requireStaffApproval: g.require_staff_approval, linkMode: g.require_staff_approval ? 'staff_approval' : 'direct', unitLeaderReplacesMember: g.unit_leader_replaces_member, autoSyncEnabled: g.auto_sync_enabled, syncIntervalMinutes: g.sync_interval_minutes, nextSyncAt: g.next_sync_at, verificationChannelId: g.verification_channel_id, unverifiedRoleEnabled: g.unverified_role_enabled, unverifiedRoleId: g.unverified_role_id, verificationLogEnabled: g.verification_log_enabled, verificationLogChannelId: g.verification_log_channel_id, nicknameSyncEnabled: g.nickname_sync_enabled,
+    modules: g.modules, vacancyRemovalHours: g.vacancy_removal_hours, requireStaffApproval: g.require_staff_approval, linkMode: g.require_staff_approval ? 'staff_approval' : 'direct', unitLeaderReplacesMember: g.unit_leader_replaces_member, autoSyncEnabled: g.auto_sync_enabled, syncIntervalMinutes: g.sync_interval_minutes, nextSyncAt: g.next_sync_at, verificationChannelId: g.verification_channel_id, unverifiedRoleEnabled: g.unverified_role_enabled, unverifiedRoleId: g.unverified_role_id, verificationLogEnabled: g.verification_log_enabled, verificationLogChannelId: g.verification_log_channel_id, nicknameSyncEnabled: g.nickname_sync_enabled,
     demotion: g.demotion_mode === 'grace' ? { mode: 'grace', graceDays: g.demotion_grace_days } : { mode: g.demotion_mode },
   };
 }
 
 export async function listRoleMappings(db: Db, guildId: string): Promise<RoleMapping[]> {
-  const { rows } = await db.query<{ id: string; guild_id: string; kind: RoleKind; game_ref: string; discord_role_id: string }>(// Phase 4: the retired country-wide Treasurer / Council kinds (migration 0017) are not part of any server's configuration any more. A leftover row is invisible here, so no
+  const { rows } = await db.query<{ id: string; guild_id: string; kind: RoleKind; game_ref: string; discord_role_id: string; vacant_since: Date | null }>(// Phase 4: the retired country-wide Treasurer / Council kinds (migration 0017) are not part of any server's configuration any more. A leftover row is invisible here, so no
   // consumer (sync, dashboard, panels) can see or act on it; the row itself and its Discord role are left untouched.
   `SELECT * FROM role_mappings WHERE guild_id=$1 AND kind NOT IN ('country_party_treasurer','country_party_council') ORDER BY kind, game_ref`, [guildId]);
-  return rows.map((r) => ({ id: r.id, guildId: r.guild_id, kind: r.kind, gameRef: r.game_ref, discordRoleId: r.discord_role_id }));
+  return rows.map((r) => ({ id: r.id, guildId: r.guild_id, kind: r.kind, gameRef: r.game_ref, discordRoleId: r.discord_role_id, ...(r.vacant_since ? { vacantSince: r.vacant_since } : {}) }));
+}
+/** Starts the vacancy clock (keeping an earlier start) and returns it. */
+export async function markVacant(db: Db, mappingId: string, now: Date): Promise<Date | null> {
+  return (await db.query<{ vacant_since: Date }>(`UPDATE role_mappings SET vacant_since=COALESCE(vacant_since,$2) WHERE id=$1 RETURNING vacant_since`, [mappingId, now])).rows[0]?.vacant_since ?? null;
+}
+export async function clearVacant(db: Db, mappingId: string): Promise<void> {
+  await db.query(`UPDATE role_mappings SET vacant_since=NULL WHERE id=$1 AND vacant_since IS NOT NULL`, [mappingId]);
 }
 
 export type MappingFailure = 'INVALID_KIND' | 'GAME_REF_REQUIRED' | 'DISCORD_ROLE_INVALID' | 'ROLE_CONFLICT' | 'MINISTERS_ALREADY_SET' | 'KIND_NOT_ALLOWED' | 'GUILD_NOT_FOUND' | 'USE_DEDICATED' | 'ROLE_IN_USE' | 'SAME_AS_OWN_COUNTRY' | 'NOT_COUNTRY_SERVER' | 'ROLE_ENTITY_DUPLICATE';
@@ -315,8 +324,8 @@ const MIN_RESCHEDULE_DELAY_MS = 5 * 60_000;
  *    max(last scheduled run + interval, now + 5 min)  (never a burst of immediate runs, never a lost schedule);
  *  - any other change leaves next_sync_at untouched.
  */
-export async function updateGuildSettings(db: Db, guildId: string, patch: Partial<Pick<GuildRow, 'country_id' | 'party_id' | 'unit_id' | 'alliance_id' | 'language' | 'community_type' | 'demotion_mode' | 'demotion_grace_days' | 'auto_sync_enabled' | 'sync_interval_minutes' | 'require_staff_approval' | 'unit_leader_replaces_member' | 'verification_channel_id' | 'nickname_sync_enabled'>> & { modules?: GuildConfig['modules'] }, actor: string | null, now: Date = new Date(), opts: { confirmRemoveIncompatible?: boolean } = {}): Promise<{ removedMappings: IncompatibleMapping[] }> {
-  const allowed = ['country_id', 'party_id', 'unit_id', 'alliance_id', 'language', 'community_type', 'demotion_mode', 'demotion_grace_days', 'auto_sync_enabled', 'sync_interval_minutes', 'require_staff_approval', 'unit_leader_replaces_member', 'verification_channel_id', 'nickname_sync_enabled', 'modules'] as const; // whitelist: never interpolate caller keys
+export async function updateGuildSettings(db: Db, guildId: string, patch: Partial<Pick<GuildRow, 'country_id' | 'party_id' | 'unit_id' | 'alliance_id' | 'language' | 'community_type' | 'demotion_mode' | 'demotion_grace_days' | 'auto_sync_enabled' | 'sync_interval_minutes' | 'require_staff_approval' | 'unit_leader_replaces_member' | 'verification_channel_id' | 'nickname_sync_enabled' | 'vacancy_removal_hours'>> & { modules?: GuildConfig['modules'] }, actor: string | null, now: Date = new Date(), opts: { confirmRemoveIncompatible?: boolean } = {}): Promise<{ removedMappings: IncompatibleMapping[] }> {
+  const allowed = ['country_id', 'party_id', 'unit_id', 'alliance_id', 'language', 'community_type', 'demotion_mode', 'demotion_grace_days', 'auto_sync_enabled', 'sync_interval_minutes', 'require_staff_approval', 'unit_leader_replaces_member', 'verification_channel_id', 'nickname_sync_enabled', 'vacancy_removal_hours', 'modules'] as const; // whitelist: never interpolate caller keys
   const sets: string[] = []; const vals: unknown[] = [guildId];
   for (const k of allowed) if (k in patch) { vals.push(k === 'modules' ? JSON.stringify(patch[k]) : patch[k]); sets.push(`${k}=$${vals.length}${k === 'modules' ? '::jsonb' : ''}`); }
   if (!sets.length) return { removedMappings: [] };

@@ -4,7 +4,7 @@ import {
   classifyBuild, classifyWareraBuild, computeRank, planNickname, evaluateRankRules, membershipFamilyOf, planRoleChanges, validateLadder, citizenshipOf, partiesOf, rolesByPlayer, guardDamage, evaluateCustomPosition, observeCustomPosition,
   type BuildClass, type CitizensIndex, type Fetched, type GovernmentRoster, type Membership, type PartySummary, type PlayerProfile, type RankDefinition, type RuleEvaluation, type UnitSummary,
 } from '@aon/core';
-import { audit, hasRecentAudit, recordLinkSync, type ActiveLink, type Db, type GuildConfig, type RoleKind, type RoleMapping } from '@aon/db';
+import { audit, hasRecentAudit, recordLinkSync, type ActiveLink, type Db, type GuildConfig, type RoleKind, type RoleMapping, markVacant, clearVacant } from '@aon/db';
 import type { DiscordGateway, GameData, ProfileOptions } from './ports.js';
 
 export interface SyncContext {
@@ -139,8 +139,28 @@ function enforceOneMembershipRole(maps: readonly RoleMapping[], evaluations: Rul
   }
 }
 
+const vacancyClocks = new WeakMap<SyncContext, Map<string, Promise<Date | null>>>();   // one write per position per run
+/** Custom positions that have had no holder for the server's whole delay. A government with nobody in it proves nothing (transition). */
+async function vacatedPositions(ctx: SyncContext, mappings: readonly RoleMapping[], roster: Fetched<GovernmentRoster> | undefined): Promise<Set<string>> {
+  const out = new Set<string>();
+  const hours = ctx.cfg.vacancyRemovalHours;
+  if (!hours || roster?.status !== 'ok' || !roster.data.members.some((x) => x.role !== 'congress')) return out;
+  let clocks = vacancyClocks.get(ctx); if (!clocks) vacancyClocks.set(ctx, clocks = new Map());
+  for (const m of mappings) {
+    if (m.kind !== 'government_custom') continue;
+    const state = observeCustomPosition(roster, m.gameRef).state;
+    if (state === 'unknown') continue;
+    let clock = clocks.get(m.id);
+    if (!clock) clocks.set(m.id, clock = ctx.dryRun ? Promise.resolve(state === 'held' ? null : m.vacantSince ?? null)
+      : state === 'held' ? clearVacant(ctx.db, m.id).then(() => null) : markVacant(ctx.db, m.id, ctx.now()));
+    const since = await clock;
+    if (since && ctx.now().getTime() - since.getTime() >= hours * 3_600_000) out.add(m.id);
+  }
+  return out;
+}
+
 function evalMapping(m: RoleMapping, cfg: GuildConfig, playerId: string, roster: Fetched<GovernmentRoster> | undefined, profile: Fetched<PlayerProfile> | undefined, citizens: Fetched<CitizensIndex> | undefined,
-  parties?: Fetched<PartySummary[]>, units?: Fetched<UnitSummary[]>, siblings: readonly RoleMapping[] = [], codesVerified = false, unitOwners?: ReadonlyMap<string, Fetched<{ ownerId: string | null }>>): RuleEvaluation {
+  parties?: Fetched<PartySummary[]>, units?: Fetched<UnitSummary[]>, siblings: readonly RoleMapping[] = [], codesVerified = false, unitOwners?: ReadonlyMap<string, Fetched<{ ownerId: string | null }>>, vacated: ReadonlySet<string> = new Set()): RuleEvaluation {
   const id = m.discordRoleId;
   const q = (why: string): RuleEvaluation => ({ roleId: id, evidence: 'qualifies', why });
   const nq = (why: string): RuleEvaluation => ({ roleId: id, evidence: 'not_qualifies', why });
@@ -257,6 +277,7 @@ function evalMapping(m: RoleMapping, cfg: GuildConfig, playerId: string, roster:
       // A custom position exists only as a label on an appointment: with >= 1 holder the answer is proven, with none it is UNKNOWN (vacant / deleted / renamed look identical).
       if (!cfg.countryId) return unknown(id, 'country_not_configured');
       const ev = evaluateCustomPosition(playerId, observeCustomPosition(roster, m.gameRef));
+      if (ev.evidence === 'unknown' && vacated.has(m.id)) return { roleId: id, evidence: 'not_qualifies', why: 'custom_position' };
       return ev.evidence === 'unknown' ? unknown(id, ev.why) : { roleId: id, evidence: ev.evidence, why: 'custom_position' };
     }
     case 'citizen': {
@@ -412,11 +433,12 @@ async function syncMemberUnlocked(ctx: SyncContext, link: ActiveLink): Promise<U
 
   const evalMaps = enabled.filter((m) => !m.kind.startsWith('build_'));
   let belowSince: Date | null = link.rankBelowSince;
+  const vacated = await vacatedPositions(ctx, evalMaps, roster);
   const assignable = await discord.assignableRoles(cfg.guildId);
   /** Everything that turns the CURRENT lookups into a plan. Re-runnable (the profile is re-read once when a membership change is about to be written). */
   let lastEvaluations: RuleEvaluation[] = [];
   const computePlan = () => {
-  const evaluations: RuleEvaluation[] = evalMaps.map((m) => evalMapping(m, cfg, link.playerId, roster, profile, citizens, parties, units, evalMaps, game.governmentCodesVerified === true, unitOwners));
+  const evaluations: RuleEvaluation[] = evalMaps.map((m) => evalMapping(m, cfg, link.playerId, roster, profile, citizens, parties, units, evalMaps, game.governmentCodesVerified === true, unitOwners, vacated));
   enforceOneMembershipRole(evalMaps, evaluations, base, profile?.status === 'ok' && profile.data.multiParty === true);
   // Player build roles (M5b): ONE classification (shared service, skill POINTS) decides; only a definite War / Eco / Hybrid changes roles.
   // 'insufficient' (missing / invalid / unsupported data, Prestige > 0, level 1, failed profile) is never destructive: nothing changes, and the

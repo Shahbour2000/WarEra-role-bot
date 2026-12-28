@@ -20,6 +20,43 @@ const custom = async (h: { db: any }, over: Partial<Parameters<typeof addCustomP
 };
 const held = (h: { discord: any }) => [...h.discord.has('A', 'd1')].sort();
 
+describe('vacant custom position: removed only after the server delay (owner decision 1)', () => {
+  const HOUR = 3_600_000;
+  const others = (n: number) => Array.from({ length: n }, (_, i) => member(`o${i}`, 'minOfEconomy', `Desk ${i}`));
+  const vacancy = async (size: number, delay: number | null) => {
+    const h = await wsetup(); await link(h.db, 'A', 'd1', 'p1'); await custom(h); h.discord.give('A', 'd1', ROLE.other);
+    if (delay) await updateGuildSettings(h.db, 'A', { vacancy_removal_hours: delay }, null);
+    h.game.roster = roster(...others(size));
+    let at = Date.parse('2026-12-28T00:00:00Z');
+    const after = async (hours: number) => { at += hours * HOUR; const r = await syncOneUser({ db: h.db, game: h.game, discord: h.discord, now: () => new Date(at) }, 'A', 'd1'); if ('error' in r) throw new Error(r.error); return held(h); };
+    return { h, after };
+  };
+  it.each([4, 9, 20])('government of %i: kept until 6 hours have passed, then removed', async (size) => {
+    const { after } = await vacancy(size, 6);
+    expect(await after(0)).toEqual([ROLE.other]);
+    expect(await after(5)).toEqual([ROLE.other]);
+    expect(await after(1)).toEqual([]);
+  });
+  it('a government of 0 proves nothing: never removed', async () => {
+    const { after } = await vacancy(0, 6);
+    await after(0); expect(await after(100)).toEqual([ROLE.other]);
+  });
+  it('off: never removed automatically', async () => {
+    const { after } = await vacancy(4, null);
+    await after(0); expect(await after(100)).toEqual([ROLE.other]);
+  });
+  it('a holder appearing again, or a changed delay, restarts the clock', async () => {
+    const { h, after } = await vacancy(4, 6);
+    await after(0);
+    h.game.roster = roster(member('p1', 'minOfDefense', 'Minister of Sports'), ...others(3)); await after(3);
+    h.game.roster = roster(...others(4));
+    expect(await after(10)).toEqual([ROLE.other]);                       // first vacant sight again
+    await updateGuildSettings(h.db, 'A', { vacancy_removal_hours: 12 }, null);
+    expect(await after(12)).toEqual([ROLE.other]);                       // counted from this sight, not the older one
+    expect(await after(12)).toEqual([]);
+  });
+});
+
 describe('custom position: grant / revoke / UNKNOWN', () => {
   it('GRANTS the role to a player who holds the labelled appointment', async () => {
     const h = await wsetup(); await link(h.db, 'A', 'd1', 'p1'); await custom(h); h.discord.give('A', 'd1');
