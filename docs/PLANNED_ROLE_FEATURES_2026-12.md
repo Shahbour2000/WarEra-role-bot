@@ -4,7 +4,7 @@ Written 2026-12-28 by the assistant, from the owner's list of seven ideas dictat
 
 This is a specification for Claude to execute, not a plan waiting for approval. Every item states the rule, the exact files, the database change, the edge cases and the tests. Nothing here is deployed: no migration applied anywhere, no branch pushed to `main`, no production change.
 
-The seven items apply to **both bots** (Age of Nations and WarEra), with one exception noted in item 1: the buff data exists only in WarEra's API, so item 1 is WarEra-only until a source for AoN is verified.
+The seven items apply to **both bots** (Age of Nations and WarEra). Both games expose the buff state the owner asked for, under different field names; item 1 has the measurement for each.
 
 ---
 
@@ -37,6 +37,12 @@ Measured 2026-12-28 against the live public API (no player session, no account t
   - debuff phase: `"buffs": {"debuffCodes": ["cocain"], "debuffEndAt": "2026-12-28T17:02:01.811Z"}`
   - profiles in neither phase have no `buffs` key at all.
 - `user.getUserLite` already carries `buffs` (and `dates`), so the role costs **no extra API request**: the sync reads the lite profile anyway.
+- **Age of Nations** exposes the same state on the public player profile under a different field name. `GET https://app.ageofnations.world/api/v1/players/{userId}` returns a `stimulant` object whose `percent` is **signed**: positive during the buff, negative during the after-effect (the debuff), with `endsAt` = the end of the current phase. Two real profiles compared on 2026-12-28:
+  - buff: `AbuDujana` → `"stimulant": {"percent": 50, "endsAt": "2026-12-28T16:03:57.497Z"}` (3.4 h left, inside the 6 h buff), and the same player shows `"buffPercent": 50` in the leaderboard of battle `btl_4gdcgc1bqrjtuasn`;
+  - debuff: `Kisuke Urahara` → `"stimulant": {"percent": -50, "endsAt": "2026-12-28T22:16:18.945Z"}` (9.6 h left, which a 6 h buff can never have), and `"buffPercent": -50` for the same player in that battle;
+  - a profile in neither phase has no `stimulant` key at all (checked on dozens of profiles).
+- **Age of Nations durations:** the game's own client catalogue (the item table inside `app.ageofnations.world/assets/index-*.js`) carries `cocain: {flatStats: {percentAttack: 50, buffDurationHours: 6, debuffDurationHours: 12}}` — +50 % for 6 h, then −50 % for 12 h, exactly as the owner described. `/api/v1/game` and `/api/v1/market` do not carry item durations, so the client catalogue is the source; the role code does not need the numbers anyway.
+- The AoN client already fetches that endpoint: `AonClient.playerProfile` (`packages/aon-client/src/client.ts:102`) reads `GET /players/{id}`, so `stimulant` is already in the payload and the mapper drops it today. No extra request.
 - Cross-checks, all agreeing: `https://warera.wiki/en/items/pill` (+60 % for 8 h, then −60 % for 15.5 h), the official patch notes `v.0.25.1-beta` ("Debuff duration reduced from 16h to 15.5h"), and the game's own guides on warera.io.
 
 So the numbers are: **buff 8 hours at +60 % attack, then debuff 15.5 hours at −60 % attack** — 23.5 hours from taking the pill.
@@ -59,6 +65,11 @@ Evidence for one member, from the profile:
 | both phases provably active at the same time | `unknown` | `unknown` | `buff_state_conflict`, plus a `notes` entry. Never seen; do not guess which one wins |
 | profile failed / rate limited / deleted | `unknown` | `unknown` | `profile_<status>` |
 
+Per game, the adapter maps its own payload into that one model:
+
+- **WarEra:** `buffs.buffCodes` + `buffEndAt` → `buff`; `buffs.debuffCodes` + `debuffEndAt` → `debuff`; no `buffs` object → both `inactive`.
+- **Age of Nations:** one `stimulant` object. `percent > 0` → `buff` active with `endsAt`; `percent < 0` → `debuff` active with `endsAt`; absent or null → both `inactive`; present with an unreadable `endsAt`, or `percent === 0` → both `unknown`. One object means exactly one phase: the game allows one stimulant at a time and its own client derives the phase from the sign of `percent`.
+
 Time is compared against `ctx.now()`, the same clock the rest of the engine uses, never `Date.now()` inside a pure function: the decision function stays pure and testable.
 
 Nothing else changes: the two kinds are offered on **all four** server types and are independent of `modules`.
@@ -70,17 +81,17 @@ Nothing else changes: the two kinds are offered on **all four** server types and
   - `CREATE UNIQUE INDEX role_mappings_one_per_buff_state ON role_mappings (guild_id, kind) WHERE kind IN ('buff','debuff');`
   - `CREATE UNIQUE INDEX role_mappings_buff_role_unique ON role_mappings (guild_id, discord_role_id) WHERE kind IN ('buff','debuff');`
 - `packages/core/src/community.ts` — add `'buff','debuff'` to `KINDS_BY_TYPE` for `general`, `country`, `party`, `military_unit`; keep them out of `party`/`unit` module grouping by naming them plainly (`buff`, `debuff`).
-- `packages/core/src/office-codes.ts` (the product descriptor set once per process by each entry point) — add a capability flag `buffRoles: boolean`, `true` for `WARERA_OFFICE_CODES`, `false` for `AON_OFFICE_CODES`. `allowedKinds()` drops `buff`/`debuff` when the flag is false. This is the same pattern `customPositions` already uses. (A new `product.ts` is fine instead, as long as **one** switch decides and the AoN dashboard never offers the kinds.)
+- No product flag: both games expose the state, so `buff` and `debuff` are offered on every server type of both bots (`customPositions` stays WarEra-only, it is a different question).
 - `packages/core/src/roster.ts` — `PlayerProfile` gains
   ```ts
-  /** WarEra only: the pill's two phases. Absent = the game has no buff concept (AoN). */
+  /** The stimulant's two phases, mapped by each game's adapter (WarEra: `buffs`; AoN: `stimulant`). Absent = the adapter did not read it. */
   buffs?: { buff: BuffPhase; debuff: BuffPhase };
   ```
   with `type BuffPhase = { state: 'active'; endsAt: Date } | { state: 'inactive' } | { state: 'unknown'; reason: string }`.
 - `packages/core/src/buffs.ts` (new, pure) — `evaluateBuffRoles({ buffs, now }): { buff: RuleEvaluation; debuff: RuleEvaluation }`-shaped helper (no Discord, no DB), so the dashboard preview and the engine share one rule.
 - `packages/warera-client/src/mappers.ts` — `mapUserLite` reads `buffs`: `buffCodes` / `buffEndAt`, `debuffCodes` / `debuffEndAt`. A non-empty code list with a missing/unparseable end is `unknown`; a null/absent object is `inactive`; an empty list is `inactive`. Accept ISO strings only (`Date.parse` must produce a finite number).
 - `packages/warera-client/src/game-data.ts` — pass `buffs` into the `PlayerProfile` it builds in `playerProfile()`.
-- `packages/aon-client/src/mappers.ts` — leave `buffs` undefined (the game has none).
+- `packages/aon-client/src/mappers.ts` — `extractPlayerProfile` reads `stimulant` into the same model: the sign of `percent` decides the phase, `endsAt` the end, a missing key means neither phase.
 - `packages/sync/src/member-sync.ts`
   - add the two kinds to the "never module-gated" set (they are filtered out of `enabled` before the `cfg.modules[moduleOf(...)]` check, and evaluated separately, like `build_*`);
   - `needProfile` must include them;
@@ -410,12 +421,12 @@ Items 3 and 4 both change what a member loses at a sync. Land them separately so
 3. **Item 4 on general servers.** A `general` server has no country, party or unit, so the gate cannot be evaluated. Proposed: no gate there. Confirm.
 4. **Item 6 ladder.** The nine bands are fixed exactly as dictated. Confirm that no band may be added, removed or re-thresholded per server.
 5. **Item 2 limit.** Allow 30 minutes everywhere with a size warning, or refuse 30 minutes on a server whose linked members cannot be read within the budget?
-6. **Item 1 on AoN.** The buff data exists only in WarEra's API. Confirm that the buff roles stay WarEra-only rather than inventing an AoN source.
 
 ---
 
 ## 10. What was checked and what was not
 
-- Checked live on 2026-12-28: the WarEra item configuration (the pill's 8 h / 15.5 h / 60 %), the shape of `buffs` in two real profiles (one in each phase) and in profiles with none, and that `user.getUserLite` carries both `buffs` and `dates.lastConnectionAt`.
+- Checked live on 2026-12-28, WarEra: the item configuration (the pill's 8 h / 15.5 h / 60 %), the shape of `buffs` in two real profiles (one in each phase) and in profiles with none, and that `user.getUserLite` carries both `buffs` and `dates.lastConnectionAt`.
+- Checked live on 2026-12-28, Age of Nations: `GET /api/v1/players/{userId}` for a player in the buff phase (`stimulant.percent` +50, 3.4 h left) and one in the after-effect (`percent` −50, 9.6 h left), the same two players' `buffPercent` (+50 / −50) in the leaderboard of battle `btl_4gdcgc1bqrjtuasn`, the absence of `stimulant` on profiles in neither phase, the `cocain` entry in the game's own client catalogue (50 % / 6 h / 12 h), and that the AoN client already calls that endpoint for the profile.
 - Checked in the repository at `main` = `e619c08`: the file paths, the engine's evaluation points, the role-kind CHECK constraint, the interval constraint, the settings schema, the nav structure, and the Unverified-role guards named above.
 - Not checked: anything against real Discord, a real deployed dashboard, or a real scheduled run. No migration in this document has been applied anywhere, and no branch has been pushed.
