@@ -31,7 +31,7 @@ export interface GuildConfig {
   /** M5c: when on, a linked member's Discord nickname is set to the exact in-game username. Off by default. */
   nicknameSyncEnabled: boolean;
 }
-export interface RoleMapping { id: string; guildId: string; kind: RoleKind; gameRef: string; discordRoleId: string; /** custom positions: first time it was seen with no holder */ vacantSince?: Date }
+export interface RoleMapping { id: string; guildId: string; kind: RoleKind; gameRef: string; discordRoleId: string; /** custom positions: first time it was seen with no holder */ vacantSince?: Date; /** custom positions: the country it was saved for */ countryId?: string }
 
 interface GuildRow {
   guild_id: string; name: string; community_type: GuildConfig['communityType']; language: 'en' | 'ar';
@@ -61,10 +61,10 @@ export async function getGuildConfig(db: Db, guildId: string): Promise<GuildConf
 }
 
 export async function listRoleMappings(db: Db, guildId: string): Promise<RoleMapping[]> {
-  const { rows } = await db.query<{ id: string; guild_id: string; kind: RoleKind; game_ref: string; discord_role_id: string; vacant_since: Date | null }>(// Phase 4: the retired country-wide Treasurer / Council kinds (migration 0017) are not part of any server's configuration any more. A leftover row is invisible here, so no
+  const { rows } = await db.query<{ id: string; guild_id: string; kind: RoleKind; game_ref: string; discord_role_id: string; vacant_since: Date | null; country_id: string | null }>(// Phase 4: the retired country-wide Treasurer / Council kinds (migration 0017) are not part of any server's configuration any more. A leftover row is invisible here, so no
   // consumer (sync, dashboard, panels) can see or act on it; the row itself and its Discord role are left untouched.
   `SELECT * FROM role_mappings WHERE guild_id=$1 AND kind NOT IN ('country_party_treasurer','country_party_council') ORDER BY kind, game_ref`, [guildId]);
-  return rows.map((r) => ({ id: r.id, guildId: r.guild_id, kind: r.kind, gameRef: r.game_ref, discordRoleId: r.discord_role_id, ...(r.vacant_since ? { vacantSince: r.vacant_since } : {}) }));
+  return rows.map((r) => ({ id: r.id, guildId: r.guild_id, kind: r.kind, gameRef: r.game_ref, discordRoleId: r.discord_role_id, ...(r.vacant_since ? { vacantSince: r.vacant_since } : {}), ...(r.country_id ? { countryId: r.country_id } : {}) }));
 }
 /** Starts the vacancy clock (keeping an earlier start) and returns it. */
 export async function markVacant(db: Db, mappingId: string, now: Date): Promise<Date | null> {

@@ -139,6 +139,7 @@ function enforceOneMembershipRole(maps: readonly RoleMapping[], evaluations: Rul
   }
 }
 
+const pausedByCountry = (m: RoleMapping, cfg: GuildConfig) => m.countryId !== undefined && m.countryId !== cfg.countryId;
 const vacancyClocks = new WeakMap<SyncContext, Map<string, Promise<Date | null>>>();   // one write per position per run
 /** Custom positions that have had no holder for the server's whole delay. A government with nobody in it proves nothing (transition). */
 async function vacatedPositions(ctx: SyncContext, mappings: readonly RoleMapping[], roster: Fetched<GovernmentRoster> | undefined): Promise<Set<string>> {
@@ -147,7 +148,7 @@ async function vacatedPositions(ctx: SyncContext, mappings: readonly RoleMapping
   if (!hours || roster?.status !== 'ok' || !roster.data.members.some((x) => x.role !== 'congress')) return out;
   let clocks = vacancyClocks.get(ctx); if (!clocks) vacancyClocks.set(ctx, clocks = new Map());
   for (const m of mappings) {
-    if (m.kind !== 'government_custom') continue;
+    if (m.kind !== 'government_custom' || pausedByCountry(m, ctx.cfg)) continue;
     const state = observeCustomPosition(roster, m.gameRef).state;
     if (state === 'unknown') continue;
     let clock = clocks.get(m.id);
@@ -276,6 +277,7 @@ function evalMapping(m: RoleMapping, cfg: GuildConfig, playerId: string, roster:
     case 'government_custom': {
       // A custom position exists only as a label on an appointment: with >= 1 holder the answer is proven, with none it is UNKNOWN (vacant / deleted / renamed look identical).
       if (!cfg.countryId) return unknown(id, 'country_not_configured');
+      if (pausedByCountry(m, cfg)) return unknown(id, 'custom_position_unobserved');          // saved for another country
       const ev = evaluateCustomPosition(playerId, observeCustomPosition(roster, m.gameRef));
       if (ev.evidence === 'unknown' && vacated.has(m.id)) return { roleId: id, evidence: 'not_qualifies', why: 'custom_position' };
       return ev.evidence === 'unknown' ? unknown(id, ev.why) : { roleId: id, evidence: ev.evidence, why: 'custom_position' };

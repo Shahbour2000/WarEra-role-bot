@@ -57,6 +57,22 @@ describe('vacant custom position: removed only after the server delay (owner dec
   });
 });
 
+describe('the server changes country (plan section 4, last row)', () => {
+  it.each([0, 4, 9, 20])('new government of %i ministers: the saved custom position pauses, the code role follows the new country', async (size) => {
+    const h = await wsetup(); await custom(h); await map(h.db, 'A', 'president', ROLE.pres);
+    await link(h.db, 'A', 'd1', 'p1'); await link(h.db, 'A', 'd2', 'p2'); h.discord.give('A', 'd1'); h.discord.give('A', 'd2');
+    h.game.roster = roster(member('p1', 'president'), member('p1', 'minOfDefense', 'Minister of Sports'));
+    await run(h); expect(held(h)).toEqual([ROLE.other, ROLE.pres].sort());
+    await updateGuildSettings(h.db, 'A', { country_id: 'sy', vacancy_removal_hours: 6 }, null);
+    const ministers = Array.from({ length: size }, (_, i) => member(i === 0 ? 'p2' : `o${i}`, 'minOfDefense', i === 0 ? 'Minister of Sports' : `Desk ${i}`));
+    h.game.roster = roster(member('o0', 'president'), ...ministers);
+    const at = (hours: number) => ({ db: h.db, game: h.game, discord: h.discord, now: () => new Date(Date.parse('2026-12-28T00:00:00Z') + hours * 3_600_000) });
+    await syncOneUser(at(0), 'A', 'd1'); await syncOneUser(at(100), 'A', 'd1'); await syncOneUser(at(100), 'A', 'd2');
+    expect(held(h)).toEqual([ROLE.other]);                                               // president gone, the paused role untouched
+    expect([...h.discord.has('A', 'd2')]).toEqual([]);                                    // same title and label elsewhere: not granted
+  });
+});
+
 describe('custom position: grant / revoke / UNKNOWN', () => {
   it('GRANTS the role to a player who holds the labelled appointment', async () => {
     const h = await wsetup(); await link(h.db, 'A', 'd1', 'p1'); await custom(h); h.discord.give('A', 'd1');
