@@ -376,9 +376,10 @@ export async function updateGuildSettings(db: Db, guildId: string, patch: Partia
 // ---- links used by sync -------------------------------------------------------------------------
 export interface ActiveLink { id: string; discordUserId: string; playerId: string; lastDamage: number | null; rankBelowSince: Date | null }
 
-export async function listActiveLinks(db: Db, guildId: string): Promise<ActiveLink[]> {
+/** `longestWaitingFirst`: never-synced members, then the oldest sync. A run that stops early must not leave the same members behind every time. */
+export async function listActiveLinks(db: Db, guildId: string, opts: { longestWaitingFirst?: boolean } = {}): Promise<ActiveLink[]> {
   const { rows } = await db.query<{ id: string; discord_user_id: string; player_id: string; last_damage: string | null; rank_below_since: Date | null }>(
-    `SELECT id, discord_user_id, player_id, last_damage, rank_below_since FROM account_links WHERE guild_id=$1 AND status IN ('verified','admin_linked') ORDER BY requested_at`, [guildId]);
+    `SELECT id, discord_user_id, player_id, last_damage, rank_below_since FROM account_links WHERE guild_id=$1 AND status IN ('verified','admin_linked') ORDER BY ${opts.longestWaitingFirst ? 'last_synced_at ASC NULLS FIRST, ' : ''}requested_at`, [guildId]);
   return rows.map((r) => ({ id: r.id, discordUserId: r.discord_user_id, playerId: r.player_id, lastDamage: r.last_damage === null ? null : Number(r.last_damage), rankBelowSince: r.rank_below_since }));
 }
 export async function getActiveLinkForUser(db: Db, guildId: string, discordUserId: string): Promise<ActiveLink | null> {

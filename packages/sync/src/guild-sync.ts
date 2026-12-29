@@ -81,7 +81,7 @@ export async function syncGuild(deps: GuildSyncDeps, a: { guildId: string; kind:
   const tag = `sync[guild=${a.guildId} job=${job.jobId} kind=${a.kind}]`;
   const started = now().getTime();
 
-  const links = await listActiveLinks(deps.db, a.guildId);
+  const links = await listActiveLinks(deps.db, a.guildId, { longestWaitingFirst: true });
   log(`${tag} start members=${links.length}`);
   const counts: GuildSyncCounts = { total: links.length, processed: 0, updated: 0, unchanged: 0, partial: 0, failed: 0, skipped: 0, notProcessed: 0, rolesAdded: 0, rolesRemoved: 0, membersBlocked: 0 };
   const details: GuildSyncDetails = { skippedReasons: {}, blockedReasons: {}, lookupFailures: {}, errors: [], seenRoles: { party: {}, unit: {}, governmentUnknown: [] }, builds: {} };
