@@ -27,3 +27,8 @@
 - Embassy role/channel mapping UI and role grants after the safe synchronization path is reviewed.
 
 Change these only with evidence and owner review when a product choice is involved.
+
+## Hardening plan
+
+- **Stage 1, restore (2026-12-30).** A restore is verified by row contents (one digest per table), not only by row counts. CI has a separate `restore-rehearsal` job on PostgreSQL 16 that fails instead of skipping when the server or client tools are missing.
+- **Stage 2, government scenarios (2026-12-30).** The section 4 acceptance tests assert the current rule: a custom position with no holder is removed only with the per-server switch on, after a fixed 6 hours (the owner's later decision), and not by the earlier proposal to keep it for a holder of the same office code. "Other ministers" (0, 4, 9, 20) are those besides the appointments a row is about. No engine behaviour changed.
