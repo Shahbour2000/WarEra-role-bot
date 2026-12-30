@@ -14,6 +14,7 @@ describe('OAuth2 login flow', () => {
     expect(r.headers['location']).toBeUndefined();
     const u = new URL(loginUrl(r));
     expect(u.searchParams.get('code_challenge_method')).toBe('S256'); expect(u.searchParams.get('state')!.length).toBeGreaterThan(20); expect(u.searchParams.get('scope')).toBe('identify guilds');
+    expect(u.searchParams.get('prompt')).toBeNull();      // prompt=none locks out anyone who has not authorized the app yet
     const ck = r.cookies.find((x) => x.name === 'aon_oauth')!;
     expect(ck).toMatchObject({ httpOnly: true, secure: true, sameSite: 'Lax', path: '/auth' });
     expect(ck.value).not.toContain(u.searchParams.get('state')!);          // sealed, not readable
@@ -158,6 +159,21 @@ describe('response hardening', () => {
     const c = await makeApp(); const r = await c.app.inject({ method: 'GET', url: '/api/session' });
     expect(r.headers['content-security-policy']).toContain("default-src 'self'"); expect(r.headers['content-security-policy']).toContain("frame-ancestors 'none'");
     expect(r.headers['x-content-type-options']).toBe('nosniff'); expect(r.headers['cache-control']).toBe('no-store'); expect(r.headers['strict-transport-security']).toBeTruthy();
+  });
+  it('the hop page gets its own per-response CSP nonce and the rest of the site gets none', async () => {
+    const c = await makeApp();
+    const r = await c.app.inject({ method: 'GET', url: '/auth/login' });
+    const nonce = /<style nonce="([^"]+)">/.exec(r.body)?.[1] ?? '';
+    expect(nonce).toBeTruthy();
+    expect(r.body).toContain(`<script nonce="${nonce}">location.replace(`);
+    expect(r.body).not.toContain('style="');                                   // style attributes need 'unsafe-hashes', so the page carries none
+    const csp = String(r.headers['content-security-policy']);
+    expect(csp).toContain(`style-src 'self' 'nonce-${nonce}'`); expect(csp).toContain(`script-src 'self' 'nonce-${nonce}'`);
+    expect(csp).not.toContain('unsafe-inline');
+    const again = await c.app.inject({ method: 'GET', url: '/auth/login' });
+    expect(/<style nonce="([^"]+)">/.exec(again.body)?.[1]).not.toBe(nonce);   // fresh on every response
+    expect(String((await c.app.inject({ method: 'GET', url: '/api/session' })).headers['content-security-policy'])).not.toContain('nonce-');
+    expect(String((await c.app.inject({ method: 'GET', url: '/' })).headers['content-security-policy'])).not.toContain('nonce-');
   });
   it('serves the landing page and static assets, refuses traversal and unknown file types', async () => {
     const c = await makeApp();

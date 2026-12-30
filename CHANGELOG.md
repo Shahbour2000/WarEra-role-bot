@@ -1,5 +1,28 @@
 # Changelog
 
+## Site: the login hop page carries its own CSP nonce
+
+No migration. One server file (`packages/web/src/app.ts`), one OAuth URL (`packages/web/src/discord.ts`) and the tests that pin them.
+
+The owner reported a white page with only the mark and the name at the top right, stuck on `/auth/login`, every time. The hop page added
+on 2026-12-26 is one inline `<style>` plus one inline `<script>location.replace(...)`, and every response carries
+`style-src 'self'; script-src 'self'`. The browser blocked both, so the canvas stayed white and the page never reached Discord: login and
+add-bot were dead for everyone since that commit.
+
+**Changed**
+- `/auth/login` issues a fresh nonce per response and carries it on the `<style>` and the `<script>` only; the CSP of that one response
+  holds `'nonce-...'` in `style-src` and `script-src`. Every other response, and every other script on the hop page, stays under `'self'`;
+  `'unsafe-inline'` is never added.
+- The canvas colour moves from the `<html>` style attribute into the `<style>` block (`html{color-scheme:dark}` plus the existing
+  `html,body` rule): a nonce does not cover style attributes, which would need `'unsafe-hashes'`. The two `<noscript>` links lose their
+  `style` attributes for the same reason and take `.hop a` instead.
+- The Discord authorize URL drops `prompt: 'none'`. With it Discord answers `error=consent_required` and no code for an account that has
+  not authorized the app yet, and the callback then lands on `/?error=login_failed`: every first-time user would fail at the consent step.
+
+**Tests**
+- `packages/web/test/auth.test.ts` pins the nonce on the hop page's `<style>` and `<script>`, the matching `style-src`/`script-src`, a fresh
+  nonce per response, no `style="` anywhere in the page, no `nonce-` on `/api/session` or `/`, and no `prompt` in the authorize URL.
+
 ## Site: the guide's card, the section line, and two clipped details
 
 No migration. Static site only (`packages/web/public/app.css`) plus the tests that pin it. No markup, `i18n.js` or data change.

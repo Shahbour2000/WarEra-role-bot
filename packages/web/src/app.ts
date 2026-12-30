@@ -24,11 +24,13 @@ import { open, pkceChallenge, randomToken, safeEqual, seal, sha256 } from './cry
 import { DiscordAuthError, type DiscordBotRest, type DiscordGuildInfo, type DiscordOAuth } from './discord.js';
 import { canManageGuild, roleManageability } from './permissions.js';
 
-/** The login hop page: the site's own colours and the same sweep as the boot screen, then straight on to Discord. */
-function loginHopPage(url: string): string {
+/** The login hop page: the site's own colours and the same sweep as the boot screen, then straight on to Discord.
+ *  It is the one page this server renders itself, so its inline <style> and <script> carry the response's CSP nonce.
+ *  A nonce does not cover style attributes or javascript: URLs, so the canvas colour lives in the <style> block. */
+function loginHopPage(url: string, nonce: string): string {
   const href = url.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
   const js = JSON.stringify(url).replace(/</g, '\\u003c');
-  return `<!doctype html><html lang="ar" dir="rtl" style="background:#0D1416;color-scheme:dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0D1416"><title>WarEra Role Bot</title><link rel="icon" href="/static/brand/favicon.ico" sizes="any"><style>html,body{margin:0;block-size:100%;background:#0D1416;color:#B5CBCF;font:600 13px/1 Saira,"IBM Plex Sans Arabic",system-ui,sans-serif}body{display:grid;place-items:center}.hop{display:grid;justify-items:center;gap:16px}.hop span{letter-spacing:.18em;text-transform:uppercase}.hop i{position:relative;display:block;inline-size:176px;block-size:2px;background:#1B2729;overflow:hidden}.hop i::after{content:"";position:absolute;inset-block:0;inline-size:44%;background:linear-gradient(90deg,transparent,#943437 45%,#F6A7A4 55%,transparent);animation:hop 1.05s ease-in-out infinite}@keyframes hop{0%{transform:translateX(-100%)}100%{transform:translateX(230%)}}</style></head><body><div class="hop"><img src="/static/brand/mark-64.png" width="64" height="64" alt=""><span>WarEra Role Bot</span><i></i></div><noscript><p style="margin:24px"><a href="${href}" style="color:#B5CCCF">Continue to Discord</a></p><p style="margin:24px" dir="rtl"><a href="${href}" style="color:#B5CCCF">المتابعة إلى ديسكورد</a></p></noscript><script>location.replace(${js})</script></body></html>`;
+  return `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0D1416"><title>WarEra Role Bot</title><link rel="icon" href="/static/brand/favicon.ico" sizes="any"><style nonce="${nonce}">html{color-scheme:dark}html,body{margin:0;block-size:100%;background:#0D1416;color:#B5CBCF;font:600 13px/1 Saira,"IBM Plex Sans Arabic",system-ui,sans-serif}body{display:grid;place-items:center}.hop{display:grid;justify-items:center;gap:16px}.hop span{letter-spacing:.18em;text-transform:uppercase}.hop i{position:relative;display:block;inline-size:176px;block-size:2px;background:#1B2729;overflow:hidden}.hop i::after{content:"";position:absolute;inset-block:0;inline-size:44%;background:linear-gradient(90deg,transparent,#943437 45%,#F6A7A4 55%,transparent);animation:hop 1.05s ease-in-out infinite}@keyframes hop{0%{transform:translateX(-100%)}100%{transform:translateX(230%)}}.hop a{color:#B5CCCF}</style></head><body><div class="hop"><img src="/static/brand/mark-64.png" width="64" height="64" alt=""><span>WarEra Role Bot</span><i></i></div><noscript><p><a href="${href}">Continue to Discord</a></p><p dir="rtl"><a href="${href}">المتابعة إلى ديسكورد</a></p></noscript><script nonce="${nonce}">location.replace(${js})</script></body></html>`;
 }
 
 export interface WebGame {
@@ -102,11 +104,16 @@ export async function buildApp(deps: WebDeps): Promise<FastifyInstance> {
   const app = Fastify({ logger: false, trustProxy: cfg.trustProxy, bodyLimit: 256 * 1024 });
   await app.register(fastifyCookie);
 
+  // The login hop page needs one inline <style> and one inline <script>. A per-response nonce admits exactly those two and
+  // nothing else: every other response, and every other script on the hop page, stays under 'self'.
+  const hopNonces = new WeakMap<FastifyReply, string>();
+  const cspFor = (nonce?: string): string => `default-src 'self'; img-src 'self' https://cdn.discordapp.com ${(deps.imageOrigins ?? []).filter((o) => /^https:\/\/[a-z0-9.-]+$/i.test(o)).join(' ')} data:; style-src 'self'${nonce ? ` 'nonce-${nonce}'` : ''}; script-src 'self'${nonce ? ` 'nonce-${nonce}'` : ''}; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'`;
+
   app.addHook('onSend', async (req, reply) => {
     reply.header('x-content-type-options', 'nosniff');
     reply.header('referrer-policy', 'same-origin');
     reply.header('x-frame-options', 'DENY');
-    reply.header('content-security-policy', `default-src 'self'; img-src 'self' https://cdn.discordapp.com ${(deps.imageOrigins ?? []).filter((o) => /^https:\/\/[a-z0-9.-]+$/i.test(o)).join(' ')} data:; style-src 'self'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'`);
+    reply.header('content-security-policy', cspFor(hopNonces.get(reply)));
     if (cfg.secureCookies) reply.header('strict-transport-security', 'max-age=31536000; includeSubDomains');
     if (req.url.startsWith('/api') || req.url.startsWith('/auth')) reply.header('cache-control', 'no-store');
   });
@@ -203,12 +210,13 @@ export async function buildApp(deps: WebDeps): Promise<FastifyInstance> {
   // ------------------------------------------------------------------ auth
   app.get('/auth/login', async (req, reply) => {
     if (!authLimit(`a:${req.ip}`)) return fail(reply, 429, 'rate_limited');
-    const state = randomToken(24), verifier = randomToken(48);
+    const state = randomToken(24), verifier = randomToken(48), nonce = randomToken(16);
+    hopNonces.set(reply, nonce);
     reply.setCookie(OAUTH_COOKIE, seal(cfg.sessionSecret, JSON.stringify({ state, verifier, exp: clock().getTime() + 600_000 })), cookieOpts(600, '/auth'));
     // A hop page, not a bare 302: while Discord answers, a 302 leaves the browser showing its own white canvas for the whole
     // round trip. This page paints in the site's colours first and then replaces itself (owner's review, item 8).
     reply.type('text/html; charset=utf-8');
-    return reply.send(loginHopPage(deps.oauth.authorizeUrl({ state, challenge: pkceChallenge(verifier) })));
+    return reply.send(loginHopPage(deps.oauth.authorizeUrl({ state, challenge: pkceChallenge(verifier) }), nonce));
   });
 
   app.get('/auth/callback', async (req, reply) => {

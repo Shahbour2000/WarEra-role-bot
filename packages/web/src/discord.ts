@@ -60,8 +60,10 @@ export function createDiscordOAuth(o: { clientId: string; clientSecret: string; 
     }
   };
   return {
+    // No prompt=none: with it Discord answers error=consent_required (no code) for anyone who has not authorized the app
+    // yet, so every first-time user would land on /?error=login_failed instead of a consent screen.
     authorizeUrl: ({ state, challenge }) => `https://discord.com/oauth2/authorize?${new URLSearchParams({
-      client_id: o.clientId, response_type: 'code', redirect_uri: o.redirectUri, scope: 'identify guilds', state, code_challenge: challenge, code_challenge_method: 'S256', prompt: 'none',
+      client_id: o.clientId, response_type: 'code', redirect_uri: o.redirectUri, scope: 'identify guilds', state, code_challenge: challenge, code_challenge_method: 'S256',
     })}`,
     async exchangeCode(code, verifier) {
       const r = await f(`${API}/oauth2/token`, {
