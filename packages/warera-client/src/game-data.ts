@@ -58,6 +58,12 @@ export class WareraGameData {
   }
 
   // ------------------------------------------------------------------ player profile / damage
+  /** Fills the client cache with one batched request; playerProfile / playerAllTimeDamage then answer from it. Failures are never cached. */
+  async prefetchPlayers(userIds: readonly string[]): Promise<{ rateLimited: boolean }> {
+    const read = await this.client.getUsersLite(userIds);
+    return { rateLimited: [...read.values()].some((r) => r.status === 'rate_limited') };
+  }
+
   async playerAllTimeDamage(userId: string): Promise<Fetched<number>> {
     const u = await this.client.getUserLite(userId);
     if (u.status !== 'ok') return u as Fetched<never>;

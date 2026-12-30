@@ -33,6 +33,7 @@ export function memoizeCountryData(game: GameData): GameData {
     ...(game.governmentCodesVerified !== undefined ? { governmentCodesVerified: game.governmentCodesVerified } : {}),
     playerProfile: (id, opts) => game.playerProfile(id, opts),
     playerAllTimeDamage: (id) => game.playerAllTimeDamage(id),
+    ...(game.prefetchPlayers ? { prefetchPlayers: (ids: readonly string[]) => game.prefetchPlayers!(ids) } : {}),
     async governmentRoster(c) { const hit = roster.get(c); if (hit) return hit; const r = await game.governmentRoster(c); if (r.status === 'ok') roster.set(c, r); return r; },
     async countryCitizens(c) { const hit = citizens.get(c); if (hit) return hit; const r = await game.countryCitizens(c); if (r.status === 'ok') citizens.set(c, r); return r; },
     // Parties / units: one request per country per run, shared by members syncing at the same time (the in-flight promise is cached); failures are never kept.
@@ -40,6 +41,9 @@ export function memoizeCountryData(game: GameData): GameData {
     ...(game.countryUnits ? { countryUnits: (c: string) => once(units, c, () => game.countryUnits!(c)) } : {}),
   };
 }
+
+/** Procedures the WarEra API answers in one request (verified: 10 cost one unit). */
+const PREFETCH_SIZE = 10;
 
 // In-process guard: one sync per user at a time (DB unique index guards the guild-wide job across processes).
 const userLocks = new Set<string>();
@@ -90,16 +94,28 @@ export async function syncGuild(deps: GuildSyncDeps, a: { guildId: string; kind:
   const batch = deps.batchSize ?? 10;
   const maxRl = deps.maxConsecutiveRateLimited ?? 3;
   let consecutiveRl = 0;
+  // Player reads in groups of 10. The first member is read alone: his result shows whether this server's rules read players at all.
+  let prefetch = ctx.game.prefetchPlayers !== undefined;
+  let readsPlayers = false;
+  let readAhead = 0;                                                     // links[0..readAhead) were already asked for
   let status: 'succeeded' | 'failed' | 'cancelled' = 'succeeded';
   let error: string | undefined;
 
   try {
     outer: for (let i = 0; i < links.length; i += batch) {
       if (a.signal?.aborted || !(await isJobRunning(deps.db, job.jobId))) { status = 'cancelled'; break; }
-      for (const link of links.slice(i, i + batch)) {
+      for (const [k, link] of links.slice(i, i + batch).entries()) {
+        const at = i + k;
+        if (prefetch && readsPlayers && at >= readAhead) {
+          readAhead = at + PREFETCH_SIZE;
+          try {
+            if ((await ctx.game.prefetchPlayers!(links.slice(at, readAhead).map((l) => l.playerId))).rateLimited) prefetch = false;   // one member at a time for the rest of this run
+          } catch (e) { log(`${tag} prefetch failed: ${e instanceof Error ? e.message.slice(0, 80) : 'error'}`); }
+        }
         let r: UserSyncResult;
         try { r = await syncMember(ctx, link); }
         catch (e) { r = { discordUserId: link.discordUserId, playerId: link.playerId, outcome: 'failed', added: [], removed: [], blocked: [], skipped: [], lookups: {}, note: `unexpected:${e instanceof Error ? e.message.slice(0, 80) : 'error'}` }; }
+        readsPlayers ||= 'profile' in r.lookups || 'damage' in r.lookups;
         results.push(r); counts.processed++; counts[r.outcome === 'updated' ? 'updated' : r.outcome]++;
         counts.rolesAdded += r.added.length; counts.rolesRemoved += r.removed.length; if (r.blocked.length) counts.membersBlocked++;
         if (r.seen?.partyRole) bump(details.seenRoles.party, r.seen.partyRole); if (r.seen?.unitRole) bump(details.seenRoles.unit, r.seen.unitRole);

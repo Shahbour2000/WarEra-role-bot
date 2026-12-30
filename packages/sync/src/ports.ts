@@ -23,6 +23,9 @@ export interface GameData {
   countryCitizens(countryId: string): Promise<Fetched<CitizensIndex>>;
   playerProfile(userId: string, opts?: ProfileOptions): Promise<Fetched<PlayerProfile>>;
   playerAllTimeDamage(userId: string): Promise<Fetched<number>>;
+  /** Reads several players ahead of their turn (one request per 10), so the two calls above are answered without a request each.
+   *  Optional: absent => one read per member. `rateLimited` = the request budget refused it. A player it could not read is read again on his own turn. */
+  prefetchPlayers?(userIds: readonly string[]): Promise<{ rateLimited: boolean }>;
   /** The parties registered under a country / the military units owned by a country (country identity roles). Optional: absent => those roles are never changed. */
   countryParties?(countryId: string): Promise<Fetched<PartySummary[]>>;
   countryUnits?(countryId: string): Promise<Fetched<UnitSummary[]>>;
