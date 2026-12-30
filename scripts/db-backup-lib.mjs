@@ -8,6 +8,7 @@ import pg from 'pg';
 
 /** Login tokens are disposable: the table is restored empty and everybody signs in again. */
 export const SKIPPED_DATA = ['dashboard_sessions'];
+const EMPTY_DIGEST = createHash('md5').update('').digest('hex');
 
 export function pgEnv(url, extra = {}) {
   const u = new URL(url);
@@ -36,10 +37,17 @@ async function connect(url, env) {
 async function fingerprint(c) {
   const names = async (sql) => (await c.query(sql)).rows.map((r) => r.n);
   const tables = await names(`SELECT tablename AS n FROM pg_tables WHERE schemaname='public' ORDER BY 1`);
-  const rows = {};
-  for (const t of tables) rows[t] = Number((await c.query(`SELECT count(*) AS n FROM public."${t}"`)).rows[0].n);
+  // Both sides must print dates the same way, whatever the server's defaults are.
+  await c.query(`SET TimeZone = 'UTC'`); await c.query(`SET DateStyle = 'ISO, YMD'`);
+  const rows = {}; const content = {};
+  for (const t of tables) {
+    // One digest per table over its sorted row digests: equal counts with different values must not pass.
+    const r = (await c.query(`SELECT count(*) AS n, md5(coalesce(string_agg(h, '' ORDER BY h), '')) AS d FROM (SELECT md5(x::text) AS h FROM public."${t}" x) s`)).rows[0];
+    rows[t] = Number(r.n); content[t] = r.d;
+  }
   return {
     rows,
+    content,
     migrations: tables.includes('schema_migrations') ? await names(`SELECT name || ':' || checksum AS n FROM public.schema_migrations ORDER BY 1`) : [],
     indexes: await names(`SELECT indexname AS n FROM pg_indexes WHERE schemaname='public' ORDER BY 1`),
     triggers: await names(`SELECT c.relname || '.' || t.tgname AS n FROM pg_trigger t JOIN pg_class c ON c.oid=t.tgrelid JOIN pg_namespace s ON s.oid=c.relnamespace WHERE s.nspname='public' AND NOT t.tgisinternal ORDER BY 1`),
@@ -57,7 +65,7 @@ export async function backup({ url, dir, env = process.env, now = new Date() }) 
     await c.query('BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');
     const snapshot = (await c.query('SELECT pg_export_snapshot() AS s')).rows[0].s;
     const expected = await fingerprint(c);
-    for (const t of SKIPPED_DATA) if (t in expected.rows) expected.rows[t] = 0;
+    for (const t of SKIPPED_DATA) if (t in expected.rows) { expected.rows[t] = 0; expected.content[t] = EMPTY_DIGEST; }
     try {
       await run('pg_dump', ['--format=custom', '--schema=public', '--no-owner', '--no-privileges', `--snapshot=${snapshot}`,
         ...SKIPPED_DATA.map((t) => `--exclude-table-data=public.${t}`), `--file=${file}`], pgEnv(url, env));

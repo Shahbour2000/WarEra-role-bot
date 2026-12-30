@@ -13,7 +13,7 @@ try {
     const url = need('RESTORE_DATABASE_URL');
     if (url === process.env['DATABASE_URL']) throw new Error('RESTORE_DATABASE_URL must not be DATABASE_URL');
     const r = await restore({ url, file: arg });
-    console.log(r.ok ? 'restore verified: rows, migrations, indexes, triggers and constraints match' : `restore DIFFERS in: ${r.problems.join(', ')}`);
+    console.log(r.ok ? 'restore verified: row counts, row contents, migrations, indexes, triggers and constraints match' : `restore DIFFERS in: ${r.problems.join(', ')}`);
     process.exitCode = r.ok ? 0 : 1;
   } else { console.error('usage: db-backup.mjs backup [folder] | restore <file.dump>'); process.exitCode = 2; }
 } catch (e) { console.error(e instanceof Error ? e.message : e); process.exitCode = 1; }
