@@ -15,7 +15,7 @@ import type { CitizensIndex, Fetched, GovernmentKind, GovernmentMember, Governme
 import { WareraClient } from './client.js';
 import type { Government, MilitaryUnit, Party, UserLite, UserSkills } from './mappers.js';
 
-export interface ProfileOptions { skills?: boolean; countryId?: string | null; partyIds?: readonly string[]; unit?: boolean }
+export interface ProfileOptions { skills?: boolean; countryId?: string | null; partyIds?: readonly string[]; unit?: boolean; fresh?: { party: boolean; unit: boolean } }
 
 const KIND_OF_TITLE: Readonly<Record<string, GovernmentKind>> = { minOfDefense: 'minister_defense', minOfEconomy: 'minister_economy', minOfForeignAffairs: 'minister_foreign' };
 const KNOWN_TITLES = new Set(['minOfDefense', 'minOfEconomy', 'minOfForeignAffairs', 'minOfInterior', 'minOfCommunication', 'chiefOfStaff', 'advisor']);
@@ -34,8 +34,8 @@ export class WareraGameData {
   constructor(private readonly client: WareraClient, o: WareraGameDataOptions = {}) { this.ttl = o.listTtlMs ?? 120_000; this.now = o.now ?? Date.now; }
 
   /** Complete lists only are remembered (a partial or failed walk is never reused). */
-  private async remember<T>(key: string, load: () => Promise<Fetched<T>>): Promise<Fetched<T>> {
-    const hit = this.lists.get(key);
+  private async remember<T>(key: string, load: () => Promise<Fetched<T>>, fresh = false): Promise<Fetched<T>> {
+    const hit = fresh ? undefined : this.lists.get(key);
     if (hit && this.now() - hit.at < this.ttl) return { status: 'ok', data: hit.value as T };
     const r = await load();
     if (r.status === 'ok') this.lists.set(key, { at: this.now(), value: r.data });
@@ -71,11 +71,11 @@ export class WareraGameData {
   }
 
   async playerProfile(userId: string, opts: ProfileOptions = {}): Promise<Fetched<PlayerProfile>> {
-    const u = await this.client.getUserLite(userId);
+    const u = await this.client.getUserLite(userId, { fresh: opts.fresh !== undefined });
     if (u.status !== 'ok') return u as Fetched<never>;
     const lite = u.data;
     const [parties, unit, skillData] = await Promise.all([
-      this.partyMemberships(lite, opts), opts.unit ? this.unitMembership(lite) : Promise.resolve(unknownOf<{ id: string; name: string | null; role: string | null }>()),
+      this.partyMemberships(lite, opts), opts.unit ? this.unitMembership(lite, opts.fresh?.unit === true) : Promise.resolve(unknownOf<{ id: string; name: string | null; role: string | null }>()),
       opts.skills ? this.skillInput(userId) : Promise.resolve(undefined),
     ]);
     return { status: 'ok', data: {
@@ -93,14 +93,15 @@ export class WareraGameData {
     const ids = [...new Set(opts.partyIds ?? [])];
     if (ids.length === 0 && !opts.countryId) return undefined;
     const docs: Party[] = [];
+    const fresh = opts.fresh?.party === true;
     if (opts.countryId) {
-      const list = await this.remember(`parties:${opts.countryId}`, async () => { const w = await this.client.listParties(opts.countryId as string, { fresh: true }); return w.complete ? ({ status: 'ok', data: w.items } as Fetched<Party[]>) : (w.result as Fetched<never>); });
+      const list = await this.remember(`parties:${opts.countryId}`, async () => { const w = await this.client.listParties(opts.countryId as string, { fresh: true }); return w.complete ? ({ status: 'ok', data: w.items } as Fetched<Party[]>) : (w.result as Fetched<never>); }, fresh);
       if (list.status !== 'ok') return unknownOf();
       docs.push(...list.data);
     }
     for (const id of ids) {
       if (docs.some((d) => d.id === id)) continue;
-      const p = await this.client.getParty(id);
+      const p = await this.client.getParty(id, { fresh });
       if (p.status !== 'ok') return unknownOf();            // the party cannot be read: neither membership nor absence is proven
       docs.push(p.data);
     }
@@ -111,9 +112,9 @@ export class WareraGameData {
     return entries.length ? { state: 'member', value: entries } : { state: 'not_member' };
   }
 
-  private async unitMembership(lite: UserLite): Promise<Membership<{ id: string; name: string | null; role: string | null }>> {
+  private async unitMembership(lite: UserLite, fresh: boolean): Promise<Membership<{ id: string; name: string | null; role: string | null }>> {
     if (lite.muId === null) return { state: 'not_member' };
-    const mu = await this.client.getMilitaryUnit(lite.muId);
+    const mu = await this.client.getMilitaryUnit(lite.muId, { fresh });
     if (mu.status !== 'ok') return unknownOf();
     const unit = mu.data;
     if (unit.commanderIds === null) return unknownOf();      // `roles` absent: a missing commander list is not "no commander"

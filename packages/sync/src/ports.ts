@@ -10,6 +10,8 @@ export interface ProfileOptions {
   partyIds?: readonly string[];
   /** Military-unit membership (and the player's role in the unit). */
   unit?: boolean;
+  /** The re-read before a write: ask the game, not a cache. The player record always, and the party / unit data only where named. */
+  fresh?: { party: boolean; unit: boolean };
 }
 
 /** What the sync engine needs from the game API (AonClient and the WarEra adapter satisfy this). */

@@ -115,7 +115,7 @@ function entryOf(p: PlayerProfile, family: 'party' | 'unit', ref: string): Membe
 /** What the player's profile says about party and unit membership, as a comparable string. */
 function membershipSignature(p: Fetched<PlayerProfile>): string {
   if (p.status !== 'ok') return p.status;
-  const f = (m: { state: string; value?: { id: string } }) => (m.state === 'member' ? `m:${m.value?.id}` : m.state);
+  const f = (m: { state: string; value?: { id: string; role?: string | null } }) => (m.state === 'member' ? `m:${m.value?.id}/${m.value?.role ?? '?'}` : m.state);
   const parties = partiesOf(p.data);
   const ps = parties.state === 'member' ? `m:${parties.value.map((e) => `${e.id}/${(e.roles ?? ['?']).join('+')}`).sort().join(',')}` : parties.state;
   return `${ps}|${f(p.data.unit as never)}`;
@@ -476,12 +476,15 @@ async function syncMemberUnlocked(ctx: SyncContext, link: ActiveLink): Promise<U
   return planRoleChanges({ evaluations, managedRoleIds: managed, currentRoleIds: member.roleIds, assignableRoleIds: assignable });
   };
   let plan = computePlan();
-  // A membership change is about to be WRITTEN: the profile was read some time ago and the player may have switched party / unit meanwhile. Read it once
-  // more (only in this case, so a run without a membership change costs nothing extra) and, if the membership differs, plan again from the fresh data.
-  // A failed re-read changes nothing: the first (successful) read stands and the next run converges.
-  const membershipRoleIds = new Set(evalMaps.filter((m) => membershipFamilyOf(m.kind) !== null).map((m) => m.discordRoleId));
-  if (profile?.status === 'ok' && [...plan.add, ...plan.remove].some((r) => membershipRoleIds.has(r))) {
-    const again = await game.playerProfile(link.playerId, profileOpts); base.lookups['profile_recheck'] = again.status;
+  // A membership change is about to be WRITTEN: the player may have switched party / unit, or lost command, since the first read. Read again from the game
+  // (not the adapter's caches), only the family that is changing, and plan again if it differs. A run without a membership change costs nothing extra, and a
+  // preview writes nothing so it never re-reads. A player record that cannot be re-read leaves the first read standing; a party / unit that cannot be
+  // re-read is UNKNOWN, so nothing of that family is written in this run.
+  const changing = new Set([...plan.add, ...plan.remove]);
+  const families = new Set(evalMaps.filter((m) => changing.has(m.discordRoleId)).map((m) => membershipFamilyOf(m.kind)));
+  const fresh = { party: families.has('party'), unit: families.has('unit') };
+  if (!ctx.dryRun && profile?.status === 'ok' && (fresh.party || fresh.unit)) {
+    const again = await game.playerProfile(link.playerId, { ...profileOpts, fresh }); base.lookups['profile_recheck'] = again.status;
     if (again.status === 'ok' && membershipSignature(again) !== membershipSignature(profile)) { profile = again; base.lookups['profile'] = again.status; plan = computePlan(); base.rechecked = true; }
   }
   const held = new Set(member.roleIds);

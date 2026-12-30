@@ -188,7 +188,7 @@ describe('whole-guild runs keep the game contract (options and damage guard surv
     const h = await wsetup(); await updateGuildSettings(h.db, 'A', { modules: { government: true, party: true, unit: false, alliance: false, ranks: false } }, null);
     await link(h.db, 'A', 'd1', 'p1'); await map(h.db, 'A', 'party_member', ROLE.party, 'pt_1'); h.discord.give('A', 'd1');
     h.game.profiles.set('p1', withP('p1', { multiParty: true, parties: { state: 'member', value: [{ id: 'pt_1', name: 'One', roles: ['member'] }] } }));
-    await run(h); expect(h.game.optsSeen.length).toBe(2); expect(h.game.optsSeen[1]).toEqual(h.game.optsSeen[0]); expect(h.discord.has('A', 'd1').has(ROLE.party)).toBe(true);
+    await run(h); expect(h.game.optsSeen.length).toBe(2); expect(h.game.optsSeen[1]).toEqual({ ...h.game.optsSeen[0], fresh: { party: true, unit: false } }); expect(h.discord.has('A', 'd1').has(ROLE.party)).toBe(true);
   });
 });
 
