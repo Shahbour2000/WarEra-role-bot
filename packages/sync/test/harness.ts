@@ -11,6 +11,8 @@ export class FakeDiscord implements DiscordGateway {
   members = new Map<string, Set<string>>();           // `${guild}:${user}` -> roles
   assignable: Set<string> | 'all' = 'all';
   failAdd = new Set<string>();
+  /** Roles whose add resolves WITHOUT applying (Discord answers 200 and the member keeps nothing): the silent no-op an ambassador hit. */
+  silentAdd = new Set<string>();
   /** Queued errors per operation key ("+roleId" add / "-roleId" remove): each call consumes one; empty queue => success. */
   errors = new Map<string, unknown[]>();
   /** Artificial latency per add/remove so tests can force two syncs to overlap in time. */
@@ -34,7 +36,7 @@ export class FakeDiscord implements DiscordGateway {
   async assignableRoles(): Promise<ReadonlySet<string>> { return this.assignable === 'all' ? new AllSet() : this.assignable; }
   private async lag() { if (this.delayMs) await new Promise((r) => setTimeout(r, this.delayMs)); }
   private inject(key: string) { this.attempts.set(key, (this.attempts.get(key) ?? 0) + 1); const q = this.errors.get(key); if (q?.length) throw q.shift(); }
-  async addRole(g: string, u: string, r: string) { await this.lag(); this.inject(`+${r}`); if (this.failAdd.has(r)) throw new Error('Missing Permissions'); this.calls.push(`+${u}:${r}`); this.has(g, u).add(r); }
+  async addRole(g: string, u: string, r: string) { await this.lag(); this.inject(`+${r}`); if (this.failAdd.has(r)) throw new Error('Missing Permissions'); this.calls.push(`+${u}:${r}`); if (!this.silentAdd.has(r)) this.has(g, u).add(r); }
   async removeRole(g: string, u: string, r: string) { await this.lag(); this.inject(`-${r}`); this.calls.push(`-${u}:${r}`); this.has(g, u).delete(r); }
 }
 /** A Set whose .has() is always true (every role assignable). */

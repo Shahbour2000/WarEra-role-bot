@@ -312,11 +312,11 @@ export type GrantResult = { ok: true } | { ok: false; error: string; permanent?:
  * member has, or an overwrite that exists, changes nothing) and recorded: the authorization becomes `active` only when ALL of it succeeded.
  * It re-checks the registry (active, resources exist) and never touches any other role or channel.
  */
-export async function grantEmbassyAccess(deps: Pick<EmbassyDeps, 'db' | 'discord' | 'embassyGateway' | 'now'>, authorizationId: string): Promise<GrantResult> {
+export async function grantEmbassyAccess(deps: Pick<EmbassyDeps, 'db' | 'discord' | 'embassyGateway' | 'now' | 'log'>, authorizationId: string): Promise<GrantResult> {
   const now = nowOf(deps);
   const auth = await getAuthorization(deps.db, authorizationId);
   if (!auth || auth.status !== 'granting') return auth?.status === 'active' ? { ok: true } : { ok: false, error: 'not_pending', permanent: true };
-  const fail = async (error: string, permanent = false): Promise<GrantResult> => { await recordGrant(deps.db, auth.id, { ok: false, error, permanent, now }); return { ok: false, error, ...(permanent ? { permanent } : {}) }; };
+  const fail = async (error: string, permanent = false): Promise<GrantResult> => { deps.log?.(`embassy grant ${auth.id} for ${auth.discordUserId} failed: ${error}${permanent ? ' (permanent)' : ''}`); await recordGrant(deps.db, auth.id, { ok: false, error, permanent, now }); return { ok: false, error, ...(permanent ? { permanent } : {}) }; };
   const ready = await embassyReadiness({ db: deps.db, embassyGateway: deps.embassyGateway }, auth.guildId, auth.countryId);
   if (ready.status === 'unknown') return fail(`discord_${ready.reason}`);
   if (ready.status === 'inactive') return fail('embassy_inactive', true);
@@ -329,9 +329,19 @@ export async function grantEmbassyAccess(deps: Pick<EmbassyDeps, 'db' | 'discord
     if (member.status === 'absent') return fail('member_not_in_server');
     if (member.status === 'error') return fail(`discord_${member.message}`.slice(0, 120));
     const assignable = await deps.discord.assignableRoles(auth.guildId);
+    const added: string[] = [];
     for (const roleId of [ready.generalRoleId, ready.embassy.roleId]) {
       if (!assignable.has(roleId) && !(member.status === 'ok' && member.roleIds.has(roleId))) return fail(`role_not_assignable: ${roleId}`);       // above the bot's own role, or managed: an administrator must fix the hierarchy
-      if (!(member.status === 'ok' && member.roleIds.has(roleId))) await deps.discord.addRole(auth.guildId, auth.discordUserId, roleId, `embassy ${auth.countryId}`);
+      if (!(member.status === 'ok' && member.roleIds.has(roleId))) { await deps.discord.addRole(auth.guildId, auth.discordUserId, roleId, `embassy ${auth.countryId}`); added.push(roleId); }
+    }
+    // A role call that resolved is not proof the member holds the role: Discord can answer 200 and still not apply it (a managed or moved role), and
+    // another actor can remove it in the same moment. Read the member again and refuse to call the grant done until both roles are really there:
+    // otherwise the authorization turns `active` with nothing granted, which is exactly how an ambassador ended up with no roles.
+    if (added.length) {
+      const after = await deps.discord.getMemberRoles(auth.guildId, auth.discordUserId);
+      if (after.status !== 'ok') return fail(`discord_${after.status === 'error' ? after.message : 'absent'}`.slice(0, 120));
+      const missing = added.filter((r) => !after.roleIds.has(r));
+      if (missing.length) return fail(`role_not_applied: ${missing.join(',')}`);
     }
     await deps.embassyGateway.allowChannelAccess(auth.guildId, ready.embassy.channelId, auth.discordUserId, `ambassador of ${auth.countryId}`);
       return null;
@@ -341,6 +351,7 @@ export async function grantEmbassyAccess(deps: Pick<EmbassyDeps, 'db' | 'discord
     const kind = e instanceof GatewayError ? e.kind : 'unknown';
     return fail(`${kind}: ${e instanceof Error ? e.message : 'error'}`.slice(0, 200), kind === 'not_found');
   }
+  deps.log?.(`embassy grant ${auth.id} for ${auth.discordUserId} completed (${auth.countryId})`);
   await recordGrant(deps.db, auth.id, { ok: true, now, channelAccess: true });
   return { ok: true };
 }

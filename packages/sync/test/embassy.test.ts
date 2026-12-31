@@ -155,6 +155,16 @@ describe('manual review', () => {
   const open = async (w: W) => { const r = await ask(w); if (r.status !== 'created') throw new Error(r.status); return r.application; };
   const review = (w: W, app: Application, o: { admin?: boolean; reviewer?: string; decision?: 'approved' | 'rejected'; game?: boolean } = {}) =>
     reviewApplication(w.db, { applicationId: app.id, guildId: G, decision: o.decision ?? 'approved', reviewerId: o.reviewer ?? 'rev1', canManageGuild: o.admin ?? true, hasTrustedRole: false, now: NOW(), ...(o.game === false ? {} : { context: { game: w.game, embassyGateway: w.gw } }) });
+  it('an add that resolves without applying the role is a FAILURE, not a success: the authorization stays pending and is retried', async () => {
+    const w = await world(); w.discord.silentAdd.add(R.general); const first = await approveAndComplete(w);
+    expect(first.completion).toMatchObject({ ok: false });
+    expect(first.completion.ok === false && first.completion.error).toContain('role_not_applied');
+    expect((await listAuthorizations(w.db, G))[0]).toMatchObject({ status: 'granting' });     // never `active` with nothing granted
+    w.discord.silentAdd.clear();
+    expect(await retryPendingGrants({ ...w.deps, now: () => new Date('2026-12-06T13:00:00Z') })).toBe(1);
+    expect((await listAuthorizations(w.db, G))[0]).toMatchObject({ status: 'active' });
+    expect(held(w)).toContain(R.general);
+  });
   it('approval records the reviewer, completion grants, and the authorization keeps the application link', async () => {
     const w = await world(); const app = await open(w); expect((await review(w, app)).ok).toBe(true); expect(await embassyCompleter(w.deps)((await getApplication(w.db, app.id))!)).toEqual({ ok: true });
     const e = (await getEmbassyByCountry(w.db, G, 'pl'))!; expect(await getLiveAuthorization(w.db, e.id, USER)).toMatchObject({ status: 'active', applicationId: app.id, decidedBy: 'rev1', office: 'president' });

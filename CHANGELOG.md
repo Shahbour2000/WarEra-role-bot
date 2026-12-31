@@ -1,5 +1,16 @@
 # Changelog
 
+## Embassy: a grant that did not land is a failure, not a success
+
+No migration. One server file (`packages/sync/src/embassy.ts`), the sync harness and the embassy tests.
+
+An embassy approval could finish with the authorization `active` while the member held neither the general Ambassador role nor the country's role: the
+grant treated a resolved `addRole` as proof that the role was applied. It now reads the member again after adding and refuses to record the grant until
+both roles are really on the member (`role_not_applied: <ids>`), so the authorization stays `granting` and the worker retries the assignment itself
+instead of reporting a success that never happened. Every attempt is logged with its outcome and its error, so a grant that keeps failing leaves a line
+in the bot log next to the error in `embassy_authorizations.grant_error`. Test: `sync/test/embassy.test.ts` (an add that resolves without applying the
+role stays pending, then succeeds on the retry).
+
 ## Dashboard: preview before changing the server's country
 
 No migration. `PUT .../settings` answers 409 with the affected mappings until `confirmCountryChange` is sent; the setup page shows them in a confirmation dialog. 14 languages. Not deployed.
