@@ -1,5 +1,13 @@
 # Changelog
 
+## Client: bound the response cache
+
+No migration. `packages/aon-client/src/http.ts` and its test.
+
+The HTTP cache is keyed by whole URLs (one per player, per entity) and nothing ever removed an entry, so a large server grew it for the life of the
+process. It now keeps at most `maxCacheEntries` responses (default 2000) and drops the oldest first; behaviour inside the TTL is unchanged. Test:
+`aon-client/test/http.test.ts` (oldest evicted, a recent entry still served).
+
 ## Embassy: a grant that did not land is a failure, not a success
 
 No migration. One server file (`packages/sync/src/embassy.ts`), the sync harness and the embassy tests.
