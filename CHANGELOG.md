@@ -1,5 +1,12 @@
 # Changelog
 
+## Bot: the not-configured answer says where to configure
+
+No migration. One server file (`packages/bot/src/messages.ts`), both languages.
+
+`/sync all` on a server that was never set up answered "This server is not configured yet." and stopped there, which leaves a new administrator with
+nowhere to go. It now says an administrator sets the server up in the dashboard first.
+
 ## Bot: bound the command-cooldown map
 
 No migration. One server file (`packages/bot/src/handlers.ts`).
