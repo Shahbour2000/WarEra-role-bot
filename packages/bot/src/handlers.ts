@@ -108,11 +108,19 @@ export async function onGuildInstalled(db: Db, guildId: string, name: string): P
   await ensureGuild(db, guildId, name);          // the optional military-rank system gets its 17 starter ranks only when an admin enables it
 }
 
+/** Most cooldown entries kept at once. One entry per member and command, and an expired one is worth nothing, so a busy server would otherwise keep a row
+ * for every member who ever typed a command. Expired entries are dropped first; the oldest go next. */
+const COOLDOWN_MAX = 5_000;
 function onCooldown(deps: BotDeps, userId: string, scope: string): boolean {
   const now = (deps.now ?? (() => new Date()))().getTime();
+  const window = deps.cooldownMs ?? 10_000;
   const key = `${scope}:${userId}`;
   const last = cooldowns.get(key);
-  if (last !== undefined && now >= last && now - last < (deps.cooldownMs ?? 10_000)) return true;   // a clock that moved backwards never blocks
+  if (last !== undefined && now >= last && now - last < window) return true;   // a clock that moved backwards never blocks
+  if (cooldowns.size >= COOLDOWN_MAX) {
+    for (const [k, at] of cooldowns) if (now - at >= window) cooldowns.delete(k);
+    while (cooldowns.size >= COOLDOWN_MAX) { const oldest = cooldowns.keys().next().value; if (oldest === undefined) break; cooldowns.delete(oldest); }
+  }
   cooldowns.set(key, now);
   return false;
 }
