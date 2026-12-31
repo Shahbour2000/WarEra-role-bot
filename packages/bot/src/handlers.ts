@@ -150,7 +150,7 @@ export async function handleCommand(deps: BotDeps, inv: Invocation): Promise<voi
       const gl = await getGlobalLinkForUser(deps.db, inv.userId);
       if (!mine && !gl) return inv.reply({ content: t(lang, 'unlink_self_none') });
       const tk = token(); const nm = gl?.username ?? gl?.playerId ?? mine!.username ?? mine!.playerId;
-      putPending(tk, { kind: 'unlink', userId: inv.userId, name: nm, expires: nowMs + TTL_MS });
+      putPending(tk, { kind: 'unlink', userId: inv.userId, name: nm, expires: nowMs + TTL_MS }, nowMs);
       return inv.reply({ content: t(lang, 'unlink_confirm', { name: esc(nm) }) + (gl ? `\n${t(lang, 'unlink_global_hint')}` : ''), buttons: [{ id: `ul:${tk}`, label: t(lang, 'link_confirm_btn'), primary: true }, { id: `lx:${tk}`, label: t(lang, 'link_cancel_btn') }] });
     }
     case 'profile/profile': {
@@ -207,7 +207,7 @@ export async function handleCommand(deps: BotDeps, inv: Invocation): Promise<voi
       if (fail || res.status !== 'ok') return inv.reply({ content: fail ?? t(lang, 'api_down') });
       const replace = inv.bool('replace') === true;
       const tk = token();
-      putPending(tk, { kind: 'force', adminId: inv.userId, targetUserId: target, playerId: res.data.id, username: res.data.username, reason: inv.str('reason'), replace, expires: nowMs + TTL_MS });
+      putPending(tk, { kind: 'force', adminId: inv.userId, targetUserId: target, playerId: res.data.id, username: res.data.username, reason: inv.str('reason'), replace, expires: nowMs + TTL_MS }, nowMs);
       return inv.reply({ content: t(lang, 'force_preview', { user: target, name: res.data.username ?? res.data.id, id: res.data.id, replace: replace ? t(lang, 'force_replace_note') : '' }), buttons: [{ id: `fl:${tk}`, label: t(lang, 'force_btn'), primary: true }, { id: `lx:${tk}`, label: t(lang, 'link_cancel_btn') }] });
     }
     case 'admin/pending': {
