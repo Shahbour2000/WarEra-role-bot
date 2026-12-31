@@ -1277,6 +1277,7 @@ window.I18N.it = {
   list_sep: ', ',
   footer_credit: 'Sviluppato da',
   legal_nav: 'Note legali',
+  cc_title: 'Conferma il cambio di paese', cc_intro: 'Associazioni interessate: {n}. Molti membri possono ottenere o perdere ruoli alla prossima sincronizzazione.', cc_follows: 'segue il nuovo paese', cc_pauses: 'in pausa finché non la approvi di nuovo', cc_stops: 'non varrà per il nuovo paese', cc_note: 'Nessuna associazione e nessun ruolo Discord viene eliminato.', cc_ack: 'Capisco che i ruoli dei membri possono cambiare.', cc_btn: 'Cambia paese',
   switcher_aria: 'Scegli una lingua',
   gb_title: 'Cariche di governo', gb_intro: 'Le cariche fisse sono sempre elencate, anche se vacanti. Scegli un ruolo Discord per una carica e salva.', gb_seen: 'Titoli personalizzati visibili ora', gb_holders: 'Titolari: {n}', gb_none: 'Il governo non mostra titoli personalizzati al momento.', gb_unavailable: 'Non è stato possibile leggere il governo dal gioco, quindi i titoli personalizzati non sono elencati.',
 };

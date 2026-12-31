@@ -1277,6 +1277,7 @@ window.I18N.es = {
   list_sep: ', ',
   footer_credit: 'Desarrollado por',
   legal_nav: 'Legal',
+  cc_title: 'Confirmar el cambio de país', cc_intro: 'Asignaciones afectadas: {n}. Muchos miembros pueden ganar o perder roles en la próxima sincronización.', cc_follows: 'sigue al nuevo país', cc_pauses: 'en pausa hasta que la apruebes de nuevo', cc_stops: 'no se aplicará al nuevo país', cc_note: 'No se borra ninguna asignación ni ningún rol de Discord.', cc_ack: 'Entiendo que los roles de los miembros pueden cambiar.', cc_btn: 'Cambiar país',
   switcher_aria: 'Elige un idioma',
   gb_title: 'Cargos del gobierno', gb_intro: 'Los cargos fijos aparecen siempre, aunque estén vacantes. Elige un rol de Discord para un cargo y guarda.', gb_seen: 'Títulos propios visibles ahora', gb_holders: 'Titulares: {n}', gb_none: 'El gobierno no muestra títulos propios ahora mismo.', gb_unavailable: 'No se pudo leer el gobierno del juego, así que no se muestran los títulos propios.',
 };

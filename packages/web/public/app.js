@@ -52,7 +52,7 @@
     });
   }
   // Lists exactly what a confirmed server-type change will delete; the destructive button stays disabled until the box is ticked.
-  function removalDialog(title, intro, items, confirmLabel) {
+  function removalDialog(title, intro, items, confirmLabel, note = t('ty_keep_note'), ackText = t('ty_ack')) {
     return new Promise((resolve) => {
       let close = () => {}; const done = (v) => { close(); resolve(v); };
       const ack = el('input', { type: 'checkbox', id: 'removal-ack' });
@@ -60,7 +60,7 @@
       ack.addEventListener('change', () => { go.disabled = !ack.checked; });
       const ov = el('div', { class: 'overlay', role: 'dialog', 'aria-modal': 'true', 'aria-label': title },
         el('div', { class: 'dialog wide' }, el('h3', { text: title }), el('p', { class: 'muted', text: intro }), el('ul', { class: 'affected' }, items.map((x) => el('li', {}, el('strong', { text: x.kind }), ' · ', el('bdi', { text: x.role })))),
-          el('p', { class: 'muted hint', text: t('ty_keep_note') }), el('label', {}, ack, ' ', t('ty_ack')),
+          el('p', { class: 'muted hint', text: note }), el('label', {}, ack, ' ', ackText),
           el('div', { class: 'actions' }, el('button', { class: 'btn', type: 'button', text: t('cancel'), onclick: () => done(false) }), go)));
       close = openModal(ov, () => resolve(false), ack);
     });
@@ -361,7 +361,7 @@
     type.addEventListener('change', () => { const p = TYPE_PRESETS[type.value]; if (p) { for (const [k, v] of Object.entries(p)) mods[k].checked = v; presetNote.hidden = false; } conflict.hidden = true; renderArea(); });
     renderArea();
 
-    async function save(confirmRemoval) {
+    async function save(confirmRemoval, confirmCountry) {
       const ty = type.value; const body = { language: lang.value, demotionMode: dem.value, demotionGraceDays: Number(grace.value), linkMode: linkMode.value, unitLeaderReplacesMember: unitLeader.checked };
       if (!legacy) {
         body.communityType = ty;
@@ -372,6 +372,7 @@
         if (ty === 'military_unit') body.unitId = pUnit.value();
       }
       if (confirmRemoval) body.confirmRemoveIncompatible = true;
+      if (confirmCountry) body.confirmCountryChange = true;
       const res = await api('PUT', `/api/guilds/${g}/settings`, body);
       if (res.ok) {
         const n = res.data.notices || { coercedModules: [], removedMappings: 0 };
@@ -382,7 +383,17 @@
       if (res.data?.error === 'incompatible_mappings') {
         const rl = await api('GET', `/api/guilds/${g}/roles`); const names = new Map(rl.ok ? rl.data.roles.map((x) => [x.id, x.name]) : []);
         const items = res.data.mappings.map((m) => ({ kind: kindLabel(m.kind), role: names.get(m.discordRoleId) || t('ty_role_missing') }));
-        if (await removalDialog(t('ty_confirm_title', { type: t(`type_${ty}`) }), t('ty_confirm_intro', { n: items.length }), items, t('ty_confirm_btn'))) return save(true);
+        if (await removalDialog(t('ty_confirm_title', { type: t(`type_${ty}`) }), t('ty_confirm_intro', { n: items.length }), items, t('ty_confirm_btn'))) return save(true, confirmCountry);
+        return;
+      }
+      if (res.data?.error === 'country_change_unconfirmed') {
+        const rl = await api('GET', `/api/guilds/${g}/roles`); const names = new Map(rl.ok ? rl.data.roles.map((x) => [x.id, x.name]) : []);
+        const items = res.data.mappings.map((m) => {
+          const [title, label] = m.kind === 'government_custom' ? m.gameRef.split('|') : m.kind === 'government_role' ? [m.gameRef] : [];
+          const what = title ? `${t(`cpt_${title}`)}${label ? `: ${label}` : ''}` : kindLabel(m.kind);
+          return { kind: `${what} (${t(`cc_${m.effect}`)})`, role: names.get(m.discordRoleId) || t('ty_role_missing') };
+        });
+        if (await removalDialog(t('cc_title'), t('cc_intro', { n: items.length }), items, t('cc_btn'), t('cc_note'), t('cc_ack'))) return save(confirmRemoval, true);
         return;
       }
       if (res.data?.error === 'country_reserved') { conflict.textContent = t('e_country_reserved'); conflict.hidden = false; conflict.scrollIntoView?.({ block: 'nearest' }); return; }

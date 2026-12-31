@@ -1,5 +1,9 @@
 # Changelog
 
+## Dashboard: preview before changing the server's country
+
+No migration. `PUT .../settings` answers 409 with the affected mappings until `confirmCountryChange` is sent; the setup page shows them in a confirmation dialog. 14 languages. Not deployed.
+
 ## Dashboard: government positions board
 
 No migration. The role mappings page of a WarEra country server has a *Government positions* card; new `GET /api/guilds/:guildId/government-board`. 14 languages. Not deployed.

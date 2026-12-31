@@ -1277,6 +1277,7 @@ window.I18N['pt-BR'] = {
   list_sep: ', ',
   footer_credit: 'Desenvolvido por',
   legal_nav: 'Jurídico',
+  cc_title: 'Confirmar a troca de país', cc_intro: 'Vínculos afetados: {n}. Muitos membros podem ganhar ou perder cargos na próxima sincronização.', cc_follows: 'segue o novo país', cc_pauses: 'pausado até você aprovar de novo', cc_stops: 'não valerá para o novo país', cc_note: 'Nenhum vínculo e nenhum cargo do Discord é apagado.', cc_ack: 'Entendo que os cargos dos membros podem mudar.', cc_btn: 'Trocar país',
   switcher_aria: 'Escolha um idioma',
   gb_title: 'Cargos do governo', gb_intro: 'Os cargos fixos aparecem sempre, mesmo vagos. Escolha um cargo do Discord para uma posição e salve.', gb_seen: 'Títulos próprios exibidos agora', gb_holders: 'Ocupantes: {n}', gb_none: 'O governo não mostra títulos próprios no momento.', gb_unavailable: 'Não foi possível ler o governo no jogo, por isso os títulos próprios não aparecem.',
 };

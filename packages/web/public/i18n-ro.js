@@ -1277,6 +1277,7 @@ window.I18N.ro = {
   list_sep: ', ',
   footer_credit: 'Dezvoltat de',
   legal_nav: 'Legal',
+  cc_title: 'Confirmă schimbarea țării', cc_intro: 'Asocieri afectate: {n}. Mulți membri pot primi sau pierde roluri la următoarea sincronizare.', cc_follows: 'urmează noua țară', cc_pauses: 'în pauză până o aprobi din nou', cc_stops: 'nu se va aplica noii țări', cc_note: 'Nu se șterge nicio asociere și niciun rol Discord.', cc_ack: 'Înțeleg că rolurile membrilor se pot schimba.', cc_btn: 'Schimbă țara',
   switcher_aria: 'Alege o limbă',
   gb_title: 'Funcții guvernamentale', gb_intro: 'Funcțiile fixe apar mereu, chiar dacă sunt vacante. Alege un rol Discord pentru o funcție, apoi salvează.', gb_seen: 'Titluri proprii afișate acum', gb_holders: 'Ocupanți: {n}', gb_none: 'Guvernul nu afișează acum titluri proprii.', gb_unavailable: 'Guvernul nu a putut fi citit din joc, așa că titlurile proprii nu sunt listate.',
 };

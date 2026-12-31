@@ -1277,6 +1277,7 @@ window.I18N.tr = {
   list_sep: ', ',
   footer_credit: 'Geliştiren:',
   legal_nav: 'Yasal',
+  cc_title: 'Ülke değişikliğini onayla', cc_intro: 'Etkilenen eşleştirmeler: {n}. Sonraki eşitlemede birçok üye rol kazanabilir veya kaybedebilir.', cc_follows: 'yeni ülkeyi izler', cc_pauses: 'yeniden onaylayana kadar duraklar', cc_stops: 'yeni ülkeye uygulanmaz', cc_note: 'Hiçbir eşleştirme veya Discord rolü silinmez.', cc_ack: 'Üyelerin rollerinin değişebileceğini anlıyorum.', cc_btn: 'Ülkeyi değiştir',
   switcher_aria: 'Bir dil seçin',
   gb_title: 'Hükümet makamları', gb_intro: 'Sabit makamlar boş olsa da her zaman listelenir. Bir makam için Discord rolü seçip kaydedin.', gb_seen: 'Şu anda görünen özel unvanlar', gb_holders: 'Görevdeki kişi: {n}', gb_none: 'Hükümette şu anda özel unvan yok.', gb_unavailable: 'Hükümet oyundan okunamadığı için özel unvanlar listelenmiyor.',
 };

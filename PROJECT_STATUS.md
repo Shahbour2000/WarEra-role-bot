@@ -2,6 +2,9 @@
 
 > Repository layout after the cleanup: documentation map in `docs/README.md`; history in `docs/archive/`.
 
+## Country-change preview (hardening plan, stage 2)
+Domain rule, API and dialog: COMPLETE (code), tests in `packages/web/test/country-change.test.ts`. Not tried in a real browser; not deployed. With it, the code items of stage 2 are done.
+
 ## Government positions board (hardening plan, stage 2)
 Domain list, endpoint and card: COMPLETE (code), tests in `packages/web/test/government-board.test.ts`. Not tried in a real browser or against the live game; not deployed. Left in stage 2: preview before a country change.
 

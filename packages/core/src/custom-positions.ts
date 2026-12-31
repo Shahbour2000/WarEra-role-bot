@@ -135,3 +135,18 @@ export function governmentBoard(mappings: readonly BoardMapping[], countryId: st
     observed: roster && listObservedCustomPositions(roster).map(({ title, label, key, holders }) => ({ title, label, holders, discordRoleId: mappings.find((m) => m.kind === 'government_custom' && m.gameRef === key)?.discordRoleId ?? null })),
   };
 }
+
+// ---------------------------------------------------------------------------------------------------------------- changing the server's country
+const COUNTRY_OFFICES: readonly string[] = ['president', 'vice_president', 'ministers', 'minister_defense', 'minister_foreign', 'minister_economy', 'congress', 'citizen'];
+const SHARED_HOLDERS: readonly string[] = ['country_party_president', 'country_unit_leader', 'country_unit_owner'];
+const ONE_ENTITY: readonly string[] = ['country_party_member', 'country_unit_member'];
+export type CountryChangeEffect = 'follows' | 'pauses' | 'stops';
+/** What saved mappings do under another country: `follows` = the new country's holders, `pauses` = a custom position saved for another country, `stops` = a party or unit of the old country. Unlisted mappings are unaffected. */
+export function countryChangeImpact<M extends { kind: string; gameRef: string; countryId?: string }>(mappings: readonly M[], nextCountryId: string): (M & { effect: CountryChangeEffect })[] {
+  return mappings.flatMap((m) => {
+    const effect: CountryChangeEffect | null = m.kind === 'government_custom' ? (m.countryId !== undefined && m.countryId !== nextCountryId ? 'pauses' : 'follows')
+      : m.kind === 'government_role' || SHARED_HOLDERS.includes(m.kind) || (COUNTRY_OFFICES.includes(m.kind) && !m.gameRef) ? 'follows'
+      : ONE_ENTITY.includes(m.kind) ? 'stops' : null;
+    return effect ? [{ ...m, effect }] : [];
+  });
+}

@@ -1277,6 +1277,7 @@ window.I18N.de = {
   list_sep: ', ',
   footer_credit: 'Entwickelt von',
   legal_nav: 'Rechtliches',
+  cc_title: 'Länderwechsel bestätigen', cc_intro: 'Betroffene Zuordnungen: {n}. Viele Mitglieder können bei der nächsten Synchronisierung Rollen erhalten oder verlieren.', cc_follows: 'folgt dem neuen Land', cc_pauses: 'pausiert, bis du sie erneut bestätigst', cc_stops: 'gilt nicht für das neue Land', cc_note: 'Keine Zuordnung und keine Discord-Rolle wird gelöscht.', cc_ack: 'Mir ist klar, dass sich Rollen von Mitgliedern ändern können.', cc_btn: 'Land ändern',
   switcher_aria: 'Sprache wählen',
   gb_title: 'Regierungsämter', gb_intro: 'Feste Ämter werden immer angezeigt, auch wenn sie unbesetzt sind. Wähle für ein Amt eine Discord-Rolle und speichere.', gb_seen: 'Aktuell angezeigte eigene Titel', gb_holders: 'Amtsinhaber: {n}', gb_none: 'Die Regierung zeigt derzeit keine eigenen Titel.', gb_unavailable: 'Die Regierung konnte nicht aus dem Spiel gelesen werden, daher werden keine eigenen Titel angezeigt.',
 };

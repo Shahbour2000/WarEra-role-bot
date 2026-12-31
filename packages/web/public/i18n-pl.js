@@ -1277,6 +1277,7 @@ window.I18N.pl = {
   list_sep: ', ',
   footer_credit: 'Stworzone przez',
   legal_nav: 'Informacje prawne',
+  cc_title: 'Potwierdź zmianę kraju', cc_intro: 'Powiązania objęte zmianą: {n}. Przy następnej synchronizacji wielu członków może zyskać lub stracić role.', cc_follows: 'przechodzi na nowy kraj', cc_pauses: 'wstrzymane do ponownego zatwierdzenia', cc_stops: 'nie będzie dotyczyć nowego kraju', cc_note: 'Żadne powiązanie ani rola Discord nie zostanie usunięta.', cc_ack: 'Rozumiem, że role członków mogą się zmienić.', cc_btn: 'Zmień kraj',
   switcher_aria: 'Wybierz język',
   gb_title: 'Stanowiska rządowe', gb_intro: 'Stałe stanowiska są zawsze widoczne, nawet nieobsadzone. Wybierz rolę Discord dla stanowiska i zapisz.', gb_seen: 'Własne tytuły widoczne teraz', gb_holders: 'Obsada: {n}', gb_none: 'Rząd nie pokazuje teraz żadnych własnych tytułów.', gb_unavailable: 'Nie udało się odczytać rządu z gry, więc własne tytuły nie są wyświetlane.',
 };

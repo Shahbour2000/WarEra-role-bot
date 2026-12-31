@@ -6,7 +6,7 @@ import { z } from 'zod';
 import { DEFAULT_PANEL_COLOR, EMBASSY_PANEL_DEFAULTS, TEMPLATE_KINDS, isTemplateKind, MODULES_BY_TYPE, ENTITY_BY_TYPE, PANEL_BUTTON_STYLES, PANEL_DEFAULTS, PANEL_LIMITS, allowedKinds, allowedModules, disallowedEnabledModules, isKindAllowed, listObservedCustomPositions, observeCustomPosition, customPositionKey, type GovernmentRoster, panelFingerprint, resolvePanel, validatePanelInput, type Fetched, IDENTITY_KINDS, isIdentityKind, isProxyKind } from '@aon/core';
 import { DEFAULT_RANKS, PARTY_ROLE_VALUES, SHARED_IDENTITY_KINDS, auditTargetKind, describeShape, normalizeSearch, validateProfileCardSettings } from '@aon/core';
 import { AON_BRAND, brandify, getBrand, playerProfileUrl } from '@aon/core';
-import { CUSTOM_LABEL_MAX, VACANCY_REMOVAL_HOURS, governmentBoard, WARERA_GOVERNMENT_TITLES, assessBotRoleDeletion, normalizeCustomLabel } from '@aon/core';
+import { CUSTOM_LABEL_MAX, VACANCY_REMOVAL_HOURS, governmentBoard, countryChangeImpact, WARERA_GOVERNMENT_TITLES, assessBotRoleDeletion, normalizeCustomLabel } from '@aon/core';
 import { createNameResolver, type NamesRequest } from './names.js';
 import { InvalidHistoryFilterError, discordUsersKnownToGuild, getVerificationHistoryEvent, playerNamesForGuild, searchVerificationHistory, audit, getGlobalLinkForUser, getOutboxSummary, requeueFailedEvents, setVerificationLog, PanelChannelIsLogChannelError, setUnverifiedRole, setEntityMemberRole, removeEntityMemberRole, listEntityMemberRoles, addCustomPosition, getCustomPosition, listCustomPositions, listManagedHolders, recordCustomRoleOutcome, removeCustomPosition, moveCustomPosition } from '@aon/db';
 import { partyOptions, unitOptions, type EntityOption, type PartySummary, type PlayerIdentity, type UnitSummary } from '@aon/core';
@@ -338,6 +338,7 @@ export async function buildApp(deps: WebDeps): Promise<FastifyInstance> {
     demotionMode: z.enum(['never', 'immediate', 'grace']), demotionGraceDays: z.number().int().min(1).max(365),
     /** Must be true to apply a server-type change that makes existing role mappings inapplicable (they are then removed). */
     confirmRemoveIncompatible: z.boolean(),
+    confirmCountryChange: z.boolean(),
     /** Discord channel id where the verification panel is posted; must be a text channel of THIS server (checked against Discord). */
     verificationChannelId: z.string().regex(SNOWFLAKE).nullable(),
     nicknameSyncEnabled: z.boolean(),
@@ -386,6 +387,11 @@ export async function buildApp(deps: WebDeps): Promise<FastifyInstance> {
         if (!chans.some((c) => c.id === b.verificationChannelId && TEXT_CHANNEL.has(c.type))) return fail(reply, 422, 'invalid_channel');   // a channel of another server is never accepted
       }
       patch.verification_channel_id = b.verificationChannelId;
+    }
+    // Another country means mass role changes at the next sync: list the affected mappings and save nothing until that is confirmed.
+    if (b.countryId && b.countryId !== cur.countryId && b.confirmCountryChange !== true && !(newType === 'country' && await isCountryReservedByOther(db, a.guildId, b.countryId))) {
+      const affected = countryChangeImpact(await listRoleMappings(db, a.guildId), b.countryId).filter((m) => isKindAllowed(newType, m.kind));
+      if (affected.length) return fail(reply, 409, 'country_change_unconfirmed', { mappings: affected.map((m) => ({ kind: m.kind, gameRef: m.gameRef, discordRoleId: m.discordRoleId, effect: m.effect })) });
     }
     let removedMappings = 0;
     try { removedMappings = (await updateGuildSettings(db, a.guildId, patch, a.session.discordUserId, clock(), { confirmRemoveIncompatible: b.confirmRemoveIncompatible === true })).removedMappings.length; }   // re-anchors the durable schedule atomically

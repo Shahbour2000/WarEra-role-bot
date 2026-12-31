@@ -1277,6 +1277,7 @@ window.I18N.id = {
   list_sep: ', ',
   footer_credit: 'Dikembangkan oleh',
   legal_nav: 'Legal',
+  cc_title: 'Konfirmasi ganti negara', cc_intro: 'Pemetaan terdampak: {n}. Banyak anggota bisa mendapat atau kehilangan peran pada sinkronisasi berikutnya.', cc_follows: 'mengikuti negara baru', cc_pauses: 'dijeda sampai Anda menyetujuinya lagi', cc_stops: 'tidak berlaku untuk negara baru', cc_note: 'Tidak ada pemetaan atau peran Discord yang dihapus.', cc_ack: 'Saya paham peran anggota dapat berubah.', cc_btn: 'Ganti negara',
   switcher_aria: 'Pilih bahasa',
   gb_title: 'Jabatan pemerintahan', gb_intro: 'Jabatan tetap selalu ditampilkan, meski kosong. Pilih peran Discord untuk suatu jabatan lalu simpan.', gb_seen: 'Gelar khusus yang tampil sekarang', gb_holders: 'Pemegang: {n}', gb_none: 'Pemerintahan tidak menampilkan gelar khusus saat ini.', gb_unavailable: 'Pemerintahan tidak dapat dibaca dari gim, jadi gelar khusus tidak ditampilkan.',
 };

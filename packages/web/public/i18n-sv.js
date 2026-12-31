@@ -1277,6 +1277,7 @@ window.I18N.sv = {
   list_sep: ', ',
   footer_credit: 'Utvecklad av',
   legal_nav: 'Juridik',
+  cc_title: 'Bekräfta landsbytet', cc_intro: 'Berörda kopplingar: {n}. Många medlemmar kan få eller förlora roller vid nästa synkning.', cc_follows: 'följer det nya landet', cc_pauses: 'pausad tills du godkänner den igen', cc_stops: 'gäller inte det nya landet', cc_note: 'Ingen koppling och ingen Discord-roll raderas.', cc_ack: 'Jag förstår att medlemmars roller kan ändras.', cc_btn: 'Byt land',
   switcher_aria: 'Välj ett språk',
   gb_title: 'Regeringsposter', gb_intro: 'Fasta poster visas alltid, även om de är vakanta. Välj en Discord-roll för en post och spara.', gb_seen: 'Egna titlar som visas nu', gb_holders: 'Innehavare: {n}', gb_none: 'Regeringen visar inga egna titlar just nu.', gb_unavailable: 'Regeringen kunde inte läsas från spelet, så egna titlar visas inte.',
 };

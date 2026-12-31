@@ -1275,6 +1275,7 @@ window.I18N.hr = {
   list_sep: ', ',
   footer_credit: 'Razvio',
   legal_nav: 'Pravno',
+  cc_title: 'Potvrdite promjenu države', cc_intro: 'Zahvaćene veze: {n}. Pri sljedećoj sinkronizaciji mnogi članovi mogu dobiti ili izgubiti uloge.', cc_follows: 'slijedi novu državu', cc_pauses: 'pauzirano dok ponovno ne odobrite', cc_stops: 'neće vrijediti za novu državu', cc_note: 'Ne briše se nijedna veza ni Discord uloga.', cc_ack: 'Razumijem da se uloge članova mogu promijeniti.', cc_btn: 'Promijeni državu',
   switcher_aria: 'Odaberi jezik',
   gb_title: 'Vladini položaji', gb_intro: 'Stalni položaji uvijek su na popisu, i kad su prazni. Odaberite Discord ulogu za položaj i spremite.', gb_seen: 'Vlastiti nazivi vidljivi sada', gb_holders: 'Nositelji: {n}', gb_none: 'Vlada trenutačno ne prikazuje vlastite nazive.', gb_unavailable: 'Vladu nije bilo moguće pročitati iz igre, pa vlastiti nazivi nisu navedeni.',
 };

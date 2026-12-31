@@ -1277,6 +1277,7 @@ window.I18N.fr = {
   list_sep: ', ',
   footer_credit: 'Développé par',
   legal_nav: 'Mentions légales',
+  cc_title: 'Confirmer le changement de pays', cc_intro: 'Associations concernées : {n}. Beaucoup de membres peuvent gagner ou perdre des rôles à la prochaine synchronisation.', cc_follows: 'suit le nouveau pays', cc_pauses: 'en pause jusqu’à nouvelle validation', cc_stops: 'ne s’appliquera pas au nouveau pays', cc_note: 'Aucune association ni aucun rôle Discord n’est supprimé.', cc_ack: 'Je comprends que les rôles des membres peuvent changer.', cc_btn: 'Changer de pays',
   switcher_aria: 'Choisir une langue',
   gb_title: 'Fonctions gouvernementales', gb_intro: 'Les fonctions fixes sont toujours listées, même vacantes. Choisissez un rôle Discord pour une fonction, puis enregistrez.', gb_seen: 'Titres libres affichés actuellement', gb_holders: 'Titulaires : {n}', gb_none: 'Le gouvernement n’affiche aucun titre libre pour le moment.', gb_unavailable: 'Le gouvernement n’a pas pu être lu depuis le jeu : les titres libres ne sont donc pas listés.',
 };

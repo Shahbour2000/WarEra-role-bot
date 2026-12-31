@@ -1277,6 +1277,7 @@ window.I18N.nl = {
   list_sep: ', ',
   footer_credit: 'Ontwikkeld door',
   legal_nav: 'Juridisch',
+  cc_title: 'Landwijziging bevestigen', cc_intro: 'Betrokken koppelingen: {n}. Veel leden kunnen bij de volgende synchronisatie rollen krijgen of verliezen.', cc_follows: 'volgt het nieuwe land', cc_pauses: 'gepauzeerd tot je hem opnieuw goedkeurt', cc_stops: 'geldt niet voor het nieuwe land', cc_note: 'Er wordt geen koppeling en geen Discord-rol verwijderd.', cc_ack: 'Ik begrijp dat rollen van leden kunnen veranderen.', cc_btn: 'Land wijzigen',
   switcher_aria: 'Kies een taal',
   gb_title: 'Regeringsfuncties', gb_intro: 'Vaste functies staan altijd in de lijst, ook als ze vacant zijn. Kies een Discord-rol voor een functie en sla op.', gb_seen: 'Eigen titels die nu zichtbaar zijn', gb_holders: 'Bekleders: {n}', gb_none: 'De regering toont nu geen eigen titels.', gb_unavailable: 'De regering kon niet uit het spel worden gelezen, dus eigen titels worden niet getoond.',
 };
