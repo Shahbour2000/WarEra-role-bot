@@ -1278,5 +1278,6 @@ window.I18N.pl = {
   footer_credit: 'Stworzone przez',
   legal_nav: 'Informacje prawne',
   switcher_aria: 'Wybierz język',
+  gb_title: 'Stanowiska rządowe', gb_intro: 'Stałe stanowiska są zawsze widoczne, nawet nieobsadzone. Wybierz rolę Discord dla stanowiska i zapisz.', gb_seen: 'Własne tytuły widoczne teraz', gb_holders: 'Obsada: {n}', gb_none: 'Rząd nie pokazuje teraz żadnych własnych tytułów.', gb_unavailable: 'Nie udało się odczytać rządu z gry, więc własne tytuły nie są wyświetlane.',
 };
 Object.assign(window.I18N.pl, { vr_enable: 'Usuń rolę, gdy stanowisko pozostaje nieobsadzone przez {hours} godz.', vr_note: 'Po włączeniu własne stanowisko, którego nikt nie zajmuje przez {hours} godz., traci rolę przy następnej synchronizacji. Stanowisko o zmienionej nazwie lub usunięte też wygląda na nieobsadzone, więc najpierw przenieś to ze zmienioną nazwą. Nic nie jest usuwane, gdy gra pokazuje pusty rząd, a powiązanie nigdy nie jest kasowane.', vr_saved: 'Zapisano ustawienie nieobsadzonych stanowisk.' });

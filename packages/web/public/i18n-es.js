@@ -1278,5 +1278,6 @@ window.I18N.es = {
   footer_credit: 'Desarrollado por',
   legal_nav: 'Legal',
   switcher_aria: 'Elige un idioma',
+  gb_title: 'Cargos del gobierno', gb_intro: 'Los cargos fijos aparecen siempre, aunque estén vacantes. Elige un rol de Discord para un cargo y guarda.', gb_seen: 'Títulos propios visibles ahora', gb_holders: 'Titulares: {n}', gb_none: 'El gobierno no muestra títulos propios ahora mismo.', gb_unavailable: 'No se pudo leer el gobierno del juego, así que no se muestran los títulos propios.',
 };
 Object.assign(window.I18N.es, { vr_enable: 'Quitar el rol si un cargo sigue vacante {hours} horas', vr_note: 'Si está activado, un cargo personalizado que nadie ocupe durante {hours} horas pierde su rol en la siguiente sincronización. Un cargo renombrado o borrado también parece vacante, así que mueve antes el renombrado a su nuevo nombre. No se quita nada mientras el juego muestre un gobierno vacío, y la asignación nunca se borra.', vr_saved: 'Ajuste de cargo vacante guardado.' });

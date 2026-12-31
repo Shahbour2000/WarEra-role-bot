@@ -1276,5 +1276,6 @@ window.I18N.hr = {
   footer_credit: 'Razvio',
   legal_nav: 'Pravno',
   switcher_aria: 'Odaberi jezik',
+  gb_title: 'Vladini položaji', gb_intro: 'Stalni položaji uvijek su na popisu, i kad su prazni. Odaberite Discord ulogu za položaj i spremite.', gb_seen: 'Vlastiti nazivi vidljivi sada', gb_holders: 'Nositelji: {n}', gb_none: 'Vlada trenutačno ne prikazuje vlastite nazive.', gb_unavailable: 'Vladu nije bilo moguće pročitati iz igre, pa vlastiti nazivi nisu navedeni.',
 };
 Object.assign(window.I18N.hr, { vr_enable: 'Ukloni ulogu ako položaj ostane prazan {hours} sati', vr_note: 'Kad je uključeno, prilagođeni položaj koji nitko ne drži {hours} sati gubi ulogu pri sljedećoj sinkronizaciji. Preimenovan ili obrisan položaj također izgleda prazno, pa preimenovani najprije premjestite na novi naziv. Ništa se ne uklanja dok igra prikazuje praznu vladu, a veza se nikad ne briše.', vr_saved: 'Postavka za prazne položaje je spremljena.' });

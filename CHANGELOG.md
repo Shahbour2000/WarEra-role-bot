@@ -1,5 +1,9 @@
 # Changelog
 
+## Dashboard: government positions board
+
+No migration. The role mappings page of a WarEra country server has a *Government positions* card; new `GET /api/guilds/:guildId/government-board`. 14 languages. Not deployed.
+
 ## Dashboard: switch for removing the role of a vacant custom position
 
 No migration (uses 0027). The *Custom government positions* card has an off-by-default switch; `PUT .../settings` accepts `vacancyRemoval`. 14 languages. The engine's behaviour is unchanged. Not deployed.

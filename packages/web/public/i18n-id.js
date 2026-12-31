@@ -1278,5 +1278,6 @@ window.I18N.id = {
   footer_credit: 'Dikembangkan oleh',
   legal_nav: 'Legal',
   switcher_aria: 'Pilih bahasa',
+  gb_title: 'Jabatan pemerintahan', gb_intro: 'Jabatan tetap selalu ditampilkan, meski kosong. Pilih peran Discord untuk suatu jabatan lalu simpan.', gb_seen: 'Gelar khusus yang tampil sekarang', gb_holders: 'Pemegang: {n}', gb_none: 'Pemerintahan tidak menampilkan gelar khusus saat ini.', gb_unavailable: 'Pemerintahan tidak dapat dibaca dari gim, jadi gelar khusus tidak ditampilkan.',
 };
 Object.assign(window.I18N.id, { vr_enable: 'Hapus peran jika jabatan kosong selama {hours} jam', vr_note: 'Jika aktif, jabatan khusus yang tidak dipegang siapa pun selama {hours} jam kehilangan perannya pada sinkronisasi berikutnya. Jabatan yang diganti nama atau dihapus juga terlihat kosong, jadi pindahkan dulu jabatan yang diganti nama ke nama barunya. Tidak ada yang dihapus selama gim menampilkan pemerintahan kosong, dan pemetaan tidak pernah dihapus.', vr_saved: 'Pengaturan jabatan kosong disimpan.' });

@@ -1278,5 +1278,6 @@ window.I18N.nl = {
   footer_credit: 'Ontwikkeld door',
   legal_nav: 'Juridisch',
   switcher_aria: 'Kies een taal',
+  gb_title: 'Regeringsfuncties', gb_intro: 'Vaste functies staan altijd in de lijst, ook als ze vacant zijn. Kies een Discord-rol voor een functie en sla op.', gb_seen: 'Eigen titels die nu zichtbaar zijn', gb_holders: 'Bekleders: {n}', gb_none: 'De regering toont nu geen eigen titels.', gb_unavailable: 'De regering kon niet uit het spel worden gelezen, dus eigen titels worden niet getoond.',
 };
 Object.assign(window.I18N.nl, { vr_enable: 'Verwijder de rol als een functie {hours} uur vacant blijft', vr_note: 'Als dit aan staat, verliest een eigen functie die {hours} uur door niemand wordt bekleed de rol bij de volgende synchronisatie. Een hernoemde of verwijderde functie lijkt ook vacant, dus verplaats een hernoemde functie eerst naar de nieuwe naam. Er wordt niets verwijderd zolang het spel een lege regering toont, en de koppeling wordt nooit gewist.', vr_saved: 'Instelling voor vacante functies opgeslagen.' });

@@ -1278,5 +1278,6 @@ window.I18N.it = {
   footer_credit: 'Sviluppato da',
   legal_nav: 'Note legali',
   switcher_aria: 'Scegli una lingua',
+  gb_title: 'Cariche di governo', gb_intro: 'Le cariche fisse sono sempre elencate, anche se vacanti. Scegli un ruolo Discord per una carica e salva.', gb_seen: 'Titoli personalizzati visibili ora', gb_holders: 'Titolari: {n}', gb_none: 'Il governo non mostra titoli personalizzati al momento.', gb_unavailable: 'Non è stato possibile leggere il governo dal gioco, quindi i titoli personalizzati non sono elencati.',
 };
 Object.assign(window.I18N.it, { vr_enable: 'Rimuovi il ruolo se una carica resta vacante per {hours} ore', vr_note: 'Se attivo, una carica personalizzata che nessuno ricopre per {hours} ore perde il ruolo alla sincronizzazione successiva. Anche una carica rinominata o eliminata risulta vacante, quindi sposta prima quella rinominata sul nuovo nome. Nulla viene rimosso mentre il gioco mostra un governo vuoto, e la mappatura non viene mai eliminata.', vr_saved: 'Impostazione delle cariche vacanti salvata.' });

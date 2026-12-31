@@ -2,6 +2,9 @@
 
 > Repository layout after the cleanup: documentation map in `docs/README.md`; history in `docs/archive/`.
 
+## Government positions board (hardening plan, stage 2)
+Domain list, endpoint and card: COMPLETE (code), tests in `packages/web/test/government-board.test.ts`. Not tried in a real browser or against the live game; not deployed. Left in stage 2: preview before a country change.
+
 ## Vacancy removal switch (hardening plan, stage 2)
 Panel switch and API: COMPLETE (code), API and jsdom tests in `packages/web/test/vacancy-switch.test.ts`. Not tried in a real browser or live Discord; not deployed. A notice before removal is not built.
 

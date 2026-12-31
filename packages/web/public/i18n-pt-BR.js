@@ -1278,5 +1278,6 @@ window.I18N['pt-BR'] = {
   footer_credit: 'Desenvolvido por',
   legal_nav: 'Jurídico',
   switcher_aria: 'Escolha um idioma',
+  gb_title: 'Cargos do governo', gb_intro: 'Os cargos fixos aparecem sempre, mesmo vagos. Escolha um cargo do Discord para uma posição e salve.', gb_seen: 'Títulos próprios exibidos agora', gb_holders: 'Ocupantes: {n}', gb_none: 'O governo não mostra títulos próprios no momento.', gb_unavailable: 'Não foi possível ler o governo no jogo, por isso os títulos próprios não aparecem.',
 };
 Object.assign(window.I18N['pt-BR'], { vr_enable: 'Remover o cargo se a posição ficar vaga por {hours} horas', vr_note: 'Quando ativado, uma posição personalizada que ninguém ocupe por {hours} horas perde o cargo na sincronização seguinte. Uma posição renomeada ou excluída também parece vaga, então mova antes a renomeada para o novo nome. Nada é removido enquanto o jogo mostrar um governo vazio, e o vínculo nunca é apagado.', vr_saved: 'Configuração de posição vaga salva.' });

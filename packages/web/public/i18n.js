@@ -332,6 +332,7 @@ window.I18N = {
     au_a_verification_panel_updated: 'تحديث لوحة التوثيق',
     au_a_verification_unverified_role_set: 'تغيير إعداد رتبة غير الموثّق',
     au_a_verification_verified: 'توثيق حساب',
+    gb_title: 'المناصب الحكومية', gb_intro: 'المناصب الثابتة تظهر دائمًا حتى لو شاغرة. اختر رتبة ديسكورد لكل منصب ثم احفظ.', gb_seen: 'مسميات خاصة ظاهرة الآن', gb_holders: 'عدد الشاغلين: {n}', gb_none: 'لا توجد مسميات خاصة في الحكومة الآن.', gb_unavailable: 'تعذّرت قراءة الحكومة من اللعبة، لذلك لا تظهر المسميات الخاصة.',
   },
   en: {
     e_discord_unavailable_rate_limited: 'Discord is rate-limiting requests right now. Wait a few seconds and try again.', e_discord_unavailable_bot_no_access: 'The bot cannot read this server (check that it is still installed and has the needed permissions).', e_discord_unavailable_bot_not_in_server: 'The bot is not in this server any more. Invite it again.', e_discord_unavailable_bot_unauthorized: 'Discord rejected the bot token. The host owner must check DISCORD_TOKEN.', e_discord_unavailable_timeout: 'Discord did not answer in time. Try again in a moment.', e_discord_unavailable_network: 'The server could not reach Discord (network error). Try again in a moment.', e_discord_unavailable_discord_error: 'Discord reported a temporary error. Try again in a moment.', e_discord_unavailable_discord_oauth: 'Could not check your Discord servers right now. Try again in a moment.', e_channel_is_panel_channel: 'That channel is the ticket panel channel. Choose another channel for the verification log.', e_channel_is_log_channel: 'That channel is the verification log channel. Choose another channel for the ticket panel.', e_channel_required: 'Choose a channel first.', e_ministers_already_set: 'This server already has a Ministers role mapping. Remove it before adding another role.', vlog_title: 'Verification log', vlog_hint: 'Posts to a staff channel whenever a member verifies or activates a link. It never shows the code. Use a different channel from the public panel.', vlog_enable: 'Enable the verification log', vlog_channel: 'Log channel', vlog_saved: 'Verification log saved.', vlog_test: 'Send a test message', vlog_test_ok: 'Test message sent.', vlog_need_channel: 'Choose a channel first.', vlog_stat: 'Sent {sent} · waiting {pending} · failed {failed}', vlog_last_error: 'Last problem: {e}', vlog_requeued: '{n} earlier failed message(s) queued again.',
@@ -662,6 +663,7 @@ window.I18N = {
     au_a_verification_panel_updated: 'Verification panel updated',
     au_a_verification_unverified_role_set: 'Unverified role setting changed',
     au_a_verification_verified: 'Account verified',
+    gb_title: 'Government positions', gb_intro: 'Fixed positions are always listed, even when vacant. Choose a Discord role for a position, then save.', gb_seen: 'Custom titles shown now', gb_holders: 'Holders: {n}', gb_none: 'The government shows no custom titles right now.', gb_unavailable: 'The government could not be read from the game, so custom titles are not listed.',
   },
 };
 

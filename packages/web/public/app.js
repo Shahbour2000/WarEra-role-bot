@@ -455,7 +455,34 @@
     return [m.data.mappings.length ? el('div', { class: 'scroll' }, el('table', {}, el('thead', {}, el('tr', {}, [t('map_kind'), t('map_role'), ''].map((h) => el('th', { text: h })))), body)) : el('div', { class: 'empty', text: t('map_none') }),
       el('div', { class: 'card' }, el('div', { class: 'form-row' }, field(t('map_kind'), kind), valueField, partyField, unitField, field(t('map_role'), role), el('div', { class: 'form-action' }, add))),
         el('p', { class: 'muted', text: t('map_entity_hint') }),
+      await governmentBoardCard(g, roles, names, rankRoles),
       await customPositionsCard(g, roles, names, rankRoles)];
+  }
+
+  // ---------------------------------------------------------------- government board: fixed positions first, then the titles the game shows now
+  async function governmentBoardCard(g, roles, names, rankRoles) {
+    const r = await api('GET', `/api/guilds/${g}/government-board`);
+    if (!r.ok) return el('div', { class: 'notice', id: 'gb-error', text: errText(r) });
+    if (!r.data.allowed) return null;
+    const officeName = (v) => t(`cpt_${v}`);
+    const send = async (method, url, body) => { const res = await api(method, url, body); if (res.ok) { toast(t('saved')); route(); } else toast(errText(res), true); };
+    const picker = (label, url, body) => {
+      const role = roleSelect(roles, '', false, rankRoles, label);
+      return [role, el('button', { class: 'btn', type: 'button', text: t('save'), onclick: () => { if (!role.value) { toast(t('map_role_required'), true); return; } send('POST', url, { ...body, discordRoleId: role.value }); } })];
+    };
+    const fixed = r.data.fixed.map((x) => {
+      const label = x.gameRef ? officeName(x.gameRef) : kindLabel(x.kind);
+      return el('div', { class: 'row gb-row', 'data-row': x.gameRef || x.kind }, el('strong', { text: label }),
+        x.mapped.map((m) => el('span', {}, roleNode(names, m.discordRoleId), ' ', el('button', { class: 'btn danger', type: 'button', text: t('remove'), 'aria-label': `${t('remove')}: ${label}`, onclick: () => send('DELETE', `/api/guilds/${g}/mappings/${m.id}`) }))),
+        picker(label, `/api/guilds/${g}/mappings`, { kind: x.kind, ...(x.gameRef ? { gameRef: x.gameRef } : {}) }));
+    });
+    const seen = (r.data.observed || []).map((x) => {
+      const label = `${officeName(x.title)}: ${x.label}`;
+      return el('div', { class: 'row gb-seen' }, el('strong', { text: label }), el('span', { class: 'muted', text: t('gb_holders', { n: x.holders }) }),
+        x.discordRoleId ? roleNode(names, x.discordRoleId) : picker(label, `/api/guilds/${g}/custom-positions`, { title: x.title, label: x.label }));
+    });
+    return el('div', { class: 'card', id: 'gb-card' }, el('h3', { text: t('gb_title') }), el('p', { class: 'muted', text: t('gb_intro') }), fixed, el('h4', { text: t('gb_seen') }),
+      r.data.observed === null ? el('p', { class: 'notice', id: 'gb-unavailable', text: t('gb_unavailable') }) : seen.length ? seen : el('p', { class: 'muted', id: 'gb-none', text: t('gb_none') }));
   }
 
   // ---------------------------------------------------------------- custom government positions (WarEra): a standard title + the free label the game shows

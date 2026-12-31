@@ -1278,5 +1278,6 @@ window.I18N.de = {
   footer_credit: 'Entwickelt von',
   legal_nav: 'Rechtliches',
   switcher_aria: 'Sprache wählen',
+  gb_title: 'Regierungsämter', gb_intro: 'Feste Ämter werden immer angezeigt, auch wenn sie unbesetzt sind. Wähle für ein Amt eine Discord-Rolle und speichere.', gb_seen: 'Aktuell angezeigte eigene Titel', gb_holders: 'Amtsinhaber: {n}', gb_none: 'Die Regierung zeigt derzeit keine eigenen Titel.', gb_unavailable: 'Die Regierung konnte nicht aus dem Spiel gelesen werden, daher werden keine eigenen Titel angezeigt.',
 };
 Object.assign(window.I18N.de, { vr_enable: 'Rolle entfernen, wenn ein Amt {hours} Stunden unbesetzt bleibt', vr_note: 'Wenn aktiviert, verliert ein eigenes Amt, das {hours} Stunden lang niemand bekleidet, seine Rolle bei der nächsten Synchronisierung. Ein umbenanntes oder gelöschtes Amt wirkt ebenfalls unbesetzt, verschiebe ein umbenanntes also vorher auf den neuen Namen. Solange das Spiel eine leere Regierung zeigt, wird nichts entfernt, und die Zuordnung wird nie gelöscht.', vr_saved: 'Einstellung für unbesetzte Ämter gespeichert.' });

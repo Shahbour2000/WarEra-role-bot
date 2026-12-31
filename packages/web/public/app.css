@@ -908,3 +908,6 @@ td.notes { min-inline-size: 116px; }
   .btn.user-pill .who { display: none; }
   .btn.user-pill { padding-inline-end: .25rem; }
 }
+/* Government board: each position is one line, the picker takes the free space. */
+.gb-row > strong, .gb-seen > strong { flex: 0 0 14rem; align-self: center; }
+.gb-row > .rolepick, .gb-seen > .rolepick { flex: 1 1 14rem; }

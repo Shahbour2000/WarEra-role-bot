@@ -1278,5 +1278,6 @@ window.I18N.fr = {
   footer_credit: 'Développé par',
   legal_nav: 'Mentions légales',
   switcher_aria: 'Choisir une langue',
+  gb_title: 'Fonctions gouvernementales', gb_intro: 'Les fonctions fixes sont toujours listées, même vacantes. Choisissez un rôle Discord pour une fonction, puis enregistrez.', gb_seen: 'Titres libres affichés actuellement', gb_holders: 'Titulaires : {n}', gb_none: 'Le gouvernement n’affiche aucun titre libre pour le moment.', gb_unavailable: 'Le gouvernement n’a pas pu être lu depuis le jeu : les titres libres ne sont donc pas listés.',
 };
 Object.assign(window.I18N.fr, { vr_enable: 'Retirer le rôle si une fonction reste vacante {hours} heures', vr_note: 'Activé, une fonction personnalisée que personne n’occupe pendant {hours} heures perd son rôle à la synchronisation suivante. Une fonction renommée ou supprimée paraît aussi vacante : déplacez d’abord une fonction renommée vers son nouveau nom. Rien n’est retiré tant que le jeu affiche un gouvernement vide, et l’association n’est jamais supprimée.', vr_saved: 'Réglage des fonctions vacantes enregistré.' });

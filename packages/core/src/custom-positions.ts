@@ -118,3 +118,20 @@ export function assessBotRoleDeletion(i: RoleDeletionInput): RoleDeletionDecisio
 
 /** Owner decision: fixed. With a server's removal switch on, a position seen empty for at least this long loses its role at the next sync. */
 export const VACANCY_REMOVAL_HOURS = 6;
+
+// ---------------------------------------------------------------------------------------------------------------- the two-layer government board
+/** Layer one: always listed, held or vacant. `[role kind, game value]`. */
+export const GOVERNMENT_BOARD_ROWS: readonly (readonly [string, string])[] = [
+  ['president', ''], ['vice_president', ''], ['congress', ''], ['citizen', ''], ['ministers', ''],
+  ['minister_defense', ''], ['minister_economy', ''], ['minister_foreign', ''],
+  ['government_role', 'minOfInterior'], ['government_role', 'minOfCommunication'], ['government_role', 'chiefOfStaff'], ['government_role', 'advisor'],
+];
+interface BoardMapping { id: string; kind: string; gameRef: string; discordRoleId: string }
+/** Layer two is what the government shows now (`roster` null = it could not be read, so nothing is listed rather than guessed). */
+export function governmentBoard(mappings: readonly BoardMapping[], countryId: string | undefined, roster: GovernmentRoster | null) {
+  return {
+    fixed: GOVERNMENT_BOARD_ROWS.map(([kind, gameRef]) => ({ kind, gameRef,
+      mapped: mappings.filter((m) => m.kind === kind && (m.gameRef === gameRef || (!gameRef && m.gameRef === countryId))).map((m) => ({ id: m.id, discordRoleId: m.discordRoleId })) })),
+    observed: roster && listObservedCustomPositions(roster).map(({ title, label, key, holders }) => ({ title, label, holders, discordRoleId: mappings.find((m) => m.kind === 'government_custom' && m.gameRef === key)?.discordRoleId ?? null })),
+  };
+}

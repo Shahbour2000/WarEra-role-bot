@@ -1278,5 +1278,6 @@ window.I18N.sv = {
   footer_credit: 'Utvecklad av',
   legal_nav: 'Juridik',
   switcher_aria: 'Välj ett språk',
+  gb_title: 'Regeringsposter', gb_intro: 'Fasta poster visas alltid, även om de är vakanta. Välj en Discord-roll för en post och spara.', gb_seen: 'Egna titlar som visas nu', gb_holders: 'Innehavare: {n}', gb_none: 'Regeringen visar inga egna titlar just nu.', gb_unavailable: 'Regeringen kunde inte läsas från spelet, så egna titlar visas inte.',
 };
 Object.assign(window.I18N.sv, { vr_enable: 'Ta bort rollen om en post står vakant i {hours} timmar', vr_note: 'När detta är på förlorar en egen post som ingen innehar i {hours} timmar sin roll vid nästa synkning. En omdöpt eller borttagen post ser också vakant ut, så flytta först en omdöpt post till det nya namnet. Inget tas bort medan spelet visar en tom regering, och kopplingen raderas aldrig.', vr_saved: 'Inställningen för vakanta poster sparades.' });

@@ -6,7 +6,7 @@ import { z } from 'zod';
 import { DEFAULT_PANEL_COLOR, EMBASSY_PANEL_DEFAULTS, TEMPLATE_KINDS, isTemplateKind, MODULES_BY_TYPE, ENTITY_BY_TYPE, PANEL_BUTTON_STYLES, PANEL_DEFAULTS, PANEL_LIMITS, allowedKinds, allowedModules, disallowedEnabledModules, isKindAllowed, listObservedCustomPositions, observeCustomPosition, customPositionKey, type GovernmentRoster, panelFingerprint, resolvePanel, validatePanelInput, type Fetched, IDENTITY_KINDS, isIdentityKind, isProxyKind } from '@aon/core';
 import { DEFAULT_RANKS, PARTY_ROLE_VALUES, SHARED_IDENTITY_KINDS, auditTargetKind, describeShape, normalizeSearch, validateProfileCardSettings } from '@aon/core';
 import { AON_BRAND, brandify, getBrand, playerProfileUrl } from '@aon/core';
-import { CUSTOM_LABEL_MAX, VACANCY_REMOVAL_HOURS, WARERA_GOVERNMENT_TITLES, assessBotRoleDeletion, normalizeCustomLabel } from '@aon/core';
+import { CUSTOM_LABEL_MAX, VACANCY_REMOVAL_HOURS, governmentBoard, WARERA_GOVERNMENT_TITLES, assessBotRoleDeletion, normalizeCustomLabel } from '@aon/core';
 import { createNameResolver, type NamesRequest } from './names.js';
 import { InvalidHistoryFilterError, discordUsersKnownToGuild, getVerificationHistoryEvent, playerNamesForGuild, searchVerificationHistory, audit, getGlobalLinkForUser, getOutboxSummary, requeueFailedEvents, setVerificationLog, PanelChannelIsLogChannelError, setUnverifiedRole, setEntityMemberRole, removeEntityMemberRole, listEntityMemberRoles, addCustomPosition, getCustomPosition, listCustomPositions, listManagedHolders, recordCustomRoleOutcome, removeCustomPosition, moveCustomPosition } from '@aon/db';
 import { partyOptions, unitOptions, type EntityOption, type PartySummary, type PlayerIdentity, type UnitSummary } from '@aon/core';
@@ -709,6 +709,13 @@ export async function buildApp(deps: WebDeps): Promise<FastifyInstance> {
     const moved = await moveCustomPosition(db, { guildId: a.guildId, mappingId: id, label: p.data.label, actor: a.session.discordUserId });
     if (!moved.ok) return fail(reply, moved.code === 'DUPLICATE' ? 409 : moved.code === 'NOT_FOUND' ? 404 : 422, moved.code.toLowerCase());
     return { positions: await withAttention(a.guildId) };
+  });
+  app.get('/api/guilds/:guildId/government-board', async (req, reply) => {
+    const a = await guard(req, reply); if (!a) return;
+    const cfgB = await getGuildConfig(db, a.guildId);
+    if (!cfgB || !isKindAllowed(cfgB.communityType, 'government_custom')) return { allowed: false };
+    const gov = await currentGovernment(a.guildId);
+    return { allowed: true, ...governmentBoard(await listRoleMappings(db, a.guildId), cfgB.countryId ?? undefined, gov?.roster ?? null) };
   });
   app.get('/api/guilds/:guildId/custom-positions', async (req, reply) => {
     const a = await guard(req, reply); if (!a) return;

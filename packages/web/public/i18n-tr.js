@@ -1278,5 +1278,6 @@ window.I18N.tr = {
   footer_credit: 'Geliştiren:',
   legal_nav: 'Yasal',
   switcher_aria: 'Bir dil seçin',
+  gb_title: 'Hükümet makamları', gb_intro: 'Sabit makamlar boş olsa da her zaman listelenir. Bir makam için Discord rolü seçip kaydedin.', gb_seen: 'Şu anda görünen özel unvanlar', gb_holders: 'Görevdeki kişi: {n}', gb_none: 'Hükümette şu anda özel unvan yok.', gb_unavailable: 'Hükümet oyundan okunamadığı için özel unvanlar listelenmiyor.',
 };
 Object.assign(window.I18N.tr, { vr_enable: 'Makam {hours} saat boş kalırsa rolü kaldır', vr_note: 'Açıkken, {hours} saat boyunca kimsenin tutmadığı özel bir makam sonraki eşitlemede rolünü kaybeder. Adı değiştirilen veya silinen makam da boş görünür; bu yüzden adı değişen makamı önce yeni adına taşıyın. Oyun hükümeti boş gösterirken hiçbir şey kaldırılmaz ve eşleştirme asla silinmez.', vr_saved: 'Boş makam ayarı kaydedildi.' });
