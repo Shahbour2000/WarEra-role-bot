@@ -1,5 +1,12 @@
 # Changelog
 
+## Bot: bound the command-cooldown map
+
+No migration. One server file (`packages/bot/src/handlers.ts`).
+
+The per-member command cooldown kept one entry per member and command for the life of the process. Expired entries are now dropped once the map reaches
+5000, and the oldest go next if any remain; a dropped entry only means that member's next command is not throttled.
+
 ## Bot: /sync all reports in the channel
 
 No migration. `packages/bot/src/handlers.ts` (the `sync/all` branch), `packages/bot/src/interactions.ts` (new optional `Invocation.announce`, sent by the bot
