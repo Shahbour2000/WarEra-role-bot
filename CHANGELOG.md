@@ -1,5 +1,13 @@
 # Changelog
 
+## Bot: bound the pending-confirmation map
+
+No migration. One server file (`packages/bot/src/handlers.ts`).
+
+Every confirmation button (`/unlink`, `/force-link`) parks a token in an in-memory map that only a sweep by expiry ever emptied, so a busy server could grow
+it for the life of the process. It now holds at most 500 tokens and drops the oldest first (`putPending`); a dropped token only means that confirmation has
+to be asked for again.
+
 ## Dashboard: preview before changing the server's country
 
 No migration. `PUT .../settings` answers 409 with the affected mappings until `confirmCountryChange` is sent; the setup page shows them in a confirmation dialog. 14 languages. Not deployed.

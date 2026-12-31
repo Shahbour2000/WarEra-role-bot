@@ -90,6 +90,16 @@ const cooldowns = new Map<string, number>();
 const TTL_MS = 5 * 60_000;
 const token = () => randomBytes(6).toString('hex');
 function sweep(now: number) { for (const [k, v] of pending) if (v.expires < now) pending.delete(k); }
+/** Most pending button tokens kept at once. A token is a five-minute confirmation (unlink, force-link); a busy server can pile them up between sweeps, so the
+ * oldest is dropped rather than letting the map grow for the life of the process. Dropping one only means that confirmation has to be asked for again. */
+const PENDING_MAX = 500;
+function putPending(tk: string, p: Pending, now: number): void {
+  if (pending.size >= PENDING_MAX) {
+    sweep(now);
+    while (pending.size >= PENDING_MAX) { const oldest = pending.keys().next().value; if (oldest === undefined) break; pending.delete(oldest); }
+  }
+  pending.set(tk, p);
+}
 
 /** Registers a freshly installed guild (idempotent). */
 export async function onGuildInstalled(db: Db, guildId: string, name: string): Promise<void> {
@@ -140,7 +150,7 @@ export async function handleCommand(deps: BotDeps, inv: Invocation): Promise<voi
       const gl = await getGlobalLinkForUser(deps.db, inv.userId);
       if (!mine && !gl) return inv.reply({ content: t(lang, 'unlink_self_none') });
       const tk = token(); const nm = gl?.username ?? gl?.playerId ?? mine!.username ?? mine!.playerId;
-      pending.set(tk, { kind: 'unlink', userId: inv.userId, name: nm, expires: nowMs + TTL_MS });
+      putPending(tk, { kind: 'unlink', userId: inv.userId, name: nm, expires: nowMs + TTL_MS });
       return inv.reply({ content: t(lang, 'unlink_confirm', { name: esc(nm) }) + (gl ? `\n${t(lang, 'unlink_global_hint')}` : ''), buttons: [{ id: `ul:${tk}`, label: t(lang, 'link_confirm_btn'), primary: true }, { id: `lx:${tk}`, label: t(lang, 'link_cancel_btn') }] });
     }
     case 'profile/profile': {
@@ -197,7 +207,7 @@ export async function handleCommand(deps: BotDeps, inv: Invocation): Promise<voi
       if (fail || res.status !== 'ok') return inv.reply({ content: fail ?? t(lang, 'api_down') });
       const replace = inv.bool('replace') === true;
       const tk = token();
-      pending.set(tk, { kind: 'force', adminId: inv.userId, targetUserId: target, playerId: res.data.id, username: res.data.username, reason: inv.str('reason'), replace, expires: nowMs + TTL_MS });
+      putPending(tk, { kind: 'force', adminId: inv.userId, targetUserId: target, playerId: res.data.id, username: res.data.username, reason: inv.str('reason'), replace, expires: nowMs + TTL_MS });
       return inv.reply({ content: t(lang, 'force_preview', { user: target, name: res.data.username ?? res.data.id, id: res.data.id, replace: replace ? t(lang, 'force_replace_note') : '' }), buttons: [{ id: `fl:${tk}`, label: t(lang, 'force_btn'), primary: true }, { id: `lx:${tk}`, label: t(lang, 'link_cancel_btn') }] });
     }
     case 'admin/pending': {
