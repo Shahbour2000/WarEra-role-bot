@@ -74,7 +74,8 @@ describe('sync result messages use the shared embed with a plain fallback (exist
     const me = inv({ group: 'sync', sub: 'me' }); await handleCommand(h.deps, me.i);
     expect(me.last().content).toBe(''); expect(me.last().embed?.title).toContain('Member sync'); expect(me.last().fallback).toMatch(/./);
     const all = inv({ group: 'sync', sub: 'all', admin: true, userId: 'mod' }); await handleCommand(h.deps, all.i);
-    const r = all.last(); expect(r.embed?.title).toContain('Server sync'); expect(r.fallback).toContain('Server sync'); expect(r.fallback).toContain('Total');
+    const r = all.announced.at(-1)!; expect(r.embed?.title).toContain('Server sync'); expect(r.fallback).toContain('Server sync'); expect(r.fallback).toContain('Total');
+    expect(all.last().content).toBe('The sync report is in this channel.');
     expect(all.deferred).toEqual([undefined]);   // unchanged: /sync all stays a private (ephemeral) deferred reply, exactly as before
   });
 });
