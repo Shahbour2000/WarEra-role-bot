@@ -1,5 +1,12 @@
 # Changelog
 
+## Bot: bound the pending-confirmation map
+
+No migration. One server file (`packages/bot/src/handlers.ts`).
+
+Every confirmation button (`/unlink`, `/force-link`) parks a token in an in-memory map that only a sweep by expiry ever emptied, so a busy server could grow
+it for the life of the process. It now holds at most 500 tokens and drops the oldest first (`putPending`); a dropped token only means that confirmation has
+to be asked for again.
 ## Client: bound the response cache
 
 No migration. `packages/aon-client/src/http.ts` and its test.
