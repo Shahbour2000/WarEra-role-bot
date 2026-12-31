@@ -241,7 +241,8 @@ describe('moderation workflow', () => {
     await forceLink(h.db, { guildId: 'A', adminId: 'm', discordUserId: 'u1', playerId: 'p1', username: null }); h.discord.give('A', 'u1');
     h.game.roster = rosterOf('eg', [{ userId: 'p1', role: 'president' }]);
     const c = inv({ group: 'sync', sub: 'all', admin: true, userId: 'mod' }); await handleCommand(h.deps, c.i);
-    expect(c.last().fallback).toMatch(/Server sync succeeded\. Total 1 · updated 1/); expect(c.last().embed?.title).toContain('Server sync');   // M2b: embed + original sentence as fallback
+    expect(c.announced.at(-1)?.fallback).toMatch(/Server sync succeeded\. Total 1 · updated 1/); expect(c.announced.at(-1)?.embed?.title).toContain('Server sync');   // the report goes to the CHANNEL
+    expect(c.last().content).toBe('The sync report is in this channel.');                                                                                          // and the reply says where it is
     const { startSyncJob } = await import('@aon/db');
     await startSyncJob(h.db, { guildId: 'A', kind: 'all', requestedBy: null });
     const d = inv({ group: 'sync', sub: 'all', admin: true, userId: 'mod' }); await handleCommand(h.deps, d.i);

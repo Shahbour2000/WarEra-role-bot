@@ -1,5 +1,13 @@
 # Changelog
 
+## Bot: /sync all reports in the channel
+
+No migration. `packages/bot/src/handlers.ts` (the `sync/all` branch), `packages/bot/src/interactions.ts` (new optional `Invocation.announce`, sent by the bot
+through the channel object so it does not depend on the interaction token), and the `syncall_result_in_channel` text in both languages.
+
+Discord keeps an interaction reply editable for 15 minutes; a large server's sync outlasts that and the whole report was lost. The report now goes to the
+channel and the command answers with one short line; when the channel cannot be posted in, the report still reaches the admin in the reply.
+
 ## Bot: bound the pending-confirmation map
 
 No migration. One server file (`packages/bot/src/handlers.ts`).
