@@ -1279,3 +1279,4 @@ window.I18N.tr = {
   legal_nav: 'Yasal',
   switcher_aria: 'Bir dil seçin',
 };
+Object.assign(window.I18N.tr, { vr_enable: 'Makam {hours} saat boş kalırsa rolü kaldır', vr_note: 'Açıkken, {hours} saat boyunca kimsenin tutmadığı özel bir makam sonraki eşitlemede rolünü kaybeder. Adı değiştirilen veya silinen makam da boş görünür; bu yüzden adı değişen makamı önce yeni adına taşıyın. Oyun hükümeti boş gösterirken hiçbir şey kaldırılmaz ve eşleştirme asla silinmez.', vr_saved: 'Boş makam ayarı kaydedildi.' });

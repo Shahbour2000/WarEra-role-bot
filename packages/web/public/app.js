@@ -505,7 +505,17 @@
       const res = await api('POST', `/api/guilds/${g}/custom-positions`, { title: title.value, label: lab, ...(create ? { createRole: true, ...(roleName.value.trim() ? { roleName: roleName.value.trim() } : {}) } : { discordRoleId: role.value }) });
       add.disabled = false; if (res.ok) { toast(t('saved')); route(); } else toast(errText(res), true);
     });
-    return el('div', { class: 'card', id: 'cp-card' }, el('h3', { text: t('cp_title') }), el('p', { class: 'muted', text: t('cp_intro') }), el('div', { class: 'notice', id: 'cp-warning', text: t('cp_zero_warning') }),
+    const removing = r.data.vacancyRemoval === true; const note = t('vr_note', { hours: r.data.vacancyRemovalHours });
+    const vacancy = el('input', { type: 'checkbox', id: 'cp-vacancy' }); vacancy.checked = removing;
+    const saveVacancy = el('button', { class: 'btn', type: 'button', id: 'cp-vacancy-save', text: t('save') });
+    saveVacancy.addEventListener('click', async () => {
+      saveVacancy.disabled = true; const res = await api('PUT', `/api/guilds/${g}/settings`, { vacancyRemoval: vacancy.checked });
+
+      saveVacancy.disabled = false; if (res.ok) { toast(t('vr_saved')); route(); } else toast(errText(res), true);
+    });
+    return el('div', { class: 'card', id: 'cp-card' }, el('h3', { text: t('cp_title') }), el('p', { class: 'muted', text: t('cp_intro') }), el('div', { class: 'notice', id: 'cp-warning', text: removing ? note : t('cp_zero_warning') }),
+      el('div', { class: 'row' }, el('label', { class: 'check' }, vacancy, ' ', t('vr_enable', { hours: r.data.vacancyRemovalHours })), saveVacancy),
+      removing ? null : el('p', { class: 'muted hint', id: 'cp-vacancy-hint', text: note }),
       el('div', { class: 'proxy-list' }, rows.length ? rows : [el('p', { class: 'muted', id: 'cp-none', text: t('cp_none') })]),
       el('div', { class: 'row' }, field(t('cp_title_label'), title), field(t('cp_label'), label), field(t('cp_mode'), mode), roleBox, nameBox, add));
   }

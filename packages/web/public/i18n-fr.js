@@ -1279,3 +1279,4 @@ window.I18N.fr = {
   legal_nav: 'Mentions légales',
   switcher_aria: 'Choisir une langue',
 };
+Object.assign(window.I18N.fr, { vr_enable: 'Retirer le rôle si une fonction reste vacante {hours} heures', vr_note: 'Activé, une fonction personnalisée que personne n’occupe pendant {hours} heures perd son rôle à la synchronisation suivante. Une fonction renommée ou supprimée paraît aussi vacante : déplacez d’abord une fonction renommée vers son nouveau nom. Rien n’est retiré tant que le jeu affiche un gouvernement vide, et l’association n’est jamais supprimée.', vr_saved: 'Réglage des fonctions vacantes enregistré.' });

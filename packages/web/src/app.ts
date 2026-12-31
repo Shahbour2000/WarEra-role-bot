@@ -6,7 +6,7 @@ import { z } from 'zod';
 import { DEFAULT_PANEL_COLOR, EMBASSY_PANEL_DEFAULTS, TEMPLATE_KINDS, isTemplateKind, MODULES_BY_TYPE, ENTITY_BY_TYPE, PANEL_BUTTON_STYLES, PANEL_DEFAULTS, PANEL_LIMITS, allowedKinds, allowedModules, disallowedEnabledModules, isKindAllowed, listObservedCustomPositions, observeCustomPosition, customPositionKey, type GovernmentRoster, panelFingerprint, resolvePanel, validatePanelInput, type Fetched, IDENTITY_KINDS, isIdentityKind, isProxyKind } from '@aon/core';
 import { DEFAULT_RANKS, PARTY_ROLE_VALUES, SHARED_IDENTITY_KINDS, auditTargetKind, describeShape, normalizeSearch, validateProfileCardSettings } from '@aon/core';
 import { AON_BRAND, brandify, getBrand, playerProfileUrl } from '@aon/core';
-import { CUSTOM_LABEL_MAX, WARERA_GOVERNMENT_TITLES, assessBotRoleDeletion, normalizeCustomLabel } from '@aon/core';
+import { CUSTOM_LABEL_MAX, VACANCY_REMOVAL_HOURS, WARERA_GOVERNMENT_TITLES, assessBotRoleDeletion, normalizeCustomLabel } from '@aon/core';
 import { createNameResolver, type NamesRequest } from './names.js';
 import { InvalidHistoryFilterError, discordUsersKnownToGuild, getVerificationHistoryEvent, playerNamesForGuild, searchVerificationHistory, audit, getGlobalLinkForUser, getOutboxSummary, requeueFailedEvents, setVerificationLog, PanelChannelIsLogChannelError, setUnverifiedRole, setEntityMemberRole, removeEntityMemberRole, listEntityMemberRoles, addCustomPosition, getCustomPosition, listCustomPositions, listManagedHolders, recordCustomRoleOutcome, removeCustomPosition, moveCustomPosition } from '@aon/db';
 import { partyOptions, unitOptions, type EntityOption, type PartySummary, type PlayerIdentity, type UnitSummary } from '@aon/core';
@@ -341,6 +341,7 @@ export async function buildApp(deps: WebDeps): Promise<FastifyInstance> {
     /** Discord channel id where the verification panel is posted; must be a text channel of THIS server (checked against Discord). */
     verificationChannelId: z.string().regex(SNOWFLAKE).nullable(),
     nicknameSyncEnabled: z.boolean(),
+    vacancyRemoval: z.boolean(),
     autoSyncEnabled: z.boolean(), syncIntervalHours: z.union([z.literal(3), z.literal(6), z.literal(12), z.literal(24)]),
   }).partial().strict();
 
@@ -370,6 +371,10 @@ export async function buildApp(deps: WebDeps): Promise<FastifyInstance> {
     if (b.demotionMode !== undefined) patch.demotion_mode = b.demotionMode;
     if (b.demotionGraceDays !== undefined) patch.demotion_grace_days = b.demotionGraceDays;
     if (b.nicknameSyncEnabled !== undefined) patch.nickname_sync_enabled = b.nicknameSyncEnabled;
+    if (b.vacancyRemoval !== undefined) {
+      if (b.vacancyRemoval && !isKindAllowed(newType, 'government_custom')) return fail(reply, 422, 'validation');
+      patch.vacancy_removal_hours = b.vacancyRemoval ? VACANCY_REMOVAL_HOURS : null;
+    }
     if (b.autoSyncEnabled !== undefined) patch.auto_sync_enabled = b.autoSyncEnabled;
     if (b.syncIntervalHours !== undefined) patch.sync_interval_minutes = b.syncIntervalHours * 60;
     if (b.linkMode !== undefined) patch.require_staff_approval = b.linkMode === 'staff_approval';
@@ -708,7 +713,7 @@ export async function buildApp(deps: WebDeps): Promise<FastifyInstance> {
   app.get('/api/guilds/:guildId/custom-positions', async (req, reply) => {
     const a = await guard(req, reply); if (!a) return;
     const cfgC = await getGuildConfig(db, a.guildId);
-    return { positions: await withAttention(a.guildId), titles: WARERA_GOVERNMENT_TITLES, labelMax: CUSTOM_LABEL_MAX, allowed: !!cfgC && isKindAllowed(cfgC.communityType, 'government_custom'), canCreateRole: !!deps.botRest.createRole, canDeleteRole: !!(deps.botRest.deleteRole && deps.botRest.listRoleMemberIds) };
+    return { positions: await withAttention(a.guildId), vacancyRemoval: cfgC?.vacancyRemoval === true, vacancyRemovalHours: VACANCY_REMOVAL_HOURS, titles: WARERA_GOVERNMENT_TITLES, labelMax: CUSTOM_LABEL_MAX, allowed: !!cfgC && isKindAllowed(cfgC.communityType, 'government_custom'), canCreateRole: !!deps.botRest.createRole, canDeleteRole: !!(deps.botRest.deleteRole && deps.botRest.listRoleMemberIds) };
   });
   app.post('/api/guilds/:guildId/custom-positions', async (req, reply) => {
     const a = await guard(req, reply, { write: true }); if (!a) return;

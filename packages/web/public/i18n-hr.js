@@ -1277,3 +1277,4 @@ window.I18N.hr = {
   legal_nav: 'Pravno',
   switcher_aria: 'Odaberi jezik',
 };
+Object.assign(window.I18N.hr, { vr_enable: 'Ukloni ulogu ako položaj ostane prazan {hours} sati', vr_note: 'Kad je uključeno, prilagođeni položaj koji nitko ne drži {hours} sati gubi ulogu pri sljedećoj sinkronizaciji. Preimenovan ili obrisan položaj također izgleda prazno, pa preimenovani najprije premjestite na novi naziv. Ništa se ne uklanja dok igra prikazuje praznu vladu, a veza se nikad ne briše.', vr_saved: 'Postavka za prazne položaje je spremljena.' });

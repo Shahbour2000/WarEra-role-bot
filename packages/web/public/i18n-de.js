@@ -1279,3 +1279,4 @@ window.I18N.de = {
   legal_nav: 'Rechtliches',
   switcher_aria: 'Sprache wählen',
 };
+Object.assign(window.I18N.de, { vr_enable: 'Rolle entfernen, wenn ein Amt {hours} Stunden unbesetzt bleibt', vr_note: 'Wenn aktiviert, verliert ein eigenes Amt, das {hours} Stunden lang niemand bekleidet, seine Rolle bei der nächsten Synchronisierung. Ein umbenanntes oder gelöschtes Amt wirkt ebenfalls unbesetzt, verschiebe ein umbenanntes also vorher auf den neuen Namen. Solange das Spiel eine leere Regierung zeigt, wird nichts entfernt, und die Zuordnung wird nie gelöscht.', vr_saved: 'Einstellung für unbesetzte Ämter gespeichert.' });

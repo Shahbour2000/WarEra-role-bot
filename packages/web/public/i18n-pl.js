@@ -1279,3 +1279,4 @@ window.I18N.pl = {
   legal_nav: 'Informacje prawne',
   switcher_aria: 'Wybierz język',
 };
+Object.assign(window.I18N.pl, { vr_enable: 'Usuń rolę, gdy stanowisko pozostaje nieobsadzone przez {hours} godz.', vr_note: 'Po włączeniu własne stanowisko, którego nikt nie zajmuje przez {hours} godz., traci rolę przy następnej synchronizacji. Stanowisko o zmienionej nazwie lub usunięte też wygląda na nieobsadzone, więc najpierw przenieś to ze zmienioną nazwą. Nic nie jest usuwane, gdy gra pokazuje pusty rząd, a powiązanie nigdy nie jest kasowane.', vr_saved: 'Zapisano ustawienie nieobsadzonych stanowisk.' });

@@ -1279,3 +1279,4 @@ window.I18N.it = {
   legal_nav: 'Note legali',
   switcher_aria: 'Scegli una lingua',
 };
+Object.assign(window.I18N.it, { vr_enable: 'Rimuovi il ruolo se una carica resta vacante per {hours} ore', vr_note: 'Se attivo, una carica personalizzata che nessuno ricopre per {hours} ore perde il ruolo alla sincronizzazione successiva. Anche una carica rinominata o eliminata risulta vacante, quindi sposta prima quella rinominata sul nuovo nome. Nulla viene rimosso mentre il gioco mostra un governo vuoto, e la mappatura non viene mai eliminata.', vr_saved: 'Impostazione delle cariche vacanti salvata.' });

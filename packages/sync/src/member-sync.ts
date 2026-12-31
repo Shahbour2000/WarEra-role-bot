@@ -3,6 +3,7 @@ import {
   SHARED_PARTY_ROLE_VALUE, isMinisterialOffice, isRetiredCountryKind, ministryKindOffice,
   classifyBuild, classifyWareraBuild, computeRank, planNickname, evaluateRankRules, membershipFamilyOf, planRoleChanges, validateLadder, citizenshipOf, partiesOf, rolesByPlayer, guardDamage, evaluateCustomPosition, observeCustomPosition,
   type BuildClass, type CitizensIndex, type Fetched, type GovernmentRoster, type Membership, type PartySummary, type PlayerProfile, type RankDefinition, type RuleEvaluation, type UnitSummary,
+  VACANCY_REMOVAL_HOURS,
 } from '@aon/core';
 import { audit, hasRecentAudit, recordLinkSync, type ActiveLink, type Db, type GuildConfig, type RoleKind, type RoleMapping, markVacant, clearVacant } from '@aon/db';
 import type { DiscordGateway, GameData, ProfileOptions } from './ports.js';
@@ -141,8 +142,8 @@ function enforceOneMembershipRole(maps: readonly RoleMapping[], evaluations: Rul
 
 const pausedByCountry = (m: RoleMapping, cfg: GuildConfig) => m.countryId !== undefined && m.countryId !== cfg.countryId;
 const vacancyClocks = new WeakMap<SyncContext, Map<string, Promise<Date | null>>>();   // one write per position per run
-/** Owner decision: fixed. There is no timer: the FIRST sync at or after this long since a sync first saw the position empty removes. */
-const VACANCY_REMOVAL_MS = 6 * 3_600_000;
+/** There is no timer: the FIRST sync at or after this long since a sync first saw the position empty removes. */
+const VACANCY_REMOVAL_MS = VACANCY_REMOVAL_HOURS * 3_600_000;
 /** Custom positions that have had no holder for the whole delay. A government with nobody in it proves nothing (transition). */
 async function vacatedPositions(ctx: SyncContext, mappings: readonly RoleMapping[], roster: Fetched<GovernmentRoster> | undefined): Promise<Set<string>> {
   const out = new Set<string>();

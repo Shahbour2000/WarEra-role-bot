@@ -115,3 +115,6 @@ export function assessBotRoleDeletion(i: RoleDeletionInput): RoleDeletionDecisio
   if (strangers.length > 0) return { ok: false, reason: 'unmanaged_members', detail: strangers.slice(0, 20) };
   return { ok: true };
 }
+
+/** Owner decision: fixed. With a server's removal switch on, a position seen empty for at least this long loses its role at the next sync. */
+export const VACANCY_REMOVAL_HOURS = 6;

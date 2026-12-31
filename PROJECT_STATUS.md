@@ -2,6 +2,9 @@
 
 > Repository layout after the cleanup: documentation map in `docs/README.md`; history in `docs/archive/`.
 
+## Vacancy removal switch (hardening plan, stage 2)
+Panel switch and API: COMPLETE (code), API and jsdom tests in `packages/web/test/vacancy-switch.test.ts`. Not tried in a real browser or live Discord; not deployed. A notice before removal is not built.
+
 ## WarEra integration (branch `warera/integration`) — P1 stabilised, not yet exercised live
 Full detail, evidence levels and limitations: **`docs/WARERA_RUNTIME.md`**.
 

@@ -1279,3 +1279,4 @@ window.I18N.id = {
   legal_nav: 'Legal',
   switcher_aria: 'Pilih bahasa',
 };
+Object.assign(window.I18N.id, { vr_enable: 'Hapus peran jika jabatan kosong selama {hours} jam', vr_note: 'Jika aktif, jabatan khusus yang tidak dipegang siapa pun selama {hours} jam kehilangan perannya pada sinkronisasi berikutnya. Jabatan yang diganti nama atau dihapus juga terlihat kosong, jadi pindahkan dulu jabatan yang diganti nama ke nama barunya. Tidak ada yang dihapus selama gim menampilkan pemerintahan kosong, dan pemetaan tidak pernah dihapus.', vr_saved: 'Pengaturan jabatan kosong disimpan.' });

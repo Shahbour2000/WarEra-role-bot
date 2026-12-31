@@ -1,5 +1,9 @@
 # Changelog
 
+## Dashboard: switch for removing the role of a vacant custom position
+
+No migration (uses 0027). The *Custom government positions* card has an off-by-default switch; `PUT .../settings` accepts `vacancyRemoval`. 14 languages. The engine's behaviour is unchanged. Not deployed.
+
 ## Site: the login hop page carries its own CSP nonce
 
 No migration. One server file (`packages/web/src/app.ts`), one OAuth URL (`packages/web/src/discord.ts`) and the tests that pin them.

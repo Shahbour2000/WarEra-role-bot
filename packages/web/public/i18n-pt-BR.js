@@ -1279,3 +1279,4 @@ window.I18N['pt-BR'] = {
   legal_nav: 'Jurídico',
   switcher_aria: 'Escolha um idioma',
 };
+Object.assign(window.I18N['pt-BR'], { vr_enable: 'Remover o cargo se a posição ficar vaga por {hours} horas', vr_note: 'Quando ativado, uma posição personalizada que ninguém ocupe por {hours} horas perde o cargo na sincronização seguinte. Uma posição renomeada ou excluída também parece vaga, então mova antes a renomeada para o novo nome. Nada é removido enquanto o jogo mostrar um governo vazio, e o vínculo nunca é apagado.', vr_saved: 'Configuração de posição vaga salva.' });

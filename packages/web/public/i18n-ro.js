@@ -1279,3 +1279,4 @@ window.I18N.ro = {
   legal_nav: 'Legal',
   switcher_aria: 'Alege o limbă',
 };
+Object.assign(window.I18N.ro, { vr_enable: 'Elimină rolul dacă o funcție rămâne vacantă {hours} ore', vr_note: 'Când este activată, o funcție personalizată pe care nu o ocupă nimeni timp de {hours} ore își pierde rolul la următoarea sincronizare. O funcție redenumită sau ștearsă pare și ea vacantă, deci mută întâi funcția redenumită pe noul nume. Nimic nu este eliminat cât timp jocul arată un guvern gol, iar asocierea nu se șterge niciodată.', vr_saved: 'Setarea pentru funcții vacante a fost salvată.' });

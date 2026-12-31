@@ -1279,3 +1279,4 @@ window.I18N.nl = {
   legal_nav: 'Juridisch',
   switcher_aria: 'Kies een taal',
 };
+Object.assign(window.I18N.nl, { vr_enable: 'Verwijder de rol als een functie {hours} uur vacant blijft', vr_note: 'Als dit aan staat, verliest een eigen functie die {hours} uur door niemand wordt bekleed de rol bij de volgende synchronisatie. Een hernoemde of verwijderde functie lijkt ook vacant, dus verplaats een hernoemde functie eerst naar de nieuwe naam. Er wordt niets verwijderd zolang het spel een lege regering toont, en de koppeling wordt nooit gewist.', vr_saved: 'Instelling voor vacante functies opgeslagen.' });

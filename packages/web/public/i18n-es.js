@@ -1279,3 +1279,4 @@ window.I18N.es = {
   legal_nav: 'Legal',
   switcher_aria: 'Elige un idioma',
 };
+Object.assign(window.I18N.es, { vr_enable: 'Quitar el rol si un cargo sigue vacante {hours} horas', vr_note: 'Si está activado, un cargo personalizado que nadie ocupe durante {hours} horas pierde su rol en la siguiente sincronización. Un cargo renombrado o borrado también parece vacante, así que mueve antes el renombrado a su nuevo nombre. No se quita nada mientras el juego muestre un gobierno vacío, y la asignación nunca se borra.', vr_saved: 'Ajuste de cargo vacante guardado.' });
