@@ -28,6 +28,7 @@ const M = {
     sync_blocked: 'I could not manage {n} role(s) (check my role position and permissions).',
     sync_skipped_member: 'You are not a member of this server.',
     syncall_started: 'Server sync started…',
+    syncall_result_in_channel: 'The sync report is in this channel.',
     syncall_running: 'A server-wide sync is already running.',
     syncall_done: 'Server sync {status}. Total {total} · updated {updated} · unchanged {unchanged} · partial {partial} · failed {failed} · skipped {skipped} · not processed {notProcessed}. Roles added {rolesAdded} · removed {rolesRemoved}.',
     // ---- shared sync-result embeds (M2b) ----
@@ -188,6 +189,7 @@ const M = {
     sync_blocked: 'لم أتمكن من إدارة {n} رتبة (تحقق من ترتيب رتبتي وصلاحياتي).',
     sync_skipped_member: 'أنت لست عضواً في هذا السيرفر.',
     syncall_started: 'بدأت مزامنة السيرفر…',
+    syncall_result_in_channel: 'تقرير المزامنة اتنشر في القناة.',
     syncall_running: 'هناك مزامنة للسيرفر قيد التنفيذ بالفعل.',
     syncall_done: 'مزامنة السيرفر: {status}. الإجمالي {total} · تحديث {updated} · بلا تغيير {unchanged} · جزئي {partial} · فشل {failed} · تخطي {skipped} · لم تُعالج {notProcessed}. رتب أُضيفت {rolesAdded} · أُزيلت {rolesRemoved}.',
     // ---- shared sync-result embeds (M2b) ----

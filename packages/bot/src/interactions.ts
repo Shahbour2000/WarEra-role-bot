@@ -55,6 +55,14 @@ export function toInvocation(i: ChatInputCommandInteraction): Invocation {
         else await i.reply({ ...body, flags: MessageFlags.Ephemeral });
       });
     },
+    announce: async (r) => {
+      // Sent by the bot through the channel object, so it does not depend on the interaction token (which Discord keeps for 15 minutes only).
+      await sendWithEmbedFallback(r, async (body) => {
+        const ch = i.channel as unknown as { isSendable?: () => boolean; send?: (b: unknown) => Promise<unknown> } | null;
+        if (!ch || typeof ch.send !== 'function' || (ch.isSendable && !ch.isSendable())) throw new Error('this channel cannot be posted in');
+        await ch.send(body);
+      });
+    },
   };
 }
 

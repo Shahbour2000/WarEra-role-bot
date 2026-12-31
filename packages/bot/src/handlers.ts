@@ -38,6 +38,8 @@ export interface Invocation {
   defer(opts?: { public?: boolean }): Promise<void>;
   /** Replies (or edits the deferred reply). Always ephemeral. */
   reply(r: Reply): Promise<void>;
+  /** Posts in the channel as the bot itself, not as the (short-lived) interaction reply: a long result outlives the 15-minute window an editReply has. */
+  announce?(r: Reply): Promise<void>;
 }
 export interface ModalSpec { id: string; title: string; fieldId: string; label: string; maxLength: number }
 export interface ButtonInvocation {
@@ -185,7 +187,11 @@ export async function handleCommand(deps: BotDeps, inv: Invocation): Promise<voi
       const res = await syncGuild(syncDeps(deps), { guildId: inv.guildId, kind: 'all', requestedBy: inv.userId });
       if (!res.ok) return inv.reply({ content: res.code === 'ALREADY_RUNNING' ? t(lang, 'syncall_running') : t(lang, 'syncall_notconfigured') });
       const view: GuildSyncView = { status: res.status, counts: res.counts, details: res.details, ...(res.error ? { error: res.error } : {}) };
-      return inv.reply({ content: '', embed: buildGuildSyncEmbed(lang, view, nowOf(deps)), fallback: guildSyncFallbackText(lang, view) });
+      const card: Reply = { content: '', embed: buildGuildSyncEmbed(lang, view, nowOf(deps)), fallback: guildSyncFallbackText(lang, view) };
+      // The report goes to the channel, not into the ephemeral reply: a big server's sync can outlast the 15 minutes Discord keeps an interaction reply
+      // editable, and the whole result was lost when that happened. When the channel cannot be posted in, the admin still gets the report in the reply.
+      if (inv.announce) { try { await inv.announce(card); return inv.reply({ content: t(lang, 'syncall_result_in_channel') }); } catch { /* fall through to the reply */ } }
+      return inv.reply(card);
     }
     case 'force/link': {
       if (!(await needAdmin())) return;
