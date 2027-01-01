@@ -10,6 +10,14 @@ describe('messages', () => {
       expect(ph(t('ar', k))).toBe(ph(t('en', k)));
     }
   });
+
+  it('English text carries no Arabic, and the Arabic text does (a swapped block ships Arabic to English servers)', () => {
+    const arabic = /[\u0600-\u06FF]/;
+    for (const k of MESSAGE_KEYS) {
+      expect({ k, arabicInEnglish: arabic.test(t('en', k)) }).toEqual({ k, arabicInEnglish: false });
+    }
+    expect(arabic.test(t('ar', 'help'))).toBe(true);
+  });
 });
 
 describe('command definitions', () => {
