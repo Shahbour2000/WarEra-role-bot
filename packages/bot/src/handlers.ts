@@ -3,8 +3,8 @@ import type { Fetched } from '@aon/core';
 import type { HttpStats, PlayerIdentity, ProfileCard, StatsCard } from '@aon/core';
 import { getProfileCardSettings, getProfileMessage,
   claimLink, ensureGuild, ensureGuildLink, findLinkForUser, forceLink, getGlobalLinkForUser, unlinkGlobalSelf, getGuildConfig, getLadder, listActiveLinks, listPendingLinks, listRoleMappings, reviewLink, unlinkWithRoles,
-  getPendingAttemptForUser, audit, type Db, hasAdminRole, addRoleMapping, getApprovalSettings, updateGuildSettings, setEmbassyGeneralRole, setEmbassyCategory } from '@aon/db';
-import { publishVerificationPanel, syncGuild, syncOneUser, type DiscordGateway, type PanelPublisher, type GameData, type GuildSyncDeps, type UserSyncResult } from '@aon/sync';
+  getPendingAttemptForUser, audit, type Db, hasAdminRole, addRoleMapping, getApprovalSettings, setApprovalSettings, updateGuildSettings, setEmbassyGeneralRole, setEmbassyCategory } from '@aon/db';
+import { publishEmbassyPanel, publishVerificationPanel, syncGuild, syncOneUser, type DiscordGateway, type PanelPublisher, type GameData, type GuildSyncDeps, type UserSyncResult } from '@aon/sync';
 import { t, type Lang, type MsgKey } from './messages.js';
 import { buildProfileEmbed, type EmbedJson } from './profile-card.js';
 import { awaitingApprovalNote, checkTicket, closeTicket, newCode, openTicket, replaceTicket } from './verification.js';
@@ -160,6 +160,27 @@ async function handleSetup(deps: BotDeps, inv: Invocation, lang: Lang): Promise<
     const r = await setEmbassyCategory(deps.db, { guildId, categoryId, actor: inv.userId });
     return inv.reply({ content: r.ok ? t(lang, 'setup_category_saved', { category: `<#${categoryId}>` }) : t(lang, 'setup_office_failed', { code: r.code }) });
   }
+  if (inv.sub === 'approval') {
+    const kind = (inv.str('kind') ?? '').trim(); const state = (inv.str('state') ?? '').trim();
+    if ((kind !== 'embassy' && kind !== 'citizenship') || (state !== 'on' && state !== 'off')) return inv.reply({ content: t(lang, 'setup_approval_usage') });
+    const on = state === 'on';
+    const saved = await setApprovalSettings(deps.db, kind === 'embassy' ? { guildId, actor: inv.userId, embassyApprovalRequired: on } : { guildId, actor: inv.userId, citizenshipApprovalRequired: on });
+    if (!saved) return inv.reply({ content: t(lang, 'setup_approval_failed') });
+    return inv.reply({ content: t(lang, on ? 'setup_approval_on' : 'setup_approval_off', { kind: t(lang, kind === 'embassy' ? 'setup_approval_embassy' : 'setup_approval_citizenship') }) });
+  }
+  if (inv.sub === 'panel') {   // the same publishers the dashboard's buttons call, so a command and the dashboard can never disagree
+    const which = (inv.str('panel') ?? 'both').trim();
+    if (which !== 'verification' && which !== 'embassy' && which !== 'both') return inv.reply({ content: t(lang, 'setup_panel_usage') });
+    await inv.defer();
+    const pub = { db: deps.db, publisher: deps.panelPublisher, ...(deps.now ? { now: deps.now } : {}), ...(deps.log ? { log: deps.log } : {}) };
+    const line = (name: string, r: Awaited<ReturnType<typeof publishVerificationPanel>>) => `• **${name}**: ${r.ok ? t(lang, r.action === 'edited' ? 'setup_panel_updated' : 'setup_panel_posted', { ch: r.channelId })
+      : r.code === 'no_channel' ? t(lang, 'setup_panel_no_channel') : r.code === 'busy' ? t(lang, 'setup_panel_busy')
+      : r.code === 'missing_permissions' && r.missing?.length ? t(lang, 'setup_panel_perms', { perms: r.missing.join(', ') }) : t(lang, 'setup_panel_failed')}`;
+    const lines: string[] = [];
+    if (which !== 'embassy') lines.push(line(t(lang, 'setup_panel_verification'), await publishVerificationPanel(pub, { guildId, actorId: inv.userId, source: 'command' })));
+    if (which !== 'verification') lines.push(line(t(lang, 'setup_panel_embassy'), await publishEmbassyPanel(pub, { guildId, actorId: inv.userId, source: 'command' })));
+    return inv.reply({ content: `${t(lang, 'setup_panel_title')}\n${lines.join('\n')}` });
+  }
   const assignable = await deps.discord.assignableRoles(guildId).catch(() => new Set<string>());
   if (inv.sub === 'office') {
     const office = (inv.str('office') ?? '').trim();
@@ -179,8 +200,9 @@ async function handleSetup(deps: BotDeps, inv: Invocation, lang: Lang): Promise<
     st?.embassyGeneralRoleId ? t(lang, 'setup_ok_general') : t(lang, 'setup_missing_general'),
     st?.embassyCategoryId ? t(lang, 'setup_ok_category') : t(lang, 'setup_missing_category'),
     cfg?.verificationChannelId ? t(lang, 'setup_ok_verify') : t(lang, 'setup_missing_verify'),
+    st ? t(lang, 'setup_ok_approval', { embassy: t(lang, st.embassyApprovalRequired ? 'setup_approval_reviewer' : 'setup_approval_auto'), citizenship: t(lang, st.citizenshipApprovalRequired ? 'setup_approval_reviewer' : 'setup_approval_auto') }) : null,
     t(lang, 'setup_assignable', { n: assignable.size }),
-  ];
+  ].filter((l): l is string => !!l);
   return inv.reply({ content: `${t(lang, 'setup_status_title')}\n${lines.map((l) => `• ${l}`).join('\n')}` });
 }
 
