@@ -1276,6 +1276,7 @@ window.I18N.id = {
   rk_new_name: 'Pangkat baru',
   list_sep: ', ',
   footer_credit: 'Dikembangkan oleh',
+  rlg_title: 'Log perubahan peran', rlg_hint: 'Setiap peran yang ditambah atau dihapus bot saat sinkronisasi dikirim ke kanal pilihan, sejak diaktifkan.', rlg_enable: 'Aktifkan log peran', au_a_role_log_updated: 'Log peran diperbarui',
   legal_nav: 'Legal',
   cc_title: 'Konfirmasi ganti negara', cc_intro: 'Pemetaan terdampak: {n}. Banyak anggota bisa mendapat atau kehilangan peran pada sinkronisasi berikutnya.', cc_follows: 'mengikuti negara baru', cc_pauses: 'dijeda sampai Anda menyetujuinya lagi', cc_stops: 'tidak berlaku untuk negara baru', cc_note: 'Tidak ada pemetaan atau peran Discord yang dihapus.', cc_ack: 'Saya paham peran anggota dapat berubah.', cc_btn: 'Ganti negara',
   switcher_aria: 'Pilih bahasa',

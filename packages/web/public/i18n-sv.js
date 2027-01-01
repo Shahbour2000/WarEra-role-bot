@@ -1276,6 +1276,7 @@ window.I18N.sv = {
   rk_new_name: 'Ny grad',
   list_sep: ', ',
   footer_credit: 'Utvecklad av',
+  rlg_title: 'Rollogg', rlg_hint: 'Varje roll som boten lägger till eller tar bort vid en synkning postas i vald kanal, från det att du slår på den.', rlg_enable: 'Aktivera rolloggen', au_a_role_log_updated: 'Rolloggen ändrad',
   legal_nav: 'Juridik',
   cc_title: 'Bekräfta landsbytet', cc_intro: 'Berörda kopplingar: {n}. Många medlemmar kan få eller förlora roller vid nästa synkning.', cc_follows: 'följer det nya landet', cc_pauses: 'pausad tills du godkänner den igen', cc_stops: 'gäller inte det nya landet', cc_note: 'Ingen koppling och ingen Discord-roll raderas.', cc_ack: 'Jag förstår att medlemmars roller kan ändras.', cc_btn: 'Byt land',
   switcher_aria: 'Välj ett språk',

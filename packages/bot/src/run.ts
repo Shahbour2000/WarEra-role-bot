@@ -22,6 +22,7 @@ import { toButtonInvocation, toInvocation, toModalInvocation } from './interacti
 import { startScheduler } from './scheduler.js';
 import { createDiscordVerificationLogSink } from './verification-log-sink.js';
 import { startVerificationLogWorker } from './verification-log-worker.js';
+import { startRoleLogWorker } from './role-log.js';
 
 const log = (m: string) => console.log(`${new Date().toISOString()} ${m}`);
 
@@ -82,6 +83,7 @@ export async function runBot(o: RunBotOptions): Promise<void> {
   const logSink = createDiscordVerificationLogSink(client);
   const vlog = startVerificationLogWorker({ db, sink: logSink, log });   // durable outbox: events are in the database first, delivered (and retried) from here
   deps.onVerificationEvent = vlog.kick;
+  const roleLog = startRoleLogWorker(db, client, log);
   const applications = startApplicationWorker({ db, gateway: reviewGateway, completers: { citizenship: citizenshipCompleter(deps), ...(embassyApplicationCompleter(deps) ? { embassy: embassyApplicationCompleter(deps)! } : {}) },
     extra: () => retryPendingGrants({ db, discord, embassyGateway }), log });   // reconciles review channels, DMs and approvals (crash safe)
   deps.onApplicationChange = applications.kick;
@@ -122,7 +124,7 @@ export async function runBot(o: RunBotOptions): Promise<void> {
     closeHttp = () => new Promise<void>((r) => { http.close(() => r()); });
   }
 
-  const shutdown = async () => { log('shutting down'); scheduler.stop(); vlog.stop(); applications.stop(); lifecycle.stop(); templates.stop(); if (purge) clearInterval(purge); await closeHttp(); await client.destroy(); await db.close(); process.exit(0); };
+  const shutdown = async () => { log('shutting down'); scheduler.stop(); vlog.stop(); roleLog.stop(); applications.stop(); lifecycle.stop(); templates.stop(); if (purge) clearInterval(purge); await closeHttp(); await client.destroy(); await db.close(); process.exit(0); };
   process.on('SIGTERM', shutdown); process.on('SIGINT', shutdown);
 }
 

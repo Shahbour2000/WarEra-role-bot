@@ -1276,6 +1276,7 @@ window.I18N.es = {
   rk_new_name: 'Rango nuevo',
   list_sep: ', ',
   footer_credit: 'Desarrollado por',
+  rlg_title: 'Registro de roles', rlg_hint: 'Cada rol que el bot añade o quita al sincronizar se publica en el canal elegido, desde que lo activas.', rlg_enable: 'Activar el registro de roles', au_a_role_log_updated: 'Registro de roles actualizado',
   legal_nav: 'Legal',
   cc_title: 'Confirmar el cambio de país', cc_intro: 'Asignaciones afectadas: {n}. Muchos miembros pueden ganar o perder roles en la próxima sincronización.', cc_follows: 'sigue al nuevo país', cc_pauses: 'en pausa hasta que la apruebes de nuevo', cc_stops: 'no se aplicará al nuevo país', cc_note: 'No se borra ninguna asignación ni ningún rol de Discord.', cc_ack: 'Entiendo que los roles de los miembros pueden cambiar.', cc_btn: 'Cambiar país',
   switcher_aria: 'Elige un idioma',

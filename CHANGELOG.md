@@ -25,6 +25,10 @@ The old help text was one line of commands with no setup path, and it predated `
 embassies — with one line per command, the setup commands an administrator actually needs, and a note that every reply is private unless the command is
 meant for the channel.
 
+## Role change log
+
+**Migration 0029** (additive; not applied to any real database). A switch and channel on the audit page; the bot posts added and removed roles there. Not deployed.
+
 ## Sync: 1000-member acceptance test
 
 Test only; no behaviour change. Closes the code items of hardening-plan stage 3.

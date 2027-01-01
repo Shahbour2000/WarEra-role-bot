@@ -1276,6 +1276,7 @@ window.I18N['pt-BR'] = {
   rk_new_name: 'Nova patente',
   list_sep: ', ',
   footer_credit: 'Desenvolvido por',
+  rlg_title: 'Registro de cargos', rlg_hint: 'Cada cargo que o bot adiciona ou remove na sincronização é publicado no canal escolhido, a partir da ativação.', rlg_enable: 'Ativar o registro de cargos', au_a_role_log_updated: 'Registro de cargos alterado',
   legal_nav: 'Jurídico',
   cc_title: 'Confirmar a troca de país', cc_intro: 'Vínculos afetados: {n}. Muitos membros podem ganhar ou perder cargos na próxima sincronização.', cc_follows: 'segue o novo país', cc_pauses: 'pausado até você aprovar de novo', cc_stops: 'não valerá para o novo país', cc_note: 'Nenhum vínculo e nenhum cargo do Discord é apagado.', cc_ack: 'Entendo que os cargos dos membros podem mudar.', cc_btn: 'Trocar país',
   switcher_aria: 'Escolha um idioma',

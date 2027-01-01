@@ -1276,6 +1276,7 @@ window.I18N.it = {
   rk_new_name: 'Nuovo grado',
   list_sep: ', ',
   footer_credit: 'Sviluppato da',
+  rlg_title: 'Registro dei ruoli', rlg_hint: 'Ogni ruolo che il bot aggiunge o rimuove durante la sincronizzazione viene pubblicato nel canale scelto, dall’attivazione in poi.', rlg_enable: 'Attiva il registro dei ruoli', au_a_role_log_updated: 'Registro dei ruoli aggiornato',
   legal_nav: 'Note legali',
   cc_title: 'Conferma il cambio di paese', cc_intro: 'Associazioni interessate: {n}. Molti membri possono ottenere o perdere ruoli alla prossima sincronizzazione.', cc_follows: 'segue il nuovo paese', cc_pauses: 'in pausa finché non la approvi di nuovo', cc_stops: 'non varrà per il nuovo paese', cc_note: 'Nessuna associazione e nessun ruolo Discord viene eliminato.', cc_ack: 'Capisco che i ruoli dei membri possono cambiare.', cc_btn: 'Cambia paese',
   switcher_aria: 'Scegli una lingua',

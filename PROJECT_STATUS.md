@@ -2,6 +2,9 @@
 
 > Repository layout after the cleanup: documentation map in `docs/README.md`; history in `docs/archive/`.
 
+## Role change log (hardening plan, stage 4; owner decision 6)
+COMPLETE (code). Migration 0029 tested on top of 0028 with data (PGlite) and in the backup rehearsal on a local PostgreSQL 16; applied to no real database. Not tried against live Discord; not deployed. Left: the application, verification and embassy logs under the same decision, role writes outside sync (unlink, unverified role, templates), and the stage 4 metrics.
+
 ## 1000-member acceptance (hardening plan, stage 3)
 PASSED in simulation (`packages/warera-client/test/acceptance-1000.test.ts`: fake game server, fake Discord, fake clock): never more than 80 requests in any minute; first run 1352 requests (about 16 minutes of limiter time), a later run with nothing to change 216 (about 2 minutes); runs cut off by HTTP 429 still reach everyone. One server only; Discord and network delays are not modelled; not measured live. With it, the code items of stage 3 are done.
 

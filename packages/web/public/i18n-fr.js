@@ -1276,6 +1276,7 @@ window.I18N.fr = {
   rk_new_name: 'Nouveau grade',
   list_sep: ', ',
   footer_credit: 'Développé par',
+  rlg_title: 'Journal des rôles', rlg_hint: 'Chaque rôle ajouté ou retiré par le bot lors d’une synchronisation est publié dans le salon choisi, à partir de l’activation.', rlg_enable: 'Activer le journal des rôles', au_a_role_log_updated: 'Journal des rôles modifié',
   legal_nav: 'Mentions légales',
   cc_title: 'Confirmer le changement de pays', cc_intro: 'Associations concernées : {n}. Beaucoup de membres peuvent gagner ou perdre des rôles à la prochaine synchronisation.', cc_follows: 'suit le nouveau pays', cc_pauses: 'en pause jusqu’à nouvelle validation', cc_stops: 'ne s’appliquera pas au nouveau pays', cc_note: 'Aucune association ni aucun rôle Discord n’est supprimé.', cc_ack: 'Je comprends que les rôles des membres peuvent changer.', cc_btn: 'Changer de pays',
   switcher_aria: 'Choisir une langue',

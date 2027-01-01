@@ -8,7 +8,7 @@ import { DEFAULT_RANKS, PARTY_ROLE_VALUES, SHARED_IDENTITY_KINDS, auditTargetKin
 import { AON_BRAND, brandify, getBrand, playerProfileUrl } from '@aon/core';
 import { CUSTOM_LABEL_MAX, VACANCY_REMOVAL_HOURS, governmentBoard, countryChangeImpact, WARERA_GOVERNMENT_TITLES, assessBotRoleDeletion, normalizeCustomLabel } from '@aon/core';
 import { createNameResolver, type NamesRequest } from './names.js';
-import { InvalidHistoryFilterError, discordUsersKnownToGuild, getVerificationHistoryEvent, playerNamesForGuild, searchVerificationHistory, audit, getGlobalLinkForUser, getOutboxSummary, requeueFailedEvents, setVerificationLog, PanelChannelIsLogChannelError, setUnverifiedRole, setEntityMemberRole, removeEntityMemberRole, listEntityMemberRoles, addCustomPosition, getCustomPosition, listCustomPositions, listManagedHolders, recordCustomRoleOutcome, removeCustomPosition, moveCustomPosition } from '@aon/db';
+import { InvalidHistoryFilterError, discordUsersKnownToGuild, getVerificationHistoryEvent, playerNamesForGuild, searchVerificationHistory, audit, getRoleLog, setRoleLog, getGlobalLinkForUser, getOutboxSummary, requeueFailedEvents, setVerificationLog, PanelChannelIsLogChannelError, setUnverifiedRole, setEntityMemberRole, removeEntityMemberRole, listEntityMemberRoles, addCustomPosition, getCustomPosition, listCustomPositions, listManagedHolders, recordCustomRoleOutcome, removeCustomPosition, moveCustomPosition } from '@aon/db';
 import { partyOptions, unitOptions, type EntityOption, type PartySummary, type PlayerIdentity, type UnitSummary } from '@aon/core';
 import {
   ROLE_KINDS, BUILD_ROLE_KEYS, acceptDamageBaseline, CountryReservedError, IncompatibleMappingsError, getCountryReservation, isCountryReservedByOther, releaseCountry, addRoleMapping, getBuildRoles, isBuildKind, setBuildRoles, unlinkWithRoles, cancelSyncJob, countLinksByStatus, createSessionRow, deleteSessionRow, forceLink, getGuildConfig, getLadder, getSessionRow, guildExists,
@@ -440,6 +440,21 @@ export async function buildApp(deps: WebDeps): Promise<FastifyInstance> {
     const a = await guard(req, reply); if (!a) return;
     const [stats, cfg] = await Promise.all([verificationStats(db, a.guildId, clock()), getGuildConfig(db, a.guildId)]);
     return { channelId: cfg?.verificationChannelId ?? null, unverifiedRole: { enabled: cfg?.unverifiedRoleEnabled ?? false, roleId: cfg?.unverifiedRoleId ?? null }, ...stats };
+  });
+  // ---- role change log (owner decision 6): its own switch and channel, per server.
+  app.get('/api/guilds/:guildId/role-log', async (req, reply) => { const a = await guard(req, reply); if (!a) return; return getRoleLog(db, a.guildId); });
+  app.put('/api/guilds/:guildId/role-log', async (req, reply) => {
+    const a = await guard(req, reply, { write: true }); if (!a) return;
+    const body = z.object({ enabled: z.boolean(), channelId: z.string().regex(SNOWFLAKE).nullable() }).strict().safeParse(req.body);
+    if (!body.success) return fail(reply, 422, 'validation');
+    if (body.data.enabled && body.data.channelId === null) return fail(reply, 422, 'channel_required');
+    if (body.data.channelId !== null) {
+      const chans = await deps.botRest.listChannels(a.guildId);
+      if (!chans) return unavailable(reply);
+      if (!chans.some((c) => c.id === body.data.channelId && TEXT_CHANNEL.has(c.type))) return fail(reply, 422, 'invalid_channel');
+    }
+    await setRoleLog(db, { guildId: a.guildId, ...body.data, actor: a.session.discordUserId });
+    return getRoleLog(db, a.guildId);
   });
   // ---- verification log channel (M2b): settings, delivery status, test message. Every value is per server; nothing here can read or change another server.
   const logView = async (guildId: string) => {

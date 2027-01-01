@@ -206,6 +206,7 @@ const M = {
     ap_f_embassy: 'Embassy',
     ap_f_eligibility: 'Eligibility',
     ap_eligible_ok: 'Verified from the game when submitted',
+    rl_title: 'Role changes', rl_bot: 'the bot (sync)',
   },
   ar: {
     guild_only: 'هذا الأمر يعمل داخل السيرفر فقط.',
@@ -412,6 +413,7 @@ const M = {
     ap_f_embassy: 'السفارة',
     ap_f_eligibility: 'الأهلية',
     ap_eligible_ok: 'تم التحقق منها من اللعبة عند التقديم',
+    rl_title: 'تغييرات الرتب', rl_bot: 'البوت (مزامنة)',
   },
 } as const;
 export type MsgKey = keyof (typeof M)['en'];
