@@ -30,7 +30,9 @@ const held = (h: W) => [...h.discord.has('A', 'u1')].sort();
 
 describe('embassy ticket (panel button, no slash command)', () => {
   it('/embassy is no longer a command; the retired Apply button is answered and acts on nothing', async () => {
-    expect(JSON.stringify(buildCommands())).not.toContain('"embassy"'); const h = await world();
+    // No /embassy command and no `embassy` subcommand (the ticket opens from the panel button). A `/setup` choice VALUE may still be named embassy.
+    const names = buildCommands().flatMap((c) => [c.name, ...(c.options ?? []).filter((o) => o.type === 1).map((o) => o.name)]);
+    expect(names).not.toContain('embassy'); const h = await world();
     const r = await press(h, 'em:go'); expect(r.content).toContain('embassy ticket'); expect(await listApplications(h.db, 'A', { type: 'embassy' })).toHaveLength(0); expect(held(h)).toEqual([]);
     const c = inv({ group: 'embassy', sub: 'embassy', userId: 'u1' }); await handleCommand(h.deps, c.i); expect(await listApplications(h.db, 'A', { type: 'embassy' })).toHaveLength(0);
   });
