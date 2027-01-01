@@ -1,5 +1,22 @@
 # Changelog
 
+## Bot: `/setup approval` and `/setup panel`
+
+No migration. `packages/bot/src/{commands,handlers,messages}.ts`, plus `packages/bot/test/setup.test.ts`.
+
+An administrator can now finish the setup from inside Discord without the dashboard:
+
+- `/setup approval kind:<embassy|citizenship> state:<on|off>` writes the same two flags the dashboard writes
+  (`setApprovalSettings`), and `/setup status` now reports both of them, so "is a reviewer in the loop" is answerable
+  from the server itself.
+- `/setup panel panel:<verification|embassy|both>` calls `publishVerificationPanel` / `publishEmbassyPanel`, the exact
+  functions the dashboard's publish buttons call, so a command and the dashboard can never produce two different panels
+  or disagree about which message is current. Each panel reports its own result line (posted / updated / no channel yet /
+  missing permissions), and one panel failing does not stop the other.
+
+Tests cover the flag round-trip, that changing one kind leaves the other alone, the Manage Server check, and the
+no-channel and single-panel paths.
+
 ## Bot: /help explains every command, in sections
 
 No migration. One server file (`packages/bot/src/messages.ts`), both languages.
