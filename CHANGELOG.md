@@ -1,5 +1,24 @@
 # Changelog
 
+## Bot: the rest of the setup, from inside Discord
+
+No migration. `packages/bot/src/{commands,handlers,messages}.ts`, `packages/bot/test/{bot-harness,setup.test}.ts`.
+
+`/setup` covered the identity of a server, the panel and the embassy settings; what was left still needed the dashboard. Now, in Discord:
+
+- `/setup language language:<en|ar>` — the language every reply uses, answered in the new language immediately.
+- `/setup community type:<country|party|military_unit|alliance>` and `/setup game-id kind:<party|unit|alliance> id:<id>` — what the server is and who it plays for. Both are **Manage Server only**, matching the dashboard, where the server's identity is owner-level and a trusted bot administrator may change everything else.
+- `/setup unverified-role role:<role>|state:off` and `/setup log-channel channel:<channel>|state:off` — the two optional verification settings, through `setUnverifiedRole` / `setVerificationLog`, so the role-conflict and same-as-panel rules still refuse what they always refused.
+- `/setup role-log channel:<channel>|state:off` — the role-change log added in `0029`, which until now could only be switched on from the dashboard.
+- `/setup sync [state:on|off] [every:<3|6|12|24>]` — automatic sync and its interval.
+- `/setup admin-role [action:<add|remove>] role:<role>` — the trusted bot-administrator roles; without options it lists them.
+- `/setup roles` and `/setup unmap office:<kind>` — a server can finally see what it mapped and undo a mapping without the dashboard. An ambiguous kind (several mappings of the same kind, each with its own game reference) is refused with an explanation rather than guessed at.
+- `/setup status` now also reports the server type and the sync state/interval, and `/help` lists the whole command set.
+
+Fixed while wiring these: `/setup country` and `/setup verification-channel` awaited a settings write that can be **refused** (a country reserved by another server, or the panel channel doubling as the staff log). The refusal escaped the command, so the administrator got the generic "Something went wrong. Nothing was changed." instead of the reason. Both now answer with the refusal code and save nothing.
+
+Tests cover each command, the Manage Server rule for the identity commands (a trusted role is not enough), the SAME_AS_PANEL and CHANNEL_IS_LOG_CHANNEL refusals, and the list/unmap round trip.
+
 ## Bot: `/setup approval` and `/setup panel`
 
 No migration. `packages/bot/src/{commands,handlers,messages}.ts`, plus `packages/bot/test/setup.test.ts`.

@@ -3,7 +3,8 @@ import type { Fetched } from '@aon/core';
 import type { HttpStats, PlayerIdentity, ProfileCard, StatsCard } from '@aon/core';
 import { getProfileCardSettings, getProfileMessage,
   claimLink, ensureGuild, ensureGuildLink, findLinkForUser, forceLink, getGlobalLinkForUser, unlinkGlobalSelf, getGuildConfig, getLadder, listActiveLinks, listPendingLinks, listRoleMappings, reviewLink, unlinkWithRoles,
-  getPendingAttemptForUser, audit, type Db, hasAdminRole, addRoleMapping, getApprovalSettings, setApprovalSettings, updateGuildSettings, setEmbassyGeneralRole, setEmbassyCategory } from '@aon/db';
+  getPendingAttemptForUser, audit, type Db, hasAdminRole, addRoleMapping, removeRoleMapping, getApprovalSettings, setApprovalSettings, updateGuildSettings, setEmbassyGeneralRole, setEmbassyCategory,
+  setUnverifiedRole, setVerificationLog, setRoleLog, PanelChannelIsLogChannelError, listAdminRoles, addAdminRole, removeAdminRole } from '@aon/db';
 import { publishEmbassyPanel, publishVerificationPanel, syncGuild, syncOneUser, type DiscordGateway, type PanelPublisher, type GameData, type GuildSyncDeps, type UserSyncResult } from '@aon/sync';
 import { t, type Lang, type MsgKey } from './messages.js';
 import { buildProfileEmbed, type EmbedJson } from './profile-card.js';
@@ -130,6 +131,9 @@ function onCooldown(deps: BotDeps, userId: string, scope: string): boolean {
  * `/setup office` maps a government office to a role and REFUSES a role the bot could never assign (at or above its own role, or managed by
  * Discord) — the check that the embassy grant needed and did not have.
  */
+/** The refusal codes a settings write can carry, in the words the reply uses. A dashboard-only refusal (the panel channel doubling as the staff log) has no `code` of its own. */
+const codeOf = (e: unknown): string => (e instanceof PanelChannelIsLogChannelError ? 'CHANNEL_IS_LOG_CHANNEL' : ((e as { code?: string })?.code ?? 'ERROR'));
+
 async function handleSetup(deps: BotDeps, inv: Invocation, lang: Lang): Promise<void> {
   const guildId = inv.guildId;
   if (!guildId) return inv.reply({ content: t(lang, 'setup_guild_only') });
@@ -137,13 +141,15 @@ async function handleSetup(deps: BotDeps, inv: Invocation, lang: Lang): Promise<
   if (inv.sub === 'country') {
     const country = (inv.str('country') ?? '').trim().toLowerCase();
     if (!country) return inv.reply({ content: t(lang, 'setup_country_usage') });
-    await updateGuildSettings(deps.db, guildId, { country_id: country }, inv.userId);
+    try { await updateGuildSettings(deps.db, guildId, { country_id: country }, inv.userId); }
+    catch (e) { return inv.reply({ content: t(lang, 'setup_settings_refused', { code: codeOf(e) }) }); }
     return inv.reply({ content: t(lang, 'setup_country_saved', { country: esc(country) }) });
   }
   if (inv.sub === 'verification-channel') {
     const channelId = inv.channel?.('channel');
     if (!channelId) return inv.reply({ content: t(lang, 'setup_channel_usage') });
-    await updateGuildSettings(deps.db, guildId, { verification_channel_id: channelId }, inv.userId);
+    try { await updateGuildSettings(deps.db, guildId, { verification_channel_id: channelId }, inv.userId); }
+    catch (e) { return inv.reply({ content: t(lang, 'setup_settings_refused', { code: codeOf(e) }) }); }
     return inv.reply({ content: t(lang, 'setup_channel_saved', { channel: `<#${channelId}>` }) });
   }
   if (inv.sub === 'general-role') {
@@ -159,6 +165,101 @@ async function handleSetup(deps: BotDeps, inv: Invocation, lang: Lang): Promise<
     if (!categoryId) return inv.reply({ content: t(lang, 'setup_category_usage') });
     const r = await setEmbassyCategory(deps.db, { guildId, categoryId, actor: inv.userId });
     return inv.reply({ content: r.ok ? t(lang, 'setup_category_saved', { category: `<#${categoryId}>` }) : t(lang, 'setup_office_failed', { code: r.code }) });
+  }
+  // The server's own identity: the dashboard keeps these owner-level (Manage Server), and so does the command.
+  if (inv.sub === 'community' || inv.sub === 'game-id') {
+    if (!inv.canManageGuild) return inv.reply({ content: t(lang, 'setup_owner_only') });
+    try {
+      if (inv.sub === 'community') {
+        const type = (inv.str('type') ?? '').trim();
+        if (type !== 'country' && type !== 'party' && type !== 'military_unit' && type !== 'alliance') return inv.reply({ content: t(lang, 'setup_community_usage') });
+        await updateGuildSettings(deps.db, guildId, { community_type: type }, inv.userId);
+        return inv.reply({ content: t(lang, 'setup_community_saved', { type }) });
+      }
+      const kind = (inv.str('kind') ?? '').trim(); const id = (inv.str('id') ?? '').trim();
+      if ((kind !== 'party' && kind !== 'unit' && kind !== 'alliance') || !id) return inv.reply({ content: t(lang, 'setup_gameid_usage') });
+      const patch = kind === 'party' ? { party_id: id } : kind === 'unit' ? { unit_id: id } : { alliance_id: id };
+      await updateGuildSettings(deps.db, guildId, patch, inv.userId);
+      return inv.reply({ content: t(lang, 'setup_gameid_saved', { kind, id: esc(id) }) });
+    } catch (e) { return inv.reply({ content: t(lang, 'setup_settings_refused', { code: codeOf(e) }) }); }
+  }
+  if (inv.sub === 'language') {
+    const next = (inv.str('language') ?? '').trim();
+    if (next !== 'en' && next !== 'ar') return inv.reply({ content: t(lang, 'setup_language_usage') });
+    await updateGuildSettings(deps.db, guildId, { language: next }, inv.userId);
+    return inv.reply({ content: t(next, 'setup_language_saved', { language: t(next, next === 'ar' ? 'setup_language_ar' : 'setup_language_en') }) });
+  }
+  if (inv.sub === 'unverified-role') {
+    const state = (inv.str('state') ?? '').trim(); const roleId = inv.role?.('role');
+    if (state !== 'on' && state !== 'off' && !roleId) return inv.reply({ content: t(lang, 'setup_unverified_usage') });
+    const on = state === 'off' ? false : !!roleId;
+    if (on && !roleId) return inv.reply({ content: t(lang, 'setup_unverified_usage') });
+    const r = await setUnverifiedRole(deps.db, { guildId, enabled: on, roleId: on ? roleId! : null, actor: inv.userId });
+    if (!r.ok) return inv.reply({ content: t(lang, 'setup_unverified_failed', { code: r.code }) });
+    return inv.reply({ content: on ? t(lang, 'setup_unverified_saved', { role: `<@&${roleId}>` }) : t(lang, 'setup_unverified_off') });
+  }
+  if (inv.sub === 'log-channel') {
+    const state = (inv.str('state') ?? '').trim(); const channelId = inv.channel?.('channel');
+    if (state === 'off' || (!channelId && state !== 'on')) {
+      if (state !== 'off') return inv.reply({ content: t(lang, 'setup_log_usage') });
+      const r = await setVerificationLog(deps.db, { guildId, enabled: false, channelId: null, actor: inv.userId });
+      return inv.reply({ content: r.ok ? t(lang, 'setup_log_off') : t(lang, 'setup_log_failed', { code: r.code }) });
+    }
+    if (!channelId) return inv.reply({ content: t(lang, 'setup_log_usage') });
+    const r = await setVerificationLog(deps.db, { guildId, enabled: true, channelId, actor: inv.userId });
+    return inv.reply({ content: r.ok ? t(lang, 'setup_log_saved', { ch: `<#${channelId}>` }) : t(lang, 'setup_log_failed', { code: r.code }) });
+  }
+  if (inv.sub === 'role-log') {
+    const state = (inv.str('state') ?? '').trim(); const channelId = inv.channel?.('channel');
+    if (state === 'off') {
+      await setRoleLog(deps.db, { guildId, enabled: false, channelId: null, actor: inv.userId });
+      return inv.reply({ content: t(lang, 'setup_rolelog_off') });
+    }
+    if (!channelId) return inv.reply({ content: t(lang, 'setup_rolelog_usage') });
+    await setRoleLog(deps.db, { guildId, enabled: true, channelId, actor: inv.userId });
+    return inv.reply({ content: t(lang, 'setup_rolelog_saved', { ch: `<#${channelId}>` }) });
+  }
+  if (inv.sub === 'sync') {
+    const state = (inv.str('state') ?? '').trim(); const every = (inv.str('every') ?? '').trim();
+    if (!state && !every) return inv.reply({ content: t(lang, 'setup_sync_usage') });
+    if (state && state !== 'on' && state !== 'off') return inv.reply({ content: t(lang, 'setup_sync_usage') });
+    if (every && every !== '3' && every !== '6' && every !== '12' && every !== '24') return inv.reply({ content: t(lang, 'setup_sync_usage') });
+    const patch: { auto_sync_enabled?: boolean; sync_interval_minutes?: number } = {};
+    if (state) patch.auto_sync_enabled = state === 'on';
+    if (every) patch.sync_interval_minutes = Number(every) * 60;
+    await updateGuildSettings(deps.db, guildId, patch, inv.userId);
+    const after = await getGuildConfig(deps.db, guildId);
+    return inv.reply({ content: t(lang, 'setup_sync_saved', { state: t(lang, after?.autoSyncEnabled ? 'setup_sync_on' : 'setup_sync_off'), hours: Math.round((after?.syncIntervalMinutes ?? 0) / 60) }) });
+  }
+  if (inv.sub === 'admin-role') {
+    const action = (inv.str('action') ?? '').trim(); const roleId = inv.role?.('role');
+    if (!action) {
+      const rows = await listAdminRoles(deps.db, guildId);
+      return inv.reply({ content: rows.length ? [t(lang, 'setup_admin_list'), ...rows.map((r) => `• <@&${r.roleId}>`)].join('\n') : t(lang, 'setup_admin_none') });
+    }
+    if (!roleId) return inv.reply({ content: t(lang, 'setup_admin_usage') });
+    if (action === 'add') {
+      const r = await addAdminRole(deps.db, { guildId, roleId, actor: inv.userId });
+      return inv.reply({ content: r.ok ? t(lang, 'setup_admin_added', { role: `<@&${roleId}>` }) : t(lang, 'setup_admin_failed', { code: r.code }) });
+    }
+    const removed = await removeAdminRole(deps.db, { guildId, roleId, actor: inv.userId });
+    return inv.reply({ content: t(lang, removed ? 'setup_admin_removed' : 'setup_admin_not_found', { role: `<@&${roleId}>` }) });
+  }
+  if (inv.sub === 'roles') {
+    const maps = await listRoleMappings(deps.db, guildId);
+    if (!maps.length) return inv.reply({ content: t(lang, 'setup_roles_none') });
+    const shown = maps.slice(0, 30).map((m) => `• \`${m.kind}\`${m.gameRef ? ` (${esc(m.gameRef)})` : ''} → <@&${m.discordRoleId}>`);
+    if (maps.length > shown.length) shown.push(t(lang, 'setup_roles_more', { n: maps.length - shown.length }));
+    return inv.reply({ content: [t(lang, 'setup_roles_title'), ...shown].join('\n') });
+  }
+  if (inv.sub === 'unmap') {
+    const kind = (inv.str('office') ?? '').trim();
+    if (!kind) return inv.reply({ content: t(lang, 'setup_unmap_usage') });
+    const same = (await listRoleMappings(deps.db, guildId)).filter((m) => m.kind === kind);
+    if (!same.length) return inv.reply({ content: t(lang, 'setup_unmap_none', { office: esc(kind) }) });
+    if (same.length > 1) return inv.reply({ content: t(lang, 'setup_unmap_ambiguous', { office: esc(kind), n: same.length }) });
+    const done = await removeRoleMapping(deps.db, { guildId, mappingId: same[0]!.id, actor: inv.userId });
+    return inv.reply({ content: t(lang, done ? 'setup_unmap_done' : 'setup_unmap_none', { office: esc(kind) }) });
   }
   if (inv.sub === 'approval') {
     const kind = (inv.str('kind') ?? '').trim(); const state = (inv.str('state') ?? '').trim();
@@ -196,10 +297,12 @@ async function handleSetup(deps: BotDeps, inv: Invocation, lang: Lang): Promise<
   const st = await getApprovalSettings(deps.db, guildId);
   const lines = [
     cfg?.countryId ? t(lang, 'setup_ok_country', { country: esc(cfg.countryId) }) : t(lang, 'setup_missing_country'),
+    cfg?.communityType ? t(lang, 'setup_ok_community', { type: cfg.communityType }) : null,
     maps.length ? t(lang, 'setup_ok_roles', { n: maps.length }) : t(lang, 'setup_missing_roles'),
     st?.embassyGeneralRoleId ? t(lang, 'setup_ok_general') : t(lang, 'setup_missing_general'),
     st?.embassyCategoryId ? t(lang, 'setup_ok_category') : t(lang, 'setup_missing_category'),
     cfg?.verificationChannelId ? t(lang, 'setup_ok_verify') : t(lang, 'setup_missing_verify'),
+    cfg ? t(lang, 'setup_ok_sync', { state: t(lang, cfg.autoSyncEnabled ? 'setup_sync_on' : 'setup_sync_off'), hours: Math.round(cfg.syncIntervalMinutes / 60) }) : null,
     st ? t(lang, 'setup_ok_approval', { embassy: t(lang, st.embassyApprovalRequired ? 'setup_approval_reviewer' : 'setup_approval_auto'), citizenship: t(lang, st.citizenshipApprovalRequired ? 'setup_approval_reviewer' : 'setup_approval_auto') }) : null,
     t(lang, 'setup_assignable', { n: assignable.size }),
   ].filter((l): l is string => !!l);

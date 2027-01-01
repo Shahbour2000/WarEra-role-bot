@@ -28,12 +28,12 @@ export async function botSetup(opts: { guilds?: string[]; staff?: boolean } = {}
   return { ...base, game, deps };
 }
 
-export function inv(o: Partial<{ guildId: string | null; userId: string; admin: boolean; roles: string[]; group: string; sub: string; str: Record<string, string>; user: Record<string, string>; bool: Record<string, boolean> }> = {}) {
+export function inv(o: Partial<{ guildId: string | null; userId: string; admin: boolean; roles: string[]; group: string; sub: string; str: Record<string, string>; user: Record<string, string>; bool: Record<string, boolean>; role: Record<string, string>; channel: Record<string, string> }> = {}) {
   const replies: Reply[] = []; const deferred: ({ public?: boolean } | undefined)[] = []; const announced: Reply[] = [];
   const i: Invocation = {
     guildId: o.guildId === undefined ? 'A' : o.guildId, guildName: 'Guild A', userId: o.userId ?? 'u1', canManageGuild: o.admin ?? false, memberRoleIds: o.roles ?? [],
     group: o.group ?? 'link', sub: o.sub ?? (o.group ?? 'link'),
-    str: (n) => o.str?.[n], user: (n) => o.user?.[n], bool: (n) => o.bool?.[n],
+    str: (n) => o.str?.[n], user: (n) => o.user?.[n], bool: (n) => o.bool?.[n], role: (n) => o.role?.[n], channel: (n) => o.channel?.[n],
     defer: async (opts) => { deferred.push(opts); }, reply: async (r) => { replies.push(r); }, announce: async (r) => { announced.push(r); },
   };
   return { i, replies, deferred, announced, last: () => replies[replies.length - 1]! };
