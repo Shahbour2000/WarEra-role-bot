@@ -1,5 +1,13 @@
 # Changelog
 
+## Bot: /help explains every command, in sections
+
+No migration. One server file (`packages/bot/src/messages.ts`), both languages.
+
+The old help text was one line of commands with no setup path, and it predated `/setup`. It now has three sections — your account, administrators,
+embassies — with one line per command, the setup commands an administrator actually needs, and a note that every reply is private unless the command is
+meant for the channel.
+
 ## Sync: 1000-member acceptance test
 
 Test only; no behaviour change. Closes the code items of hardening-plan stage 3.
