@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { addRoleMapping, getApprovalSettings, getGuildConfig, listAdminRoles, listRoleMappings, updateGuildSettings } from '@aon/db';
+import { addRoleMapping, getApprovalSettings, getGuildConfig, getRoleLog, listAdminRoles, listRoleMappings, updateGuildSettings } from '@aon/db';
 import { handleCommand } from '../src/index.js';
 import { botSetup, inv } from './bot-harness.js';
 
@@ -160,5 +160,26 @@ describe('/setup admin-role and role mappings', () => {
     const unmap = inv({ group: 'setup', sub: 'unmap', admin: true, str: { office: 'president' } });
     await handleCommand(deps, unmap.i);
     expect(await listRoleMappings(deps.db, 'A')).toHaveLength(0);
+  });
+});
+
+describe('/setup role-log and the settings refusals', () => {
+  it('switches the role-change log on and off', async () => {
+    const { deps } = await botSetup();
+    const on = inv({ group: 'setup', sub: 'role-log', admin: true, channel: { channel: '500000000000000009' } });
+    await handleCommand(deps, on.i);
+    expect(await getRoleLog(deps.db, 'A')).toMatchObject({ enabled: true, channelId: '500000000000000009' });
+    const off = inv({ group: 'setup', sub: 'role-log', admin: true, str: { state: 'off' } });
+    await handleCommand(deps, off.i);
+    expect((await getRoleLog(deps.db, 'A')).enabled).toBe(false);
+  });
+
+  it('refuses the staff log channel as the verification panel channel, in words, instead of failing the interaction', async () => {
+    const { deps } = await botSetup();
+    await handleCommand(deps, inv({ group: 'setup', sub: 'log-channel', admin: true, channel: { channel: '500000000000000010' } }).i);
+    const clash = inv({ group: 'setup', sub: 'verification-channel', admin: true, channel: { channel: '500000000000000010' } });
+    await handleCommand(deps, clash.i);
+    expect(clash.last().content).toContain('CHANNEL_IS_LOG_CHANNEL');
+    expect((await getGuildConfig(deps.db, 'A'))!.verificationChannelId).toBeNull();
   });
 });
