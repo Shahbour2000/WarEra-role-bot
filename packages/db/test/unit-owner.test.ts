@@ -22,7 +22,7 @@ describe('migration 0026 — unit_owner role kind', () => {
     await expect(db.query(`INSERT INTO role_mappings (guild_id, kind, game_ref, discord_role_id) VALUES ('A','unit_owner','u1','100004')`)).rejects.toThrow();   // not allowed before 0026
     const before = (await db.query('SELECT id, guild_id, kind, game_ref, discord_role_id, created_at FROM role_mappings ORDER BY id')).rows;
 
-    const res = await migrate(db, MIGRATIONS_DIR); expect(res.applied).toEqual(['0026_unit_owner_role.sql', '0027_vacant_positions.sql', '0028_custom_position_country.sql']);
+    const res = await migrate(db, MIGRATIONS_DIR); expect(res.applied).toEqual(['0026_unit_owner_role.sql', '0027_vacant_positions.sql', '0028_custom_position_country.sql', '0029_role_log.sql']);
     expect((await db.query('SELECT id, guild_id, kind, game_ref, discord_role_id, created_at FROM role_mappings ORDER BY id')).rows).toEqual(before);
     await db.query(`INSERT INTO role_mappings (guild_id, kind, game_ref, discord_role_id) VALUES ('A','unit_owner','u1','100004')`);                                    // accepted now
     await expect(db.query(`INSERT INTO role_mappings (guild_id, kind, game_ref, discord_role_id) VALUES ('A','not_a_kind','x','100005')`)).rejects.toThrow();      // still guarded
