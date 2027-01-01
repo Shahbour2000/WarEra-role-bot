@@ -29,6 +29,11 @@ export function buildCommands(): RESTPostAPIChatInputApplicationCommandsJSONBody
     .addSubcommand((s) => s.setName('unlink').setDescription('Remove a member\'s link').addUserOption((o) => o.setName('user').setDescription('Member').setRequired(true)))
     .addSubcommand((s) => s.setName('verify-panel').setDescription('Post the verification ticket panel in the configured channel'))
     .addSubcommand((s) => s.setName('diagnostics').setDescription('Show bot status for this server'));
+  const setup = new SlashCommandBuilder().setName('setup').setDescription('Set this server up from inside Discord').setDMPermission(false).setDefaultMemberPermissions(PermissionFlagsBits.ManageGuild)
+    .addSubcommand((s) => s.setName('status').setDescription('What is still missing before the bot can work here'))
+    .addSubcommand((s) => s.setName('office').setDescription('Map a government office to a Discord role')
+      .addStringOption((o) => o.setName('office').setDescription('Office code, e.g. president, vicePresident, ministerForeignAffairs').setRequired(true).setMaxLength(60))
+      .addRoleOption((o) => o.setName('role').setDescription('The Discord role for that office').setRequired(true)));
   const help = new SlashCommandBuilder().setName('help').setDescription('How to use this bot');
-  return [link, verify, unlink, linkStatus, profile, sync, force, admin, help].map((c) => c.toJSON());
+  return [link, verify, unlink, linkStatus, profile, sync, force, admin, setup, help].map((c) => c.toJSON());
 }
