@@ -2,6 +2,9 @@
 
 > Repository layout after the cleanup: documentation map in `docs/README.md`; history in `docs/archive/`.
 
+## Embassy log (hardening plan, stage 4; owner decision 6)
+COMPLETE (code). Migration 0030 tested on top of 0029 with data (PGlite only); applied to no real database. Not tried against live Discord; not deployed. Left under decision 6: the applications log.
+
 ## Role change log (hardening plan, stage 4; owner decision 6)
 COMPLETE (code). Migration 0029 tested on top of 0028 with data (PGlite) and in the backup rehearsal on a local PostgreSQL 16; applied to no real database. Not tried against live Discord; not deployed. Left: the application, verification and embassy logs under the same decision, role writes outside sync (unlink, unverified role, templates), and the stage 4 metrics.
 

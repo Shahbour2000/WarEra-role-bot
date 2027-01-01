@@ -20,6 +20,12 @@ describe('role log settings', () => {
     expect((await mut(c, viewer, 'PUT', url, { enabled: true, channelId: CH })).statusCode).toBe(403);
     expect((await mut(c, l, 'PUT', url, { enabled: true, channelId: CH })).json()).toEqual({ enabled: true, channelId: CH });
     expect((await get(c, l, `/api/guilds/${G2}/role-log`)).json()).toEqual({ enabled: false, channelId: null });
+    // the embassy log has its own switch
+    const emb = `/api/guilds/${G1}/embassy-log`;
+    expect((await get(c, l, emb)).json()).toEqual({ enabled: false, channelId: null });
+    expect((await mut(c, viewer, 'PUT', emb, { enabled: true, channelId: CH })).statusCode).toBe(403);
+    await mut(c, l, 'PUT', emb, { enabled: true, channelId: CH }); await mut(c, l, 'PUT', url, { enabled: false, channelId: CH });
+    expect((await get(c, l, emb)).json()).toEqual({ enabled: true, channelId: CH });
   });
 });
 
@@ -48,5 +54,6 @@ describe('role log card', () => {
     win.document.querySelector<HTMLButtonElement>('#rlg-save')!.click();
     for (let i = 0; i < 400 && !(await get(c, l, url)).json().enabled; i++) await new Promise((r) => setTimeout(r, 20));
     expect((await get(c, l, url)).json()).toEqual({ enabled: true, channelId: CH });
+    expect(win.document.querySelector('#elg-card h3')!.textContent).toBe((win as unknown as { I18N: Record<string, Record<string, string>> }).I18N[lang]!['elg_title']);
   });
 });

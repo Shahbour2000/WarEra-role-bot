@@ -1189,21 +1189,21 @@
     return el('div', { class: 'card', id: 'nickname-card' }, el('h3', { text: t('nk_t') }), el('p', { class: 'muted', text: t('nk_intro') }), el('div', { class: 'row' }, el('label', { class: 'check' }, cb, ' ', t('nk_enable')), save), note);
   }
 
-  // ---------------------------------------------------------------- role change log: switch + channel
-  async function roleLogCard(g) {
-    const [cur, ch] = await Promise.all([api('GET', `/api/guilds/${g}/role-log`), api('GET', `/api/guilds/${g}/channels`)]);
-    if (!cur.ok || !ch.ok) return el('div', { class: 'notice', id: 'rlg-card', text: errText(cur.ok ? ch : cur) });
-    const on = el('input', { type: 'checkbox', id: 'rlg-enabled' }); on.checked = cur.data.enabled;
-    const sel = el('select', { id: 'rlg-channel' }, el('option', { value: '', text: t('vf_channel_none') }), ch.data.channels.map((c) => el('option', { value: c.id, text: `# ${c.name}`, ...(c.id === cur.data.channelId ? { selected: true } : {}) })));
+  // ---------------------------------------------------------------- channel logs (role changes, embassies): switch + channel
+  async function logCard(g, path, id, key) {
+    const [cur, ch] = await Promise.all([api('GET', `/api/guilds/${g}/${path}`), api('GET', `/api/guilds/${g}/channels`)]);
+    if (!cur.ok || !ch.ok) return el('div', { class: 'notice', id: `${id}-card`, text: errText(cur.ok ? ch : cur) });
+    const on = el('input', { type: 'checkbox', id: `${id}-enabled` }); on.checked = cur.data.enabled;
+    const sel = el('select', { id: `${id}-channel` }, el('option', { value: '', text: t('vf_channel_none') }), ch.data.channels.map((c) => el('option', { value: c.id, text: `# ${c.name}`, ...(c.id === cur.data.channelId ? { selected: true } : {}) })));
     if (cur.data.channelId && !ch.data.channels.some((c) => c.id === cur.data.channelId)) sel.append(el('option', { value: cur.data.channelId, text: channelOptionText(cur.data.channelId), selected: true }));
-    const save = el('button', { class: 'btn', type: 'button', id: 'rlg-save', text: t('save') });
+    const save = el('button', { class: 'btn', type: 'button', id: `${id}-save`, text: t('save') });
     save.addEventListener('click', async () => {
       if (on.checked && !sel.value) { toast(t('vlog_need_channel'), true); return; }
-      save.disabled = true; const r = await api('PUT', `/api/guilds/${g}/role-log`, { enabled: on.checked, channelId: sel.value || null }); save.disabled = false;
+      save.disabled = true; const r = await api('PUT', `/api/guilds/${g}/${path}`, { enabled: on.checked, channelId: sel.value || null }); save.disabled = false;
       toast(r.ok ? t('saved') : errText(r), !r.ok);
     });
-    return el('div', { class: 'card', id: 'rlg-card' }, el('h3', { text: t('rlg_title') }), el('p', { class: 'muted', text: t('rlg_hint') }),
-      el('label', { class: 'check' }, on, ' ', t('rlg_enable')), field(t('vlog_channel'), sel), el('div', { class: 'row' }, save));
+    return el('div', { class: 'card', id: `${id}-card` }, el('h3', { text: t(`${key}_title`) }), el('p', { class: 'muted', text: t(`${key}_hint`) }),
+      el('label', { class: 'check' }, on, ' ', t(`${key}_enable`)), field(t('vlog_channel'), sel), el('div', { class: 'row' }, save));
   }
 
   // ---------------------------------------------------------------- audit
@@ -1220,7 +1220,7 @@
       cursor = r.data.nextBefore; more.hidden = r.data.events.length < 50;
     }
     more.addEventListener('click', load); await load();
-    return [await roleLogCard(g), el('div', { class: 'scroll' }, el('table', {}, el('thead', {}, el('tr', {}, [t('au_when'), t('au_actor'), t('au_action'), t('au_target')].map((h) => el('th', { text: h })))), tbody)), el('div', { class: 'row' }, more)];
+    return [await logCard(g, 'role-log', 'rlg', 'rlg'), await logCard(g, 'embassy-log', 'elg', 'elg'), el('div', { class: 'scroll' }, el('table', {}, el('thead', {}, el('tr', {}, [t('au_when'), t('au_actor'), t('au_action'), t('au_target')].map((h) => el('th', { text: h })))), tbody)), el('div', { class: 'row' }, more)];
   }
 
 

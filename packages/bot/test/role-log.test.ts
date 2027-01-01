@@ -41,3 +41,20 @@ describe('role change log delivery', () => {
     expect(posts).toHaveLength(2);
   });
 });
+
+describe('embassy log delivery', () => {
+  it('posts embassy events of that server to its own channel, skipping internal ones, without the role log', async () => {
+    const { db, posts, post } = await world();
+    await setRoleLog(db, { guildId: 'A', enabled: true, channelId: '333333', actor: '9' }, 'embassies');
+    const add = (guildId: string, action: string, target: string, details: Record<string, unknown>) => audit(db, { guildId, actor: action === 'embassy.revoked' ? null : '9', action, target, details });
+    await add('A', 'embassy.registered', 'e1', { roleId: '50', channelId: '60' });
+    await add('A', 'embassy.panel_updated', 'e1', {}); await add('A', 'embassy.revoked', '7', {}); await add('B', 'embassy.authorized', '8', {});
+    await deliverRoleLogs(db, post, later()); await deliverRoleLogs(db, post, later());
+    expect(posts).toHaveLength(1);
+    expect(posts[0]).toMatchObject({ guildId: 'A', channelId: '333333' });
+    const lines = posts[0]!.embed.description!.split('\n');
+    expect(lines).toHaveLength(2);
+    expect(lines[0]).toContain('<#60> <@&50> · <@9>');
+    expect(lines[1]).toContain('<@7> · ');
+  });
+});

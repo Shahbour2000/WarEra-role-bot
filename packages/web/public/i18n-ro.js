@@ -1276,6 +1276,7 @@ window.I18N.ro = {
   rk_new_name: 'Grad nou',
   list_sep: ', ',
   footer_credit: 'Dezvoltat de',
+  elg_title: 'Jurnalul ambasadelor', elg_hint: 'Ambasadele înregistrate, modificate sau eliminate și accesul acordat sau retras sunt publicate pe canalul ales, de la activare.', elg_enable: 'Activează jurnalul ambasadelor', au_a_embassy_log_updated: 'Jurnalul ambasadelor actualizat',
   rlg_title: 'Jurnalul rolurilor', rlg_hint: 'Fiecare rol adăugat sau eliminat de bot la sincronizare este publicat pe canalul ales, de la activare.', rlg_enable: 'Activează jurnalul rolurilor', au_a_role_log_updated: 'Jurnalul rolurilor actualizat',
   legal_nav: 'Legal',
   cc_title: 'Confirmă schimbarea țării', cc_intro: 'Asocieri afectate: {n}. Mulți membri pot primi sau pierde roluri la următoarea sincronizare.', cc_follows: 'urmează noua țară', cc_pauses: 'în pauză până o aprobi din nou', cc_stops: 'nu se va aplica noii țări', cc_note: 'Nu se șterge nicio asociere și niciun rol Discord.', cc_ack: 'Înțeleg că rolurile membrilor se pot schimba.', cc_btn: 'Schimbă țara',

@@ -441,9 +441,10 @@ export async function buildApp(deps: WebDeps): Promise<FastifyInstance> {
     const [stats, cfg] = await Promise.all([verificationStats(db, a.guildId, clock()), getGuildConfig(db, a.guildId)]);
     return { channelId: cfg?.verificationChannelId ?? null, unverifiedRole: { enabled: cfg?.unverifiedRoleEnabled ?? false, roleId: cfg?.unverifiedRoleId ?? null }, ...stats };
   });
-  // ---- role change log (owner decision 6): its own switch and channel, per server.
-  app.get('/api/guilds/:guildId/role-log', async (req, reply) => { const a = await guard(req, reply); if (!a) return; return getRoleLog(db, a.guildId); });
-  app.put('/api/guilds/:guildId/role-log', async (req, reply) => {
+  // ---- role change and embassy logs (owner decision 6): each with its own switch and channel, per server.
+  for (const [path, kind] of [['role-log', 'roles'], ['embassy-log', 'embassies']] as const) {
+  app.get(`/api/guilds/:guildId/${path}`, async (req, reply) => { const a = await guard(req, reply); if (!a) return; return getRoleLog(db, a.guildId, kind); });
+  app.put(`/api/guilds/:guildId/${path}`, async (req, reply) => {
     const a = await guard(req, reply, { write: true }); if (!a) return;
     const body = z.object({ enabled: z.boolean(), channelId: z.string().regex(SNOWFLAKE).nullable() }).strict().safeParse(req.body);
     if (!body.success) return fail(reply, 422, 'validation');
@@ -453,9 +454,10 @@ export async function buildApp(deps: WebDeps): Promise<FastifyInstance> {
       if (!chans) return unavailable(reply);
       if (!chans.some((c) => c.id === body.data.channelId && TEXT_CHANNEL.has(c.type))) return fail(reply, 422, 'invalid_channel');
     }
-    await setRoleLog(db, { guildId: a.guildId, ...body.data, actor: a.session.discordUserId });
-    return getRoleLog(db, a.guildId);
+    await setRoleLog(db, { guildId: a.guildId, ...body.data, actor: a.session.discordUserId }, kind);
+    return getRoleLog(db, a.guildId, kind);
   });
+  }
   // ---- verification log channel (M2b): settings, delivery status, test message. Every value is per server; nothing here can read or change another server.
   const logView = async (guildId: string) => {
     const [cfg, outbox] = await Promise.all([getGuildConfig(db, guildId), getOutboxSummary(db, guildId)]);

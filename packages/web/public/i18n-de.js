@@ -1276,6 +1276,7 @@ window.I18N.de = {
   rk_new_name: 'Neue Stufe',
   list_sep: ', ',
   footer_credit: 'Entwickelt von',
+  elg_title: 'Botschaftsprotokoll', elg_hint: 'Registrierte, geänderte oder entfernte Botschaften sowie erteilte und entzogene Zugänge werden ab dem Einschalten im gewählten Kanal gepostet.', elg_enable: 'Botschaftsprotokoll aktivieren', au_a_embassy_log_updated: 'Botschaftsprotokoll geändert',
   rlg_title: 'Rollenprotokoll', rlg_hint: 'Jede Rolle, die der Bot bei einer Synchronisierung hinzufügt oder entfernt, wird ab dem Einschalten im gewählten Kanal gepostet.', rlg_enable: 'Rollenprotokoll aktivieren', au_a_role_log_updated: 'Rollenprotokoll geändert',
   legal_nav: 'Rechtliches',
   cc_title: 'Länderwechsel bestätigen', cc_intro: 'Betroffene Zuordnungen: {n}. Viele Mitglieder können bei der nächsten Synchronisierung Rollen erhalten oder verlieren.', cc_follows: 'folgt dem neuen Land', cc_pauses: 'pausiert, bis du sie erneut bestätigst', cc_stops: 'gilt nicht für das neue Land', cc_note: 'Keine Zuordnung und keine Discord-Rolle wird gelöscht.', cc_ack: 'Mir ist klar, dass sich Rollen von Mitgliedern ändern können.', cc_btn: 'Land ändern',

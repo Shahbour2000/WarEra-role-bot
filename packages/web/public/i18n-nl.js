@@ -1276,6 +1276,7 @@ window.I18N.nl = {
   rk_new_name: 'Nieuwe rang',
   list_sep: ', ',
   footer_credit: 'Ontwikkeld door',
+  elg_title: 'Ambassadelogboek', elg_hint: 'Geregistreerde, gewijzigde of verwijderde ambassades en verleende of ingetrokken toegang verschijnen in het gekozen kanaal vanaf het moment van inschakelen.', elg_enable: 'Ambassadelogboek inschakelen', au_a_embassy_log_updated: 'Ambassadelogboek gewijzigd',
   rlg_title: 'Rollenlogboek', rlg_hint: 'Elke rol die de bot bij een synchronisatie toevoegt of verwijdert, verschijnt in het gekozen kanaal vanaf het moment van inschakelen.', rlg_enable: 'Rollenlogboek inschakelen', au_a_role_log_updated: 'Rollenlogboek gewijzigd',
   legal_nav: 'Juridisch',
   cc_title: 'Landwijziging bevestigen', cc_intro: 'Betrokken koppelingen: {n}. Veel leden kunnen bij de volgende synchronisatie rollen krijgen of verliezen.', cc_follows: 'volgt het nieuwe land', cc_pauses: 'gepauzeerd tot je hem opnieuw goedkeurt', cc_stops: 'geldt niet voor het nieuwe land', cc_note: 'Er wordt geen koppeling en geen Discord-rol verwijderd.', cc_ack: 'Ik begrijp dat rollen van leden kunnen veranderen.', cc_btn: 'Land wijzigen',

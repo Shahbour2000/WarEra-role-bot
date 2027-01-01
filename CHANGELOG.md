@@ -1,5 +1,9 @@
 # Changelog
 
+## Embassy log
+
+**Migration 0030** (additive; not applied to any real database). A second switch and channel on the audit page. Not deployed.
+
 ## Sync: one member's link is looked up, not the whole server's
 
 No migration. `packages/db/src/guild-repo.ts`, `packages/sync/src/guild-sync.ts`.

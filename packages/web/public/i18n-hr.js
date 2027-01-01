@@ -1274,6 +1274,7 @@ window.I18N.hr = {
   rk_new_name: 'Novi čin',
   list_sep: ', ',
   footer_credit: 'Razvio',
+  elg_title: 'Dnevnik veleposlanstava', elg_hint: 'Registrirana, izmijenjena ili uklonjena veleposlanstva te dodijeljeni i opozvani pristupi objavljuju se u odabranom kanalu od trenutka uključivanja.', elg_enable: 'Uključi dnevnik veleposlanstava', au_a_embassy_log_updated: 'Dnevnik veleposlanstava ažuriran',
   rlg_title: 'Dnevnik uloga', rlg_hint: 'Svaka uloga koju bot doda ili ukloni pri sinkronizaciji objavljuje se u odabranom kanalu od trenutka uključivanja.', rlg_enable: 'Uključi dnevnik uloga', au_a_role_log_updated: 'Dnevnik uloga ažuriran',
   legal_nav: 'Pravno',
   cc_title: 'Potvrdite promjenu države', cc_intro: 'Zahvaćene veze: {n}. Pri sljedećoj sinkronizaciji mnogi članovi mogu dobiti ili izgubiti uloge.', cc_follows: 'slijedi novu državu', cc_pauses: 'pauzirano dok ponovno ne odobrite', cc_stops: 'neće vrijediti za novu državu', cc_note: 'Ne briše se nijedna veza ni Discord uloga.', cc_ack: 'Razumijem da se uloge članova mogu promijeniti.', cc_btn: 'Promijeni državu',

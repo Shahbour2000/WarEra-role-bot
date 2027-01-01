@@ -1276,6 +1276,7 @@ window.I18N.pl = {
   rk_new_name: 'Nowy stopień',
   list_sep: ', ',
   footer_credit: 'Stworzone przez',
+  elg_title: 'Dziennik ambasad', elg_hint: 'Zarejestrowane, zmienione i usunięte ambasady oraz przyznane i odebrane dostępy trafiają na wybrany kanał od chwili włączenia.', elg_enable: 'Włącz dziennik ambasad', au_a_embassy_log_updated: 'Zmieniono dziennik ambasad',
   rlg_title: 'Dziennik zmian ról', rlg_hint: 'Każda rola dodana lub usunięta przez bota podczas synchronizacji trafia na wybrany kanał od chwili włączenia.', rlg_enable: 'Włącz dziennik ról', au_a_role_log_updated: 'Zmieniono dziennik ról',
   legal_nav: 'Informacje prawne',
   cc_title: 'Potwierdź zmianę kraju', cc_intro: 'Powiązania objęte zmianą: {n}. Przy następnej synchronizacji wielu członków może zyskać lub stracić role.', cc_follows: 'przechodzi na nowy kraj', cc_pauses: 'wstrzymane do ponownego zatwierdzenia', cc_stops: 'nie będzie dotyczyć nowego kraju', cc_note: 'Żadne powiązanie ani rola Discord nie zostanie usunięta.', cc_ack: 'Rozumiem, że role członków mogą się zmienić.', cc_btn: 'Zmień kraj',

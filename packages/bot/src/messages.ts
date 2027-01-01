@@ -254,6 +254,7 @@ const M = {
     ap_f_eligibility: 'Eligibility',
     ap_eligible_ok: 'Verified from the game when submitted',
     rl_title: 'Role changes', rl_bot: 'the bot (sync)',
+    el_title: 'Embassies', el_registered: 'Embassy registered', el_updated: 'Embassy updated', el_removed: 'Embassy removed', el_authorized: 'Access granted', el_revoked: 'Access revoked', el_revocation_failed: 'Revoking access failed',
   },
   ar: {
     guild_only: 'هذا الأمر يعمل داخل السيرفر فقط.',
@@ -508,6 +509,7 @@ const M = {
     ap_f_eligibility: 'الأهلية',
     ap_eligible_ok: 'تم التحقق منها من اللعبة عند التقديم',
     rl_title: 'تغييرات الرتب', rl_bot: 'البوت (مزامنة)',
+    el_title: 'السفارات', el_registered: 'تسجيل سفارة', el_updated: 'تعديل سفارة', el_removed: 'إزالة سفارة', el_authorized: 'منح صلاحية دخول', el_revoked: 'سحب صلاحية الدخول', el_revocation_failed: 'فشل سحب صلاحية الدخول',
   },
 } as const;
 export type MsgKey = keyof (typeof M)['en'];

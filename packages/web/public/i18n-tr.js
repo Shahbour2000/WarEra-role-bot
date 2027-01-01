@@ -1276,6 +1276,7 @@ window.I18N.tr = {
   rk_new_name: 'Yeni rütbe',
   list_sep: ', ',
   footer_credit: 'Geliştiren:',
+  elg_title: 'Büyükelçilik günlüğü', elg_hint: 'Kaydedilen, değiştirilen veya kaldırılan büyükelçilikler ile verilen ve geri alınan erişimler, açtığınız andan itibaren seçilen kanalda yayımlanır.', elg_enable: 'Büyükelçilik günlüğünü aç', au_a_embassy_log_updated: 'Büyükelçilik günlüğü güncellendi',
   rlg_title: 'Rol değişikliği günlüğü', rlg_hint: 'Botun eşitlemede eklediği veya kaldırdığı her rol, açtığınız andan itibaren seçilen kanalda yayımlanır.', rlg_enable: 'Rol günlüğünü aç', au_a_role_log_updated: 'Rol günlüğü güncellendi',
   legal_nav: 'Yasal',
   cc_title: 'Ülke değişikliğini onayla', cc_intro: 'Etkilenen eşleştirmeler: {n}. Sonraki eşitlemede birçok üye rol kazanabilir veya kaybedebilir.', cc_follows: 'yeni ülkeyi izler', cc_pauses: 'yeniden onaylayana kadar duraklar', cc_stops: 'yeni ülkeye uygulanmaz', cc_note: 'Hiçbir eşleştirme veya Discord rolü silinmez.', cc_ack: 'Üyelerin rollerinin değişebileceğini anlıyorum.', cc_btn: 'Ülkeyi değiştir',

@@ -2,7 +2,7 @@ import { cpSync, mkdtempSync, readdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { audit, getRoleLog, migrate, pendingRoleChanges, setRoleLog } from '../src/index.js';
+import { audit, getRoleLog, migrate, pendingEmbassyEvents, pendingRoleChanges, setRoleLog } from '../src/index.js';
 import { MIGRATIONS_DIR, addGuild, emptyDb } from './helpers.js';
 
 const G = '100000001';
@@ -23,5 +23,21 @@ describe('migration 0029 on top of 0028 with data', () => {
     // switching on does not replay what happened before
     await setRoleLog(db, { guildId: G, enabled: true, channelId: '555555', actor: '9' });
     expect(await pendingRoleChanges(db, G, { before: later(), limit: 10 })).toEqual([]);
+  });
+});
+
+describe('migration 0030 and the embassy log switch', () => {
+  it('is additive, off by default, independent of the role log, and starts from now', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'aon-0030-'));
+    for (const f of readdirSync(MIGRATIONS_DIR).filter((x) => x < '0030')) cpSync(join(MIGRATIONS_DIR, f), join(dir, f));
+    const db = await emptyDb(); await migrate(db, dir); await addGuild(db, G);
+    await setRoleLog(db, { guildId: G, enabled: true, channelId: '555555', actor: '9' });
+    await audit(db, { guildId: G, actor: '9', action: 'embassy.removed', target: 'e1', details: {} });
+    expect((await migrate(db, MIGRATIONS_DIR)).applied).toContain('0030_embassy_log.sql');
+    expect(await getRoleLog(db, G)).toEqual({ enabled: true, channelId: '555555' });
+    expect(await getRoleLog(db, G, 'embassies')).toEqual({ enabled: false, channelId: null });
+    await setRoleLog(db, { guildId: G, enabled: true, channelId: '666666', actor: '9' }, 'embassies');
+    expect(await pendingEmbassyEvents(db, G, { before: later(), limit: 10 })).toEqual([]);
+    expect(await getRoleLog(db, G)).toEqual({ enabled: true, channelId: '555555' });
   });
 });
