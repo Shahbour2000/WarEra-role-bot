@@ -49,6 +49,7 @@ export function toInvocation(i: ChatInputCommandInteraction): Invocation {
     user: (n) => i.options.getUser(n)?.id,
     bool: (n) => i.options.getBoolean(n) ?? undefined,
     role: (n) => i.options.getRole(n)?.id,
+    channel: (n) => i.options.getChannel(n)?.id,
     defer: async (o) => { if (!i.deferred && !i.replied) { isPublic = o?.public === true; await i.deferReply(isPublic ? {} : { flags: MessageFlags.Ephemeral }); used = true; } },
     reply: async (r) => {
       await sendWithEmbedFallback(r, async (body) => {                                                                                             // never pings anyone (allowedMentions)

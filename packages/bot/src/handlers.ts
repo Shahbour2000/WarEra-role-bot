@@ -3,7 +3,7 @@ import type { Fetched } from '@aon/core';
 import type { HttpStats, PlayerIdentity, ProfileCard, StatsCard } from '@aon/core';
 import { getProfileCardSettings, getProfileMessage,
   claimLink, ensureGuild, ensureGuildLink, findLinkForUser, forceLink, getGlobalLinkForUser, unlinkGlobalSelf, getGuildConfig, getLadder, listActiveLinks, listPendingLinks, listRoleMappings, reviewLink, unlinkWithRoles,
-  getPendingAttemptForUser, audit, type Db, hasAdminRole, addRoleMapping, getApprovalSettings } from '@aon/db';
+  getPendingAttemptForUser, audit, type Db, hasAdminRole, addRoleMapping, getApprovalSettings, updateGuildSettings } from '@aon/db';
 import { publishVerificationPanel, syncGuild, syncOneUser, type DiscordGateway, type PanelPublisher, type GameData, type GuildSyncDeps, type UserSyncResult } from '@aon/sync';
 import { t, type Lang, type MsgKey } from './messages.js';
 import { buildProfileEmbed, type EmbedJson } from './profile-card.js';
@@ -33,7 +33,7 @@ export interface Invocation {
   /** The caller's role ids in THIS server, as Discord reports them for this interaction (used for the trusted bot-administrator roles). Never taken from options. */
   memberRoleIds?: readonly string[];
   group: string | null; sub: string;
-  str(name: string): string | undefined; user(name: string): string | undefined; bool(name: string): boolean | undefined; /** A role option's id (setup commands map offices to roles). */ role?(name: string): string | undefined;
+  str(name: string): string | undefined; user(name: string): string | undefined; bool(name: string): boolean | undefined; /** A role option's id (setup commands map offices to roles). */ role?(name: string): string | undefined; /** A channel option's id. */ channel?(name: string): string | undefined;
   /** `public: true` makes the (deferred) reply visible to the channel; everything else is private to the caller. */
   defer(opts?: { public?: boolean }): Promise<void>;
   /** Replies (or edits the deferred reply). Always ephemeral. */
@@ -134,6 +134,18 @@ async function handleSetup(deps: BotDeps, inv: Invocation, lang: Lang): Promise<
   const guildId = inv.guildId;
   if (!guildId) return inv.reply({ content: t(lang, 'setup_guild_only') });
   if (!(inv.canManageGuild || (await hasAdminRole(deps.db, guildId, inv.memberRoleIds ?? [])))) return inv.reply({ content: t(lang, 'not_admin') });
+  if (inv.sub === 'country') {
+    const country = (inv.str('country') ?? '').trim().toLowerCase();
+    if (!country) return inv.reply({ content: t(lang, 'setup_country_usage') });
+    await updateGuildSettings(deps.db, guildId, { country_id: country }, inv.userId);
+    return inv.reply({ content: t(lang, 'setup_country_saved', { country: esc(country) }) });
+  }
+  if (inv.sub === 'verification-channel') {
+    const channelId = inv.channel?.('channel');
+    if (!channelId) return inv.reply({ content: t(lang, 'setup_channel_usage') });
+    await updateGuildSettings(deps.db, guildId, { verification_channel_id: channelId }, inv.userId);
+    return inv.reply({ content: t(lang, 'setup_channel_saved', { channel: `<#${channelId}>` }) });
+  }
   const assignable = await deps.discord.assignableRoles(guildId).catch(() => new Set<string>());
   if (inv.sub === 'office') {
     const office = (inv.str('office') ?? '').trim();
