@@ -2,6 +2,9 @@
 
 > Repository layout after the cleanup: documentation map in `docs/README.md`; history in `docs/archive/`.
 
+## Servers take turns (hardening plan, stage 3)
+COMPLETE (code), tests in `packages/bot/test/rotation.test.ts` with fake game and Discord. Not tried live; not deployed. Left in stage 3: batched skill and unit reads, the 1000-member acceptance test.
+
 ## Country-change preview (hardening plan, stage 2)
 Domain rule, API and dialog: COMPLETE (code), tests in `packages/web/test/country-change.test.ts`. Not tried in a real browser; not deployed. With it, the code items of stage 2 are done.
 

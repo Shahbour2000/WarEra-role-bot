@@ -92,7 +92,7 @@ export async function runBot(o: RunBotOptions): Promise<void> {
   const templates = startPeriodic({ name: 'template', intervalMs: 20_000, log, fn: () => runTemplateWorkerPass(templateDeps) });
   // Each SCHEDULED synchronization run of a server is also one eligibility check of its ambassadors (the interval is the schedule the administrators configured).
   const lifecycleDeps = { db, game, discord, embassyGateway, log };
-  const scheduler = startScheduler(db, async (guildId) => { const r = await syncGuild({ db, game, discord, log }, { guildId, kind: 'scheduled', requestedBy: null }); await afterScheduledSync(lifecycleDeps, r.ok ? { ok: true, jobId: r.jobId, status: r.status } : { ok: false }, guildId); return r; }, log);
+  const scheduler = startScheduler(db, async (guildId, yieldTurn) => { const r = await syncGuild({ db, game, discord, log }, { guildId, kind: 'scheduled', requestedBy: null, yieldTurn }); await afterScheduledSync(lifecycleDeps, r.ok ? { ok: true, jobId: r.jobId, status: r.status } : { ok: false }, guildId); return r; }, log);
 
   const health = async () => ({ database: await db.ping(), discord: client.isReady(), gameApi: { ...game.http.stats } as Record<string, number | null> });
   const webConfigured = ['APP_BASE_URL', 'DISCORD_CLIENT_SECRET', 'SESSION_SECRET'].every((k) => !!process.env[k]);

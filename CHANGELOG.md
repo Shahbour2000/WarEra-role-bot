@@ -67,6 +67,10 @@ instead of reporting a success that never happened. Every attempt is logged with
 in the bot log next to the error in `embassy_authorizations.grant_error`. Test: `sync/test/embassy.test.ts` (an add that resolves without applying the
 role stays pending, then succeeds on the retry).
 
+## Sync: servers take turns
+
+No migration. A large server no longer makes every other due server wait for its whole run. No UI change. Not deployed.
+
 ## Dashboard: preview before changing the server's country
 
 No migration. `PUT .../settings` answers 409 with the affected mappings until `confirmCountryChange` is sent; the setup page shows them in a confirmation dialog. 14 languages. Not deployed.

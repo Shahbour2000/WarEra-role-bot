@@ -74,7 +74,8 @@ async function loadContext(deps: GuildSyncDeps, guildId: string): Promise<SyncCo
 }
 
 /** /sync all and the scheduler. Batched, cancellable, isolated per user, stops early when the API rate-limits us. */
-export async function syncGuild(deps: GuildSyncDeps, a: { guildId: string; kind: 'all' | 'scheduled'; requestedBy: string | null; onProgress?: (c: GuildSyncCounts) => void; signal?: AbortSignal }): Promise<GuildSyncResult> {
+export async function syncGuild(deps: GuildSyncDeps, a: { guildId: string; kind: 'all' | 'scheduled'; requestedBy: string | null; onProgress?: (c: GuildSyncCounts) => void; signal?: AbortSignal;
+  /** Rotation between servers: awaited between groups of members; resolves when this run may go on. */ yieldTurn?: () => Promise<void> }): Promise<GuildSyncResult> {
   const now = deps.now ?? (() => new Date());
   const log = deps.log ?? (() => undefined);
   const ctx0 = await loadContext(deps, a.guildId);
@@ -106,6 +107,11 @@ export async function syncGuild(deps: GuildSyncDeps, a: { guildId: string; kind:
       if (a.signal?.aborted || !(await isJobRunning(deps.db, job.jobId))) { status = 'cancelled'; break; }
       for (const [k, link] of links.slice(i, i + batch).entries()) {
         const at = i + k;
+        // A turn ends where a group of player reads ends, so reads made ahead are used before they expire.
+        if (a.yieldTurn && at > 0 && (prefetch && readsPlayers ? at >= readAhead : k === 0)) {
+          await a.yieldTurn();
+          if (a.signal?.aborted || !(await isJobRunning(deps.db, job.jobId))) { status = 'cancelled'; break outer; }
+        }
         if (prefetch && readsPlayers && at >= readAhead) {
           readAhead = at + PREFETCH_SIZE;
           try {
