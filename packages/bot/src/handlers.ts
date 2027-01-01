@@ -3,7 +3,7 @@ import type { Fetched } from '@aon/core';
 import type { HttpStats, PlayerIdentity, ProfileCard, StatsCard } from '@aon/core';
 import { getProfileCardSettings, getProfileMessage,
   claimLink, ensureGuild, ensureGuildLink, findLinkForUser, forceLink, getGlobalLinkForUser, unlinkGlobalSelf, getGuildConfig, getLadder, listActiveLinks, listPendingLinks, listRoleMappings, reviewLink, unlinkWithRoles,
-  getPendingAttemptForUser, audit, type Db, hasAdminRole, addRoleMapping, getApprovalSettings, updateGuildSettings } from '@aon/db';
+  getPendingAttemptForUser, audit, type Db, hasAdminRole, addRoleMapping, getApprovalSettings, updateGuildSettings, setEmbassyGeneralRole, setEmbassyCategory } from '@aon/db';
 import { publishVerificationPanel, syncGuild, syncOneUser, type DiscordGateway, type PanelPublisher, type GameData, type GuildSyncDeps, type UserSyncResult } from '@aon/sync';
 import { t, type Lang, type MsgKey } from './messages.js';
 import { buildProfileEmbed, type EmbedJson } from './profile-card.js';
@@ -145,6 +145,20 @@ async function handleSetup(deps: BotDeps, inv: Invocation, lang: Lang): Promise<
     if (!channelId) return inv.reply({ content: t(lang, 'setup_channel_usage') });
     await updateGuildSettings(deps.db, guildId, { verification_channel_id: channelId }, inv.userId);
     return inv.reply({ content: t(lang, 'setup_channel_saved', { channel: `<#${channelId}>` }) });
+  }
+  if (inv.sub === 'general-role') {
+    const roleId = inv.role?.('role');
+    if (!roleId) return inv.reply({ content: t(lang, 'setup_general_usage') });
+    const assignable = await deps.discord.assignableRoles(guildId).catch(() => new Set<string>());
+    if (!assignable.has(roleId)) return inv.reply({ content: t(lang, 'setup_role_too_high', { role: `<@&${roleId}>` }) });
+    const r = await setEmbassyGeneralRole(deps.db, { guildId, roleId, actor: inv.userId });
+    return inv.reply({ content: r.ok ? t(lang, 'setup_general_saved', { role: `<@&${roleId}>` }) : t(lang, 'setup_office_failed', { code: r.code }) });
+  }
+  if (inv.sub === 'category') {
+    const categoryId = inv.channel?.('category');
+    if (!categoryId) return inv.reply({ content: t(lang, 'setup_category_usage') });
+    const r = await setEmbassyCategory(deps.db, { guildId, categoryId, actor: inv.userId });
+    return inv.reply({ content: r.ok ? t(lang, 'setup_category_saved', { category: `<#${categoryId}>` }) : t(lang, 'setup_office_failed', { code: r.code }) });
   }
   const assignable = await deps.discord.assignableRoles(guildId).catch(() => new Set<string>());
   if (inv.sub === 'office') {
