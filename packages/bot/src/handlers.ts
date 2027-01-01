@@ -162,7 +162,7 @@ export async function handleCommand(deps: BotDeps, inv: Invocation): Promise<voi
   const nowMs = (deps.now ?? (() => new Date()))().getTime();
   sweep(nowMs);
   const name = inv.group ?? inv.sub;
-  if (name === 'setup') return handleSetup(deps, inv, lang);
+  if (name === 'setup') { const setupLang = inv.guildId ? (await getGuildConfig(deps.db, inv.guildId))?.language ?? 'en' : 'en'; return handleSetup(deps, inv, setupLang); }
   if (name === 'help') { const lang = inv.guildId ? (await getGuildConfig(deps.db, inv.guildId))?.language ?? 'en' : 'en'; return inv.reply({ content: t(lang, 'help') }); }
   if (!inv.guildId) return inv.reply({ content: t('en', 'guild_only') });
 
