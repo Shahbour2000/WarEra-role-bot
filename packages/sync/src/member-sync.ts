@@ -358,6 +358,24 @@ async function withMemberLock<T>(key: string, fn: () => Promise<T>): Promise<T> 
   try { return await fn(); } finally { release(); if (memberChains.get(key) === chain) memberChains.delete(key); }
 }
 
+/** The mappings this server evaluates (the build roles among them). */
+function enabledRules(ctx: SyncContext): { enabled: RoleMapping[]; buildMaps: RoleMapping[] } {
+  const { cfg } = ctx;
+  // Build roles (war / eco / hybrid) are permanent: they do not depend on any module or community type.
+  const buildMaps = ctx.mappings.filter((m) => m.kind.startsWith('build_'));
+  // Legacy general "any party / any unit" membership rows (game_ref '') belong to the pre-M1 model: they are neither evaluated nor managed.
+  const isLegacyGeneralMember = (m: RoleMapping) => (m.kind === 'country_party_member' || m.kind === 'country_unit_member') && m.gameRef === '';
+  // Phase 3: Party Treasurer / Council belong to PARTY servers (`party_role`). The retired country-wide kinds are neither evaluated nor managed: a stray row is inert and its Discord role is never touched.
+  const enabled = ctx.mappings.filter((m) => !m.kind.startsWith('build_') && !isLegacyGeneralMember(m) && !isRetiredCountryKind(m.kind) && cfg.modules[moduleOf(m.kind)]).concat(buildMaps);
+  return { enabled, buildMaps };
+}
+const readsOwnUnit = (rules: readonly RoleMapping[]) => rules.some((m) => m.kind.startsWith('unit_') || m.kind.startsWith('country_unit_'));
+/** The extra per-player reads these rules need, so that they too can be made ahead of each member's turn. */
+export function readAheadNeeds(ctx: SyncContext): { skills: boolean; units: boolean } {
+  const { enabled, buildMaps } = enabledRules(ctx);
+  return { skills: buildMaps.length > 0, units: readsOwnUnit(enabled) };
+}
+
 /** Syncs ONE linked member. Never throws for API/Discord trouble; returns a structured result. */
 export function syncMember(ctx: SyncContext, link: ActiveLink): Promise<UserSyncResult> {
   return withMemberLock(`${ctx.cfg.guildId}:${link.discordUserId}`, () => inWriteScope({ linkId: link.id }, () => syncMemberUnlocked(ctx, link)));
@@ -370,12 +388,7 @@ async function syncMemberUnlocked(ctx: SyncContext, link: ActiveLink): Promise<U
   const { cfg, db, game, discord } = ctx;
   const base: UserSyncResult = { discordUserId: link.discordUserId, playerId: link.playerId, outcome: 'unchanged', added: [], removed: [], blocked: [], skipped: [], lookups: {} };
 
-  // Build roles (war / eco / hybrid) are permanent: they do not depend on any module or community type.
-  const buildMaps = ctx.mappings.filter((m) => m.kind.startsWith('build_'));
-  // Legacy general "any party / any unit" membership rows (game_ref '') belong to the pre-M1 model: they are neither evaluated nor managed.
-  const isLegacyGeneralMember = (m: RoleMapping) => (m.kind === 'country_party_member' || m.kind === 'country_unit_member') && m.gameRef === '';
-  // Phase 3: Party Treasurer / Council belong to PARTY servers (`party_role`). The retired country-wide kinds are neither evaluated nor managed: a stray row is inert and its Discord role is never touched.
-  const enabled = ctx.mappings.filter((m) => !m.kind.startsWith('build_') && !isLegacyGeneralMember(m) && !isRetiredCountryKind(m.kind) && cfg.modules[moduleOf(m.kind)]).concat(buildMaps);
+  const { enabled, buildMaps } = enabledRules(ctx);
   const rankOk = cfg.modules.ranks && validateLadder(ctx.ladder).ok;
   const activeLadder = rankOk ? ctx.ladder.filter((r) => r.enabled) : [];       // disabled ranks are completely unmanaged
   const rankRoles = activeLadder.filter((r) => r.discordRoleId);
@@ -399,7 +412,7 @@ async function syncMemberUnlocked(ctx: SyncContext, link: ActiveLink): Promise<U
   const profileOpts: ProfileOptions = {
     skills: buildMaps.length > 0, countryId: cfg.countryId,
     partyIds: [...new Set(enabled.filter((m) => moduleOf(m.kind) === 'party' || m.kind.startsWith('country_party_')).map((m) => m.gameRef || cfg.partyId).filter((x): x is string => !!x))],
-    unit: enabled.some((m) => m.kind.startsWith('unit_') || m.kind.startsWith('country_unit_')),
+    unit: readsOwnUnit(enabled),
   };
   const ownerRefs = [...new Set(enabled.filter((m) => m.kind === 'unit_owner').map((m) => m.gameRef || cfg.unitId).filter((x): x is string => !!x))];
   const unitOwners = new Map<string, Fetched<{ ownerId: string | null }>>(await Promise.all(ownerRefs.map(async (ref) => [ref, game.unitOwner ? await game.unitOwner(ref) : ({ status: 'error', message: 'not_supported' } as Fetched<never>)] as const)));

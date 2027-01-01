@@ -58,10 +58,15 @@ export class WareraGameData {
   }
 
   // ------------------------------------------------------------------ player profile / damage
-  /** Fills the client cache with one batched request; playerProfile / playerAllTimeDamage then answer from it. Failures are never cached. */
-  async prefetchPlayers(userIds: readonly string[]): Promise<{ rateLimited: boolean }> {
+  /** Fills the client cache with batched requests; playerProfile / playerAllTimeDamage then answer from it. Failures are never cached. The first refusal ends it. */
+  async prefetchPlayers(userIds: readonly string[], need: { skills?: boolean; units?: boolean } = {}): Promise<{ rateLimited: boolean }> {
+    const refused = (m: Map<string, Fetched<unknown>>) => [...m.values()].some((r) => r.status === 'rate_limited');
     const read = await this.client.getUsersLite(userIds);
-    return { rateLimited: [...read.values()].some((r) => r.status === 'rate_limited') };
+    if (refused(read)) return { rateLimited: true };
+    const found = [...read].flatMap(([id, r]) => (r.status === 'ok' ? [{ id, muId: r.data.muId }] : []));
+    if (need.skills && refused(await this.client.getUsersSkills(found.map((f) => f.id)))) return { rateLimited: true };
+    if (need.units && refused(await this.client.getMilitaryUnits([...new Set(found.flatMap((f) => (f.muId === null ? [] : [f.muId])))]))) return { rateLimited: true };
+    return { rateLimited: false };
   }
 
   async playerAllTimeDamage(userId: string): Promise<Fetched<number>> {

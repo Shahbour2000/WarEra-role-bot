@@ -2,6 +2,9 @@
 
 > Repository layout after the cleanup: documentation map in `docs/README.md`; history in `docs/archive/`.
 
+## Batched skill and unit reads (hardening plan, stage 3)
+COMPLETE (code), tests in `packages/warera-client/test/batch-sync.test.ts` against a fake game server. Not checked against the live API; not deployed. Left in stage 3: the 1000-member acceptance test.
+
 ## Servers take turns (hardening plan, stage 3)
 COMPLETE (code), tests in `packages/bot/test/rotation.test.ts` with fake game and Discord. Not tried live; not deployed. Left in stage 3: batched skill and unit reads, the 1000-member acceptance test.
 

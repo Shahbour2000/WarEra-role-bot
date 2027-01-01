@@ -1,5 +1,9 @@
 # Changelog
 
+## Sync: skill and unit reads in groups of 10
+
+No migration, no UI change. Servers with build roles or unit roles need far fewer game requests per run. Not deployed.
+
 ## Bot: setting a server up from inside Discord (`/setup`)
 
 No migration. `packages/bot/src/commands.ts` (the new command), `packages/bot/src/handlers.ts` (the handler and a role option accessor), `packages/bot/src/interactions.ts`,

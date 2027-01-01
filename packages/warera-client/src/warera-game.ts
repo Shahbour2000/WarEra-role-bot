@@ -48,7 +48,7 @@ export class WareraGame {
   countryCitizens: WareraGameData['countryCitizens'] = (c) => this.data.countryCitizens(c);
   playerProfile: WareraGameData['playerProfile'] = (id, opts) => this.data.playerProfile(id, opts);
   playerAllTimeDamage: WareraGameData['playerAllTimeDamage'] = (id) => this.data.playerAllTimeDamage(id);
-  prefetchPlayers: WareraGameData['prefetchPlayers'] = (ids) => this.data.prefetchPlayers(ids);
+  prefetchPlayers: WareraGameData['prefetchPlayers'] = (ids, need) => this.data.prefetchPlayers(ids, need);
   countryParties: WareraGameData['countryParties'] = (c) => this.data.countryParties(c);
   countryUnits: WareraGameData['countryUnits'] = (c) => this.data.countryUnits(c);
 

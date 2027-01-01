@@ -151,6 +151,9 @@ export class WareraClient {
   getMilitaryUnit(muId: string, opts?: CallOptions): Promise<Fetched<MilitaryUnit>> {
     return isObjectId(muId) ? this.one('mu.getById', { muId }, mapMilitaryUnit, opts) : Promise.resolve(badId('muId'));
   }
+  getMilitaryUnits(muIds: readonly string[], opts?: CallOptions): Promise<Map<string, Fetched<MilitaryUnit>>> {
+    return this.many('mu.getById', muIds, (muId) => ({ muId }), mapMilitaryUnit, opts);
+  }
   /** All units (the API has no country/user filter for this list — verified: such inputs are rejected with 400). */
   listMilitaryUnits(opts: CallOptions = {}): Promise<PagedResult<MilitaryUnit>> {
     return paginate((cursor) => this.page('mu.getManyPaginated', { limit: this.pageSize, ...(cursor ? { cursor } : {}) }, mapMuPage, opts), { maxPages: this.maxPages, keyOf: (u) => u.id });

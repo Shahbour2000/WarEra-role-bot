@@ -1,6 +1,6 @@
 import { clearRetiredRankRoles, getRetiredRankRoles, getLadder, getGuildConfig, finishSyncJob, isJobRunning, listActiveLinks, listRoleMappings, scheduleRetry, startSyncJob, updateJobProgress, audit, type Db } from '@aon/db';
 import type { CitizensIndex, Fetched, GovernmentRoster, PartySummary, UnitSummary } from '@aon/core';
-import { syncMember, syncMemberExplain, type SyncContext, type UserSyncResult } from './member-sync.js';
+import { syncMember, syncMemberExplain, type SyncContext, type UserSyncResult, readAheadNeeds } from './member-sync.js';
 import type { DiscordGateway, GameData } from './ports.js';
 
 export interface GuildSyncDeps { db: Db; game: GameData; discord: DiscordGateway; now?: () => Date; sleep?: (ms: number) => Promise<void>; log?: (m: string) => void; batchSize?: number; maxConsecutiveRateLimited?: number }
@@ -33,7 +33,7 @@ export function memoizeCountryData(game: GameData): GameData {
     ...(game.governmentCodesVerified !== undefined ? { governmentCodesVerified: game.governmentCodesVerified } : {}),
     playerProfile: (id, opts) => game.playerProfile(id, opts),
     playerAllTimeDamage: (id) => game.playerAllTimeDamage(id),
-    ...(game.prefetchPlayers ? { prefetchPlayers: (ids: readonly string[]) => game.prefetchPlayers!(ids) } : {}),
+    ...(game.prefetchPlayers ? { prefetchPlayers: (ids: readonly string[], need?: { skills?: boolean; units?: boolean }) => game.prefetchPlayers!(ids, need) } : {}),
     async governmentRoster(c) { const hit = roster.get(c); if (hit) return hit; const r = await game.governmentRoster(c); if (r.status === 'ok') roster.set(c, r); return r; },
     async countryCitizens(c) { const hit = citizens.get(c); if (hit) return hit; const r = await game.countryCitizens(c); if (r.status === 'ok') citizens.set(c, r); return r; },
     // Parties / units: one request per country per run, shared by members syncing at the same time (the in-flight promise is cached); failures are never kept.
@@ -99,6 +99,7 @@ export async function syncGuild(deps: GuildSyncDeps, a: { guildId: string; kind:
   let prefetch = ctx.game.prefetchPlayers !== undefined;
   let readsPlayers = false;
   let readAhead = 0;                                                     // links[0..readAhead) were already asked for
+  const needs = readAheadNeeds(ctx);                                     // skills and units are read in the same groups
   let status: 'succeeded' | 'failed' | 'cancelled' = 'succeeded';
   let error: string | undefined;
 
@@ -115,7 +116,7 @@ export async function syncGuild(deps: GuildSyncDeps, a: { guildId: string; kind:
         if (prefetch && readsPlayers && at >= readAhead) {
           readAhead = at + PREFETCH_SIZE;
           try {
-            if ((await ctx.game.prefetchPlayers!(links.slice(at, readAhead).map((l) => l.playerId))).rateLimited) prefetch = false;   // one member at a time for the rest of this run
+            if ((await ctx.game.prefetchPlayers!(links.slice(at, readAhead).map((l) => l.playerId), needs)).rateLimited) prefetch = false;   // one member at a time for the rest of this run
           } catch (e) { log(`${tag} prefetch failed: ${e instanceof Error ? e.message.slice(0, 80) : 'error'}`); }
         }
         let r: UserSyncResult;
