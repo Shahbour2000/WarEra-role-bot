@@ -4,7 +4,7 @@ import type { HttpStats, PlayerIdentity, ProfileCard, StatsCard } from '@aon/cor
 import { getProfileCardSettings, getProfileMessage,
   claimLink, ensureGuild, ensureGuildLink, findLinkForUser, forceLink, getGlobalLinkForUser, unlinkGlobalSelf, getGuildConfig, getLadder, listActiveLinks, listPendingLinks, listRoleMappings, reviewLink, unlinkWithRoles,
   getPendingAttemptForUser, audit, type Db, hasAdminRole, addRoleMapping, removeRoleMapping, getApprovalSettings, setApprovalSettings, updateGuildSettings, setEmbassyGeneralRole, setEmbassyCategory,
-  setUnverifiedRole, setVerificationLog, listAdminRoles, addAdminRole, removeAdminRole } from '@aon/db';
+  setUnverifiedRole, setVerificationLog, setRoleLog, PanelChannelIsLogChannelError, listAdminRoles, addAdminRole, removeAdminRole } from '@aon/db';
 import { publishEmbassyPanel, publishVerificationPanel, syncGuild, syncOneUser, type DiscordGateway, type PanelPublisher, type GameData, type GuildSyncDeps, type UserSyncResult } from '@aon/sync';
 import { t, type Lang, type MsgKey } from './messages.js';
 import { buildProfileEmbed, type EmbedJson } from './profile-card.js';
@@ -131,6 +131,9 @@ function onCooldown(deps: BotDeps, userId: string, scope: string): boolean {
  * `/setup office` maps a government office to a role and REFUSES a role the bot could never assign (at or above its own role, or managed by
  * Discord) — the check that the embassy grant needed and did not have.
  */
+/** The refusal codes a settings write can carry, in the words the reply uses. A dashboard-only refusal (the panel channel doubling as the staff log) has no `code` of its own. */
+const codeOf = (e: unknown): string => (e instanceof PanelChannelIsLogChannelError ? 'CHANNEL_IS_LOG_CHANNEL' : ((e as { code?: string })?.code ?? 'ERROR'));
+
 async function handleSetup(deps: BotDeps, inv: Invocation, lang: Lang): Promise<void> {
   const guildId = inv.guildId;
   if (!guildId) return inv.reply({ content: t(lang, 'setup_guild_only') });
@@ -138,13 +141,15 @@ async function handleSetup(deps: BotDeps, inv: Invocation, lang: Lang): Promise<
   if (inv.sub === 'country') {
     const country = (inv.str('country') ?? '').trim().toLowerCase();
     if (!country) return inv.reply({ content: t(lang, 'setup_country_usage') });
-    await updateGuildSettings(deps.db, guildId, { country_id: country }, inv.userId);
+    try { await updateGuildSettings(deps.db, guildId, { country_id: country }, inv.userId); }
+    catch (e) { return inv.reply({ content: t(lang, 'setup_settings_refused', { code: codeOf(e) }) }); }
     return inv.reply({ content: t(lang, 'setup_country_saved', { country: esc(country) }) });
   }
   if (inv.sub === 'verification-channel') {
     const channelId = inv.channel?.('channel');
     if (!channelId) return inv.reply({ content: t(lang, 'setup_channel_usage') });
-    await updateGuildSettings(deps.db, guildId, { verification_channel_id: channelId }, inv.userId);
+    try { await updateGuildSettings(deps.db, guildId, { verification_channel_id: channelId }, inv.userId); }
+    catch (e) { return inv.reply({ content: t(lang, 'setup_settings_refused', { code: codeOf(e) }) }); }
     return inv.reply({ content: t(lang, 'setup_channel_saved', { channel: `<#${channelId}>` }) });
   }
   if (inv.sub === 'general-role') {
@@ -176,7 +181,7 @@ async function handleSetup(deps: BotDeps, inv: Invocation, lang: Lang): Promise<
       const patch = kind === 'party' ? { party_id: id } : kind === 'unit' ? { unit_id: id } : { alliance_id: id };
       await updateGuildSettings(deps.db, guildId, patch, inv.userId);
       return inv.reply({ content: t(lang, 'setup_gameid_saved', { kind, id: esc(id) }) });
-    } catch (e) { return inv.reply({ content: t(lang, 'setup_settings_refused', { code: (e as { code?: string }).code ?? 'ERROR' }) }); }
+    } catch (e) { return inv.reply({ content: t(lang, 'setup_settings_refused', { code: codeOf(e) }) }); }
   }
   if (inv.sub === 'language') {
     const next = (inv.str('language') ?? '').trim();
@@ -203,6 +208,16 @@ async function handleSetup(deps: BotDeps, inv: Invocation, lang: Lang): Promise<
     if (!channelId) return inv.reply({ content: t(lang, 'setup_log_usage') });
     const r = await setVerificationLog(deps.db, { guildId, enabled: true, channelId, actor: inv.userId });
     return inv.reply({ content: r.ok ? t(lang, 'setup_log_saved', { ch: `<#${channelId}>` }) : t(lang, 'setup_log_failed', { code: r.code }) });
+  }
+  if (inv.sub === 'role-log') {
+    const state = (inv.str('state') ?? '').trim(); const channelId = inv.channel?.('channel');
+    if (state === 'off') {
+      await setRoleLog(deps.db, { guildId, enabled: false, channelId: null, actor: inv.userId });
+      return inv.reply({ content: t(lang, 'setup_rolelog_off') });
+    }
+    if (!channelId) return inv.reply({ content: t(lang, 'setup_rolelog_usage') });
+    await setRoleLog(deps.db, { guildId, enabled: true, channelId, actor: inv.userId });
+    return inv.reply({ content: t(lang, 'setup_rolelog_saved', { ch: `<#${channelId}>` }) });
   }
   if (inv.sub === 'sync') {
     const state = (inv.str('state') ?? '').trim(); const every = (inv.str('every') ?? '').trim();
