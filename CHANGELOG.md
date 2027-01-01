@@ -15,7 +15,7 @@ No migration. `packages/bot/src/{commands,handlers,messages}.ts`, `packages/bot/
 - `/setup roles` and `/setup unmap office:<kind>` — a server can finally see what it mapped and undo a mapping without the dashboard. An ambiguous kind (several mappings of the same kind, each with its own game reference) is refused with an explanation rather than guessed at.
 - `/setup status` now also reports the server type and the sync state/interval, and `/help` lists the whole command set.
 
-Fixed while wiring these: `/setup country` and `/setup verification-channel` awaited a settings write that can be **refused** (a country reserved by another server, or the panel channel doubling as the staff log) and the refusal escaped the command, so Discord showed the generic "the application did not respond" instead of the reason. Both now answer with the refusal code and save nothing.
+Fixed while wiring these: `/setup country` and `/setup verification-channel` awaited a settings write that can be **refused** (a country reserved by another server, or the panel channel doubling as the staff log). The refusal escaped the command, so the administrator got the generic "Something went wrong. Nothing was changed." instead of the reason. Both now answer with the refusal code and save nothing.
 
 Tests cover each command, the Manage Server rule for the identity commands (a trusted role is not enough), the SAME_AS_PANEL and CHANNEL_IS_LOG_CHANNEL refusals, and the list/unmap round trip.
 
