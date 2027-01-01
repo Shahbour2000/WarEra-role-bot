@@ -382,8 +382,11 @@ export async function listActiveLinks(db: Db, guildId: string, opts: { longestWa
     `SELECT id, discord_user_id, player_id, last_damage, rank_below_since FROM account_links WHERE guild_id=$1 AND status IN ('verified','admin_linked') ORDER BY ${opts.longestWaitingFirst ? 'last_synced_at ASC NULLS FIRST, ' : ''}requested_at`, [guildId]);
   return rows.map((r) => ({ id: r.id, discordUserId: r.discord_user_id, playerId: r.player_id, lastDamage: r.last_damage === null ? null : Number(r.last_damage), rankBelowSince: r.rank_below_since }));
 }
+/** One member's active link. A real query, not a scan of the whole server: `/sync me` and the per-member resync used to load every link to find one. */
 export async function getActiveLinkForUser(db: Db, guildId: string, discordUserId: string): Promise<ActiveLink | null> {
-  return (await listActiveLinks(db, guildId)).find((l) => l.discordUserId === discordUserId) ?? null;
+  const r = (await db.query<{ id: string; discord_user_id: string; player_id: string; last_damage: string | null; rank_below_since: Date | null }>(
+    "SELECT id, discord_user_id, player_id, last_damage, rank_below_since FROM account_links WHERE guild_id=$1 AND discord_user_id=$2 AND status IN ('verified','admin_linked') ORDER BY requested_at LIMIT 1", [guildId, discordUserId])).rows[0];
+  return r ? { id: r.id, discordUserId: r.discord_user_id, playerId: r.player_id, lastDamage: r.last_damage === null ? null : Number(r.last_damage), rankBelowSince: r.rank_below_since } : null;
 }
 export async function recordLinkSync(db: Db, a: { linkId: string; guildId: string; /** the account that was synced: a link moved meanwhile is not overwritten */ discordUserId?: string; damage: number | null; managedRoleIds: string[]; rankBelowSince: Date | null; /** current in-game name (display only; the stable player id is what links) */ username?: string | null }): Promise<void> {
   await db.query(`UPDATE account_links SET last_synced_at=now(), last_damage=COALESCE($3, last_damage), managed_role_ids=$4, rank_below_since=$5, player_username=COALESCE($6, player_username) WHERE id=$1 AND guild_id=$2 AND ($7::text IS NULL OR discord_user_id=$7)`,

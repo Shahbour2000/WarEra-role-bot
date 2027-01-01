@@ -1,5 +1,14 @@
 # Changelog
 
+## Sync: one member's link is looked up, not the whole server's
+
+No migration. `packages/db/src/guild-repo.ts`, `packages/sync/src/guild-sync.ts`.
+
+`getActiveLinkForUser` was `listActiveLinks(...).find(...)`: it read every active link in the server to answer a question about one member, and
+`/sync me` and the dashboard's per-member resync both went through it. On a 1000-member server each of those did a 1000-row read and then
+discarded all but one row. It is now a real single-row query (the partial unique index on `(guild_id, discord_user_id)` guarantees at most one
+active link per member, so the result is identical). `syncGuild`'s own pass still uses `listActiveLinks`, which is what it needs.
+
 ## Bot: the rest of the setup, from inside Discord
 
 No migration. `packages/bot/src/{commands,handlers,messages}.ts`, `packages/bot/test/{bot-harness,setup.test}.ts`.

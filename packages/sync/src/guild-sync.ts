@@ -1,4 +1,4 @@
-import { clearRetiredRankRoles, getRetiredRankRoles, getLadder, getGuildConfig, finishSyncJob, isJobRunning, listActiveLinks, listRoleMappings, scheduleRetry, startSyncJob, updateJobProgress, audit, type Db } from '@aon/db';
+import { clearRetiredRankRoles, getRetiredRankRoles, getActiveLinkForUser, getLadder, getGuildConfig, finishSyncJob, isJobRunning, listActiveLinks, listRoleMappings, scheduleRetry, startSyncJob, updateJobProgress, audit, type Db } from '@aon/db';
 import type { CitizensIndex, Fetched, GovernmentRoster, PartySummary, UnitSummary } from '@aon/core';
 import { syncMember, syncMemberExplain, type SyncContext, type UserSyncResult, readAheadNeeds } from './member-sync.js';
 import type { DiscordGateway, GameData } from './ports.js';
@@ -50,7 +50,7 @@ const userLocks = new Set<string>();
 export async function syncOneUser(deps: GuildSyncDeps, guildId: string, discordUserId: string): Promise<UserSyncResult | { error: 'NOT_LINKED' | 'GUILD_NOT_CONFIGURED' | 'BUSY' }> {
   const ctx = await loadContext(deps, guildId);
   if (!ctx) return { error: 'GUILD_NOT_CONFIGURED' };
-  const link = (await listActiveLinks(deps.db, guildId)).find((l) => l.discordUserId === discordUserId);
+  const link = await getActiveLinkForUser(deps.db, guildId, discordUserId);
   if (!link) return { error: 'NOT_LINKED' };
   const key = `${guildId}:${discordUserId}`;
   if (userLocks.has(key)) return { error: 'BUSY' };
@@ -62,7 +62,7 @@ export async function syncOneUser(deps: GuildSyncDeps, guildId: string, discordU
 export async function previewOneUser(deps: GuildSyncDeps, guildId: string, discordUserId: string): Promise<UserSyncResult | { error: 'NOT_LINKED' | 'GUILD_NOT_CONFIGURED' }> {
   const ctx = await loadContext(deps, guildId);
   if (!ctx) return { error: 'GUILD_NOT_CONFIGURED' };
-  const link = (await listActiveLinks(deps.db, guildId)).find((l) => l.discordUserId === discordUserId);
+  const link = await getActiveLinkForUser(deps.db, guildId, discordUserId);
   if (!link) return { error: 'NOT_LINKED' };
   return syncMemberExplain({ ...ctx, game: memoizeCountryData(deps.game) }, link);
 }
