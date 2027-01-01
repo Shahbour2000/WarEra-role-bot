@@ -316,7 +316,17 @@ export async function grantEmbassyAccess(deps: Pick<EmbassyDeps, 'db' | 'discord
   const now = nowOf(deps);
   const auth = await getAuthorization(deps.db, authorizationId);
   if (!auth || auth.status !== 'granting') return auth?.status === 'active' ? { ok: true } : { ok: false, error: 'not_pending', permanent: true };
-  const fail = async (error: string, permanent = false): Promise<GrantResult> => { deps.log?.(`embassy grant ${auth.id} for ${auth.discordUserId} failed: ${error}${permanent ? ' (permanent)' : ''}`); await recordGrant(deps.db, auth.id, { ok: false, error, permanent, now }); return { ok: false, error, ...(permanent ? { permanent } : {}) }; };
+  const fail = async (error: string, permanent = false): Promise<GrantResult> => {
+    deps.log?.(`embassy grant ${auth.id} for ${auth.discordUserId} failed: ${error}${permanent ? ' (permanent)' : ''}`);
+    // The reviewer who approved it is told, once: a grant that quietly stays pending is how an ambassador ended up with no roles and nobody noticed.
+    const first = ((await deps.db.query<{ n: string }>('SELECT grant_attempts AS n FROM embassy_authorizations WHERE id=$1', [auth.id])).rows[0]?.n ?? '0') === '0';
+    if (auth.decidedBy && auth.decidedBy !== 'system' && (first || permanent)) {
+      try { await deps.embassyGateway.sendDirectMessage(auth.decidedBy, { guildId: auth.guildId, kind: 'grant_failed', countryId: auth.countryId, reason: error.slice(0, 120) }); }
+      catch { /* a DM that cannot be sent never blocks the retry */ }
+    }
+    await recordGrant(deps.db, auth.id, { ok: false, error, permanent, now });
+    return { ok: false, error, ...(permanent ? { permanent } : {}) };
+  };
   const ready = await embassyReadiness({ db: deps.db, embassyGateway: deps.embassyGateway }, auth.guildId, auth.countryId);
   if (ready.status === 'unknown') return fail(`discord_${ready.reason}`);
   if (ready.status === 'inactive') return fail('embassy_inactive', true);
