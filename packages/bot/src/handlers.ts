@@ -3,7 +3,7 @@ import type { Fetched } from '@aon/core';
 import type { HttpStats, PlayerIdentity, ProfileCard, StatsCard } from '@aon/core';
 import { getProfileCardSettings, getProfileMessage,
   claimLink, ensureGuild, ensureGuildLink, findLinkForUser, forceLink, getGlobalLinkForUser, unlinkGlobalSelf, getGuildConfig, getLadder, listActiveLinks, listPendingLinks, listRoleMappings, reviewLink, unlinkWithRoles,
-  getPendingAttemptForUser, audit, type Db, hasAdminRole } from '@aon/db';
+  getPendingAttemptForUser, audit, type Db, hasAdminRole, addRoleMapping, getApprovalSettings } from '@aon/db';
 import { publishVerificationPanel, syncGuild, syncOneUser, type DiscordGateway, type PanelPublisher, type GameData, type GuildSyncDeps, type UserSyncResult } from '@aon/sync';
 import { t, type Lang, type MsgKey } from './messages.js';
 import { buildProfileEmbed, type EmbedJson } from './profile-card.js';
@@ -33,7 +33,7 @@ export interface Invocation {
   /** The caller's role ids in THIS server, as Discord reports them for this interaction (used for the trusted bot-administrator roles). Never taken from options. */
   memberRoleIds?: readonly string[];
   group: string | null; sub: string;
-  str(name: string): string | undefined; user(name: string): string | undefined; bool(name: string): boolean | undefined;
+  str(name: string): string | undefined; user(name: string): string | undefined; bool(name: string): boolean | undefined; /** A role option's id (setup commands map offices to roles). */ role?(name: string): string | undefined;
   /** `public: true` makes the (deferred) reply visible to the channel; everything else is private to the caller. */
   defer(opts?: { public?: boolean }): Promise<void>;
   /** Replies (or edits the deferred reply). Always ephemeral. */
@@ -125,10 +125,44 @@ function onCooldown(deps: BotDeps, userId: string, scope: string): boolean {
   return false;
 }
 
+/**
+ * Setting a server up from inside Discord. `/setup status` lists what is still missing and works on a server that was never configured;
+ * `/setup office` maps a government office to a role and REFUSES a role the bot could never assign (at or above its own role, or managed by
+ * Discord) — the check that the embassy grant needed and did not have.
+ */
+async function handleSetup(deps: BotDeps, inv: Invocation, lang: Lang): Promise<void> {
+  const guildId = inv.guildId;
+  if (!guildId) return inv.reply({ content: t(lang, 'setup_guild_only') });
+  if (!(inv.canManageGuild || (await hasAdminRole(deps.db, guildId, inv.memberRoleIds ?? [])))) return inv.reply({ content: t(lang, 'not_admin') });
+  const assignable = await deps.discord.assignableRoles(guildId).catch(() => new Set<string>());
+  if (inv.sub === 'office') {
+    const office = (inv.str('office') ?? '').trim();
+    const roleId = inv.role?.('role');
+    if (!office || !roleId) return inv.reply({ content: t(lang, 'setup_office_usage') });
+    if (!assignable.has(roleId)) return inv.reply({ content: t(lang, 'setup_role_too_high', { role: `<@&${roleId}>` }) });
+    const r = await addRoleMapping(deps.db, { guildId, kind: office, discordRoleId: roleId, actor: inv.userId });
+    return inv.reply({ content: r.ok ? t(lang, 'setup_office_saved', { office: esc(office), role: `<@&${roleId}>` }) : t(lang, 'setup_office_failed', { code: r.code }) });
+  }
+  // status: every line says what is set or what is missing, in the order an administrator has to do it.
+  const cfg = await getGuildConfig(deps.db, guildId);
+  const maps = await listRoleMappings(deps.db, guildId);
+  const st = await getApprovalSettings(deps.db, guildId);
+  const lines = [
+    cfg?.countryId ? t(lang, 'setup_ok_country', { country: esc(cfg.countryId) }) : t(lang, 'setup_missing_country'),
+    maps.length ? t(lang, 'setup_ok_roles', { n: maps.length }) : t(lang, 'setup_missing_roles'),
+    st?.embassyGeneralRoleId ? t(lang, 'setup_ok_general') : t(lang, 'setup_missing_general'),
+    st?.embassyCategoryId ? t(lang, 'setup_ok_category') : t(lang, 'setup_missing_category'),
+    cfg?.verificationChannelId ? t(lang, 'setup_ok_verify') : t(lang, 'setup_missing_verify'),
+    t(lang, 'setup_assignable', { n: assignable.size }),
+  ];
+  return inv.reply({ content: `${t(lang, 'setup_status_title')}\n${lines.map((l) => `• ${l}`).join('\n')}` });
+}
+
 export async function handleCommand(deps: BotDeps, inv: Invocation): Promise<void> {
   const nowMs = (deps.now ?? (() => new Date()))().getTime();
   sweep(nowMs);
   const name = inv.group ?? inv.sub;
+  if (name === 'setup') { const setupLang = inv.guildId ? (await getGuildConfig(deps.db, inv.guildId))?.language ?? 'en' : 'en'; return handleSetup(deps, inv, setupLang); }
   if (name === 'help') { const lang = inv.guildId ? (await getGuildConfig(deps.db, inv.guildId))?.language ?? 'en' : 'en'; return inv.reply({ content: t(lang, 'help') }); }
   if (!inv.guildId) return inv.reply({ content: t('en', 'guild_only') });
 

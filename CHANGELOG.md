@@ -1,5 +1,15 @@
 # Changelog
 
+## Bot: setting a server up from inside Discord (`/setup`)
+
+No migration. `packages/bot/src/commands.ts` (the new command), `packages/bot/src/handlers.ts` (the handler and a role option accessor), `packages/bot/src/interactions.ts`,
+and the new texts in both languages.
+
+`/setup status` lists, in the order an administrator has to do them, what is set and what is missing: the server's country, the role mappings, the general
+Ambassador role and the embassy category, the verification channel, and how many roles the bot can actually manage. It works on a server that was never
+configured. `/setup office <office> <role>` maps a government office to a Discord role and **refuses a role the bot could never assign** (at or above its
+own role, or managed by Discord), naming the role and what to change: the check whose absence let an embassy approval finish with no roles granted.
+
 ## Embassy: the reviewer is told when a grant fails
 
 No migration. `packages/sync/src/application-ports.ts` (the notice kind), `packages/sync/src/embassy.ts` (the failure path), `packages/bot/src/embassy-gateway.ts`
