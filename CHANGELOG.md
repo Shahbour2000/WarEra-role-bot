@@ -1,5 +1,14 @@
 # Changelog
 
+## Embassy: the reviewer is told when a grant fails
+
+No migration. `packages/sync/src/application-ports.ts` (the notice kind), `packages/sync/src/embassy.ts` (the failure path), `packages/bot/src/embassy-gateway.ts`
+and the two new texts in both languages.
+
+An embassy grant that keeps failing only left a row in the database, so an approval could look done while the member held neither ambassador role. The
+reviewer who approved the application now gets one direct message the first time the grant fails (and again if it turns permanent) naming the country and
+the reason, so the hierarchy or permission problem is visible where the decision was made. A DM that cannot be sent never blocks the retry.
+
 ## Bot: the not-configured answer says where to configure
 
 No migration. One server file (`packages/bot/src/messages.ts`), both languages.
