@@ -1,5 +1,9 @@
 # Changelog
 
+## Sync: 1000-member acceptance test
+
+Test only; no behaviour change. Closes the code items of hardening-plan stage 3.
+
 ## Sync: skill and unit reads in groups of 10
 
 No migration, no UI change. Servers with build roles or unit roles need far fewer game requests per run. Not deployed.

@@ -2,8 +2,11 @@
 
 > Repository layout after the cleanup: documentation map in `docs/README.md`; history in `docs/archive/`.
 
+## 1000-member acceptance (hardening plan, stage 3)
+PASSED in simulation (`packages/warera-client/test/acceptance-1000.test.ts`: fake game server, fake Discord, fake clock): never more than 80 requests in any minute; first run 1352 requests (about 16 minutes of limiter time), a later run with nothing to change 216 (about 2 minutes); runs cut off by HTTP 429 still reach everyone. One server only; Discord and network delays are not modelled; not measured live. With it, the code items of stage 3 are done.
+
 ## Batched skill and unit reads (hardening plan, stage 3)
-COMPLETE (code), tests in `packages/warera-client/test/batch-sync.test.ts` against a fake game server. Not checked against the live API; not deployed. Left in stage 3: the 1000-member acceptance test.
+COMPLETE (code), tests in `packages/warera-client/test/batch-sync.test.ts` against a fake game server. Not checked against the live API; not deployed.
 
 ## Servers take turns (hardening plan, stage 3)
 COMPLETE (code), tests in `packages/bot/test/rotation.test.ts` with fake game and Discord. Not tried live; not deployed. Left in stage 3: batched skill and unit reads, the 1000-member acceptance test.
