@@ -31,6 +31,10 @@ export function buildCommands(): RESTPostAPIChatInputApplicationCommandsJSONBody
     .addSubcommand((s) => s.setName('diagnostics').setDescription('Show bot status for this server'));
   const setup = new SlashCommandBuilder().setName('setup').setDescription('Set this server up from inside Discord').setDMPermission(false).setDefaultMemberPermissions(PermissionFlagsBits.ManageGuild)
     .addSubcommand((s) => s.setName('status').setDescription('What is still missing before the bot can work here'))
+    .addSubcommand((s) => s.setName('country').setDescription('Set the country this server plays for')
+      .addStringOption((o) => o.setName('country').setDescription('Country id as the game writes it, e.g. eg').setRequired(true).setMaxLength(40)))
+    .addSubcommand((s) => s.setName('verification-channel').setDescription('Where the verification panel is posted')
+      .addChannelOption((o) => o.setName('channel').setDescription('The channel for the verification panel').setRequired(true)))
     .addSubcommand((s) => s.setName('office').setDescription('Map a government office to a Discord role')
       .addStringOption((o) => o.setName('office').setDescription('Office code, e.g. president, vicePresident, ministerForeignAffairs').setRequired(true).setMaxLength(60))
       .addRoleOption((o) => o.setName('role').setDescription('The Discord role for that office').setRequired(true)));
