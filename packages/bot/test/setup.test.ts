@@ -183,3 +183,16 @@ describe('/setup role-log and the settings refusals', () => {
     expect((await getGuildConfig(deps.db, 'A'))!.verificationChannelId).toBeNull();
   });
 });
+
+describe('/setup office refusals', () => {
+  it('says why a position cannot be mapped here instead of showing a bare code', async () => {
+    const { deps } = await botSetup();
+    const dedicated = inv({ group: 'setup', sub: 'office', admin: true, str: { office: 'proxy_citizen' }, role: { role: '800000000000000021' } });
+    await handleCommand(deps, dedicated.i);
+    expect(dedicated.last().content).toContain('dashboard');
+
+    const unknown = inv({ group: 'setup', sub: 'office', admin: true, str: { office: 'not_a_position' }, role: { role: '800000000000000022' } });
+    await handleCommand(deps, unknown.i);
+    expect(unknown.last().content).toContain('not a position this bot knows');
+  });
+});
