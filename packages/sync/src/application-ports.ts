@@ -48,7 +48,7 @@ export interface ReviewGateway {
 }
 
 /** What a revoked ambassador is told (rendered in the server's language by the adapter). */
-export interface EmbassyNotice { guildId: string; kind: 'revoked'; countryId: string; reason: string }
+export interface EmbassyNotice { guildId: string; /** `revoked` = the member lost it; `grant_failed` = Discord did not take the roles and the bot keeps retrying. */ kind: 'revoked' | 'grant_failed'; countryId: string; reason: string }
 export interface FoundEmbassyChannel { id: string; parentId: string | null; /** The topic carries the marker of this embassy's own id (the bot made it). */ marked: boolean }
 export interface EmbassyChannelSpec {
   /** `🇸🇦│saudi-embassy`. */ name: string; /** Contains the hidden `aon-embassy:<embassy id>` marker. */ topic: string; categoryId: string;
