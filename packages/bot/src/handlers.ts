@@ -131,6 +131,12 @@ function onCooldown(deps: BotDeps, userId: string, scope: string): boolean {
  * `/setup office` maps a government office to a role and REFUSES a role the bot could never assign (at or above its own role, or managed by
  * Discord) — the check that the embassy grant needed and did not have.
  */
+/** What `/setup office` says for the refusals an administrator can act on. Anything else keeps its code. */
+const OFFICE_REFUSALS: Partial<Record<string, MsgKey>> = {
+  INVALID_KIND: 'office_fail_invalid_kind', USE_DEDICATED: 'office_fail_use_dedicated', GAME_REF_REQUIRED: 'office_fail_game_ref',
+  DISCORD_ROLE_INVALID: 'office_fail_role_invalid', ROLE_CONFLICT: 'office_fail_role_conflict', KIND_NOT_ALLOWED: 'office_fail_kind_not_allowed',
+};
+
 /** The refusal codes a settings write can carry, in the words the reply uses. A dashboard-only refusal (the panel channel doubling as the staff log) has no `code` of its own. */
 const codeOf = (e: unknown): string => (e instanceof PanelChannelIsLogChannelError ? 'CHANNEL_IS_LOG_CHANNEL' : ((e as { code?: string })?.code ?? 'ERROR'));
 
@@ -289,7 +295,9 @@ async function handleSetup(deps: BotDeps, inv: Invocation, lang: Lang): Promise<
     if (!office || !roleId) return inv.reply({ content: t(lang, 'setup_office_usage') });
     if (!assignable.has(roleId)) return inv.reply({ content: t(lang, 'setup_role_too_high', { role: `<@&${roleId}>` }) });
     const r = await addRoleMapping(deps.db, { guildId, kind: office, discordRoleId: roleId, actor: inv.userId });
-    return inv.reply({ content: r.ok ? t(lang, 'setup_office_saved', { office: esc(office), role: `<@&${roleId}>` }) : t(lang, 'setup_office_failed', { code: r.code }) });
+    if (r.ok) return inv.reply({ content: t(lang, 'setup_office_saved', { office: esc(office), role: `<@&${roleId}>` }) });
+    const said = OFFICE_REFUSALS[r.code];   // the codes an administrator can act on, in words; the rest keep the code
+    return inv.reply({ content: said ? t(lang, said, { office: esc(office) }) : t(lang, 'setup_office_failed', { code: r.code }) });
   }
   // status: every line says what is set or what is missing, in the order an administrator has to do it.
   const cfg = await getGuildConfig(deps.db, guildId);

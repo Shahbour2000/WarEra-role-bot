@@ -17,7 +17,9 @@ No migration. `packages/bot/src/{commands,handlers,messages}.ts`, `packages/bot/
 
 Fixed while wiring these: `/setup country` and `/setup verification-channel` awaited a settings write that can be **refused** (a country reserved by another server, or the panel channel doubling as the staff log). The refusal escaped the command, so the administrator got the generic "Something went wrong. Nothing was changed." instead of the reason. Both now answer with the refusal code and save nothing.
 
-Tests cover each command, the Manage Server rule for the identity commands (a trusted role is not enough), the SAME_AS_PANEL and CHANNEL_IS_LOG_CHANNEL refusals, and the list/unmap round trip.
+`/setup office` also stopped answering with a bare code when it refuses: a position that has its own rules, needs the game's own value, is not a position this bot knows, or is not offered by this server type now says so in words and, where it applies, what to do next.
+
+Tests cover each command, the Manage Server rule for the identity commands (a trusted role is not enough), the SAME_AS_PANEL and CHANNEL_IS_LOG_CHANNEL refusals, the office refusals, and the list/unmap round trip.
 
 ## Bot: `/setup approval` and `/setup panel`
 
