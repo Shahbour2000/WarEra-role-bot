@@ -66,8 +66,10 @@ export function cardFallback(lang: Lang, s: CardSpec): string {
  * answer), and the adapter sends an empty content line whenever an embed is present, so the message is the card and nothing is printed twice.
  */
 export function cardReply(lang: Lang, s: CardSpec): Reply {
+  // `content` is the sentence itself (without the card's heading) so callers that read a reply without rendering it see the same words; `fallback` is
+  // the whole card as text, sent when Discord refuses the embed.
   const text = cardFallback(lang, s);
-  return { content: text, embed: buildCard(lang, s), fallback: text };
+  return { content: s.body ?? text, embed: buildCard(lang, s), fallback: text };
 }
 
 /**
