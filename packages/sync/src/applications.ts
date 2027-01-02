@@ -12,7 +12,7 @@ import { randomUUID } from 'node:crypto';
 import {
   ADMIN_UNFENCED, CHANNEL_SETTLE_MS, claimChannelWork, claimChannelWorkById, claimCompletions, claimNotices, clearChannelIntent, deferChannelWork, expireDueApplications, getApplication, guildsWithApplicationActivity,
   getEmbassyReviewTemplate, listAdminRoles, markChannelCreating, markChannelMissing, markNoticeSending, recordChannelCreated, recordChannelCreatedFenced, recordChannelDeleted, recordChannelFailure,
-  recordCompletion, recordMessagePosted, recordNotice, recordNoticeUnconfirmed, releaseChannelClaim, releaseCompletionClaim, releaseNoticeClaim, scheduleChannelCheck,
+  recordCompletion, recordMessagePosted, recordNotice, recordNoticeUnconfirmed, releaseChannelClaim, releaseCompletionClaim, releaseNoticeClaim, requestChannelClose, scheduleChannelCheck,
   type Application, type Claimed, type Db,
 } from '@aon/db';
 import { GatewayError, type ReviewGateway, type ReviewMessageData } from './application-ports.js';
@@ -269,6 +269,8 @@ export async function sweepOrphanChannels(deps: ApplicationDeps, guildId: string
       if (app.channelState === 'pending_create' && !app.reviewChannelId && await recordChannelCreated(deps.db, app.id, ch.id)) { rep.adopted++; }
       continue;
     }
+    // An APPROVED application keeps its channel on purpose until an administrator closes it.
+    if (app.channelState === 'kept') continue;
     // A decided / expired / cancelled application owns no channel, whatever its bookkeeping says: this one is an orphan.
     if (!(await safeDelete(deps, guildId, ch.id, 'orphaned review channel'))) continue;
     rep.deleted++;
@@ -276,6 +278,17 @@ export async function sweepOrphanChannels(deps: ApplicationDeps, guildId: string
   }
   return rep;
 }
+/**
+ * An administrator closed the ticket of an approved application. Only the ROW changes here; the reconciler deletes the channel, so a Discord failure is
+ * retried like every other channel operation and the click is never blocked by it.
+ */
+export async function closeApprovedChannel(deps: ApplicationDeps, o: { applicationId: string; guildId: string; actorId: string }): Promise<'queued' | 'not_found' | 'not_approved'> {
+  const app = await getApplication(deps.db, o.applicationId, o.guildId);
+  if (!app) return 'not_found';
+  if (app.status !== 'approved' || app.channelState !== 'kept') return 'not_approved';
+  return (await requestChannelClose(deps.db, { id: app.id, guildId: app.guildId, actor: o.actorId })) ? 'queued' : 'not_approved';
+}
+
 /** Sweeps every server that has (had) review channels recently. Run rarely (hourly): it lists each server's channels. */
 export async function sweepAllOrphans(deps: ApplicationDeps, sinceDays = 14): Promise<Record<string, SweepReport>> {
   const out: Record<string, SweepReport> = {};

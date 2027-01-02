@@ -1,5 +1,13 @@
 # Changelog
 
+## One card style for every answer, and an approved ticket that stays
+No migration. New text in Arabic and English. Branch `feat/cards-and-ticket-channels` (not merged).
+**Added**
+- `cards.ts`: one frame for every answer that is not a data card (tone icon and colour, heading, sentence, fields, footer) with a plain-text fallback. The help menu is a card with one section per audience; the verification ticket, link status and the admin answers are cards with real fields.
+**Changed**
+- A server that approves new citizens writes TWO verification-log entries ("linked, waiting for administrator approval" with the request number, then "approved, roles granted"). Every verification-log entry carries the player's game profile link.
+- An APPROVED application keeps its review channel; the **Close channel** button on the review message removes it. Rejected / expired tickets still close by themselves, and the orphan sweep never deletes a kept channel.
+
 ## Embassy log
 
 **Migration 0030** (additive; not applied to any real database). A second switch and channel on the audit page. Not deployed.

@@ -23,6 +23,12 @@ export interface VerificationEventPayload {
   syncOutcome?: 'updated' | 'unchanged' | 'partial' | 'failed' | 'skipped' | 'unavailable';
   unverified?: { status: 'disabled' | 'absent' | 'removed' | 'skipped' | 'failed'; roleId?: string; reason?: string };
   checks?: number;                                // locked: how many checks were used
+  /** First of the two entries for a server that approves new citizens: linked, waiting for an administrator. */
+  approvalPending?: boolean;
+  /** Second entry, written when an administrator approved and the roles were granted. */
+  approvalApproved?: boolean;
+  /** The citizenship request number the administrators decide on (with approvalPending). */
+  requestSeq?: number;
   method?: string;
 }
 export interface VerificationEvent {

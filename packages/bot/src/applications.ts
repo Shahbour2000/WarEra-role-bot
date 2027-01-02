@@ -1,9 +1,10 @@
 import { parseApplicationButtonId } from '@aon/core';
 import { getApplication, hasAdminRole, type Db } from '@aon/db';
-import { noChannelGateway, reconcileApplications, reviewApplication, sweepAllOrphans, type ApplicationDeps, type Completer, type ReviewGateway } from '@aon/sync';
+import { closeApprovedChannel, noChannelGateway, reconcileApplications, reviewApplication, sweepAllOrphans, type ApplicationDeps, type Completer, type ReviewGateway } from '@aon/sync';
 import type { BotDeps, ButtonInvocation, Reply } from './handlers.js';
 import { t, type Lang } from './messages.js';
 import { esc } from './shared.js';
+import { label, notice } from './cards.js';
 import { finishCitizenship } from './verification.js';
 import { embassyCompleter as embassyCompleterOf } from '@aon/sync';
 
@@ -17,9 +18,16 @@ const nowOf = (d: { now?: () => Date }): Date => (d.now ?? (() => new Date()))()
 export async function handleApplicationButton(deps: BotDeps, inv: ButtonInvocation, lang: Lang): Promise<void> {
   const reply = (r: Reply) => (inv.reply ?? inv.update)(r);
   const parsed = parseApplicationButtonId(inv.customId);
-  if (!parsed || !inv.guildId) return reply({ content: t(lang, 'ap_not_found') });
+  if (!parsed || !inv.guildId) return reply(notice(lang, 'info', 'ap_not_found'));
   await inv.deferReply?.();
   const trusted = await hasAdminRole(deps.db, inv.guildId, inv.memberRoleIds ?? []);
+  // "Close": the administrator is done with an APPROVED ticket. The channel is kept after a decision and this is the only way it goes away.
+  if (parsed.action === 'close') {
+    if (!inv.canManageGuild && !trusted) return reply(notice(lang, 'failure', 'ap_not_authorized'));
+    const r = await closeApprovedChannel({ db: deps.db, gateway: deps.reviewGateway ?? noChannelGateway }, { applicationId: parsed.applicationId, guildId: inv.guildId, actorId: inv.userId });
+    if (r === 'queued') { try { deps.onApplicationChange?.(); } catch { /* the worker polls anyway */ } return reply(notice(lang, 'success', 'ap_channel_closing')); }
+    return reply(r === 'not_found' ? notice(lang, 'info', 'ap_not_found') : notice(lang, 'warning', 'ap_channel_not_closable'));
+  }
   const decision = parsed.action === 'approve' ? 'approved' : 'rejected';
   const r = await reviewApplication(deps.db, { applicationId: parsed.applicationId, guildId: inv.guildId, decision, reviewerId: inv.userId, canManageGuild: inv.canManageGuild, hasTrustedRole: trusted, now: nowOf(deps),
     ...(deps.embassyGateway ? { context: { game: deps.game, embassyGateway: deps.embassyGateway } } : {}) });          // embassy approvals re-check the applicant against the game right now
@@ -28,18 +36,18 @@ export async function handleApplicationButton(deps: BotDeps, inv: ButtonInvocati
     return reply({ content: decision === 'approved' ? t(lang, 'ap_done_approved', { name: esc(r.application.playerUsername ?? r.application.playerId) }) : t(lang, 'ap_done_rejected') });
   }
   switch (r.code) {
-    case 'NOT_AUTHORIZED': return reply({ content: t(lang, 'ap_not_authorized') });
-    case 'SELF_REVIEW': return reply({ content: t(lang, 'ap_self_review') });
-    case 'EXPIRED': return reply({ content: t(lang, 'ap_expired_now') });
-    case 'IDENTITY_CHANGED': return reply({ content: t(lang, 'ap_identity_changed') });
-    case 'NOT_ELIGIBLE': return reply({ content: t(lang, 'ap_not_eligible') });
-    case 'ELIGIBILITY_UNKNOWN': return reply({ content: t(lang, 'ap_eligibility_unknown') });
-    case 'EMBASSY_UNAVAILABLE': return reply({ content: t(lang, 'ap_embassy_unavailable') });
+    case 'NOT_AUTHORIZED': return reply(notice(lang, 'failure', 'ap_not_authorized'));
+    case 'SELF_REVIEW': return reply(notice(lang, 'info', 'ap_self_review'));
+    case 'EXPIRED': return reply(notice(lang, 'failure', 'ap_expired_now'));
+    case 'IDENTITY_CHANGED': return reply(notice(lang, 'info', 'ap_identity_changed'));
+    case 'NOT_ELIGIBLE': return reply(notice(lang, 'failure', 'ap_not_eligible'));
+    case 'ELIGIBILITY_UNKNOWN': return reply(notice(lang, 'info', 'ap_eligibility_unknown'));
+    case 'EMBASSY_UNAVAILABLE': return reply(notice(lang, 'failure', 'ap_embassy_unavailable'));
     case 'ALREADY_DECIDED': {
       const status = t(lang, `ap_st_${r.status}` as 'ap_st_approved');
       return reply({ content: r.decidedBy ? t(lang, 'ap_already', { status, by: r.decidedBy }) : t(lang, 'ap_already_system', { status }) });
     }
-    default: return reply({ content: t(lang, 'ap_not_found') });
+    default: return reply(notice(lang, 'info', 'ap_not_found'));
   }
 }
 
