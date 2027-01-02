@@ -89,7 +89,7 @@ describe('citizenship approval: the review channel and the decision', () => {
     const reply = await press(h, `ap:approve:${app.id}`, { userId: 'adm', admin: true });
     expect(reply.content).toContain('Approved'); expect(h.kicks()).toBe(2);
     await h.work();
-    expect(await getApplication(h.db, app.id)).toMatchObject({ status: 'approved', decidedBy: 'adm', channelState: 'deleted', noticeState: 'sent' });
+    expect(await getApplication(h.db, app.id)).toMatchObject({ status: 'approved', decidedBy: 'adm', channelState: 'open', noticeState: 'sent' });
     expect((await getApplication(h.db, app.id))!.completedAt).not.toBeNull();
     expect((await findLinkForUser(h.db, 'A', 'u1'))?.status).toBe('verified');
     expect(h.discord.has('A', 'u1').has(ROLE.pres)).toBe(true);
@@ -154,7 +154,7 @@ describe('citizenship approval: the review channel and the decision', () => {
     const h = await approvalWorld(); h.discord.give('A', 'u1'); await verifyViaTicket(h, { playerId: 'p1', username: 'Alpha' });
     await h.work(); const app = await theApp(h); h.gw.dmMode = 'blocked';
     await press(h, `ap:approve:${app.id}`, { userId: 'adm', admin: true }); await h.work();
-    expect(await getApplication(h.db, app.id)).toMatchObject({ status: 'approved', noticeState: 'failed', channelState: 'deleted' });
+    expect(await getApplication(h.db, app.id)).toMatchObject({ status: 'approved', noticeState: 'failed', channelState: 'open' });
     expect(h.discord.has('A', 'u1').has(ROLE.pres)).toBe(true);
   });
   it('without channel permissions the application is decided from the dashboard path (same rules, no channel)', async () => {

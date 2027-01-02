@@ -2,7 +2,7 @@ import { APPLICATION_RULES, channelBackoffMs, computeExpiry, normalizeExpiryDays
 import { audit } from './audit.js';
 import type { Db } from './db.js';
 
-export type ChannelState = 'none' | 'pending_create' | 'open' | 'kept' | 'pending_delete' | 'deleted' | 'failed';
+export type ChannelState = 'none' | 'pending_create' | 'open' | 'pending_delete' | 'deleted' | 'failed';
 export type NoticeState = 'none' | 'pending' | 'sent' | 'failed';
 export interface Application {
   id: string; guildId: string; type: ApplicationType; seq: number; status: ApplicationStatus;
@@ -169,7 +169,7 @@ export type DecideResult =
  * Channel bookkeeping after a terminal transition. An APPROVED application KEEPS its channel (`kept`): the decision, the granted roles and the game
  * profile stay readable, and an administrator closes it by hand (ticket behaviour). Rejected / expired / cancelled still queue deletion.
  */
-const channelAfterTerminal = (approvedExpr: string): string => `CASE WHEN ${approvedExpr} AND channel_state IN ('open','pending_create') THEN 'kept'
+const channelAfterTerminal = (approvedExpr: string): string => `CASE WHEN ${approvedExpr} AND channel_state IN ('open','pending_create') THEN 'open'
   WHEN channel_state IN ('open','pending_create') OR (channel_state='failed' AND review_channel_id IS NOT NULL) THEN 'pending_delete' ELSE channel_state END`;
 
 /**
@@ -300,7 +300,7 @@ export async function requestChannelClose(db: Db, a: { id: string; guildId: stri
   if (!isUuid(a.id)) return false;
   return db.tx(async (t) => {
     const { rows } = await t.query<Row>(`UPDATE applications SET channel_state='pending_delete', channel_attempts=0, channel_next_attempt_at=NULL, updated_at=now()
-      WHERE id=$1 AND guild_id=$2 AND status='approved' AND channel_state='kept' RETURNING *`, [a.id, a.guildId]);
+      WHERE id=$1 AND guild_id=$2 AND status='approved' AND channel_state='open' AND review_channel_id IS NOT NULL RETURNING *`, [a.id, a.guildId]);
     if (!rows[0]) return false;
     await event(t, map(rows[0]), 'channel_close_requested', a.actor);
     return true;

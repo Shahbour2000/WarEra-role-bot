@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { APPLICATION_RULES } from '@aon/core';
 import {
-  ADMIN_UNFENCED,  cancelApplication, countPendingApplications, createApplication, decideApplication, ensureGuild, expireDueApplications, forceLink, getApplication, getApprovalSettings, listApplicationEvents,
+  ADMIN_UNFENCED,  cancelApplication, requestChannelClose, countPendingApplications, createApplication, decideApplication, ensureGuild, expireDueApplications, forceLink, getApplication, getApprovalSettings, listApplicationEvents,
   listApplications, listAwaitingCompletion, listChannelHealthChecks, listChannelWork, listNoticesDue, markChannelMissing, migrate, recordChannelCreated, recordChannelDeleted, recordChannelFailure,
   recordCompletion, recordNotice, reopenApplication, requeueChannel, requeueCompletion, scheduleChannelCheck, setApprovalSettings, type Db,
 } from '../src/index.js';
